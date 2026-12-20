@@ -1,0 +1,118 @@
+/**
+ * Edge Swiss voice: earnest, direct, active. Short sentences.
+ * Verbs on buttons, nouns in navigation. No hype, no exclamation marks,
+ * no emoji, no betting words. Money as R1,250.00, big numbers as R300,000.
+ */
+
+export const CTA = {
+  primary: "Play now →",
+  play: "Play Spot the Ball →",
+  checkout: "Pay and lock picks →",
+  join: "Join free →",
+  viewPrize: "View prize →",
+  viewResult: "View the result →",
+  howItWorks: "How it works →",
+} as const;
+
+export const HOME = {
+  heroTitle: "Find the ball.",
+  heroTurn: "Take the car.",
+  heroLead:
+    "Volkswagen Polo GTI, or R240,000 in cash. A ticket costs R20. One pick per ticket.",
+  prizeListLabel: "The prize list",
+  prizeListTitle: "Every prize",
+  prizeListTurn: "on the board",
+  howLabel: "How it works",
+  howTitle: "Four steps",
+  howTurn: "to a car",
+  resultLabel: "Last result",
+} as const;
+
+export const HOW_STEPS = [
+  {
+    n: "01",
+    title: "Choose the prize",
+    body: "A car, or the cash alternative at 80% of its value.",
+  },
+  {
+    n: "02",
+    title: "Buy a ticket",
+    body: "One ticket buys one pick. Up to 100 per person, per competition.",
+  },
+  {
+    n: "03",
+    title: "Place your pick",
+    body: "The ball is gone from the photo. Mark where its centre sat.",
+  },
+  {
+    n: "04",
+    title: "Wait for the judges",
+    body: "Five experts mark the ball. The closest straight-line pick wins.",
+  },
+] as const;
+
+export const PRIZES = {
+  title: "Pick your prize.",
+  turn: "Then pick the ball.",
+  contractNote:
+    "Every competition is skill-based. The winner is the ticket whose pick is closest to the panel's marked ball position, measured in a straight line.",
+} as const;
+
+export const HOW_IT_WORKS = {
+  title: "Skill, not luck.",
+  turn: "A straight line.",
+  lead:
+    "Edge Swiss is a skill competition. There is no draw, no random number and no odds. The winner is the person whose pick lands closest to where the judges say the ball was.",
+  tableTitle: "The rules in one table",
+} as const;
+
+export const JUDGING = {
+  title: "The panel decides.",
+  turn: "Then an attorney signs.",
+  label: "Five experts, one mark each",
+  lead:
+    "When a competition closes, the entry ledger is sealed and its head hash is published. No ticket can be added or changed after that point.",
+} as const;
+
+export const JOIN = {
+  label: "Free membership",
+  title: "Join the members'",
+  turn: "monthly draw",
+  lead:
+    "Free to join. Members enter the monthly draw automatically. No purchase, no ticket, no payment of any kind.",
+  note:
+    "The members' draw is a free promotional competition. It is separate from the paid skill competitions. Winning a paid competition needs a correctly judged pick, not chance.",
+} as const;
+
+export const PLAY = {
+  label: "Spot the Ball",
+  title: "Where was the ball?",
+  note:
+    "The ball has been removed from the original match photograph. Mark where you believe its centre sat. Your pick is stored in the image's own pixel coordinates and locks when payment confirms. Picks cannot be changed after that.",
+} as const;
+
+export const CHECKOUT = {
+  title: "Pay once.",
+  turn: "Lock your picks.",
+  confirm:
+    "I am 18 or older, I live in South Africa and I have read the rules.",
+  note:
+    "Payment methods: card, instant EFT, Capitec Pay. Once payment confirms, each pick is written to the append-only entry ledger and can no longer be changed.",
+} as const;
+
+export const CART = {
+  emptyTitle: "Nothing here yet",
+  emptyLead:
+    "Picks you place in the game show up here. Nothing is paid until you confirm at checkout. You can change or remove a pick until then.",
+} as const;
+
+export const ENTRIES = {
+  title: "Where your tickets stand",
+  note:
+    "Locked tickets cannot be edited or deleted. Each locked pick is written to the append-only entry ledger, and the ledger's head hash is published when the competition closes.",
+} as const;
+
+export const FOOTER = {
+  legal:
+    "Skill-based competitions for South African residents aged 18 and over. Information Officer: privacy@edge-swiss.co.za. Not affiliated with Volkswagen, Toyota or MINI.",
+} as const;

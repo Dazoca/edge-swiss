@@ -6,6 +6,7 @@ import { Button, TextLink } from "@/components/raster/Button";
 import { Footer } from "@/components/raster/Footer";
 import { Ticker } from "@/components/raster/Ticker";
 import { listCompetitions, getPrize } from "@/lib/data";
+import { PRIZES } from "@/lib/copy";
 import { rand, randShort } from "@/lib/utils";
 
 export const metadata = {
@@ -30,8 +31,8 @@ export default function PrizesPage() {
           </div>
 
           <h1 className="h-xl col-span-4 mt-8 max-w-[18ch] md:col-span-6 lg:col-span-8">
-            Pick your prize.
-            <span className="block text-ink-faint">Then pick the ball.</span>
+            {PRIZES.title}
+            <span className="block text-ink-faint">{PRIZES.turn}</span>
           </h1>
 
           <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-4 lg:mt-8 lg:flex lg:items-end lg:justify-end">
@@ -115,8 +116,7 @@ export default function PrizesPage() {
       <section className="page border-t border-rule py-12">
         <div className="grid-12">
           <p className="col-span-4 max-w-[62ch] text-[13px] leading-[18px] text-ink-muted md:col-span-6 lg:col-span-7">
-            All competitions are skill-based. The winner is the ticket whose pick is closest to the
-            panel&apos;s marked ball position, measured in a straight line. See{" "}
+            {PRIZES.contractNote} See{" "}
             <Link href="/judging" className="underline hover:text-signal-ink">
               judging
             </Link>{" "}

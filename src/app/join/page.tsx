@@ -3,6 +3,7 @@ import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Stepper } from "@/components/raster/Stepper";
 import { Field, TextInput, Checkbox } from "@/components/raster/Field";
 import { Button } from "@/components/raster/Button";
+import { JOIN } from "@/lib/copy";
 
 export const metadata = { title: "Join free — Edge Swiss" };
 
@@ -13,17 +14,16 @@ export default function JoinPage() {
       <main className="px-5 py-12 md:px-12">
         <div className="flex items-baseline justify-between border-b-2 border-ink pb-2">
           <MetaLabel className="text-ink">{"{01} Free membership"}</MetaLabel>
-          <MetaLabel>No ticket needed</MetaLabel>
+          <MetaLabel>{JOIN.label}</MetaLabel>
         </div>
 
         <h1 className="mt-8 max-w-[24ch] font-display text-[56px] font-medium leading-[0.92] tracking-[-0.045em] md:text-[112px]">
-          Join the members&apos;
-          <span className="block text-ink-faint">monthly draw</span>
+          {JOIN.title}
+          <span className="block text-ink-faint">{JOIN.turn}</span>
         </h1>
 
         <p className="mt-6 max-w-[48ch] text-[20px] leading-7 text-ink-muted">
-          Free to join. Members enter the monthly draw automatically — no purchase, no ticket, no
-          payment of any kind.
+          {JOIN.lead}
         </p>
 
         <div className="mt-12 max-w-[560px]">

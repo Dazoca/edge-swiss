@@ -6,6 +6,7 @@ import { Logo } from "@/components/raster/Logo";
 import { Countdown } from "@/components/raster/Countdown";
 import { listCompetitions, getCompetition, getPrize } from "@/lib/data";
 import { rand, randShort } from "@/lib/utils";
+import { PLAY } from "@/lib/copy";
 
 export function generateStaticParams() {
   return listCompetitions().map((c) => ({ slug: c.slug }));
@@ -44,9 +45,9 @@ export default async function PlayPage({
       <main className="px-3 py-6 md:px-12">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <MetaLabel className="text-ink">{"{01} Spot the Ball"}</MetaLabel>
+            <MetaLabel className="text-ink">{`{01} ${PLAY.label}`}</MetaLabel>
             <h1 className="mt-2 font-display text-[44px] font-medium leading-none tracking-[-0.03em] md:text-[72px]">
-              Where was the ball?
+              {PLAY.title}
             </h1>
           </div>
           <div>
@@ -66,9 +67,7 @@ export default async function PlayPage({
         />
 
         <p className="mt-8 max-w-[62ch] text-[13px] leading-[18px] text-ink-muted">
-          The ball has been removed from the original match photograph. Mark where you believe its
-          centre sat. Your pick is stored in the image&apos;s own pixel coordinates and locks when
-          payment confirms. Picks cannot be changed after that.
+          {PLAY.note}
         </p>
       </main>
     </div>

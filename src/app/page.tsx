@@ -10,15 +10,11 @@ import { Ticker } from "@/components/raster/Ticker";
 import { Footer } from "@/components/raster/Footer";
 import { BuyBar } from "@/components/raster/BuyBar";
 import { listCompetitions, getPrize, liveCompetition } from "@/lib/data";
+import { HOW_STEPS, HOME } from "@/lib/copy";
 import { rand, randShort } from "@/lib/utils";
 import { RECENT_RESULT } from "@/lib/data/store";
 
-const STEPS = [
-  { n: "01", title: "Choose the prize", body: "A car, and a cash alternative if you would rather take the money." },
-  { n: "02", title: "Buy a ticket", body: "Each ticket is one pick. Up to 100 per person, per competition." },
-  { n: "03", title: "Place your pick", body: "The ball is gone from the photo. Mark where you think its centre was." },
-  { n: "04", title: "Wait for the judges", body: "Five experts mark the ball. Closest straight-line pick wins." },
-];
+const STEPS = HOW_STEPS;
 
 export default function Home() {
   const live = liveCompetition();
@@ -39,11 +35,11 @@ export default function Home() {
 
           <div className="col-span-4 pt-10 md:col-span-6 lg:col-span-7">
             <h1 className="h-xl">
-              Find the ball.
-              <span className="block text-ink-faint">Take the car.</span>
+              {HOME.heroTitle}
+              <span className="block text-ink-faint">{HOME.heroTurn}</span>
             </h1>
             <p className="lead mt-6 max-w-[48ch] text-ink-muted">
-              {prize.brand} {prize.model} and {randShort(prize.cashAlternativeCents)} cash.
+              {prize.brand} {prize.model}, or {randShort(prize.cashAlternativeCents)} in cash.
               A ticket costs R{live.ticketPriceCents / 100}. One pick per ticket.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
@@ -141,7 +137,7 @@ export default function Home() {
           </div>
 
           <h2 className="h-l col-span-4 mt-8 max-w-[16ch] md:col-span-6 lg:col-span-8">
-            Every prize <span className="text-ink-faint">on the board</span>
+            {HOME.prizeListTitle} <span className="text-ink-faint">{HOME.prizeListTurn}</span>
           </h2>
 
           <div className="col-span-4 mt-10 grid gap-x-6 gap-y-10 md:col-span-6 md:grid-cols-2 lg:col-span-12 lg:grid-cols-3">
@@ -202,7 +198,7 @@ export default function Home() {
             <MetaLabel>4 steps</MetaLabel>
           </div>
           <h2 className="h-l col-span-4 mt-8 max-w-[14ch] md:col-span-6 lg:col-span-7">
-            Four steps <span className="block text-ink-faint md:inline">to a car</span>
+            {HOME.howTitle} <span className="block text-ink-faint md:inline">{HOME.howTurn}</span>
           </h2>
           <ol className="col-span-4 mt-10 grid gap-x-6 gap-y-8 md:col-span-6 md:grid-cols-2 lg:col-span-12 lg:grid-cols-4">
             {STEPS.map((s) => (

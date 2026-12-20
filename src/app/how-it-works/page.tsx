@@ -2,6 +2,7 @@ import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { SpecTable } from "@/components/raster/SpecTable";
 import { Button } from "@/components/raster/Button";
+import { HOW_IT_WORKS } from "@/lib/copy";
 
 export const metadata = { title: "How it works — Edge Swiss" };
 
@@ -49,13 +50,12 @@ export default function HowItWorksPage() {
         </div>
 
         <h1 className="mt-8 max-w-[26ch] font-display text-[56px] font-medium leading-[0.92] tracking-[-0.045em] md:text-[112px]">
-          Skill, not luck.
-          <span className="block text-ink-faint">A straight line.</span>
+          {HOW_IT_WORKS.title}
+          <span className="block text-ink-faint">{HOW_IT_WORKS.turn}</span>
         </h1>
 
         <p className="mt-8 max-w-[62ch] text-[20px] leading-7 text-ink-muted">
-          Edge Swiss is a skill competition. There is no draw, no random number and no odds. The
-          winner is the person whose pick lands closest to where the judges say the ball was.
+          {HOW_IT_WORKS.lead}
         </p>
 
         <ol className="mt-16 grid gap-10 md:grid-cols-2">
@@ -72,7 +72,7 @@ export default function HowItWorksPage() {
 
         <section className="mt-16 border-t-2 border-ink pt-8">
           <h2 className="font-display text-[44px] font-medium leading-none tracking-[-0.03em]">
-            The rules in one table
+            {HOW_IT_WORKS.tableTitle}
           </h2>
           <div className="mt-6 max-w-[560px]">
             <SpecTable

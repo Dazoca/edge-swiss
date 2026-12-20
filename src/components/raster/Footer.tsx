@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { FOOTER } from "@/lib/copy";
 
 const COLS = [
   {
@@ -67,8 +68,7 @@ export function Footer() {
 
         <div className="col-span-4 mt-10 border-t border-rule pt-4 md:col-span-6 lg:col-span-12">
           <p className="max-w-[62ch] text-[13px] leading-[18px] text-ink-muted">
-            Skill-based competitions for South African residents aged 18 and over. Information
-            Officer: privacy@edge-swiss.co.za. Not affiliated with Volkswagen, Toyota or MINI.
+            {FOOTER.legal}
           </p>
           <p className="meta mt-3 text-ink-muted">©2026 Edge Swiss</p>
         </div>

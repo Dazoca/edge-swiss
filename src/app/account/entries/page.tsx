@@ -2,6 +2,7 @@ import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Stepper } from "@/components/raster/Stepper";
 import { Button } from "@/components/raster/Button";
+import { ENTRIES } from "@/lib/copy";
 
 export const metadata = { title: "My entries — Edge Swiss" };
 
@@ -16,7 +17,7 @@ export default function EntriesPage() {
         </div>
 
         <h1 className="mt-8 max-w-[22ch] font-display text-[56px] font-medium leading-[0.92] tracking-[-0.045em] md:text-[112px]">
-          Where your tickets stand
+          {ENTRIES.title}
         </h1>
 
         <div className="mt-12 max-w-[720px]">
@@ -51,8 +52,7 @@ export default function EntriesPage() {
         </div>
 
         <p className="mt-10 max-w-[62ch] text-[13px] leading-[18px] text-ink-muted">
-          Locked tickets cannot be edited or deleted. Each locked pick is written to the append-only
-          entry ledger, and the ledger&apos;s head hash is published when the competition closes.
+          {ENTRIES.note}
         </p>
       </main>
     </div>

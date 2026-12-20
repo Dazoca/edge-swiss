@@ -3,6 +3,7 @@ import { MetaLabel } from "@/components/raster/MetaLabel";
 import { SpecTable } from "@/components/raster/SpecTable";
 import { Button } from "@/components/raster/Button";
 import { Checkbox } from "@/components/raster/Field";
+import { CHECKOUT } from "@/lib/copy";
 
 export const metadata = { title: "Checkout — Edge Swiss" };
 
@@ -17,8 +18,8 @@ export default function CheckoutPage() {
         </div>
 
         <h1 className="mt-8 max-w-[24ch] font-display text-[56px] font-medium leading-[0.92] tracking-[-0.045em] md:text-[112px]">
-          Pay once.
-          <span className="block text-ink-faint">Lock your picks.</span>
+          {CHECKOUT.title}
+          <span className="block text-ink-faint">{CHECKOUT.turn}</span>
         </h1>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">

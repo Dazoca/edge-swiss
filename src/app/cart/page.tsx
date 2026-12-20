@@ -1,6 +1,7 @@
 import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Button, TextLink } from "@/components/raster/Button";
+import { CART } from "@/lib/copy";
 
 export const metadata = { title: "Cart — Edge Swiss" };
 
@@ -15,12 +16,11 @@ export default function CartPage() {
         </div>
 
         <h1 className="mt-8 font-display text-[56px] font-medium leading-[0.92] tracking-[-0.045em] md:text-[112px]">
-          Nothing here yet
+          {CART.emptyTitle}
         </h1>
 
         <p className="mt-6 max-w-[48ch] text-[20px] leading-7 text-ink-muted">
-          Picks you place in the game show up here. Nothing is paid until you confirm at checkout,
-          and you can change or remove a pick until then.
+          {CART.emptyLead}
         </p>
 
         <div className="mt-10">

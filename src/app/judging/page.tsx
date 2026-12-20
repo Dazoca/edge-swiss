@@ -2,6 +2,7 @@ import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { SpecTable } from "@/components/raster/SpecTable";
 import { Stat } from "@/components/raster/Stat";
+import { JUDGING } from "@/lib/copy";
 
 export const metadata = { title: "Judging — Edge Swiss" };
 
@@ -12,12 +13,12 @@ export default function JudgingPage() {
       <main className="px-5 py-12 md:px-12">
         <div className="flex items-baseline justify-between border-b-2 border-ink pb-2">
           <MetaLabel className="text-ink">{"{01} Judging"}</MetaLabel>
-          <MetaLabel>Five experts, one mark each</MetaLabel>
+          <MetaLabel>{JUDGING.label}</MetaLabel>
         </div>
 
         <h1 className="mt-8 max-w-[28ch] font-display text-[56px] font-medium leading-[0.92] tracking-[-0.045em] md:text-[112px]">
-          The panel decides.
-          <span className="block text-ink-faint">Then an attorney signs.</span>
+          {JUDGING.title}
+          <span className="block text-ink-faint">{JUDGING.turn}</span>
         </h1>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
