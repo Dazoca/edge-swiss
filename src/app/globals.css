@@ -1,6 +1,28 @@
 @import "tailwindcss";
 @import "../../styles/tokens.css";
 
+/* Edge Swiss web ground: white-leaning paper.
+   Raster's paper (#edece8) is tuned for print. On screen it reads as a warm
+   beige that fights photographs. These overrides keep the structure and
+   contrast ratios but lift the ground to near-white. */
+:root, [data-theme="paper"] {
+  --paper: #fbfbfa;
+  --paper-raised: #ffffff;
+  --paper-sunk: #efefec;
+  --rule: #d6d6d2;
+  --rule-faint: #eaeae6;
+  --ink-muted: #5f5e5a;
+  --ink-faint: #8d8c87;
+}
+[data-theme="graphite"] {
+  --paper: #0f0f10;
+  --paper-raised: #1a1a1b;
+  --paper-sunk: #252526;
+  --rule: #343434;
+  --rule-faint: #1f1f20;
+}
+
+
 @theme inline {
   --color-paper: var(--paper);
   --color-paper-raised: var(--paper-raised);
@@ -44,7 +66,7 @@ body {
   color: var(--on-signal);
 }
 
-/* Raster type scale, available as classes (mirrors docs/raster-tokens.md) */
+/* Raster type scale (mirrors docs/raster-tokens.md) */
 .mega { font: var(--text-mega); letter-spacing: -0.05em; }
 .display-xl { font: var(--text-display-xl); letter-spacing: -0.045em; }
 .display-l { font: var(--text-display-l); letter-spacing: -0.04em; }
@@ -58,19 +80,15 @@ body {
 .label { font: var(--text-label); letter-spacing: 0.06em; text-transform: uppercase; }
 .meta { font: var(--text-meta); letter-spacing: 0.04em; text-transform: uppercase; }
 .meta-l { font: var(--text-meta-l); letter-spacing: 0.02em; }
-
 .tabular { font-variant-numeric: tabular-nums; }
 
-/* Raster components (verbatim from the design system bundle) */
+/* Raster components */
 @import "../../styles/raster-bundle.css";
 
-/* Layout helpers: 12/6/4 column grid with the token gutters and margins */
-.page {
-  padding-inline: 20px;
-}
-@media (min-width: 768px) {
-  .page { padding-inline: 48px; }
-}
+/* Page margins and 12/6/4 grid */
+.page { padding-inline: 20px; }
+@media (min-width: 768px) { .page { padding-inline: 48px; } }
+
 .grid-12 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -83,11 +101,121 @@ body {
   .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
 }
 
-/* Responsive headline scale per Raster: clamp for mega and display-xl */
 .h-mega { font: 600 clamp(56px, 11vw, 160px)/0.86 var(--font-display); letter-spacing: -0.05em; }
 .h-xl { font: 500 clamp(44px, 8vw, 112px)/0.9 var(--font-display); letter-spacing: -0.045em; }
 .h-l { font: 500 clamp(36px, 5vw, 72px)/0.94 var(--font-display); letter-spacing: -0.04em; }
-.h-headline { font: 500 clamp(28px, 3.4vw, 44px)/1 var(--font-display); letter-spacing: -0.03em; }
+
+/* ---------- Giveaway-storefront micro-interactions ---------- */
+
+/* Prize image: slow zoom on hover, hard colour lift */
+.edge-img {
+  overflow: hidden;
+  position: relative;
+}
+.edge-img img {
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1), filter 300ms linear;
+}
+.group:hover .edge-img img,
+a:hover .edge-img img {
+  transform: scale(1.04);
+}
+
+/* Hairline draw: rule sweeps in from the left on hover */
+.edge-rule {
+  position: relative;
+  overflow: hidden;
+}
+.edge-rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.edge-rule:hover::before,
+.edge-rule[data-on="true"]::before {
+  transform: scaleX(1);
+}
+
+/* Headline line-reveal (Raster motion spec: 600ms, cubic-bezier(0.16,1,0.3,1)) */
+.edge-reveal {
+  overflow: hidden;
+}
+.edge-reveal > span {
+  display: block;
+  animation: edge-rise 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes edge-rise {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+
+/* Countdown digit flip */
+.edge-tick {
+  animation: edge-tick 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes edge-tick {
+  0% { opacity: 0.35; transform: translateY(-3px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Ticket stub: dashed edge + perforation notches */
+.edge-stub {
+  position: relative;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+}
+.edge-stub::before,
+.edge-stub::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--paper);
+  transform: translateY(-50%);
+}
+.edge-stub::before { left: -7px; }
+.edge-stub::after { right: -7px; }
+
+/* Underline slide for text links */
+.edge-link {
+  position: relative;
+}
+.edge-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.edge-link:hover::after { transform: scaleX(1); }
+
+/* Sticky buy bar */
+.edge-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  backdrop-filter: blur(8px);
+  background: var(--paper);
+}
+
+/* Dark stat panel for play screen */
+.edge-dark {
+  background: var(--frame);
+  color: var(--on-frame);
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -95,4 +223,5 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .edge-reveal > span { animation: none; }
 }

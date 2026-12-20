@@ -8,9 +8,9 @@ import { Countdown } from "@/components/raster/Countdown";
 import { ImageFrame } from "@/components/raster/ImageFrame";
 import { Ticker } from "@/components/raster/Ticker";
 import { Footer } from "@/components/raster/Footer";
-import { HeroPrize } from "@/components/raster/HeroPrize";
+import { BuyBar } from "@/components/raster/BuyBar";
 import { listCompetitions, getPrize, liveCompetition } from "@/lib/data";
-import { randShort } from "@/lib/utils";
+import { rand, randShort } from "@/lib/utils";
 import { RECENT_RESULT } from "@/lib/data/store";
 
 const STEPS = [
@@ -27,6 +27,7 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <Masthead current="/" />
+      <BuyBar href={`/play/${live.slug}`} priceCents={live.ticketPriceCents} closesAt={live.closesAt} />
 
       {/* {01} Hero */}
       <section className="page border-b border-rule">
@@ -50,6 +51,27 @@ export default function Home() {
                 Play {live.number} →
               </Button>
               <TextLink href="/how-it-works">How it works →</TextLink>
+            </div>
+
+            <div className="mt-10 flex items-end gap-8 border-t border-rule pt-5">
+              <div>
+                <MetaLabel>Prize value</MetaLabel>
+                <p className="tabular mt-1 font-display text-[44px] font-semibold leading-none tracking-[-0.04em]">
+                  {randShort(prize.rrpCents)}
+                </p>
+              </div>
+              <div>
+                <MetaLabel>Cash alternative</MetaLabel>
+                <p className="tabular mt-1 font-display text-[28px] font-medium leading-none tracking-[-0.03em] text-ink-muted">
+                  {randShort(prize.cashAlternativeCents)}
+                </p>
+              </div>
+              <div>
+                <MetaLabel>Ticket</MetaLabel>
+                <p className="tabular mt-1 font-display text-[28px] font-medium leading-none tracking-[-0.03em]">
+                  R{live.ticketPriceCents / 100}
+                </p>
+              </div>
             </div>
           </div>
 
@@ -81,8 +103,18 @@ export default function Home() {
                 />
               </div>
             </div>
-            <div className="mt-6 flex flex-wrap gap-6">
-              <MetaLabel>{live.ticketsSold.toLocaleString("en-ZA")} tickets sold</MetaLabel>
+            <div className="mt-6 flex flex-wrap items-center gap-6">
+              <MetaLabel className="text-ink">
+                {live.ticketsSold.toLocaleString("en-ZA")} tickets sold
+              </MetaLabel>
+              <div className="h-1 w-40 bg-rule" aria-hidden="true">
+                <div
+                  className="h-1 bg-signal"
+                  style={{
+                    width: `${Math.min(100, (live.ticketsSold / 2000) * 100)}%`,
+                  }}
+                />
+              </div>
               <MetaLabel>{live.maxPaidTicketsPerPerson} ticket limit</MetaLabel>
               <MetaLabel>RSA residents, 18+</MetaLabel>
             </div>
@@ -117,23 +149,43 @@ export default function Home() {
               const p = getPrize(c.prizeSlug)!;
               const isLive = c.status === "live";
               return (
-                <article key={c.slug} className="border-t-2 border-ink pt-4">
+                <article key={c.slug} className="group border-t-2 border-ink pt-4">
                   <div className="flex items-baseline justify-between">
                     <MetaLabel className="text-ink">{c.number}</MetaLabel>
                     <MetaLabel className={isLive ? "text-signal-ink" : undefined}>
-                      {isLive ? "Live" : "Opens Jan"}
+                      {isLive ? "● Live" : "Opens Jan"}
                     </MetaLabel>
                   </div>
+                  <Link href={`/prizes/${p.slug}`} className="mt-4 block">
+                    <ImageFrame
+                      alt={`${p.brand} ${p.model}`}
+                      ratio="portrait"
+                      meta={{ left: "{02}", right: "4:5" }}
+                    />
+                  </Link>
                   <h3 className="title mt-4">{p.brand} {p.model}</h3>
                   <p className="mt-1 text-[13px] leading-[18px] text-ink-muted">
-                    {randShort(p.rrpCents)} · {randShort(p.cashAlternativeCents)} cash
+                    {randShort(p.cashAlternativeCents)} cash alternative
                   </p>
-                  <p className="mt-3 max-w-[42ch] text-[15px] leading-6 text-ink-muted">
-                    {p.description}
-                  </p>
-                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-rule pt-3">
-                    <MetaLabel>R{c.ticketPriceCents / 100} / ticket</MetaLabel>
-                    <TextLink href={`/prizes/${p.slug}`}>View →</TextLink>
+                  <div className="mt-5 flex items-baseline justify-between border-t border-rule pt-3">
+                    <div>
+                      <MetaLabel>Ticket</MetaLabel>
+                      <p className="tabular mt-1 font-display text-[28px] font-medium leading-none tracking-[-0.02em]">
+                        {rand(c.ticketPriceCents)}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <MetaLabel>Limit</MetaLabel>
+                      <p className="tabular mt-1 font-display text-[28px] font-medium leading-none tracking-[-0.02em]">
+                        {c.maxPaidTicketsPerPerson}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-6 flex flex-wrap items-center gap-4">
+                    <Button href={`/play/${c.slug}`} variant={isLive ? "signal" : "ghost"} size="sm">
+                      {isLive ? "Play now →" : "Preview →"}
+                    </Button>
+                    <TextLink href={`/prizes/${p.slug}`}>Details →</TextLink>
                   </div>
                 </article>
               );
