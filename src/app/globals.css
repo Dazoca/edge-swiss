@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "../../styles/tokens.css";
 
-
 @theme inline {
   --color-paper: var(--paper);
   --color-paper-raised: var(--paper-raised);
@@ -22,27 +21,73 @@
   --color-cobalt: var(--cobalt);
   --color-on-cobalt: var(--on-cobalt);
   --color-lilac: var(--lilac);
-  --font-display: "Inter Tight", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-poster: "Anton", Impact, sans-serif;
+  --font-display: var(--font-display);
+  --font-sans: var(--font-text);
+  --font-mono: var(--font-mono);
+  --font-poster: var(--font-poster);
 }
 
 html {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
   margin: 0;
-  -webkit-font-smoothing: antialiased;
+  background: var(--paper);
 }
 
 ::selection {
   background: var(--signal);
   color: var(--on-signal);
 }
+
+/* Raster type scale, available as classes (mirrors docs/raster-tokens.md) */
+.mega { font: var(--text-mega); letter-spacing: -0.05em; }
+.display-xl { font: var(--text-display-xl); letter-spacing: -0.045em; }
+.display-l { font: var(--text-display-l); letter-spacing: -0.04em; }
+.headline { font: var(--text-headline); letter-spacing: -0.03em; }
+.title { font: var(--text-title); letter-spacing: -0.02em; }
+.stat { font: var(--text-stat); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+.poster { font: var(--text-poster); }
+.lead { font: var(--text-lead); letter-spacing: -0.01em; }
+.body { font: var(--text-body); }
+.small { font: var(--text-small); }
+.label { font: var(--text-label); letter-spacing: 0.06em; text-transform: uppercase; }
+.meta { font: var(--text-meta); letter-spacing: 0.04em; text-transform: uppercase; }
+.meta-l { font: var(--text-meta-l); letter-spacing: 0.02em; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Raster components (verbatim from the design system bundle) */
+@import "../../styles/raster-bundle.css";
+
+/* Layout helpers: 12/6/4 column grid with the token gutters and margins */
+.page {
+  padding-inline: 20px;
+}
+@media (min-width: 768px) {
+  .page { padding-inline: 48px; }
+}
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 16px;
+}
+@media (min-width: 768px) {
+  .grid-12 { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 24px; }
+}
+@media (min-width: 1200px) {
+  .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+}
+
+/* Responsive headline scale per Raster: clamp for mega and display-xl */
+.h-mega { font: 600 clamp(56px, 11vw, 160px)/0.86 var(--font-display); letter-spacing: -0.05em; }
+.h-xl { font: 500 clamp(44px, 8vw, 112px)/0.9 var(--font-display); letter-spacing: -0.045em; }
+.h-l { font: 500 clamp(36px, 5vw, 72px)/0.94 var(--font-display); letter-spacing: -0.04em; }
+.h-headline { font: 500 clamp(28px, 3.4vw, 44px)/1 var(--font-display); letter-spacing: -0.03em; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

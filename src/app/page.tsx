@@ -7,8 +7,10 @@ import { Stat } from "@/components/raster/Stat";
 import { Countdown } from "@/components/raster/Countdown";
 import { ImageFrame } from "@/components/raster/ImageFrame";
 import { Ticker } from "@/components/raster/Ticker";
+import { Footer } from "@/components/raster/Footer";
+import { HeroPrize } from "@/components/raster/HeroPrize";
 import { listCompetitions, getPrize, liveCompetition } from "@/lib/data";
-import { randShort, rand } from "@/lib/utils";
+import { randShort } from "@/lib/utils";
 import { RECENT_RESULT } from "@/lib/data/store";
 
 const STEPS = [
@@ -21,66 +23,68 @@ const STEPS = [
 export default function Home() {
   const live = liveCompetition();
   const prize = getPrize(live.prizeSlug)!;
-  const others = listCompetitions().filter((c) => c.slug !== live.slug);
 
   return (
     <div className="min-h-screen">
       <Masthead current="/" />
 
-      <section className="border-b border-rule px-5 pt-10 pb-12 md:px-12">
-        <div className="flex items-baseline justify-between">
-          <MetaLabel className="text-ink">{`{01} Live now · ${live.number}`}</MetaLabel>
-          <MetaLabel>Spot the Ball</MetaLabel>
-        </div>
+      {/* {01} Hero */}
+      <section className="page border-b border-rule">
+        <div className="grid-12 pt-6">
+          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
+            <MetaLabel className="text-ink">{`{01} Live now · ${live.number}`}</MetaLabel>
+            <MetaLabel>Spot the Ball</MetaLabel>
+          </div>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <h1 className="font-display text-[56px] font-medium leading-[0.92] tracking-[-0.045em] md:text-[112px]">
+          <div className="col-span-4 pt-10 md:col-span-6 lg:col-span-7">
+            <h1 className="h-xl">
               Find the ball.
               <span className="block text-ink-faint">Take the car.</span>
             </h1>
-            <p className="mt-6 max-w-[48ch] text-[20px] leading-7 text-ink-muted">
+            <p className="lead mt-6 max-w-[48ch] text-ink-muted">
               {prize.brand} {prize.model} and {randShort(prize.cashAlternativeCents)} cash.
-              A ticket costs {rand(live.ticketPriceCents)}. One pick per ticket.
+              A ticket costs R{live.ticketPriceCents / 100}. One pick per ticket.
             </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-6">
               <Button href={`/play/${live.slug}`} variant="signal">
                 Play {live.number} →
               </Button>
               <TextLink href="/how-it-works">How it works →</TextLink>
             </div>
-
-            <div className="mt-10 border-t-2 border-ink pt-6">
-              <MetaLabel>Closes in</MetaLabel>
-              <div className="mt-3">
-                <Countdown to={live.closesAt} size="lg" />
-              </div>
-              <div className="mt-6 flex flex-wrap gap-6">
-                <MetaLabel>
-                  {live.ticketsSold.toLocaleString("en-ZA")} tickets sold
-                </MetaLabel>
-                <MetaLabel>{live.maxPaidTicketsPerPerson} ticket limit</MetaLabel>
-                <MetaLabel>RSA residents, 18+</MetaLabel>
-              </div>
-            </div>
           </div>
 
-          <div className="relative">
+          <div className="col-span-4 md:col-span-6 lg:col-span-5 lg:pt-10">
             <ImageFrame
               alt={`${prize.brand} ${prize.model} — the live prize`}
-              ratio="4 / 5"
-              caption={`{02} ${prize.brand} ${prize.model} · Prize value ${randShort(prize.rrpCents)}`}
+              ratio="portrait"
+              meta={{ left: "{02}", right: "4:5" }}
+              caption={`${prize.brand} ${prize.model} · ${randShort(prize.rrpCents)}`}
             />
-            <div className="mt-4">
-              <SpecTable
-                rows={[
-                  { label: "Prize", value: `${prize.brand} ${prize.model}` },
-                  { label: "Value", value: randShort(prize.rrpCents) },
-                  { label: "Cash alternative", value: randShort(prize.cashAlternativeCents) },
-                  { label: "Ticket", value: rand(live.ticketPriceCents) },
-                ]}
-              />
+          </div>
+
+          <div className="col-span-4 border-t-2 border-ink py-6 md:col-span-6 lg:col-span-12">
+            <div className="flex flex-wrap items-end justify-between gap-8">
+              <div>
+                <MetaLabel>Closes in</MetaLabel>
+                <div className="mt-3">
+                  <Countdown to={live.closesAt} size="lg" />
+                </div>
+              </div>
+              <div className="max-w-[420px]">
+                <SpecTable
+                  rows={[
+                    { label: "Prize", value: `${prize.brand} ${prize.model}` },
+                    { label: "Value", value: randShort(prize.rrpCents) },
+                    { label: "Cash alternative", value: randShort(prize.cashAlternativeCents) },
+                    { label: "Ticket", value: `R${live.ticketPriceCents / 100}` },
+                  ]}
+                />
+              </div>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-6">
+              <MetaLabel>{live.ticketsSold.toLocaleString("en-ZA")} tickets sold</MetaLabel>
+              <MetaLabel>{live.maxPaidTicketsPerPerson} ticket limit</MetaLabel>
+              <MetaLabel>RSA residents, 18+</MetaLabel>
             </div>
           </div>
         </div>
@@ -89,135 +93,108 @@ export default function Home() {
       <Ticker
         items={[
           `${live.number} live`,
-          `${rand(live.ticketPriceCents)} per ticket`,
-          `${live.maxPaidTicketsPerPerson} ticket limit`,
+          "R20 per ticket",
+          "100 ticket limit",
           "Judged by five experts",
           "Overseen by an independent attorney",
         ]}
       />
 
-      <section id="prizes" className="border-b border-rule px-5 py-16 md:px-12">
-        <div className="flex items-baseline justify-between">
-          <MetaLabel className="text-ink">{`{03} The prize list`}</MetaLabel>
-          <MetaLabel>{listCompetitions().length} competitions</MetaLabel>
-        </div>
-        <h2 className="mt-8 font-display text-[44px] font-medium leading-none tracking-[-0.03em] md:text-[72px]">
-          Every prize on the board
-        </h2>
+      {/* {03} Prize list */}
+      <section className="page border-b border-rule">
+        <div className="grid-12 py-16">
+          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
+            <MetaLabel className="text-ink">{`{03} The prize list`}</MetaLabel>
+            <MetaLabel>{listCompetitions().length} competitions</MetaLabel>
+          </div>
 
-        <div className="mt-10 grid gap-8 md:grid-cols-3">
-          {listCompetitions().map((c) => {
-            const p = getPrize(c.prizeSlug)!;
-            const isLive = c.status === "live";
-            return (
-              <article key={c.slug} className="border-t-2 border-ink pt-4">
-                <div className="flex items-baseline justify-between">
-                  <MetaLabel className="text-ink">{c.number}</MetaLabel>
-                  <MetaLabel>{isLive ? "Live" : "Opens Jan"}</MetaLabel>
-                </div>
-                <h3 className="mt-4 font-display text-[28px] font-medium leading-[1.1] tracking-[-0.02em]">
-                  {p.brand} {p.model}
-                </h3>
-                <p className="mt-1 text-[13px] text-ink-muted">
-                  {randShort(p.rrpCents)} · {randShort(p.cashAlternativeCents)} cash
-                </p>
-                <p className="mt-3 max-w-[42ch] text-[15px] leading-6 text-ink-muted">
-                  {p.description}
-                </p>
-                <div className="mt-6 flex items-center gap-4">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-ink-muted">
-                    {rand(c.ticketPriceCents)} / ticket
-                  </span>
-                  <TextLink href={`/prizes/${p.slug}`}>View prize →</TextLink>
-                </div>
-              </article>
-            );
-          })}
+          <h2 className="h-l col-span-4 mt-8 max-w-[16ch] md:col-span-6 lg:col-span-8">
+            Every prize <span className="text-ink-faint">on the board</span>
+          </h2>
+
+          <div className="col-span-4 mt-10 grid gap-x-6 gap-y-10 md:col-span-6 md:grid-cols-2 lg:col-span-12 lg:grid-cols-3">
+            {listCompetitions().map((c) => {
+              const p = getPrize(c.prizeSlug)!;
+              const isLive = c.status === "live";
+              return (
+                <article key={c.slug} className="border-t-2 border-ink pt-4">
+                  <div className="flex items-baseline justify-between">
+                    <MetaLabel className="text-ink">{c.number}</MetaLabel>
+                    <MetaLabel className={isLive ? "text-signal-ink" : undefined}>
+                      {isLive ? "Live" : "Opens Jan"}
+                    </MetaLabel>
+                  </div>
+                  <h3 className="title mt-4">{p.brand} {p.model}</h3>
+                  <p className="mt-1 text-[13px] leading-[18px] text-ink-muted">
+                    {randShort(p.rrpCents)} · {randShort(p.cashAlternativeCents)} cash
+                  </p>
+                  <p className="mt-3 max-w-[42ch] text-[15px] leading-6 text-ink-muted">
+                    {p.description}
+                  </p>
+                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-rule pt-3">
+                    <MetaLabel>R{c.ticketPriceCents / 100} / ticket</MetaLabel>
+                    <TextLink href={`/prizes/${p.slug}`}>View →</TextLink>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      <section className="border-b border-rule px-5 py-16 md:px-12">
-        <div className="flex items-baseline justify-between">
-          <MetaLabel className="text-ink">{`{04} How it works`}</MetaLabel>
-          <MetaLabel>4 steps</MetaLabel>
+      {/* {04} How it works */}
+      <section className="page border-b border-rule">
+        <div className="grid-12 py-16">
+          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
+            <MetaLabel className="text-ink">{`{04} How it works`}</MetaLabel>
+            <MetaLabel>4 steps</MetaLabel>
+          </div>
+          <h2 className="h-l col-span-4 mt-8 max-w-[14ch] md:col-span-6 lg:col-span-7">
+            Four steps <span className="block text-ink-faint md:inline">to a car</span>
+          </h2>
+          <ol className="col-span-4 mt-10 grid gap-x-6 gap-y-8 md:col-span-6 md:grid-cols-2 lg:col-span-12 lg:grid-cols-4">
+            {STEPS.map((s) => (
+              <li key={s.n} className="border-t border-rule pt-4">
+                <MetaLabel className="text-ink">{s.n}</MetaLabel>
+                <h3 className="title mt-3 text-[24px]">{s.title}</h3>
+                <p className="mt-2 max-w-[40ch] text-[15px] leading-6 text-ink-muted">{s.body}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-        <h2 className="mt-8 font-display text-[44px] font-medium leading-none tracking-[-0.03em] md:text-[72px]">
-          Four steps <span className="text-ink-faint">to a car</span>
-        </h2>
-
-        <ol className="mt-10 grid gap-8 md:grid-cols-4">
-          {STEPS.map((s) => (
-            <li key={s.n} className="border-t border-rule pt-4">
-              <MarkLabel>{s.n}</MarkLabel>
-              <h3 className="mt-3 font-display text-[28px] font-medium leading-[1.1] tracking-[-0.02em]">
-                {s.title}
-              </h3>
-              <p className="mt-2 max-w-[40ch] text-[15px] leading-6 text-ink-muted">{s.body}</p>
-            </li>
-          ))}
-        </ol>
       </section>
 
-      <section className="border-b border-rule px-5 py-16 md:px-12">
-        <div className="flex items-baseline justify-between">
-          <MetaLabel className="text-ink">{`{05} Last result`}</MetaLabel>
-          <MetaLabel>Published {RECENT_RESULT.published}</MetaLabel>
-        </div>
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1fr]">
-          <div>
-            <h2 className="font-display text-[44px] font-medium leading-none tracking-[-0.03em] md:text-[72px]">
+      {/* {05} Last result */}
+      <section className="page border-b border-rule">
+        <div className="grid-12 py-16">
+          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
+            <MetaLabel className="text-ink">{`{05} Last result`}</MetaLabel>
+            <MetaLabel>Published {RECENT_RESULT.published}</MetaLabel>
+          </div>
+          <div className="col-span-4 mt-8 lg:col-span-7">
+            <h2 className="h-l">
               {RECENT_RESULT.winner}
               <span className="block text-ink-faint">{RECENT_RESULT.distancePx} px away</span>
             </h2>
-            <p className="mt-5 max-w-[48ch] text-[16px] leading-6 text-ink-muted">
+            <p className="body mt-5 max-w-[62ch] text-ink-muted">
               {RECENT_RESULT.competition}. {RECENT_RESULT.ticketsJudged.toLocaleString("en-ZA")} tickets
               judged, {RECENT_RESULT.players} players, {RECENT_RESULT.judges} judges. Tie-break:{" "}
               {RECENT_RESULT.tieBreak}.
             </p>
-            <div className="mt-8 flex gap-4">
+            <div className="mt-8">
               <Button href="/results" variant="ghost">
                 View the result →
               </Button>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-6">
+          <div className="col-span-4 mt-10 grid grid-cols-2 gap-6 lg:col-span-5 lg:mt-8">
             <Stat label="Winning distance" value={`${RECENT_RESULT.distancePx}px`} tone="signal" size="md" />
             <Stat label="Tickets judged" value={RECENT_RESULT.ticketsJudged.toLocaleString("en-ZA")} size="md" />
           </div>
         </div>
       </section>
 
-      <footer className="px-5 py-12 md:px-12">
-        <div className="flex flex-wrap items-baseline justify-between gap-6">
-          <span className="font-display text-[28px] font-semibold tracking-[-0.05em]">Edge Swiss</span>
-          <div className="flex flex-wrap gap-6">
-            <Link href="/how-it-works" className="text-[13px] uppercase tracking-[0.06em] text-ink-muted hover:text-signal-ink">
-              How it works
-            </Link>
-            <Link href="/judging" className="text-[13px] uppercase tracking-[0.06em] text-ink-muted hover:text-signal-ink">
-              Judging
-            </Link>
-            <Link href="/results" className="text-[13px] uppercase tracking-[0.06em] text-ink-muted hover:text-signal-ink">
-              Results
-            </Link>
-            <Link href="/legal/privacy" className="text-[13px] uppercase tracking-[0.06em] text-ink-muted hover:text-signal-ink">
-              Privacy
-            </Link>
-          </div>
-        </div>
-        <p className="mt-8 max-w-[62ch] text-[13px] leading-[18px] text-ink-muted">
-          Skill-based competitions for South African residents aged 18 and over. Information Officer:
-          privacy@edge-swiss.co.za. Not affiliated with Volkswagen, Toyota or MINI.
-        </p>
-      </footer>
+      <Footer />
     </div>
-  );
-}
-
-function MarkLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-ink-muted">
-      {children}
-    </span>
   );
 }

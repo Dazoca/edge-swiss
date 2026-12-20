@@ -1,0 +1,78 @@
+import Link from "next/link";
+import { Logo } from "./Logo";
+
+const COLS = [
+  {
+    title: "Compete",
+    links: [
+      { label: "Prizes", href: "/prizes" },
+      { label: "How it works", href: "/how-it-works" },
+      { label: "Judging", href: "/judging" },
+      { label: "Results", href: "/results" },
+    ],
+  },
+  {
+    title: "Account",
+    links: [
+      { label: "Join free", href: "/join" },
+      { label: "My entries", href: "/account/entries" },
+      { label: "Cart", href: "/cart" },
+      { label: "Checkout", href: "/checkout" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Privacy", href: "/legal/privacy" },
+      { label: "Terms", href: "/legal/terms" },
+      { label: "Cookies", href: "/legal/cookies" },
+      { label: "PAIA", href: "/legal/paia" },
+    ],
+  },
+];
+
+export function Footer() {
+  return (
+    <footer className="page border-t-2 border-ink">
+      <div className="grid-12 py-12">
+        <div className="col-span-4 md:col-span-6 lg:col-span-3">
+          <Link href="/" className="flex items-baseline gap-2" aria-label="Edge Swiss home">
+            <Logo className="h-5 w-5 self-center text-ink" />
+            <span className="font-display text-[22px] font-semibold leading-none tracking-[-0.04em]">
+              Edge Swiss
+            </span>
+          </Link>
+          <p className="meta mt-4 text-ink-muted">
+            Johannesburg · 26°12′S 28°03′E
+          </p>
+        </div>
+
+        {COLS.map((col) => (
+          <div key={col.title} className="col-span-2 mt-8 md:col-span-2 lg:col-span-3 lg:mt-0">
+            <p className="meta text-ink-muted">{col.title}</p>
+            <ul className="mt-3 space-y-2">
+              {col.links.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="text-[13px] leading-[18px] hover:text-signal-ink"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        <div className="col-span-4 mt-10 border-t border-rule pt-4 md:col-span-6 lg:col-span-12">
+          <p className="max-w-[62ch] text-[13px] leading-[18px] text-ink-muted">
+            Skill-based competitions for South African residents aged 18 and over. Information
+            Officer: privacy@edge-swiss.co.za. Not affiliated with Volkswagen, Toyota or MINI.
+          </p>
+          <p className="meta mt-3 text-ink-muted">©2026 Edge Swiss</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

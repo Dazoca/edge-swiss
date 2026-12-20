@@ -1,11 +1,8 @@
 import type { InputHTMLAttributes, SelectHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-const labelCls =
-  "block font-mono text-[11px] font-medium uppercase leading-[14px] tracking-[0.04em] text-ink-muted";
-
 const controlCls =
-  "mt-2 block h-12 w-full border border-ink bg-paper-raised px-3 text-[16px] text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-[2px] focus-visible:outline-signal-ink aria-invalid:border-signal-ink";
+  "mt-0 flex h-12 w-full border border-ink bg-paper-raised px-3 text-[16px] text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-[2px] focus-visible:outline-signal-ink aria-invalid:border-signal-ink";
 
 export function Field({
   label,
@@ -21,17 +18,17 @@ export function Field({
   children: ReactNode;
 }) {
   return (
-    <div>
-      <label htmlFor={id} className={labelCls}>
+    <div className="grid gap-2">
+      <label htmlFor={id} className="label text-[11px] text-ink">
         {label}
       </label>
       {children}
       {error ? (
-        <p className="mt-2 text-[13px] text-signal-ink" role="alert">
+        <p className="text-[13px] leading-[18px] font-medium text-signal-ink" role="alert">
           {error}
         </p>
       ) : hint ? (
-        <p className="mt-2 text-[13px] text-ink-muted">{hint}</p>
+        <p className="text-[13px] leading-[18px] text-ink-muted">{hint}</p>
       ) : null}
     </div>
   );
@@ -59,7 +56,7 @@ export function Checkbox({
   value?: string;
 }) {
   return (
-    <label htmlFor={id} className="flex items-start gap-3 text-[15px]">
+    <label htmlFor={id} className="flex items-start gap-3 text-[15px] leading-[20px]">
       <input
         id={id}
         name={name}

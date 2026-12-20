@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { Button } from "./Button";
 
 const NAV = [
   { index: "{01}", label: "Prizes", href: "/prizes" },
@@ -11,16 +10,21 @@ const NAV = [
 
 export function Masthead({ current }: { current?: string }) {
   return (
-    <header className="border-b-2 border-ink">
-      <div className="flex items-center justify-between gap-6 px-5 py-4 md:px-12">
-        <Link href="/" className="flex items-center gap-3" aria-label="Edge Swiss home">
-          <Logo className="h-8 w-8 text-ink" />
-          <span className="font-display text-[22px] font-semibold tracking-[-0.05em]">
+    <header className="page border-b-2 border-ink">
+      <div className="grid-12 items-baseline py-6">
+        <Link
+          href="/"
+          className="col-span-2 flex items-baseline gap-2 md:col-span-3"
+          aria-label="Edge Swiss home"
+        >
+          <Logo className="h-[22px] w-[22px] shrink-0 self-center text-ink" />
+          <span className="font-display text-[22px] font-semibold leading-none tracking-[-0.04em]">
             Edge Swiss
           </span>
         </Link>
-        <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-8">
+
+        <nav aria-label="Main" className="col-span-2 hidden md:col-span-6 md:block">
+          <ul className="flex gap-6">
             {NAV.map((item) => {
               const active = current === item.href;
               return (
@@ -28,11 +32,11 @@ export function Masthead({ current }: { current?: string }) {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`text-[13px] font-medium uppercase tracking-[0.06em] hover:text-signal-ink ${
-                      active ? "text-signal-ink" : ""
+                    className={`meta leading-[14px] hover:text-signal-ink ${
+                      active ? "text-signal-ink" : "text-ink"
                     }`}
                   >
-                    <span className="mr-1 font-mono text-[11px] text-ink-muted">{item.index}</span>
+                    <span className="mr-1 text-ink-muted">{item.index}</span>
                     {item.label}
                   </Link>
                 </li>
@@ -40,10 +44,14 @@ export function Masthead({ current }: { current?: string }) {
             })}
           </ul>
         </nav>
-        <div className="flex items-center gap-4">
-          <Button href="/join" variant="ghost" size="sm">
+
+        <div className="col-span-2 justify-self-end md:col-span-3">
+          <Link
+            href="/join"
+            className="inline-flex h-8 items-center border border-ink px-3 label text-[11px] transition-colors hover:bg-ink hover:text-paper"
+          >
             Join free →
-          </Button>
+          </Link>
         </div>
       </div>
     </header>
