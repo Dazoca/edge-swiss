@@ -8,6 +8,7 @@ import { Crop } from "@/components/graphics/Crop";
 import { PunchStrip } from "@/components/graphics/PunchStrip";
 import { SearchFrame } from "@/components/graphics/SearchFrame";
 import { basket, useBasket, useHydrated } from "@/lib/basket";
+import { useMember } from "@/lib/member";
 import { rand, randShort } from "@/lib/utils";
 import { CART } from "@/lib/copy";
 import type { PlayRow } from "@/lib/data/rows";
@@ -15,6 +16,8 @@ import type { PlayRow } from "@/lib/data/rows";
 export function BasketView({ rows }: { rows: PlayRow[] }) {
   const b = useBasket();
   const ready = useHydrated();
+  const { member, ready: memberReady } = useMember();
+  const needsAccount = memberReady && !member;
   const lines = rows.filter((r) => (b.items[r.slug] ?? 0) > 0);
   const tickets = lines.reduce((a, r) => a + b.items[r.slug], 0);
   const total = lines.reduce((a, r) => a + b.items[r.slug] * r.priceCents, 0);
@@ -101,8 +104,9 @@ export function BasketView({ rows }: { rows: PlayRow[] }) {
                 punch={{ total: tickets, done: lines.reduce((n, r) => n + Math.min(b.items[r.slug], (b.picks[r.slug] ?? []).length), 0) }}
               />
               <div className="mt-5">
-                <Button href="/play" variant="signal" block>Proceed to play →</Button>
+                <Button href={needsAccount ? "/join?next=/play" : "/play"} variant="signal" block>Proceed to play →</Button>
               </div>
+              {needsAccount ? <p className="mt-3 text-[13px] font-medium leading-[18px] text-ink" data-gate-note>{CART.needAccount}</p> : null}
               <p className="mt-3 text-[13px] leading-[18px] text-ink-muted">{CART.next}</p>
             </aside>
           </>

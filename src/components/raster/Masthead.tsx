@@ -39,13 +39,13 @@ export async function Masthead({ current }: { current?: string }) {
                 </li>
               );
             })}
-            <li>
-              <AccountLink active={current === "/join" || current === "/account"} />
-            </li>
           </ul>
         </nav>
 
-        <BasketLink prices={await priceMap()} />
+        <div className="flex items-center gap-2">
+          <AccountLink active={current === "/join" || current === "/account"} />
+          <BasketLink prices={await priceMap()} />
+        </div>
       </div>
     </header>
   );

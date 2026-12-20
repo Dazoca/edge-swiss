@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { Button } from "@/components/raster/Button";
 import { supabase } from "@/lib/supabase";
+import { takeNext } from "@/lib/next";
 import { AUTH } from "@/lib/copy";
 
 /** Finishes sign-in: an email link arrives with token_hash, Google arrives with code. */
@@ -32,7 +33,7 @@ export function Callback() {
       } else {
         ok = Boolean((await sb.auth.getSession()).data.session);
       }
-      if (ok) router.replace("/account");
+      if (ok) router.replace(takeNext() ?? "/account");
       else setFailed(true);
     })();
   }, [router]);

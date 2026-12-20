@@ -4,6 +4,7 @@ import { Logo } from "@/components/raster/Logo";
 import { Footer } from "@/components/raster/Footer";
 import { Lines } from "@/components/motion/Lines";
 import { BasketLink } from "@/components/basket/BasketLink";
+import { AccountLink } from "@/components/auth/AccountLink";
 import { PlaySession } from "./PlaySession";
 import { playRows, priceMap } from "@/lib/data/rows";
 import { PLAY } from "@/lib/copy";
@@ -13,12 +14,13 @@ export async function PlayShell({ focus }: { focus?: string }) {
     <div className="min-h-screen">
       <header className="page field-ink border-b border-rule">
         <div className="flex items-center justify-between gap-4 py-3">
-          <Link href="/" className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-3" aria-label="Edge Swiss home">
             <Logo className="h-7 w-7" />
-            <span className="whitespace-nowrap font-display text-[20px] font-semibold tracking-[-0.05em]">Edge Swiss</span>
+            <span className="hidden whitespace-nowrap font-display text-[20px] font-semibold tracking-[-0.05em] min-[480px]:inline">Edge Swiss</span>
           </Link>
-          <div className="flex items-center gap-4">
-            <Link href="/prizes" className="edge-link meta hidden sm:inline">Prizes</Link>
+          <div className="flex items-center gap-2">
+            <Link href="/prizes" className="edge-link meta mr-2 hidden sm:inline">Prizes</Link>
+            <AccountLink />
             <BasketLink prices={await priceMap()} />
           </div>
         </div>

@@ -9,6 +9,7 @@ import { Countdown } from "@/components/raster/Countdown";
 import { AddToBasket } from "@/components/basket/AddToBasket";
 import { SpotTheBall } from "./SpotTheBall";
 import { basket, useBasket, useHydrated } from "@/lib/basket";
+import { useMember } from "@/lib/member";
 import { rand } from "@/lib/utils";
 import { CHECKOUT, CTA, PLAY } from "@/lib/copy";
 import type { PlayRow } from "@/lib/data/rows";
@@ -17,6 +18,7 @@ import type { PlayRow } from "@/lib/data/rows";
 export function PlaySession({ rows, focus }: { rows: PlayRow[]; focus?: string }) {
   const b = useBasket();
   const ready = useHydrated();
+  const { member, ready: memberReady } = useMember();
   const [active, setActive] = useState<string | null>(focus ?? null);
   const [selected, setSelected] = useState<string | null>(null);
   const [stage, setStage] = useState<"place" | "pay">("place");
@@ -24,7 +26,7 @@ export function PlaySession({ rows, focus }: { rows: PlayRow[]; focus?: string }
   const [agree, setAgree] = useState(false);
   const [notice, setNotice] = useState(false);
 
-  if (!ready) return <div className="min-h-[60vh]" />;
+  if (!ready || !memberReady) return <div className="min-h-[60vh]" />;
 
   const lines = rows.filter((r) => r.live && (b.items[r.slug] ?? 0) > 0);
   const wanted = focus ? rows.find((r) => r.slug === focus && r.live) : undefined;
@@ -52,6 +54,26 @@ export function PlaySession({ rows, focus }: { rows: PlayRow[]; focus?: string }
         </div>
         </div>
         <SearchFrame label={wantedMissing ? "No ticket" : "Basket empty"} className="min-w-0 flex-[5_1_320px]" />
+      </div>
+    );
+  }
+
+  if (!member) {
+    const n = lines.reduce((a, r) => a + (b.items[r.slug] ?? 0), 0);
+    return (
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-10 border-t-2 border-ink py-12" data-gate>
+        <div className="min-w-0 flex-[6_1_360px]">
+          <h2 className="h-l">
+            {PLAY.gateTitle}
+            <span className="text-cobalt"> {PLAY.gateTurn}</span>
+          </h2>
+          <p className="mt-6 max-w-[48ch] text-[17px] leading-[26px] text-ink-muted">{PLAY.gateLead}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-6">
+            <Button href="/join?next=/play" variant="signal">{PLAY.gateCta}</Button>
+            <TextLink href="/cart">{`Basket · ${n} ${n === 1 ? "ticket" : "tickets"} →`}</TextLink>
+          </div>
+        </div>
+        <SearchFrame label="Members only" className="min-w-0 flex-[5_1_320px]" />
       </div>
     );
   }

@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Field, TextInput } from "@/components/raster/Field";
 import { Button } from "@/components/raster/Button";
 import { supabase } from "@/lib/supabase";
 import { useMember } from "@/lib/member";
+import { nextFromUrl, rememberNext } from "@/lib/next";
 import { AUTH, CTA } from "@/lib/copy";
 
 type State = "idle" | "sending" | "sent";
@@ -16,6 +17,9 @@ export function JoinForm({ google }: { google: boolean }) {
   const [agreed, setAgreed] = useState(false);
   const [state, setState] = useState<State>("idle");
   const [error, setError] = useState<string | null>(null);
+  const [next, setNext] = useState<string | null>(null);
+
+  useEffect(() => setNext(nextFromUrl()), []);
 
   const callback = () => `${window.location.origin}/auth/callback`;
 
@@ -26,6 +30,7 @@ export function JoinForm({ google }: { google: boolean }) {
     if (!sb) return setError(AUTH.notConnected);
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setError(AUTH.badEmail);
     if (!agreed) return setError(AUTH.mustAgree);
+    rememberNext(next);
     setState("sending");
     const { error: err } = await sb.auth.signInWithOtp({
       email: email.trim(),
@@ -43,6 +48,7 @@ export function JoinForm({ google }: { google: boolean }) {
     const sb = supabase();
     if (!sb) return setError(AUTH.notConnected);
     if (!agreed) return setError(AUTH.mustAgree);
+    rememberNext(next);
     const { error: err } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: callback() } });
     if (err) setError(AUTH.googleFailed);
   }
@@ -53,8 +59,9 @@ export function JoinForm({ google }: { google: boolean }) {
         <p className="meta text-ink-muted">{AUTH.signedInAs}</p>
         <p className="mt-2 break-all font-display text-[28px] font-medium leading-[1.1] tracking-[-0.03em]">{member.email}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button href="/account" variant="signal">{AUTH.toAccount}</Button>
-          <Button href="/prizes" variant="ghost">{AUTH.toPrizes}</Button>
+          {next ? <Button href={next} variant="signal">{AUTH.toPlay}</Button> : null}
+          <Button href="/account" variant={next ? "ghost" : "signal"}>{AUTH.toAccount}</Button>
+          {next ? null : <Button href="/prizes" variant="ghost">{AUTH.toPrizes}</Button>}
         </div>
       </div>
     );
@@ -77,6 +84,9 @@ export function JoinForm({ google }: { google: boolean }) {
 
   return (
     <form className="mt-10 space-y-6" onSubmit={sendLink} noValidate>
+      {next ? (
+        <p className="border border-ink px-4 py-3 text-[15px] font-medium leading-[22px]" data-gate-note>{AUTH.forPlay}</p>
+      ) : null}
       <Field label="Email address" id="join-email" hint={AUTH.emailHint}>
         <TextInput
           id="join-email"

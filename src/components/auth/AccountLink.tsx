@@ -3,16 +3,19 @@
 import Link from "next/link";
 import { useMember } from "@/lib/member";
 
-/** Header link: "Join" when signed out, "Account" when signed in. */
+/** Header account button: "Join" when signed out, "Account" when signed in. Sits beside the basket. */
 export function AccountLink({ active }: { active?: boolean }) {
   const { member } = useMember();
   return (
     <Link
       href={member ? "/account" : "/join"}
+      data-account-link
       aria-current={active ? "page" : undefined}
-      className={`meta inline-block border-b py-[11px] transition-colors hover:text-cobalt md:py-[15px] ${active ? "border-ink" : "border-transparent"}`}
+      className={`edge-press inline-flex items-center gap-2 whitespace-nowrap border border-ink px-3 py-[13px] text-[13px] font-medium uppercase leading-4 tracking-[0.06em] transition-colors hover:bg-ink hover:text-paper sm:px-5 ${
+        active ? "bg-ink text-paper" : "text-ink"
+      }`}
     >
-      <span className="mr-1 hidden text-ink-muted sm:inline">{"{05}"}</span>
+      <span aria-hidden className={`inline-block h-[7px] w-[7px] rounded-full ${member ? "bg-cobalt" : "border border-current"}`} />
       {member ? "Account" : "Join"}
     </Link>
   );

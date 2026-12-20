@@ -111,6 +111,8 @@ export const AUTH = {
   newLink: "Get a sign-in link →",
   signedInAs: "Signed in as",
   toAccount: "Open your account →",
+  toPlay: "Continue to play →",
+  forPlay: "Join free or sign in to play. Your basket is kept.",
   signedOut: "You are signed out. Sign in to see your account.",
   accountTitle: "Your account.",
   accountTurn: "Your details.",
@@ -132,6 +134,10 @@ export const PLAY = {
   emptyTurn: "The ball is not here.",
   emptyLead: "Add tickets from any live prize first. Each ticket is one pick in the game.",
   needTicket: "You need a ticket to play.",
+  gateTitle: "Create your account.",
+  gateTurn: "Then you play.",
+  gateLead: "Every pick belongs to a member. Join free or sign in, and your basket is waiting when you come back.",
+  gateCta: "Join free or sign in →",
   payHint: "You pay here once every pick is placed.",
   note:
     "The ball has been removed from the original match photograph. Mark where you believe its centre sat. Each ticket in your basket is one pick. You pay here, inside the game, once every pick is placed. Picks lock when payment confirms and cannot be changed after that.",
@@ -150,6 +156,7 @@ export const CHECKOUT = {
 } as const;
 
 export const CART = {
+  needAccount: "You need a free account to play. It takes one email.",
   title: "Your basket.",
   turn: "Then you play.",
   next:
