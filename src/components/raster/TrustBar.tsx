@@ -1,5 +1,6 @@
 import { MetaLabel } from "./MetaLabel";
 import { TRUST_STATS } from "@/lib/data/store";
+import { num } from "@/lib/utils";
 
 /**
  * TrustBar — a single row of trust signals below the hero.
@@ -10,7 +11,7 @@ export function TrustBar() {
   const s = TRUST_STATS;
 
   return (
-    <div className="page border-b border-rule bg-paper-sunk py-4">
+    <div className="page border-t border-rule bg-paper-sunk py-5">
       <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
 
         {/* Competitions completed */}
@@ -26,7 +27,7 @@ export function TrustBar() {
         {/* Tickets judged */}
         <div className="flex items-baseline gap-2">
           <span className="font-display text-[22px] font-semibold leading-none tracking-[-0.03em] text-ink">
-            {s.ticketsJudged.toLocaleString("en-ZA")}
+            {num(s.ticketsJudged)}
           </span>
           <MetaLabel>picks judged</MetaLabel>
         </div>
@@ -55,13 +56,13 @@ export function TrustBar() {
         <div className="hidden h-4 w-px bg-rule sm:block" aria-hidden />
 
         {/* Payment methods — text for now, replace with SVG logos when assets ready */}
-        <div className="flex items-center gap-3">
-          <MetaLabel>Pay by</MetaLabel>
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <MetaLabel className="whitespace-nowrap">Pay by</MetaLabel>
+          <div className="flex flex-wrap items-center gap-2">
             {s.paymentMethods.map((m) => (
               <span
                 key={m}
-                className="font-mono text-[10px] uppercase tracking-[0.06em] text-ink-muted border border-rule px-2 py-0.5"
+                className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.06em] text-ink-muted border border-rule px-2 py-0.5"
               >
                 {m}
               </span>

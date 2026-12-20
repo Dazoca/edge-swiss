@@ -29,8 +29,6 @@ export default function Home() {
     <div className="min-h-screen">
       <Masthead current="/" />
       <BuyBar href={`/play/${live.slug}`} priceCents={live.ticketPriceCents} closesAt={live.closesAt} />
-      <TrustBar />
-
       {/* {01} Hero */}
       <section className="page">
         <div className="grid-12 pt-6">
@@ -200,6 +198,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <TrustBar />
 
       {/* Poster band */}
       <div className="edge-band" aria-hidden="true">
