@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type Variant = "ink" | "signal" | "ghost" | "lime";
@@ -39,7 +39,7 @@ export function Button({
   block?: boolean;
   disabled?: boolean;
   type?: "button" | "submit";
-  onClick?: () => void;
+  onClick?: (e: MouseEvent<HTMLButtonElement>) => void;
   ariaLabel?: string;
 }) {
   const cls = cn(

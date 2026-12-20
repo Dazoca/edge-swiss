@@ -427,3 +427,45 @@ html.js .edge-hero-fig[data-sr][data-in="true"] .edge-hero-fig__word { transform
   .edge-blink { animation: none; }
   .edge-pcard__ph, html.js .edge-hero-fig[data-sr] .edge-hero-fig__word { transition: none; transform: none; }
 }
+
+/* ================= Ticket to basket ================= */
+.edge-fly {
+  position: fixed; left: 0; top: 0; z-index: 90; width: 56px; height: 32px; pointer-events: none;
+  display: flex; align-items: center; padding-left: 9px;
+  background: var(--lime); color: #0a0a0a; border: 1px solid #0a0a0a;
+  font: 500 12px/1 var(--font-mono); letter-spacing: 0.04em;
+  will-change: transform, opacity;
+}
+.edge-fly::after { content: ""; position: absolute; top: 0; bottom: 0; right: 14px; border-left: 1px dashed #0a0a0a; }
+[data-basket-target][data-bump="true"] { animation: edge-bump 460ms var(--ease); }
+@keyframes edge-bump { 0% { transform: scale(1); } 30% { transform: scale(1.09); } 100% { transform: scale(1); } }
+.edge-roll { display: inline-block; overflow: hidden; vertical-align: bottom; }
+.edge-roll > span { display: inline-block; animation: edge-roll 520ms var(--ease); }
+@keyframes edge-roll { 0% { transform: translateY(105%); } 100% { transform: none; } }
+
+/* ================= Result reveal ================= */
+html.js [data-countup]:not([data-ready]) { opacity: 0; }
+html.js .edge-reveal [data-rv] { transition: none; }
+html.js .edge-reveal [data-rv="x"] { transform: scaleX(0); }
+html.js .edge-reveal [data-rv="y"] { transform: scaleY(0); }
+html.js .edge-reveal [data-rv="dot"], html.js .edge-reveal [data-rv="fade"] { opacity: 0; }
+html.js .edge-reveal [data-rv="ring"] { opacity: 0; transform: scale(0.2); }
+html.js .edge-reveal [data-rv="drop"] { opacity: 0; transform: scale(2.4); }
+html.js .edge-reveal [data-rv="measure"] { clip-path: inset(0 100% 0 0); }
+html.js .edge-reveal[data-play="true"] [data-rv="x"] { transform: none; transition: transform 600ms var(--ease) 300ms; }
+html.js .edge-reveal[data-play="true"] [data-rv="y"] { transform: none; transition: transform 600ms var(--ease) 450ms; }
+html.js .edge-reveal[data-play="true"] [data-rv="dot"] { opacity: 1; transition: opacity 120ms linear 850ms; }
+html.js .edge-reveal[data-play="true"] [data-rv="ring"] { animation: edge-ring 900ms var(--ease) 850ms; }
+html.js .edge-reveal[data-play="true"] [data-rv="fade"] { opacity: 1; transition: opacity 400ms linear var(--d, 900ms); }
+html.js .edge-reveal[data-play="true"] [data-rv="drop"] { opacity: 1; transform: none; transition: transform 500ms var(--ease) 1400ms, opacity 160ms linear 1400ms; }
+html.js .edge-reveal[data-play="true"] [data-rv="measure"] { clip-path: inset(0); transition: clip-path 900ms var(--ease) 2300ms; }
+@keyframes edge-ring { 0% { opacity: 1; transform: scale(0.2); } 100% { opacity: 0; transform: scale(2.6); } }
+.edge-reveal__scan { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--lime); opacity: 0; pointer-events: none; }
+html.js .edge-reveal[data-play="true"] .edge-reveal__scan { animation: edge-scan 1100ms cubic-bezier(0.6, 0, 0.3, 1); }
+@keyframes edge-scan { 0% { opacity: 0.9; left: 0; } 90% { opacity: 0.9; } 100% { opacity: 0; left: 100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-roll > span, [data-basket-target][data-bump="true"] { animation: none; }
+  html.js .edge-reveal [data-rv] { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; animation: none !important; }
+  html.js .edge-reveal .edge-reveal__scan { animation: none !important; }
+}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { basket, useBasket } from "@/lib/basket";
 import { rand } from "@/lib/utils";
+import { flyTicket } from "@/lib/fly";
 import type { PlayRow } from "@/lib/data/rows";
 
 /** Solid colour prize card. Turns ink on hover. "+ Ticket" adds one ticket to the basket. */
@@ -33,7 +34,10 @@ export function PrizeCard({ row, ratio = "4 / 3" }: { row: PlayRow; ratio?: stri
           {row.live ? <> · <span key={held} className="edge-tick inline-block">{String(held).padStart(2, "0")}</span> in basket</> : null}
         </span>
         {row.live ? (
-          <button type="button" onClick={() => basket.add(row.slug, 1)} aria-label={`Add one ticket for ${row.prizeName}`} className={action}>
+          <button type="button" onClick={(e) => {
+            basket.add(row.slug, 1);
+            flyTicket(e.currentTarget);
+          }} aria-label={`Add one ticket for ${row.prizeName}`} className={action}>
             + Ticket
           </button>
         ) : (

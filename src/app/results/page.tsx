@@ -1,5 +1,6 @@
 import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
+import { CountUp } from "@/components/motion/CountUp";
 import { ResultPhoto } from "@/components/results/ResultPhoto";
 import { Button } from "@/components/raster/Button";
 import { Lines } from "@/components/motion/Lines";
@@ -46,7 +47,7 @@ export default function ResultsPage() {
         <div className="flex min-w-0 flex-[4_1_280px] flex-col gap-2 border-t-2 border-ink pt-3">
           <MetaLabel>— Winning distance</MetaLabel>
           <span className="tabular font-display text-[clamp(72px,8vw,120px)] font-semibold leading-[0.85] tracking-[-0.06em] text-signal">
-            {r.distancePx} <span className="text-[44px] tracking-[-0.03em]">px</span>
+            <CountUp value={r.distancePx} decimals={1} delay={500} duration={1600} /> <span className="text-[44px] tracking-[-0.03em]">px</span>
           </span>
           <span className="text-[13px] leading-[18px] text-ink-muted">
             Straight-line distance from the winning pick to the judges&rsquo; position.
@@ -59,7 +60,7 @@ export default function ResultsPage() {
         winner={r.winningPick}
         mine={r.samplePick}
         ticket={r.winner.replace("Ticket ", "")}
-        distance={`${r.distancePx} px`}
+        distance={r.distancePx}
         mineDistance={`${r.samplePickDistancePx} px`}
         caption={`{01} ${prizeName}`}
         hash={r.imageHash}
