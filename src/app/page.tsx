@@ -17,17 +17,18 @@ import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { HeroCrosshair } from "@/components/home/HeroCrosshair";
 import { playRows } from "@/lib/data/rows";
-import { getPrize, liveCompetition } from "@/lib/data";
+import { catalogue, getPrize, liveCompetition } from "@/lib/data";
 import { HOW_STEPS, HOME } from "@/lib/copy";
 import { prizeField } from "@/lib/brand";
 import { rand, randShort, num } from "@/lib/utils";
 import { RECENT_RESULT } from "@/lib/data/store";
 
-export default function Home() {
-  const live = liveCompetition();
-  const prize = getPrize(live.prizeSlug)!;
+export default async function Home() {
+  const live = await liveCompetition();
+  const prize = (await getPrize(live.prizeSlug))!;
   const field = prizeField(prize.slug);
-  const rows = playRows();
+  const rows = await playRows();
+  const { source } = await catalogue();
   const closes = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Africa/Johannesburg" })
     .format(new Date(live.closesAt))
     .replace(",", " ·");
@@ -35,7 +36,7 @@ export default function Home() {
   const liveCount = rows.filter((r) => r.live).length;
   const minPrice = Math.min(...rows.map((r) => r.priceCents));
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen" data-catalogue={source}>
       <Masthead current="/" />
       <BuyBar name={`${live.number} · ${prize.model}`} slug={live.slug} priceCents={live.ticketPriceCents} closesAt={live.closesAt} />
       {/* {01} Hero */}

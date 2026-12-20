@@ -16,8 +16,8 @@ import { Footer } from "@/components/raster/Footer";
 import { listCompetitions, getPrize } from "@/lib/data";
 import { rand, randShort } from "@/lib/utils";
 
-export function generateStaticParams() {
-  return listCompetitions().map((c) => ({ slug: c.prizeSlug }));
+export async function generateStaticParams() {
+  return (await listCompetitions()).map((c) => ({ slug: c.prizeSlug }));
 }
 
 export default async function PrizePage({
@@ -26,9 +26,9 @@ export default async function PrizePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const prize = getPrize(slug);
+  const prize = await getPrize(slug);
   if (!prize) notFound();
-  const competition = listCompetitions().find((c) => c.prizeSlug === slug);
+  const competition = (await listCompetitions()).find((c) => c.prizeSlug === slug);
   if (!competition) notFound();
 
   const live = competition.status === "live";
@@ -119,7 +119,7 @@ export default async function PrizePage({
                     <Countdown to={competition.closesAt} size="lg" tone="lime" />
                   </div>
                 </div>
-                <MetaLabel className="text-ink">{competition.ticketsSold.toLocaleString("en-US")} tickets sold</MetaLabel>
+                {competition.ticketsSold > 0 ? <MetaLabel className="text-ink">{competition.ticketsSold.toLocaleString("en-US")} tickets sold</MetaLabel> : null}
               </div>
             </section>
           ) : null}

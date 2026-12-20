@@ -5,11 +5,11 @@ import { playRows } from "@/lib/data/rows";
 
 export const metadata = { title: "Basket — Edge Swiss" };
 
-export default function BasketPage() {
+export default async function BasketPage() {
   return (
     <div className="min-h-screen">
       <Masthead />
-      <BasketView rows={playRows()} />
+      <BasketView rows={await playRows()} />
       <Footer />
     </div>
   );

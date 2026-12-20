@@ -11,11 +11,11 @@ export const metadata = {
     "Every live and upcoming prize on Edge Swiss. Cars, gold, tech, travel, watches, art, cash and luxury. Add tickets to your basket, then play.",
 };
 
-export default function PrizesPage() {
+export default async function PrizesPage() {
   return (
     <div className="min-h-screen">
       <Masthead current="/prizes" />
-      <PrizeGrid rows={playRows()} />
+      <PrizeGrid rows={await playRows()} />
       <section className="page border-t border-rule py-12">
         <p className="max-w-[62ch] text-[13px] leading-[18px] text-ink-muted">
           {PRIZES.contractNote} See{" "}

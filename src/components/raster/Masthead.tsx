@@ -10,7 +10,7 @@ const NAV = [
   { index: "{04}", label: "Results", href: "/results" },
 ];
 
-export function Masthead({ current }: { current?: string }) {
+export async function Masthead({ current }: { current?: string }) {
   return (
     <header className="page border-b-2 border-ink">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pb-1 pt-4 md:py-4">
@@ -41,7 +41,7 @@ export function Masthead({ current }: { current?: string }) {
           </ul>
         </nav>
 
-        <BasketLink prices={priceMap()} />
+        <BasketLink prices={await priceMap()} />
       </div>
     </header>
   );

@@ -54,6 +54,7 @@ export const prizes = pgTable("prizes", {
   brand: text("brand").notNull(),
   model: text("model").notNull(),
   bodyType: text("body_type"),
+  category: text("category").notNull().default("car"),
   rrpCents: bigint("rrp_cents", { mode: "number" }).notNull(),
   cashAlternativeCents: bigint("cash_alternative_cents", { mode: "number" }).notNull(),
   cashAlternativePct: integer("cash_alternative_pct").notNull().default(80),

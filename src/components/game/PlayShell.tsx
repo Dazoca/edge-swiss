@@ -8,7 +8,7 @@ import { PlaySession } from "./PlaySession";
 import { playRows, priceMap } from "@/lib/data/rows";
 import { PLAY } from "@/lib/copy";
 
-export function PlayShell({ focus }: { focus?: string }) {
+export async function PlayShell({ focus }: { focus?: string }) {
   return (
     <div className="min-h-screen">
       <header className="page field-ink border-b border-rule">
@@ -19,7 +19,7 @@ export function PlayShell({ focus }: { focus?: string }) {
           </Link>
           <div className="flex items-center gap-4">
             <Link href="/prizes" className="edge-link meta hidden sm:inline">Prizes</Link>
-            <BasketLink prices={priceMap()} />
+            <BasketLink prices={await priceMap()} />
           </div>
         </div>
       </header>
@@ -27,7 +27,7 @@ export function PlayShell({ focus }: { focus?: string }) {
       <main className="page pt-6 pb-16">
         <MetaLabel className="text-ink">{`{01} ${PLAY.label}`}</MetaLabel>
         <Lines as="h1" className="h-l mt-3 mb-8" lines={[{ text: "Where was" }, { text: "the ball?", className: "text-signal" }]} />
-        <PlaySession rows={playRows()} focus={focus} />
+        <PlaySession rows={await playRows()} focus={focus} />
         <p className="mt-10 max-w-[62ch] text-[13px] leading-[18px] text-ink-muted">{PLAY.note}</p>
       </main>
       <Footer />

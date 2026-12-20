@@ -1,4 +1,4 @@
-import { listCompetitions, getPrize } from "./index";
+import { catalogue } from "./index";
 import { prizeField } from "@/lib/brand";
 import type { FieldTone } from "@/components/motion/PrizeField";
 
@@ -19,9 +19,10 @@ export type PlayRow = {
   word: string;
 };
 
-export function playRows(): PlayRow[] {
-  return listCompetitions().flatMap((c) => {
-    const p = getPrize(c.prizeSlug);
+export async function playRows(): Promise<PlayRow[]> {
+  const { prizes, competitions } = await catalogue();
+  return competitions.flatMap((c) => {
+    const p = prizes.find((x) => x.slug === c.prizeSlug);
     if (!p) return [];
     const f = prizeField(p.slug);
     return [{
@@ -43,6 +44,6 @@ export function playRows(): PlayRow[] {
 }
 
 /** Ticket price in cents for every competition, keyed by competition slug. */
-export function priceMap(): Record<string, number> {
-  return Object.fromEntries(listCompetitions().map((c) => [c.slug, c.ticketPriceCents]));
+export async function priceMap(): Promise<Record<string, number>> {
+  return Object.fromEntries((await catalogue()).competitions.map((c) => [c.slug, c.ticketPriceCents]));
 }

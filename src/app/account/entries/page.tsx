@@ -18,9 +18,9 @@ const TICKETS = [
   { number: "N°000419", x: 1840, y: 1201 },
 ];
 
-export default function EntriesPage() {
-  const c = liveCompetition();
-  const prize = getPrize(c.prizeSlug);
+export default async function EntriesPage() {
+  const c = await liveCompetition();
+  const prize = await getPrize(c.prizeSlug);
   const prizeName = prize ? `${prize.brand} ${prize.model}` : "";
 
   return (
