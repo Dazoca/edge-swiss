@@ -7,6 +7,8 @@ import { Countdown } from "@/components/raster/Countdown";
 import { listCompetitions, getCompetition, getPrize } from "@/lib/data";
 import { rand, randShort } from "@/lib/utils";
 import { PLAY } from "@/lib/copy";
+import { Lines } from "@/components/motion/Lines";
+import { Footer } from "@/components/raster/Footer";
 
 export function generateStaticParams() {
   return listCompetitions().map((c) => ({ slug: c.slug }));
@@ -25,15 +27,15 @@ export default async function PlayPage({
 
   return (
     <div className="min-h-screen">
-      <header className="border-b-2 border-ink bg-frame text-on-frame">
-        <div className="flex items-center justify-between px-5 py-3 md:px-12">
+      <header className="page border-b-2 border-ink bg-frame text-on-frame">
+        <div className="flex items-center justify-between py-3">
           <Link href="/" className="flex items-center gap-3">
             <Logo className="h-7 w-7" />
-            <span className="font-display text-[20px] font-semibold tracking-[-0.05em]">
+            <span className="whitespace-nowrap font-display text-[20px] font-semibold tracking-[-0.05em]">
               Edge Swiss
             </span>
           </Link>
-          <div className="flex flex-wrap items-baseline gap-4">
+          <div className="flex flex-wrap items-baseline justify-end gap-x-4 gap-y-1">
             <MetaLabel className="text-on-frame/70">{competition.number}</MetaLabel>
             <MetaLabel className="text-on-frame/70">
               {randShort(prize.rrpCents)} · {rand(competition.ticketPriceCents)} / ticket
@@ -42,13 +44,15 @@ export default async function PlayPage({
         </div>
       </header>
 
-      <main className="px-3 py-6 md:px-12">
+      <main className="page pt-6 pb-16">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-6">
           <div>
             <MetaLabel className="text-ink">{`{01} ${PLAY.label}`}</MetaLabel>
-            <h1 className="mt-2 font-display text-[44px] font-medium leading-none tracking-[-0.03em] md:text-[72px]">
-              {PLAY.title}
-            </h1>
+            <Lines
+              as="h1"
+              className="h-l mt-3"
+              lines={[{ text: "Where was" }, { text: "the ball?", className: "text-signal" }]}
+            />
           </div>
           <div>
             <MetaLabel className="text-ink">Closes</MetaLabel>
@@ -70,6 +74,7 @@ export default async function PlayPage({
           {PLAY.note}
         </p>
       </main>
+      <Footer />
     </div>
   );
 }

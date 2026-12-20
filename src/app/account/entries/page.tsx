@@ -2,59 +2,93 @@ import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Stepper } from "@/components/raster/Stepper";
 import { Button } from "@/components/raster/Button";
+import { Countdown } from "@/components/raster/Countdown";
+import { Footer } from "@/components/raster/Footer";
+import { Lines } from "@/components/motion/Lines";
+import { Ticket } from "@/components/graphics/Ticket";
+import { liveCompetition, getPrize } from "@/lib/data";
+import { num } from "@/lib/utils";
 import { ENTRIES } from "@/lib/copy";
 
 export const metadata = { title: "My entries — Edge Swiss" };
 
+// Sample tickets — replace with the member's ledger rows when live
+const TICKETS = [
+  { number: "N°000418", x: 2296, y: 1063 },
+  { number: "N°000419", x: 1840, y: 1201 },
+];
+
 export default function EntriesPage() {
+  const c = liveCompetition();
+  const prize = getPrize(c.prizeSlug);
+  const prizeName = prize ? `${prize.brand} ${prize.model}` : "";
+
   return (
     <div className="min-h-screen">
       <Masthead />
-      <main className="px-5 py-12 md:px-12">
-        <div className="flex items-baseline justify-between border-b-2 border-ink pb-2">
-          <MetaLabel className="text-ink">{"{01} My entries"}</MetaLabel>
-          <MetaLabel>N°042 · Volkswagen Polo GTI</MetaLabel>
-        </div>
 
-        <h1 className="mt-8 max-w-[22ch] font-display text-[56px] font-medium leading-[0.92] tracking-[-0.045em] md:text-[112px]">
-          {ENTRIES.title}
-        </h1>
-
-        <div className="mt-12 max-w-[720px]">
-          <Stepper steps={["Entered", "Open", "Judging", "Result"]} current={1} />
-        </div>
-
-        <div className="mt-10 max-w-[720px] border-t border-rule">
-          <div className="flex items-baseline justify-between border-b border-rule py-4">
-            <div>
-              <MetaLabel>Ticket N°000418</MetaLabel>
-              <p className="mt-1 font-display text-[28px] leading-[1.1] tracking-[-0.02em]">
-                Pick at X 2,296 / Y 1,063
-              </p>
-            </div>
-            <MetaLabel>Locked · payment confirmed</MetaLabel>
+      <section className="page border-b border-rule">
+        <div className="grid-12 pt-6 pb-16">
+          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
+            <MetaLabel className="text-ink">{"{01} My entries"}</MetaLabel>
+            <MetaLabel>{c.number} · {prizeName}</MetaLabel>
           </div>
-          <div className="flex items-baseline justify-between border-b border-rule py-4">
-            <div>
-              <MetaLabel>Ticket N°000419</MetaLabel>
-              <p className="mt-1 font-display text-[28px] leading-[1.1] tracking-[-0.02em]">
-                Pick at X 1,840 / Y 1,201
-              </p>
+
+          <Lines
+            as="h1"
+            className="h-xl col-span-4 mt-8 md:col-span-6 lg:col-span-9"
+            lines={[{ text: "Where your" }, { text: "tickets stand.", className: "text-signal" }]}
+          />
+        </div>
+      </section>
+
+      <section className="page field-ink">
+        <div className="grid-12 py-12">
+          <div className="col-span-4 md:col-span-6 lg:col-span-5">
+            <MetaLabel>{c.number} · closes in</MetaLabel>
+            <div className="mt-3">
+              <Countdown to={c.closesAt} tone="lime" size="lg" />
             </div>
-            <MetaLabel>Locked · payment confirmed</MetaLabel>
+          </div>
+          <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-6 lg:col-start-7 lg:mt-0 lg:self-end" data-sr>
+            <Stepper steps={["Entered", "Open", "Judging", "Result"]} current={1} />
+            <p className="mt-4 text-[13px] leading-[18px] text-ink-muted">
+              Judging starts when the window closes. You will see your distance here once the result is published.
+            </p>
           </div>
         </div>
+      </section>
 
-        <div className="mt-10">
-          <Button href="/play/polo-gti-n042" variant="ghost">
-            Place another pick →
-          </Button>
+      <section className="page border-b border-rule">
+        <div className="grid-12 py-16">
+          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
+            <MetaLabel className="text-ink">{"{02} Locked tickets"}</MetaLabel>
+            <MetaLabel>{TICKETS.length} tickets</MetaLabel>
+          </div>
+
+          {TICKETS.map((t) => (
+            <div key={t.number} className="col-span-4 mt-8 md:col-span-3 lg:col-span-6" data-sr>
+              <Ticket
+                meta={`Ticket ${t.number} · ${prizeName}`}
+                value={`X ${num(t.x)} / Y ${num(t.y)}`}
+                sideLabel="Locked"
+                sideValue="Paid"
+              />
+            </div>
+          ))}
+
+          <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-6">
+            <Button href={`/play/${c.slug}`} variant="signal">
+              Place another pick →
+            </Button>
+          </div>
+          <p className="col-span-4 mt-10 max-w-[62ch] text-[13px] leading-[18px] text-ink-muted md:col-span-6 lg:col-span-5 lg:col-start-8">
+            {ENTRIES.note}
+          </p>
         </div>
+      </section>
 
-        <p className="mt-10 max-w-[62ch] text-[13px] leading-[18px] text-ink-muted">
-          {ENTRIES.note}
-        </p>
-      </main>
+      <Footer />
     </div>
   );
 }

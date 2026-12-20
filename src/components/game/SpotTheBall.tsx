@@ -286,7 +286,7 @@ export function SpotTheBall({
         </div>
 
         <div className="mt-6">
-          <Button variant="signal" block disabled={picks.length === 0}>
+          <Button variant="signal" block disabled={picks.length === 0} href="/checkout">
             {picks.length === 0 ? "Place a pick to continue" : `Checkout · ${rand(total)} →`}
           </Button>
         </div>
