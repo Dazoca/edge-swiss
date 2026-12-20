@@ -1,0 +1,256 @@
+"use client";
+
+import { useState } from "react";
+import { Button, TextLink } from "@/components/raster/Button";
+import { MetaLabel } from "@/components/raster/MetaLabel";
+import { Countdown } from "@/components/raster/Countdown";
+import { AddToBasket } from "@/components/basket/AddToBasket";
+import { SpotTheBall } from "./SpotTheBall";
+import { basket, useBasket, useHydrated } from "@/lib/basket";
+import { rand } from "@/lib/utils";
+import { CHECKOUT, CTA, PLAY } from "@/lib/copy";
+import type { PlayRow } from "@/lib/data/rows";
+
+/** The game for everything in the basket: place one pick per ticket, then pay here. */
+export function PlaySession({ rows, focus }: { rows: PlayRow[]; focus?: string }) {
+  const b = useBasket();
+  const ready = useHydrated();
+  const [active, setActive] = useState<string | null>(focus ?? null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [stage, setStage] = useState<"place" | "pay">("place");
+  const [method, setMethod] = useState(0);
+  const [agree, setAgree] = useState(false);
+  const [notice, setNotice] = useState(false);
+
+  if (!ready) return <div className="min-h-[60vh]" />;
+
+  const lines = rows.filter((r) => r.live && (b.items[r.slug] ?? 0) > 0);
+  const wanted = focus ? rows.find((r) => r.slug === focus && r.live) : undefined;
+  const wantedMissing = wanted && !(b.items[wanted.slug] > 0) ? wanted : undefined;
+
+  if (lines.length === 0) {
+    return (
+      <div className="border-t-2 border-ink py-12">
+        <h2 className="h-l">
+          {wantedMissing ? PLAY.needTicket : PLAY.emptyTitle}
+        </h2>
+        <p className="mt-6 max-w-[48ch] text-[17px] leading-[26px] text-ink-muted">
+          {wantedMissing ? `Add a ${wantedMissing.prizeName} ticket to your basket to place a pick. ${rand(wantedMissing.priceCents)} a ticket.` : PLAY.emptyLead}
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-6">
+          {wantedMissing ? (
+            <AddToBasket slug={wantedMissing.slug}>
+              <TextLink href="/prizes">See all prizes →</TextLink>
+            </AddToBasket>
+          ) : (
+            <Button href="/prizes" variant="signal">See the prizes →</Button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const cur = lines.find((r) => r.slug === active) ?? lines[0];
+  const qty = (slug: string) => b.items[slug] ?? 0;
+  const picksOf = (slug: string) => (b.picks[slug] ?? []).slice(0, qty(slug));
+  const curPicks = picksOf(cur.slug);
+  const tickets = lines.reduce((a, r) => a + qty(r.slug), 0);
+  const placed = lines.reduce((a, r) => a + picksOf(r.slug).length, 0);
+  const left = tickets - placed;
+  const total = lines.reduce((a, r) => a + qty(r.slug) * r.priceCents, 0);
+  const nextOpen = lines.find((r) => r.slug !== cur.slug && picksOf(r.slug).length < qty(r.slug));
+
+  const go = (slug: string) => {
+    setActive(slug);
+    setSelected(null);
+  };
+
+  return (
+    <div>
+      {wantedMissing ? (
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border border-rule bg-paper-raised px-4 py-3">
+          <p className="text-[15px] leading-5">{wantedMissing.prizeName} is not in your basket yet.</p>
+          <AddToBasket slug={wantedMissing.slug} size="sm" quiet />
+        </div>
+      ) : null}
+
+      <div className="flex overflow-x-auto border-b-2 border-ink" role="tablist" aria-label="Prizes in your basket">
+        {lines.map((r) => {
+          const on = r.slug === cur.slug;
+          const n = picksOf(r.slug).length;
+          const done = n >= qty(r.slug);
+          return (
+            <button
+              key={r.slug}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              onClick={() => go(r.slug)}
+              className={`flex shrink-0 items-baseline gap-3 border-r border-rule px-4 py-3 text-left transition-colors ${on ? "bg-ink text-paper" : "hover:bg-paper-sunk"}`}
+            >
+              <span className="font-display text-[17px] font-medium tracking-[-0.02em]">{r.prizeName}</span>
+              <span className={`tabular font-mono text-[11px] uppercase tracking-[0.04em] ${done ? (on ? "text-lime" : "text-ok") : on ? "text-paper/60" : "text-ink-muted"}`}>
+                {n}/{qty(r.slug)}{done ? " ✓" : ""}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div>
+          <SpotTheBall
+            key={cur.slug}
+            imageSrc={cur.image}
+            picks={curPicks}
+            cap={qty(cur.slug)}
+            selected={selected}
+            onSelect={setSelected}
+            onPicks={(p) => basket.setPicks(cur.slug, p)}
+          />
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
+            <MetaLabel>{cur.number} · {rand(cur.priceCents)} a ticket · arrow keys nudge the selected pick</MetaLabel>
+            {curPicks.length >= qty(cur.slug) && nextOpen && stage === "place" ? (
+              <Button size="sm" variant="ink" onClick={() => go(nextOpen.slug)}>
+                Next prize · {nextOpen.prizeName} →
+              </Button>
+            ) : null}
+          </div>
+        </div>
+
+        <aside className="field-ink p-6 lg:self-start">
+          {stage === "place" ? (
+            <>
+              <MetaLabel>{`Now playing · ${cur.number}`}</MetaLabel>
+              <p className="mt-2 font-display text-[28px] font-medium leading-[1.1] tracking-[-0.02em]">{cur.prizeName}</p>
+              <div className="mt-3">
+                <Countdown to={cur.closesAt} tone="lime" />
+              </div>
+
+              <div className="mt-6 grid grid-cols-3 gap-3 border-t border-rule pt-4">
+                {[
+                  ["Placed", placed, true],
+                  ["To place", left, false],
+                  ["Tickets", tickets, false],
+                ].map(([label, value, lime]) => (
+                  <div key={String(label)}>
+                    <MetaLabel>{label}</MetaLabel>
+                    <p key={String(value)} className={`edge-tick mt-1 font-display text-[32px] font-semibold leading-none tabular-nums ${lime ? "text-lime" : ""}`}>
+                      {value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 border-t border-rule pt-4">
+                <MetaLabel>{`Picks · ${curPicks.length} of ${qty(cur.slug)}`}</MetaLabel>
+                {curPicks.length === 0 ? (
+                  <p className="mt-2 text-[13px] leading-[18px] text-ink-muted">
+                    Tap the image where the centre of the ball sat, then confirm. Zoom in for precision.
+                  </p>
+                ) : (
+                  <ul className="mt-2 max-h-[180px] space-y-1 overflow-y-auto">
+                    {curPicks.map((p, i) => (
+                      <li key={p.id} className={`flex items-center justify-between gap-2 text-[13px] ${selected === p.id ? "text-lime" : ""}`}>
+                        <button type="button" onClick={() => setSelected(p.id)} className="py-1 text-left tabular-nums">
+                          N°{String(i + 1).padStart(3, "0")} · X {p.x} / Y {p.y}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            basket.setPicks(cur.slug, curPicks.filter((x) => x.id !== p.id));
+                            if (selected === p.id) setSelected(null);
+                          }}
+                          aria-label={`Remove pick ${i + 1}`}
+                          className="px-2 py-1 text-ink-muted hover:text-signal"
+                        >
+                          ✕
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div className="mt-6 flex items-baseline justify-between border-t border-rule pt-4">
+                <MetaLabel>Total</MetaLabel>
+                <p className="tabular font-display text-[28px] font-semibold leading-none tracking-[-0.03em]">{rand(total)}</p>
+              </div>
+              <div className="mt-4">
+                <Button variant="signal" block disabled={left > 0} onClick={() => setStage("pay")}>
+                  {left > 0 ? `Place ${left} more ${left === 1 ? "pick" : "picks"}` : `Checkout · ${rand(total)} →`}
+                </Button>
+              </div>
+              <p className="mt-3 text-[13px] leading-[18px] text-ink-muted">
+                {PLAY.payHint}{" "}
+                <a href="/cart" className="underline underline-offset-4 hover:text-lime">Edit basket</a>
+              </p>
+            </>
+          ) : (
+            <>
+              <div className="flex items-baseline justify-between border-b border-rule pb-2">
+                <MetaLabel className="text-ink">Checkout</MetaLabel>
+                <button type="button" className="meta text-ink-muted underline underline-offset-4 hover:text-lime" onClick={() => { setStage("place"); setNotice(false); }}>
+                  ← Adjust picks
+                </button>
+              </div>
+              <p className="mt-4 font-display text-[28px] font-medium leading-[1.05] tracking-[-0.02em]">
+                {CHECKOUT.title} <span className="text-lime">{CHECKOUT.turn}</span>
+              </p>
+
+              <ul className="mt-5 border-t border-rule">
+                {lines.map((r) => (
+                  <li key={r.slug} className="flex items-baseline justify-between gap-4 border-b border-rule py-3 text-[15px]">
+                    <span className="min-w-0">
+                      {r.prizeName}
+                      <span className="meta ml-2 text-ink-muted">{qty(r.slug)} × {rand(r.priceCents)}</span>
+                    </span>
+                    <span className="tabular shrink-0">{rand(qty(r.slug) * r.priceCents)}</span>
+                  </li>
+                ))}
+                <li className="flex items-baseline justify-between py-3">
+                  <MetaLabel className="text-ink">Total · {tickets} {tickets === 1 ? "pick" : "picks"}</MetaLabel>
+                  <span className="tabular font-display text-[32px] font-semibold leading-none tracking-[-0.03em] text-lime">{rand(total)}</span>
+                </li>
+              </ul>
+
+              <MetaLabel as="p" className="mt-5">Pay with</MetaLabel>
+              <div className="mt-2 grid grid-cols-3 gap-2" role="radiogroup" aria-label="Payment method">
+                {CHECKOUT.methods.map((m, i) => (
+                  <button
+                    key={m}
+                    type="button"
+                    role="radio"
+                    aria-checked={method === i}
+                    onClick={() => setMethod(i)}
+                    className={`edge-press border px-2 py-3 font-mono text-[10px] uppercase tracking-[0.04em] transition-colors ${method === i ? "border-lime bg-lime text-[#0a0a0a]" : "border-rule hover:border-ink"}`}
+                  >
+                    {m}
+                  </button>
+                ))}
+              </div>
+
+              <label className="mt-5 flex items-start gap-3 text-[13px] leading-[18px]">
+                <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#d4f04c]" />
+                <span>{CHECKOUT.confirm}</span>
+              </label>
+
+              <div className="mt-5">
+                <Button variant="signal" block disabled={!agree} onClick={() => setNotice(true)}>
+                  {agree ? `${CTA.checkout.replace(" →", "")} · ${rand(total)} →` : "Tick the box to pay"}
+                </Button>
+              </div>
+              {notice ? (
+                <p className="mt-4 border border-lime p-3 text-[13px] leading-[18px]" role="status">
+                  {CHECKOUT.notConnected}
+                </p>
+              ) : (
+                <p className="mt-3 text-[13px] leading-[18px] text-ink-muted">{CHECKOUT.note}</p>
+              )}
+            </>
+          )}
+        </aside>
+      </div>
+    </div>
+  );
+}

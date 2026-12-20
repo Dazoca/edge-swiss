@@ -5,6 +5,7 @@ import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Countdown } from "@/components/raster/Countdown";
 import { Ticker } from "@/components/raster/Ticker";
 import { Footer } from "@/components/raster/Footer";
+import { AddToBasket } from "@/components/basket/AddToBasket";
 import { BuyBar } from "@/components/raster/BuyBar";
 import { TrustBar } from "@/components/raster/TrustBar";
 import { WinnerStrip } from "@/components/raster/WinnerStrip";
@@ -30,7 +31,7 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <Masthead current="/" />
-      <BuyBar href={`/play/${live.slug}`} priceCents={live.ticketPriceCents} closesAt={live.closesAt} />
+      <BuyBar slug={live.slug} priceCents={live.ticketPriceCents} closesAt={live.closesAt} />
       {/* {01} Hero */}
       <section className="page">
         <div className="grid-12 pt-6">
@@ -50,10 +51,9 @@ export default function Home() {
               A ticket costs R{live.ticketPriceCents / 100}. One pick per ticket.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-6" data-sr>
-              <Button href={`/play/${live.slug}`} variant="signal">
-                Play {live.number} →
-              </Button>
-              <TextLink href="/how-it-works">How it works →</TextLink>
+              <AddToBasket slug={live.slug}>
+                <TextLink href="/how-it-works">How it works →</TextLink>
+              </AddToBasket>
             </div>
 
             <dl className="mt-12 grid grid-cols-3 gap-4 border-t-2 border-ink pt-4">
@@ -122,9 +122,7 @@ export default function Home() {
               <div className="h-2 bg-lime" style={{ width: `${soldPct}%` }} data-sr="bar" />
             </div>
             <div className="mt-6">
-              <Button href={`/play/${live.slug}`} variant="lime" block>
-                Play now · {rand(live.ticketPriceCents)} a ticket →
-              </Button>
+              <AddToBasket slug={live.slug} variant="lime" block quiet />
             </div>
           </div>
         </div>
@@ -191,9 +189,13 @@ export default function Home() {
                       {rand(c.ticketPriceCents)}
                       <span className="meta ml-2 text-ink-muted">a ticket</span>
                     </p>
-                    <Button href={isLive ? `/play/${c.slug}` : `/prizes/${p.slug}`} variant={isLive ? "signal" : "ghost"} size="sm">
-                      {isLive ? "Play now →" : "View prize →"}
-                    </Button>
+                    {isLive ? (
+                      <AddToBasket slug={c.slug} size="sm" quiet />
+                    ) : (
+                      <Button href={`/prizes/${p.slug}`} variant="ghost" size="sm">
+                        View prize →
+                      </Button>
+                    )}
                   </div>
                 </article>
               );
@@ -318,10 +320,9 @@ export default function Home() {
               Mark where the ball was. Five judges decide. The closest pick takes the car.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Button href={`/play/${live.slug}`} variant="lime">
-                Play {live.number} →
-              </Button>
-              <TextLink href="/join">Join free →</TextLink>
+              <AddToBasket slug={live.slug} variant="lime">
+                <TextLink href="/join">Join free →</TextLink>
+              </AddToBasket>
             </div>
           </div>
         </div>

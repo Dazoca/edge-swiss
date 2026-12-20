@@ -2,13 +2,13 @@ import Link from "next/link";
 import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Lines } from "@/components/motion/Lines";
-import { Button } from "@/components/raster/Button";
 import { Footer } from "@/components/raster/Footer";
 import { Ticker } from "@/components/raster/Ticker";
 import { PrizeGrid } from "@/components/raster/PrizeGrid";
 import { listCompetitions, getPrize } from "@/lib/data";
 import { PRIZES } from "@/lib/copy";
 import { rand } from "@/lib/utils";
+import { AddToBasket } from "@/components/basket/AddToBasket";
 
 export const metadata = {
   title: "Prizes — Edge Swiss",
@@ -50,9 +50,7 @@ export default function PrizesPage() {
                 {getPrize(live.prizeSlug)!.model} · {rand(live.ticketPriceCents)} a ticket
               </p>
               <div className="mt-4">
-                <Button href={`/play/${live.slug}`} variant="signal" size="sm">
-                  Play now →
-                </Button>
+                <AddToBasket slug={live.slug} size="sm" quiet />
               </div>
             </div>
           </div>

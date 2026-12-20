@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { BasketLink } from "@/components/basket/BasketLink";
 
 const NAV = [
   { index: "{01}", label: "Prizes", href: "/prizes" },
@@ -45,13 +46,14 @@ export function Masthead({ current }: { current?: string }) {
           </ul>
         </nav>
 
-        <div className="col-span-2 justify-self-end md:col-span-3">
+        <div className="col-span-2 flex items-center gap-2 justify-self-end md:col-span-3">
           <Link
             href="/join"
-            className="edge-btn inline-flex h-8 items-center border border-ink px-3 label text-[11px] [--wipe:var(--ink)] hover:text-paper"
+            className="edge-btn hidden h-8 items-center whitespace-nowrap border border-ink px-3 label text-[11px] [--wipe:var(--ink)] hover:text-paper sm:inline-flex"
           >
             Join free →
           </Link>
+          <BasketLink />
         </div>
       </div>
     </header>

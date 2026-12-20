@@ -1,0 +1,35 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { Button, TextLink } from "@/components/raster/Button";
+import { basket, useBasket } from "@/lib/basket";
+
+/** Adds tickets for one prize to the basket. Once the prize is in the basket, a link to the basket takes the place of `children`. */
+export function AddToBasket({
+  slug,
+  qty = 1,
+  variant = "signal",
+  size = "md",
+  block,
+  quiet,
+  children,
+}: {
+  slug: string;
+  qty?: number;
+  variant?: "ink" | "signal" | "ghost" | "lime";
+  size?: "md" | "sm";
+  block?: boolean;
+  /** Never show the basket link beside the button. */
+  quiet?: boolean;
+  children?: ReactNode;
+}) {
+  const n = useBasket().items[slug] ?? 0;
+  return (
+    <>
+      <Button variant={variant} size={size} block={block} onClick={() => basket.add(slug, qty)}>
+        {n > 0 ? "Add another ticket +" : "Add to basket →"}
+      </Button>
+      {quiet ? null : n > 0 ? <TextLink href="/cart">View basket · {n} →</TextLink> : children}
+    </>
+  );
+}

@@ -1,0 +1,36 @@
+import Link from "next/link";
+import { MetaLabel } from "@/components/raster/MetaLabel";
+import { Logo } from "@/components/raster/Logo";
+import { Footer } from "@/components/raster/Footer";
+import { Lines } from "@/components/motion/Lines";
+import { BasketLink } from "@/components/basket/BasketLink";
+import { PlaySession } from "./PlaySession";
+import { playRows } from "@/lib/data/rows";
+import { PLAY } from "@/lib/copy";
+
+export function PlayShell({ focus }: { focus?: string }) {
+  return (
+    <div className="min-h-screen">
+      <header className="page field-ink border-b border-rule">
+        <div className="flex items-center justify-between gap-4 py-3">
+          <Link href="/" className="flex items-center gap-3">
+            <Logo className="h-7 w-7" />
+            <span className="whitespace-nowrap font-display text-[20px] font-semibold tracking-[-0.05em]">Edge Swiss</span>
+          </Link>
+          <div className="flex items-center gap-4">
+            <Link href="/prizes" className="edge-link meta hidden sm:inline">Prizes</Link>
+            <BasketLink />
+          </div>
+        </div>
+      </header>
+
+      <main className="page pt-6 pb-16">
+        <MetaLabel className="text-ink">{`{01} ${PLAY.label}`}</MetaLabel>
+        <Lines as="h1" className="h-l mt-3 mb-8" lines={[{ text: "Where was" }, { text: "the ball?", className: "text-signal" }]} />
+        <PlaySession rows={playRows()} focus={focus} />
+        <p className="mt-10 max-w-[62ch] text-[13px] leading-[18px] text-ink-muted">{PLAY.note}</p>
+      </main>
+      <Footer />
+    </div>
+  );
+}

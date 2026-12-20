@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { basket } from "@/lib/basket";
 import { Button } from "./Button";
 import { rand } from "@/lib/utils";
 
@@ -11,8 +13,9 @@ const BUNDLES = [
   { qty: 25, note: "Save 15%" },
 ];
 
-export function BundlePicker({ priceCents, href, number }: { priceCents: number; href?: string; number?: string }) {
+export function BundlePicker({ priceCents, slug, number }: { priceCents: number; slug?: string; number?: string }) {
   const [qty, setQty] = useState(5);
+  const router = useRouter();
 
   const subtotal = qty * priceCents;
 
@@ -68,13 +71,22 @@ export function BundlePicker({ priceCents, href, number }: { priceCents: number;
       </div>
 
       <div className="mt-5">
-        <Button variant="signal" block href={href}>
-          Play and place {qty} {qty === 1 ? "pick" : "picks"} →
+        <Button
+          variant="signal"
+          block
+          disabled={!slug}
+          onClick={() => {
+            if (!slug) return;
+            basket.add(slug, qty);
+            router.push("/cart");
+          }}
+        >
+          {slug ? `Add ${qty} ${qty === 1 ? "ticket" : "tickets"} to basket →` : "Opens soon"}
         </Button>
       </div>
 
       <p className="mt-3 text-[13px] leading-[18px] text-ink-muted">
-        You can move or remove any pick until payment confirms. After that, picks lock.
+        Each ticket is one pick. You place your picks in the game and pay there. Picks lock when payment confirms.
       </p>
     </div>
   );

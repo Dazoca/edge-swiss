@@ -3,19 +3,21 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { rand } from "@/lib/utils";
+import { basket, useBasket } from "@/lib/basket";
 
 /** Sticky buy bar: appears after the hero CTA scrolls away. */
 export function BuyBar({
-  href,
+  slug,
   priceCents,
   closesAt,
 }: {
-  href: string;
+  slug: string;
   priceCents: number;
   closesAt: string;
 }) {
   const [show, setShow] = useState(false);
   const [time, setTime] = useState("");
+  const inBasket = useBasket().items[slug] ?? 0;
 
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 620);
@@ -56,12 +58,15 @@ export function BuyBar({
             <span className="hidden sm:inline">Live now · </span>Closes in <span className="tabular">{time}</span>
           </p>
           <div className="col-span-2 flex justify-end md:col-span-8">
-            <Link
-              href={href}
-              className="inline-flex h-10 items-center gap-2 border border-lime bg-lime px-4 label text-[11px] text-on-signal transition-colors hover:bg-on-frame"
-            >
-              <span className="whitespace-nowrap">Play now<span className="hidden sm:inline"> · {rand(priceCents)} a ticket</span> →</span>
-            </Link>
+            {inBasket > 0 ? (
+              <Link href="/cart" className="inline-flex h-10 items-center gap-2 border border-lime bg-lime px-4 label text-[11px] text-on-signal transition-colors hover:bg-on-frame" tabIndex={show ? 0 : -1}>
+                <span className="whitespace-nowrap">View basket · {inBasket} →</span>
+              </Link>
+            ) : (
+              <button type="button" onClick={() => basket.add(slug, 1)} className="inline-flex h-10 items-center gap-2 border border-lime bg-lime px-4 label text-[11px] text-on-signal transition-colors hover:bg-on-frame" tabIndex={show ? 0 : -1}>
+                <span className="whitespace-nowrap">Add to basket<span className="hidden sm:inline"> · {rand(priceCents)} a ticket</span> →</span>
+              </button>
+            )}
           </div>
         </div>
       </div>

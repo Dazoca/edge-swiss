@@ -78,8 +78,8 @@ export default function EntriesPage() {
           ))}
 
           <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-6">
-            <Button href={`/play/${c.slug}`} variant="signal">
-              Place another pick →
+            <Button href="/prizes" variant="signal">
+              Add more tickets →
             </Button>
           </div>
           <p className="col-span-4 mt-10 max-w-[62ch] text-[13px] leading-[18px] text-ink-muted md:col-span-6 lg:col-span-5 lg:col-start-8">

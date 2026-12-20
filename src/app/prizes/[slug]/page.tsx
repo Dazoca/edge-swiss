@@ -6,6 +6,7 @@ import { SpecTable } from "@/components/raster/SpecTable";
 import { Button, TextLink } from "@/components/raster/Button";
 import { PrizeField } from "@/components/motion/PrizeField";
 import { Lines } from "@/components/motion/Lines";
+import { AddToBasket } from "@/components/basket/AddToBasket";
 import { BuyBar } from "@/components/raster/BuyBar";
 import { Countdown } from "@/components/raster/Countdown";
 import { prizeField } from "@/lib/brand";
@@ -37,7 +38,7 @@ export default async function PrizePage({
     <div className="min-h-screen">
       <Masthead current="/prizes" />
       {live ? (
-        <BuyBar href={`/play/${competition.slug}`} priceCents={competition.ticketPriceCents} closesAt={competition.closesAt} />
+        <BuyBar slug={competition.slug} priceCents={competition.ticketPriceCents} closesAt={competition.closesAt} />
       ) : null}
 
       <div className="grid grid-cols-1 md:grid-cols-[120px_minmax(0,1fr)]">
@@ -80,10 +81,16 @@ export default async function PrizePage({
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center gap-6">
-                  <Button href={`/play/${competition.slug}`} variant="signal">
-                    {live ? "Play Spot the Ball →" : "Preview the game →"}
-                  </Button>
-                  <TextLink href="/how-it-works">How judging works →</TextLink>
+                  {live ? (
+                    <AddToBasket slug={competition.slug}>
+                      <TextLink href="/how-it-works">How judging works →</TextLink>
+                    </AddToBasket>
+                  ) : (
+                    <>
+                      <Button disabled>Opens soon</Button>
+                      <TextLink href="/how-it-works">How judging works →</TextLink>
+                    </>
+                  )}
                 </div>
               </div>
 
@@ -122,7 +129,7 @@ export default async function PrizePage({
               <div className="col-span-4 md:col-span-6 lg:col-span-5">
                 <p className="meta text-ink">{`{03} Tickets`}</p>
                 <div className="mt-4">
-                  <BundlePicker priceCents={competition.ticketPriceCents} href={`/play/${competition.slug}`} number={competition.number} />
+                  <BundlePicker priceCents={competition.ticketPriceCents} slug={live ? competition.slug : undefined} number={competition.number} />
                 </div>
               </div>
 

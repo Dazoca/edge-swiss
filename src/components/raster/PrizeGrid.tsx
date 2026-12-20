@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import { Button, TextLink } from "./Button";
 import { MetaLabel } from "./MetaLabel";
+import { AddToBasket } from "@/components/basket/AddToBasket";
 import { PrizeField } from "@/components/motion/PrizeField";
 import { prizeField } from "@/lib/brand";
 import { rand, randShort } from "@/lib/utils";
@@ -186,10 +187,15 @@ export function PrizeGrid({ rows }: { rows: PrizeRow[] }) {
 
                   {/* Actions */}
                   <div className="mt-6 flex flex-wrap items-center gap-4">
-                    <Button href={`/play/${c.slug}`} variant={isLive ? "signal" : "ghost"} size="sm">
-                      {isLive ? "Play now →" : "Preview →"}
-                    </Button>
-                    <TextLink href={`/prizes/${p.slug}`}>Details →</TextLink>
+                    {isLive ? (
+                      <AddToBasket slug={c.slug} size="sm">
+                        <TextLink href={`/prizes/${p.slug}`}>Details →</TextLink>
+                      </AddToBasket>
+                    ) : (
+                      <Button href={`/prizes/${p.slug}`} variant="ghost" size="sm">
+                        View prize →
+                      </Button>
+                    )}
                   </div>
                 </article>
               );

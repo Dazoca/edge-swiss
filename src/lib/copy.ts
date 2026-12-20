@@ -6,6 +6,8 @@
 
 export const CTA = {
   primary: "Play now →",
+  add: "Add to basket →",
+  proceed: "Proceed to play →",
   play: "Play Spot the Ball →",
   checkout: "Pay and lock picks →",
   join: "Join free →",
@@ -87,8 +89,12 @@ export const JOIN = {
 export const PLAY = {
   label: "Spot the Ball",
   title: "Where was the ball?",
+  emptyTitle: "Your basket is empty.",
+  emptyLead: "Add tickets from any live prize first. Each ticket is one pick in the game.",
+  needTicket: "You need a ticket to play.",
+  payHint: "You pay here once every pick is placed.",
   note:
-    "The ball has been removed from the original match photograph. Mark where you believe its centre sat. Your pick is stored in the image's own pixel coordinates and locks when payment confirms. Picks cannot be changed after that.",
+    "The ball has been removed from the original match photograph. Mark where you believe its centre sat. Each ticket in your basket is one pick. You pay here, inside the game, once every pick is placed. Picks lock when payment confirms and cannot be changed after that.",
 } as const;
 
 export const CHECKOUT = {
@@ -97,13 +103,21 @@ export const CHECKOUT = {
   confirm:
     "I am 18 or older, I live in South Africa and I have read the rules.",
   note:
-    "Payment methods: card, instant EFT, Capitec Pay. Once payment confirms, each pick is written to the append-only entry ledger and can no longer be changed.",
+    "Once payment confirms, each pick is written to the append-only entry ledger and can no longer be changed.",
+  methods: ["Card", "Instant EFT", "Capitec Pay"],
+  notConnected:
+    "Payments are not connected yet. Nothing was charged. Your picks are saved in this browser.",
 } as const;
 
 export const CART = {
-  emptyTitle: "Nothing here yet",
+  title: "Your basket.",
+  turn: "Then you play.",
+  next:
+    "Next you place one pick for each ticket. You pay inside the game, once every pick is placed. Nothing is charged before then.",
+  emptyTitle: "Nothing here",
+  emptyTurn: "yet.",
   emptyLead:
-    "Picks you place in the game show up here. Nothing is paid until you confirm at checkout. You can change or remove a pick until then.",
+    "Add tickets from any live prize. Then open your basket, proceed to play, place your picks and pay inside the game.",
 } as const;
 
 export const ENTRIES = {
