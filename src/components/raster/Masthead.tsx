@@ -32,7 +32,7 @@ export function Masthead({ current }: { current?: string }) {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`meta leading-[14px] hover:text-signal-ink ${
+                    className={`edge-link meta leading-[14px] ${
                       active ? "text-signal-ink" : "text-ink"
                     }`}
                   >
@@ -48,7 +48,7 @@ export function Masthead({ current }: { current?: string }) {
         <div className="col-span-2 justify-self-end md:col-span-3">
           <Link
             href="/join"
-            className="inline-flex h-8 items-center border border-ink px-3 label text-[11px] transition-colors hover:bg-ink hover:text-paper"
+            className="edge-btn inline-flex h-8 items-center border border-ink px-3 label text-[11px] [--wipe:var(--ink)] hover:text-paper"
           >
             Join free →
           </Link>

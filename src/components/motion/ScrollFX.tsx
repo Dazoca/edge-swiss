@@ -1,0 +1,101 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+
+/**
+ * One scroll engine for the whole site. Server components opt in with attributes:
+ *   data-sr            fade-rise on entering the viewport ("lines", "rule", "bar" variants in CSS)
+ *   data-count="300000" data-prefix="R" data-decimals="0"   count up when seen
+ *   data-parallax="0.12"  vertical drift relative to viewport centre
+ *   data-drift="-0.35"    horizontal drift tied to scroll position
+ * Reduced motion: everything is shown at rest, nothing moves.
+ */
+export function ScrollFX() {
+  const path = usePathname();
+  const bar = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const seen = Array.from(document.querySelectorAll<HTMLElement>("[data-sr], [data-count]"));
+
+    if (reduce || !("IntersectionObserver" in window)) {
+      seen.forEach((el) => el.setAttribute("data-in", "true"));
+      return;
+    }
+
+    const fmt = (n: number, d: number) =>
+      n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    const count = (el: HTMLElement) => {
+      const end = Number(el.dataset.count);
+      if (!Number.isFinite(end)) return;
+      const d = Number(el.dataset.decimals ?? 0);
+      const pre = el.dataset.prefix ?? "";
+      const suf = el.dataset.suffix ?? "";
+      const t0 = performance.now();
+      const dur = 1400;
+      const step = (t: number) => {
+        const p = Math.min(1, (t - t0) / dur);
+        const e = 1 - Math.pow(1 - p, 4);
+        el.textContent = `${pre}${fmt(end * e, d)}${suf}`;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const el = e.target as HTMLElement;
+          el.setAttribute("data-in", "true");
+          if (el.dataset.count) count(el);
+          io.unobserve(el);
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+    );
+    seen.forEach((el) => io.observe(el));
+
+    const par = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
+    const drift = Array.from(document.querySelectorAll<HTMLElement>("[data-drift]"));
+    let raf = 0;
+    const frame = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      const max = document.documentElement.scrollHeight - vh;
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+      for (const el of par) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) continue;
+        const off = r.top + r.height / 2 - vh / 2;
+        el.style.transform = `translate3d(0, ${(-off * Number(el.dataset.parallax)).toFixed(1)}px, 0)`;
+      }
+      for (const el of drift) {
+        const host = el.parentElement ?? el;
+        const r = host.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) continue;
+        el.style.transform = `translate3d(${((r.top - vh) * Number(el.dataset.drift)).toFixed(1)}px, 0, 0)`;
+      }
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+    frame();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [path]);
+
+  return (
+    <div className="edge-progress" aria-hidden="true">
+      <span ref={bar} />
+    </div>
+  );
+}

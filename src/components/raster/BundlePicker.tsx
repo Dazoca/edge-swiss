@@ -11,7 +11,7 @@ const BUNDLES = [
   { qty: 25, note: "Save 15%" },
 ];
 
-export function BundlePicker({ priceCents }: { priceCents: number }) {
+export function BundlePicker({ priceCents, href }: { priceCents: number; href?: string }) {
   const [qty, setQty] = useState(5);
 
   const subtotal = qty * priceCents;
@@ -32,7 +32,7 @@ export function BundlePicker({ priceCents }: { priceCents: number }) {
               type="button"
               onClick={() => setQty(b.qty)}
               aria-pressed={active}
-              className={`border px-3 py-3 text-left transition-colors ${
+              className={`edge-press border px-3 py-3 text-left transition-colors ${
                 active
                   ? "border-ink bg-ink text-paper"
                   : "border-rule bg-paper-raised hover:border-ink"
@@ -52,7 +52,7 @@ export function BundlePicker({ priceCents }: { priceCents: number }) {
       <div className="mt-5 flex items-baseline justify-between border-t border-rule pt-4">
         <div>
           <p className="meta text-ink-muted">Total</p>
-          <p className="tabular mt-1 font-display text-[44px] font-semibold leading-none tracking-[-0.04em]">
+          <p key={qty} className="edge-tick tabular mt-1 font-display text-[44px] font-semibold leading-none tracking-[-0.04em]">
             {rand(subtotal)}
           </p>
         </div>
@@ -63,7 +63,7 @@ export function BundlePicker({ priceCents }: { priceCents: number }) {
       </div>
 
       <div className="mt-5">
-        <Button variant="signal" block>
+        <Button variant="signal" block href={href}>
           Play and place {qty} {qty === 1 ? "pick" : "picks"} →
         </Button>
       </div>

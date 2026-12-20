@@ -4,7 +4,11 @@ import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { SpecTable } from "@/components/raster/SpecTable";
 import { Button, TextLink } from "@/components/raster/Button";
-import { ImageFrame } from "@/components/raster/ImageFrame";
+import { PrizeField } from "@/components/motion/PrizeField";
+import { Lines } from "@/components/motion/Lines";
+import { BuyBar } from "@/components/raster/BuyBar";
+import { Countdown } from "@/components/raster/Countdown";
+import { prizeField } from "@/lib/brand";
 import { VerticalType } from "@/components/raster/VerticalType";
 import { BundlePicker } from "@/components/raster/BundlePicker";
 import { Footer } from "@/components/raster/Footer";
@@ -32,13 +36,16 @@ export default async function PrizePage({
   return (
     <div className="min-h-screen">
       <Masthead current="/prizes" />
+      {live ? (
+        <BuyBar href={`/play/${competition.slug}`} priceCents={competition.ticketPriceCents} closesAt={competition.closesAt} />
+      ) : null}
 
-      <div className="grid grid-cols-[72px_1fr] md:grid-cols-[120px_1fr]">
+      <div className="grid grid-cols-1 md:grid-cols-[120px_minmax(0,1fr)]">
         <div className="sticky top-0 hidden h-screen md:block">
           <VerticalType>{prize.brand}</VerticalType>
         </div>
 
-        <main>
+        <main className="min-w-0">
           <section className="page border-b border-rule">
             <div className="grid-12 pt-6 pb-10">
               <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
@@ -49,23 +56,24 @@ export default async function PrizePage({
               </div>
 
               <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-7">
-                <h1 className="h-xl">
-                  {prize.model}
-                  <span className="block text-ink-faint">{prize.brand}</span>
-                </h1>
+                <Lines
+                  as="h1"
+                  className="h-xl"
+                  lines={[{ text: prize.model }, { text: prize.brand, faint: true }]}
+                />
 
                 <p className="lead mt-6 max-w-[48ch] text-ink-muted">{prize.description}</p>
 
                 <div className="mt-8 flex items-end gap-8 border-t border-rule pt-5">
                   <div>
                     <MetaLabel>Prize value</MetaLabel>
-                    <p className="tabular mt-1 font-display text-[44px] font-semibold leading-none tracking-[-0.04em]">
+                    <p className="tabular mt-1 font-display text-[44px] font-semibold leading-none tracking-[-0.04em]" data-count={prize.rrpCents / 100} data-prefix="R">
                       {randShort(prize.rrpCents)}
                     </p>
                   </div>
                   <div>
                     <MetaLabel>Cash alternative</MetaLabel>
-                    <p className="tabular mt-1 font-display text-[28px] font-medium leading-none tracking-[-0.03em] text-ink-muted">
+                    <p className="tabular mt-1 font-display text-[28px] font-medium leading-none tracking-[-0.03em] text-cobalt">
                       {randShort(prize.cashAlternativeCents)}
                     </p>
                   </div>
@@ -80,22 +88,41 @@ export default async function PrizePage({
               </div>
 
               <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-5 lg:mt-8">
-                <ImageFrame
-                  alt={`${prize.brand} ${prize.model}`}
-                  ratio="portrait"
-                  meta={{ left: "{02}", right: "4:5" }}
-                  caption={`${prize.brand} ${prize.model} · ${randShort(prize.rrpCents)}`}
-                />
+                <div className="group" data-sr>
+                  <PrizeField
+                    tone={prizeField(prize.slug).tone}
+                    word={prizeField(prize.slug).word}
+                    left={`${competition.number} · ${prize.brand}`}
+                    right={randShort(prize.rrpCents)}
+                    alt={`${prize.brand} ${prize.model}`}
+                    imageWidth={competition.imageWidth}
+                    imageHeight={competition.imageHeight}
+                  />
+                </div>
               </div>
             </div>
           </section>
+
+          {live ? (
+            <section className="page field-ink">
+              <div className="flex flex-wrap items-end justify-between gap-6 py-8">
+                <div>
+                  <MetaLabel>{`${competition.number} closes in`}</MetaLabel>
+                  <div className="mt-3">
+                    <Countdown to={competition.closesAt} size="lg" tone="lime" />
+                  </div>
+                </div>
+                <MetaLabel className="text-ink">{competition.ticketsSold.toLocaleString("en-US")} tickets sold</MetaLabel>
+              </div>
+            </section>
+          ) : null}
 
           <section className="page border-b border-rule">
             <div className="grid-12 py-12">
               <div className="col-span-4 md:col-span-6 lg:col-span-5">
                 <p className="meta text-ink">{`{03} Tickets`}</p>
                 <div className="mt-4">
-                  <BundlePicker priceCents={competition.ticketPriceCents} />
+                  <BundlePicker priceCents={competition.ticketPriceCents} href={`/play/${competition.slug}`} />
                 </div>
               </div>
 

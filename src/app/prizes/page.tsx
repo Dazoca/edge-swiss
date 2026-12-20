@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
-import { ImageFrame } from "@/components/raster/ImageFrame";
+import { PrizeField } from "@/components/motion/PrizeField";
+import { Lines } from "@/components/motion/Lines";
+import { prizeField } from "@/lib/brand";
 import { Button, TextLink } from "@/components/raster/Button";
 import { Footer } from "@/components/raster/Footer";
 import { Ticker } from "@/components/raster/Ticker";
@@ -30,12 +32,13 @@ export default function PrizesPage() {
             <MetaLabel>{competitions.length} competitions</MetaLabel>
           </div>
 
-          <h1 className="h-xl col-span-4 mt-8 max-w-[18ch] md:col-span-6 lg:col-span-8">
-            {PRIZES.title}
-            <span className="block text-ink-faint">{PRIZES.turn}</span>
-          </h1>
+          <Lines
+            as="h1"
+            className="h-hero col-span-4 mt-8 md:col-span-6 lg:col-span-9"
+            lines={[{ text: PRIZES.title }, { text: PRIZES.turn, className: "text-signal" }]}
+          />
 
-          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-4 lg:mt-8 lg:flex lg:items-end lg:justify-end">
+          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-3 lg:mt-8 lg:flex lg:items-end lg:justify-end">
             <div className="w-full max-w-[280px] border-t-2 border-ink pt-3">
               <MetaLabel className="text-ink">Live now</MetaLabel>
               <p className="mt-2 text-[15px] leading-6 text-ink-muted">
@@ -61,26 +64,28 @@ export default function PrizesPage() {
             return (
               <article
                 key={c.slug}
-                className="col-span-4 border-t-2 border-ink pt-4 transition-colors md:col-span-6 lg:col-span-4"
+                className={`edge-card group col-span-4 border-t-2 border-ink pt-4 md:col-span-3 lg:col-span-4 ${i === 1 ? "lg:mt-16" : i === 2 ? "lg:mt-32" : ""}`}
+                data-sr
               >
                 <div className="flex items-baseline justify-between">
                   <MetaLabel className="text-ink">{c.number}</MetaLabel>
                   <MetaLabel className={isLive ? "text-signal-ink" : undefined}>
-                    {isLive ? "● Live" : "Opens Jan"}
+                    {isLive ? "● Live" : "Opens soon"}
                   </MetaLabel>
                 </div>
 
-                <Link href={`/prizes/${p.slug}`} className="group mt-4 block">
-                  <ImageFrame
+                <Link href={`/prizes/${p.slug}`} className="mt-4 block">
+                  <PrizeField
+                    tone={prizeField(p.slug).tone}
+                    word={prizeField(p.slug).word}
+                    left={p.brand}
+                    right={randShort(p.rrpCents)}
                     alt={`${p.brand} ${p.model}`}
-                    ratio="portrait"
-                    meta={{ left: `{0${i + 2}}`, right: "4:5" }}
-                    caption={`${p.brand} ${p.model} · ${randShort(p.rrpCents)}`}
                   />
                 </Link>
 
-                <h2 className="title mt-4">
-                  {p.brand} {p.model}
+                <h2 className="edge-card__title mt-5 font-display text-[32px] font-medium leading-none tracking-[-0.03em]">
+                  {p.model}
                 </h2>
                 <p className="mt-1 text-[13px] leading-[18px] text-ink-muted">
                   {randShort(p.cashAlternativeCents)} cash alternative

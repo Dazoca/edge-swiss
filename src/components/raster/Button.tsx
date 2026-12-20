@@ -2,16 +2,17 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "ink" | "signal" | "ghost";
+type Variant = "ink" | "signal" | "ghost" | "lime";
 type Size = "md" | "sm";
 
 const base =
-  "inline-flex items-center justify-center gap-3 border border-transparent text-[13px] font-medium uppercase leading-none tracking-[0.06em] transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-signal-ink disabled:cursor-not-allowed";
+  "edge-btn inline-flex items-center justify-center gap-3 border border-transparent text-[13px] font-medium uppercase leading-none tracking-[0.06em] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-signal-ink disabled:cursor-not-allowed";
 
 const variants: Record<Variant, string> = {
-  ink: "border-ink bg-ink text-paper hover:border-signal hover:bg-signal hover:text-on-signal",
-  signal: "border-signal bg-signal text-on-signal hover:border-ink hover:bg-ink hover:text-paper",
-  ghost: "border-ink bg-transparent text-ink hover:bg-ink hover:text-paper",
+  ink: "border-ink bg-ink text-paper [--wipe:var(--signal)] hover:border-signal hover:text-on-signal",
+  signal: "border-signal bg-signal text-on-signal [--wipe:var(--ink)] hover:border-ink hover:text-paper",
+  ghost: "border-ink bg-transparent text-ink [--wipe:var(--ink)] hover:text-paper",
+  lime: "border-lime bg-lime text-[#0a0a0a] [--wipe:#f2f1ed] hover:border-[#f2f1ed]",
 };
 
 const sizes: Record<Size, string> = {
@@ -75,7 +76,7 @@ export function TextLink({
     <Link
       href={href}
       className={cn(
-        "text-[13px] font-medium uppercase leading-none tracking-[0.06em] underline decoration-1 underline-offset-[6px] hover:text-signal-ink",
+        "text-[13px] font-medium uppercase leading-none tracking-[0.06em] underline decoration-1 underline-offset-[6px] transition-[text-underline-offset] duration-200 hover:underline-offset-[10px] hover:text-signal-ink",
         className,
       )}
     >

@@ -31,10 +31,11 @@ export function BuyBar({
         setTime("Closed");
         return;
       }
-      const h = Math.floor(ms / 3600000);
+      const d = Math.floor(ms / 86400000);
+      const h = Math.floor((ms % 86400000) / 3600000);
       const m = Math.floor((ms % 3600000) / 60000);
       const s = Math.floor((ms % 60000) / 1000);
-      setTime(`${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`);
+      setTime(`${d > 0 ? `${d}d ` : ""}${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`);
     };
     tick();
     const id = setInterval(tick, 1000);
@@ -51,15 +52,15 @@ export function BuyBar({
     >
       <div className="border-b border-rule bg-ink px-5 py-3 text-on-frame md:px-12">
         <div className="grid-12 items-center">
-          <p className="meta col-span-2 text-lime md:col-span-4">
-            Live now · closes in <span className="tabular">{time}</span>
+          <p className="meta col-span-2 whitespace-nowrap text-lime md:col-span-4">
+            <span className="hidden sm:inline">Live now · </span>Closes in <span className="tabular">{time}</span>
           </p>
           <div className="col-span-2 flex justify-end md:col-span-8">
             <Link
               href={href}
               className="inline-flex h-10 items-center gap-2 border border-lime bg-lime px-4 label text-[11px] text-on-signal transition-colors hover:bg-on-frame"
             >
-              Play now · {rand(priceCents)} a ticket →
+              <span className="whitespace-nowrap">Play now<span className="hidden sm:inline"> · {rand(priceCents)} a ticket</span> →</span>
             </Link>
           </div>
         </div>
