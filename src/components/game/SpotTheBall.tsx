@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { Button } from "@/components/raster/Button";
 import type { Pick } from "@/lib/basket";
+import { tick } from "@/lib/sound";
 
 const IMG_W = 3200;
 const IMG_H = 2133;
@@ -30,6 +31,10 @@ export function SpotTheBall({
   const [pending, setPending] = useState<{ x: number; y: number } | null>(null);
   const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
   const [size, setSize] = useState(0);
+  const [pulse, setPulse] = useState<{ sx: number; sy: number; text: string; k: number } | null>(null);
+  const [loupe, setLoupe] = useState<{ sx: number; sy: number } | null>(null);
+  const loupeRef = useRef<HTMLCanvasElement>(null);
+  const drag = useRef(false);
 
   const full = picks.length >= cap;
   const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -133,6 +138,27 @@ export function SpotTheBall({
         ctx.stroke();
         ctx.setLineDash([]);
       }
+
+      const lc = loupeRef.current;
+      const lctx = lc?.getContext("2d");
+      if (lc && lctx && pending) {
+        const S = 132;
+        const Z = 3;
+        const c = toScreen(pending);
+        lc.width = S * dpr;
+        lc.height = S * dpr;
+        lctx.fillStyle = "#111111";
+        lctx.fillRect(0, 0, lc.width, lc.height);
+        lctx.drawImage(canvas, (c.x - S / Z / 2) * dpr, (c.y - S / Z / 2) * dpr, (S / Z) * dpr, (S / Z) * dpr, 0, 0, lc.width, lc.height);
+        lctx.strokeStyle = "#d4f04c";
+        lctx.lineWidth = dpr;
+        lctx.beginPath();
+        lctx.moveTo(lc.width / 2, 0);
+        lctx.lineTo(lc.width / 2, lc.height);
+        lctx.moveTo(0, lc.height / 2);
+        lctx.lineTo(lc.width, lc.height / 2);
+        lctx.stroke();
+      }
     };
 
     draw();
@@ -142,10 +168,33 @@ export function SpotTheBall({
     return () => {
       stale = true;
     };
-  }, [picks, selected, zoom, pending, imageSrc, size]);
+  }, [picks, selected, zoom, pending, imageSrc, size, loupe]);
+
+  useEffect(() => {
+    if (!pulse) return;
+    const t = window.setTimeout(() => setPulse(null), 2200);
+    return () => window.clearTimeout(t);
+  }, [pulse]);
+
+  const local = (e: React.PointerEvent) => {
+    const r = wrapRef.current!.getBoundingClientRect();
+    return { sx: e.clientX - r.left, sy: e.clientY - r.top };
+  };
 
   const confirmPick = () => {
     if (!pending || full) return;
+    const r = wrapRef.current?.getBoundingClientRect();
+    if (r) {
+      const k = Math.max(r.width / IMG_W, r.height / IMG_H) * zoom;
+      const p4 = (n: number) => String(n).padStart(4, "0");
+      setPulse({
+        sx: r.width / 2 + (pending.x - IMG_W / 2) * k,
+        sy: r.height / 2 + (pending.y - IMG_H / 2) * k,
+        text: `X ${p4(pending.x)} / Y ${p4(pending.y)}`,
+        k: Date.now(),
+      });
+    }
+    tick("lock");
     const id = `p${Date.now()}`;
     onPicks([...picks, { id, ...pending }]);
     onSelect(id);
@@ -185,9 +234,42 @@ export function SpotTheBall({
         ref={canvasRef}
         className={`h-full w-full ${full ? "cursor-default" : "cursor-crosshair"}`}
         onPointerDown={(e) => {
-          if (!full) setPending(toImage(e.clientX, e.clientY));
+          if (full) return;
+          e.currentTarget.setPointerCapture?.(e.pointerId);
+          drag.current = true;
+          setPending(toImage(e.clientX, e.clientY));
+          if (e.pointerType !== "mouse") setLoupe(local(e));
         }}
+        onPointerMove={(e) => {
+          if (!drag.current) return;
+          setPending(toImage(e.clientX, e.clientY));
+          if (e.pointerType !== "mouse") setLoupe(local(e));
+        }}
+        onPointerUp={() => { drag.current = false; setLoupe(null); }}
+        onPointerCancel={() => { drag.current = false; setLoupe(null); }}
       />
+      {loupe ? (
+        <canvas
+          ref={loupeRef}
+          aria-hidden="true"
+          className="edge-loupe"
+          style={
+            loupe.sy - 160 >= 4
+              ? { left: clamp(loupe.sx - 66, 4, Math.max(4, size - 136)), top: loupe.sy - 160 }
+              : {
+                  left: loupe.sx > size / 2 ? Math.max(4, loupe.sx - 176) : Math.min(Math.max(4, size - 136), loupe.sx + 44),
+                  top: clamp(loupe.sy - 66, 4, Math.max(4, (size * 2) / 3 - 136)),
+                }
+          }
+        />
+      ) : null}
+      {pulse ? (
+        <span key={pulse.k} className="edge-pulse" aria-hidden="true" style={{ left: pulse.sx, top: pulse.sy }}>
+          <i />
+          <i />
+          <b style={pulse.sx > size - 150 ? { left: "auto", right: 12 } : undefined}>{pulse.text}</b>
+        </span>
+      ) : null}
       <span className="edge-brackets edge-brackets--frame" aria-hidden="true"><i className="tl" /><i className="tr" /><i className="bl" /><i className="br" /><b /></span>
 
       <div className="absolute right-3 top-3 flex gap-1">

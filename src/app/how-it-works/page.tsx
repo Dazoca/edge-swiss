@@ -6,6 +6,7 @@ import { Lines } from "@/components/motion/Lines";
 import { Ticker } from "@/components/raster/Ticker";
 import { Footer } from "@/components/raster/Footer";
 import { HOW_IT_WORKS } from "@/lib/copy";
+import { Pitch } from "@/components/graphics/Pitch";
 import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 
 export const metadata = {
@@ -59,8 +60,9 @@ export default function HowItWorksPage() {
       <Masthead current="/how-it-works" />
 
       {/* ── Hero ── */}
-      <section className="page border-b border-rule">
-        <div className="grid-12 pt-6 pb-16">
+      <section className="page relative overflow-hidden border-b border-rule">
+        <Pitch className="pointer-events-none absolute -right-[30%] top-[54%] w-[150%] -translate-y-1/2 text-[color:var(--rule)] md:-right-[4%] md:w-[60%]" />
+        <div className="grid-12 relative pt-6 pb-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{"{01} How it works"}</MetaLabel>
             <MetaLabel>Six steps</MetaLabel>

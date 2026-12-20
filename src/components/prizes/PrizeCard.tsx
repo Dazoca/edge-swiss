@@ -20,13 +20,13 @@ export function PrizeCard({ row, ratio = "4 / 3" }: { row: PlayRow; ratio?: stri
         <span>{row.number}</span>
         <span>{row.live ? row.kind : `${row.kind} · Opens soon`}</span>
       </div>
-      <Link href={href} aria-label={`View ${row.prizeName}`} className="block">
-        <div className="edge-pcard__ph" style={{ aspectRatio: ratio }}>
+      <Link href={href} aria-label={`View ${row.prizeName}`} className="block" data-wipe={row.tone} data-wipe-word={row.word}>
+        <div className="edge-pcard__ph edge-reg" data-reg={`${row.number} · ${ratio.replace(" / ", ":")}`} style={{ aspectRatio: ratio }}>
           <span style={{ fontSize: `${size}cqw` }}>{row.word}</span>
         </div>
       </Link>
       <h3 className="font-display text-[clamp(32px,3vw,44px)] font-medium leading-none tracking-[-0.03em]">
-        <Link href={href}>{row.prizeName}</Link>
+        <Link href={href} data-wipe={row.tone} data-wipe-word={row.word}>{row.prizeName}</Link>
       </h3>
       <div className="mt-auto flex items-center justify-between gap-4 border-t border-current pt-4">
         <span className="meta tabular">

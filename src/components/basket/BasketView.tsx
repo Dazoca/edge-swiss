@@ -4,6 +4,8 @@ import Link from "next/link";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Button, TextLink } from "@/components/raster/Button";
 import { Ticket } from "@/components/graphics/Ticket";
+import { PunchStrip } from "@/components/graphics/PunchStrip";
+import { SearchFrame } from "@/components/graphics/SearchFrame";
 import { basket, useBasket, useHydrated } from "@/lib/basket";
 import { rand, randShort } from "@/lib/utils";
 import { CART } from "@/lib/copy";
@@ -25,7 +27,8 @@ export function BasketView({ rows }: { rows: PlayRow[] }) {
         </div>
 
         {!ready ? null : lines.length === 0 ? (
-          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-8">
+          <>
+          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-7">
             <h1 className="h-xl">
               {CART.emptyTitle} <span className="text-signal">{CART.emptyTurn}</span>
             </h1>
@@ -35,6 +38,10 @@ export function BasketView({ rows }: { rows: PlayRow[] }) {
               <TextLink href="/account/entries">View your entries →</TextLink>
             </div>
           </div>
+          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-5">
+            <SearchFrame label="Basket empty" />
+          </div>
+          </>
         ) : (
           <>
             <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-7">
@@ -58,6 +65,7 @@ export function BasketView({ rows }: { rows: PlayRow[] }) {
                         <MetaLabel>{r.number} · {randShort(r.valueCents)}</MetaLabel>
                         <p className="mt-1 font-display text-[24px] font-medium leading-[1.05] tracking-[-0.03em] md:text-[28px]">{r.prizeName}</p>
                         <p className="mt-1 text-[13px] leading-[18px] text-ink-muted">{rand(r.priceCents)} a ticket · one pick each</p>
+                        <div className="mt-3"><PunchStrip total={qty} done={(b.picks[r.slug] ?? []).length} /></div>
                       </div>
                       <div className="col-span-2 flex items-center justify-between gap-6 md:col-span-1 md:justify-end">
                         <div className="flex items-center border border-ink">

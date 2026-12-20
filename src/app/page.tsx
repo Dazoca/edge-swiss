@@ -42,20 +42,22 @@ export default function Home() {
           <span>Closes {closes} SAST</span>
           <span className="ml-auto hidden md:inline">Move the cursor. Find the centre.</span>
         </div>
-        <Lines
-          as="h1"
-          className="h-hero"
-          lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-cobalt" }]}
-        />
+        <div data-xh={`${live.number} · Spot the Ball`}>
+          <Lines
+            as="h1"
+            className="h-hero"
+            lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-cobalt" }]}
+          />
+        </div>
 
         <div className="flex flex-wrap items-stretch gap-x-6 gap-y-12">
           <div className="flex min-w-0 flex-[5_1_360px] flex-col justify-between gap-8">
             <p className="lead max-w-[44ch]">{HOME.heroLead}</p>
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3" data-xh={`Closes ${closes} SAST`}>
               <MetaLabel>— Closes in</MetaLabel>
               <Countdown to={live.closesAt} variant="rule" />
             </div>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 self-start" data-xh={`Ticket ${rand(live.ticketPriceCents)} · one pick`}>
               <AddToBasket slug={live.slug} size="lg" label={`Add to basket · ${rand(live.ticketPriceCents)} a ticket →`}>
                 <Link href="/judging" className="border-b border-current py-[10px] font-medium transition-colors hover:text-cobalt">
                   Read the rules ↗
@@ -64,8 +66,8 @@ export default function Home() {
             </div>
           </div>
 
-          <figure className="m-0 min-w-0 flex-[7_1_420px]">
-            <Link href={`/prizes/${prize.slug}`} className="edge-hero-fig field-lilac" data-sr aria-label={`${prize.brand} ${prize.model}, the live prize`}>
+          <figure className="m-0 min-w-0 flex-[7_1_420px]" data-xh={`Prize value ${randShort(prize.rrpCents)}`}>
+            <Link href={`/prizes/${prize.slug}`} className="edge-hero-fig edge-reg field-lilac" data-sr data-wipe="lilac" data-wipe-word={field.word} aria-label={`${prize.brand} ${prize.model}, the live prize`}>
               <span className="edge-hero-fig__word" aria-hidden="true">{field.word}</span>
               <i aria-hidden="true" />
               <i aria-hidden="true" />

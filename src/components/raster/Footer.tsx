@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SoundToggle } from "@/components/motion/SoundToggle";
 import { Logo } from "./Logo";
 import { FOOTER } from "@/lib/copy";
 
@@ -70,7 +71,10 @@ export function Footer() {
           <p className="max-w-[62ch] text-[13px] leading-[18px] text-ink-muted">
             {FOOTER.legal}
           </p>
-          <p className="meta mt-3 text-ink-muted">©2026 Edge Swiss</p>
+          <div className="mt-1 flex flex-wrap items-center justify-between gap-x-6">
+            <p className="meta text-ink-muted">©2026 Edge Swiss</p>
+            <SoundToggle />
+          </div>
         </div>
       </div>
       <p className="edge-wordmark" aria-hidden="true">

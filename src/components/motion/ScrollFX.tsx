@@ -14,6 +14,8 @@ import { usePathname } from "next/navigation";
 export function ScrollFX() {
   const path = usePathname();
   const bar = useRef<HTMLSpanElement>(null);
+  const fill = useRef<HTMLSpanElement>(null);
+  const read = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -66,6 +68,12 @@ export function ScrollFX() {
       const vh = window.innerHeight;
       const max = document.documentElement.scrollHeight - vh;
       if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+      const prog = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (fill.current) fill.current.style.clipPath = `inset(0 0 ${((1 - prog) * 100).toFixed(2)}% 0)`;
+      if (read.current) {
+        read.current.style.transform = `translate3d(0, ${(prog * (vh - 72)).toFixed(1)}px, 0)`;
+        read.current.textContent = `Y ${String(Math.round(window.scrollY)).padStart(5, "0")}`;
+      }
       for (const el of par) {
         const r = el.getBoundingClientRect();
         if (r.bottom < -200 || r.top > vh + 200) continue;
@@ -94,8 +102,14 @@ export function ScrollFX() {
   }, [path]);
 
   return (
-    <div className="edge-progress" aria-hidden="true">
-      <span ref={bar} />
-    </div>
+    <>
+      <div className="edge-progress" aria-hidden="true">
+        <span ref={bar} />
+      </div>
+      <div className="edge-ruler" aria-hidden="true">
+        <span ref={fill} className="edge-ruler__fill" />
+        <span ref={read} className="edge-ruler__read" />
+      </div>
+    </>
   );
 }

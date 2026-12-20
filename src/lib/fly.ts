@@ -1,6 +1,9 @@
+import { tick } from "@/lib/sound";
+
 /** Tears a small ticket stub off `from` and sends it to the header basket. Purely decorative. */
 export function flyTicket(from: Element, qty = 1) {
   if (typeof window === "undefined") return;
+  tick("add");
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const target = Array.from(document.querySelectorAll<HTMLElement>("[data-basket-target]")).find((el) => el.offsetParent !== null);
   if (!target) return;

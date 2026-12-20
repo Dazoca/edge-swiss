@@ -70,7 +70,7 @@ export function ResultPhoto({
         </div>
       </div>
 
-      <div ref={frame} data-play={play} className="edge-reveal relative aspect-[3/2] w-full overflow-hidden bg-[#272727]">
+      <div ref={frame} data-play={play} data-reg={`${width} × ${height} px`} className="edge-reveal edge-reg relative aspect-[3/2] w-full overflow-hidden bg-[#272727]">
         <span aria-hidden="true" className="edge-reveal__scan" />
         <span className="meta absolute left-4 top-4 text-[#a3a29d]">Match photo · ball restored</span>
 

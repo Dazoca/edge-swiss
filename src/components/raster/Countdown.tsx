@@ -12,6 +12,16 @@ function parts(ms: number) {
   };
 }
 
+function Digits({ n }: { n: number }) {
+  return (
+    <>
+      {String(n).padStart(2, "0").split("").map((d, i) => (
+        <span key={i} className="edge-roll"><span key={d}>{d}</span></span>
+      ))}
+    </>
+  );
+}
+
 export function Countdown({
   to,
   tone = "ink",
@@ -35,6 +45,7 @@ export function Countdown({
 
   const remaining = now === null ? target - Date.now() : target - now;
   const p = parts(remaining);
+  const lastHour = now !== null && remaining > 0 && remaining < 3600000;
   const cells = [
     { label: "Days", value: p.days },
     { label: "Hours", value: p.hours },
@@ -47,8 +58,8 @@ export function Countdown({
       <div role="timer" className="flex border-b border-rule border-t-2 border-t-ink">
         {cells.map((cell, i) => (
           <div key={cell.label} className={`flex flex-1 flex-col gap-1 py-3 ${i ? "border-l border-rule pl-4" : ""}`}>
-            <span className={`font-display text-[clamp(44px,5.4vw,72px)] font-semibold leading-[0.94] tabular-nums tracking-[-0.04em] ${i === 3 ? "text-cobalt" : ""}`}>
-              {now === null ? "—" : String(cell.value).padStart(2, "0")}
+            <span className={`font-display text-[clamp(44px,5.4vw,72px)] font-semibold leading-[0.94] tabular-nums tracking-[-0.04em] ${i === 3 ? (lastHour ? "text-signal" : "text-cobalt") : ""}`}>
+              {now === null ? "—" : <Digits n={cell.value} />}
             </span>
             <span className="meta text-ink-muted">{cell.label.replace("Minutes", "Min").replace("Seconds", "Sec")}</span>
           </div>
@@ -59,7 +70,7 @@ export function Countdown({
 
   return (
     <div className="flex gap-4">
-      {cells.map((cell) => (
+      {cells.map((cell, i) => (
         <div key={cell.label}>
           <p
             className={`font-mono text-[10px] uppercase tracking-[0.04em] ${
@@ -71,9 +82,9 @@ export function Countdown({
           <p
             className={`font-display font-semibold leading-none tabular-nums tracking-[-0.04em] ${
               size === "lg" ? "text-[44px] md:text-[72px]" : "text-[28px]"
-            } ${tone === "lime" ? "text-lime" : "text-ink"}`}
+            } ${lastHour && i === 3 ? "text-signal" : tone === "lime" ? "text-lime" : "text-ink"}`}
           >
-            {now === null ? "—" : String(cell.value).padStart(2, "0")}
+            {now === null ? "—" : <Digits n={cell.value} />}
           </p>
         </div>
       ))}

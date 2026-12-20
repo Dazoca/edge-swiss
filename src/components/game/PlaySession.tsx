@@ -1,5 +1,6 @@
 "use client";
 
+import { PunchStrip } from "@/components/graphics/PunchStrip";
 import { useState } from "react";
 import { Button, TextLink } from "@/components/raster/Button";
 import { MetaLabel } from "@/components/raster/MetaLabel";
@@ -144,6 +145,7 @@ export function PlaySession({ rows, focus }: { rows: PlayRow[]; focus?: string }
 
               <div className="mt-6 border-t border-rule pt-4">
                 <MetaLabel>{`Picks · ${curPicks.length} of ${qty(cur.slug)}`}</MetaLabel>
+                <div className="mt-3"><PunchStrip total={qty(cur.slug)} done={curPicks.length} /></div>
                 {curPicks.length === 0 ? (
                   <p className="mt-2 text-[13px] leading-[18px] text-ink-muted">
                     Tap the image where the centre of the ball sat, then confirm. Zoom in for precision.
