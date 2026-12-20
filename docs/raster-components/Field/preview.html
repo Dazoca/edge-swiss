@@ -1,0 +1,10 @@
+<!-- @dsCard group="Product UI" height=420 subtitle="Text, select, checkbox, radio, error" -->
+<form class="rs-root" style="padding:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px" onsubmit="return false">
+  <div class="rs-field"><label for="f1">Full name</label><input class="rs-input" id="f1" placeholder="Name and surname"><span class="rs-field__hint">As it appears on your ID.</span></div>
+  <div class="rs-field"><label for="f2">Mobile number</label><input class="rs-input" id="f2" value="082 000" aria-invalid="true"><span class="rs-field__error">Enter all 10 digits.</span></div>
+  <div class="rs-field"><label for="f3">Province</label><select class="rs-select" id="f3"><option>Gauteng</option><option>Western Cape</option><option>KwaZulu-Natal</option></select></div>
+  <div class="rs-field"><span class="rs-field__label">Contact me by</span><div style="display:flex;gap:24px;height:48px;align-items:center"><label class="rs-check"><input type="radio" name="c" checked>WhatsApp</label><label class="rs-check"><input type="radio" name="c">Email</label></div></div>
+  <label class="rs-check" style="grid-column:1 / -1"><input type="checkbox" checked>I agree to the competition rules and to my details being used as the privacy notice explains.</label>
+  <div style="grid-column:1 / -1"><button class="rs-btn">Join free</button></div>
+</form>
+<script></script>

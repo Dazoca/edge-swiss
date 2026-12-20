@@ -1,0 +1,38 @@
+<!-- @dsCard height=300 -->
+<div class="cv">
+  <svg class="cv-art" width="960" height="300" viewBox="0 0 960 300" aria-hidden="true">
+    <!--
+      blocks: ink slab 192x300 (space-16 x3) · signal 240x144 (space-12 x5 / space-12 x3) · cobalt 240x96 (space-24) · lime 96x48 (space-24 x space-12), all radius-0
+      arrangement: one tall ink slab bleeding top and bottom; cobalt band and vermilion block stacked to its right, bleeding off the right edge; a lime tab clipped into the slab's lower edge (lime only on ink)
+      pattern: hairline column rules (editorial, "hairlines instead of shadows", the 12-col grid is the brand): the grid itself, cut in paper through the ink slab, plus one rule-strong baseline
+      steps/radii: rule pitch space-12 (48px), rule-hair 1px, radius-0 throughout
+    -->
+    <rect class="b-ink" x="528" y="0" width="192" height="300"/>
+    <rect class="b-cobalt" x="720" y="0" width="240" height="96"/>
+    <rect class="b-signal" x="720" y="156" width="240" height="144"/>
+    <line class="r-cut" x1="576" y1="0" x2="576" y2="300"/>
+    <line class="r-cut" x1="624" y1="0" x2="624" y2="300"/>
+    <line class="r-cut" x1="672" y1="0" x2="672" y2="300"/>
+    <line class="r-strong" x1="720" y1="126" x2="960" y2="126"/>
+    <rect class="b-lime" x="576" y="252" width="96" height="48"/>
+  </svg>
+  <div class="cv-text">
+    <div class="cv-name">Raster</div>
+    <div class="cv-tag">Structure first. Signal second.</div>
+  </div>
+</div>
+<style>
+  html, body { margin: 0; }
+  .cv { position: relative; width: 960px; height: 300px; background: var(--paper); overflow: hidden; }
+  .cv-art { position: absolute; inset: 0; }
+  .b-ink { fill: var(--ink); }
+  .b-cobalt { fill: var(--cobalt); }
+  .b-lime { fill: var(--lime); }
+  .b-signal { fill: var(--signal); }
+  .r-cut { stroke: var(--paper); stroke-width: var(--rule-hair); }
+  .r-strong { stroke: var(--rule-strong); stroke-width: var(--rule-hair); }
+  .cv-text { position: absolute; left: 48px; bottom: 40px; max-width: 440px; }
+  .cv-name { font-family: var(--font-display); font-weight: 600; font-size: 120px; line-height: 0.92; letter-spacing: -0.05em; color: var(--ink); }
+  .cv-tag { margin-top: 16px; font-family: var(--font-text); font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+</style>
+<script></script>

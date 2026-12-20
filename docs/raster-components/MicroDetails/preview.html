@@ -1,0 +1,39 @@
+<!-- @dsCard group="Imagery" height=400 subtitle="Plus grid, crosshair, ticks, waveform, brackets, coordinates, seal, counter" -->
+<div class="rs-root" style="padding:32px">
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)">
+    <div style="padding:20px 20px 24px 0;display:flex;flex-direction:column;gap:20px;border-bottom:1px solid var(--rule)">
+      <span class="rs-meta">{01} Plus grid</span>
+      <div style="display:grid;grid-template-columns:repeat(4,12px);gap:28px"><i class="rs-plus"></i><i class="rs-plus"></i><i class="rs-plus"></i><i class="rs-plus"></i><i class="rs-plus"></i><i class="rs-plus"></i><i class="rs-plus"></i><i class="rs-plus"></i></div>
+    </div>
+    <div style="padding:20px;display:flex;flex-direction:column;gap:20px;border-left:1px solid var(--rule);border-bottom:1px solid var(--rule)">
+      <span class="rs-meta">{02} Crosshair</span><i class="rs-xhair" style="margin:4px"></i>
+    </div>
+    <div style="padding:20px;display:flex;flex-direction:column;gap:20px;border-left:1px solid var(--rule);border-bottom:1px solid var(--rule)">
+      <span class="rs-meta">{03} Ruler ticks</span><div class="rs-ticks"></div><span class="rs-meta">0 — 40 — 80 — 120</span>
+    </div>
+    <div style="padding:20px;display:flex;flex-direction:column;gap:20px;border-left:1px solid var(--rule);border-bottom:1px solid var(--rule)">
+      <span class="rs-meta">{04} Waveform</span>
+      <div class="rs-wave" aria-hidden="true" id="wave"></div>
+    </div>
+    <div style="padding:20px 20px 24px 0;display:flex;flex-direction:column;gap:20px;border-bottom:1px solid var(--rule)">
+      <span class="rs-meta">{05} Brackets</span>
+      <div class="rs-brackets" style="align-self:flex-start"><span class="rs-h rs-h--m">12%</span></div>
+    </div>
+    <div style="padding:20px;display:flex;flex-direction:column;gap:20px;border-left:1px solid var(--rule);border-bottom:1px solid var(--rule)">
+      <span class="rs-meta">{06} Coordinates</span>
+      <div class="rs-coords"><span>Lat</span><b>−26.2041</b><span>Lon</span><b>28.0473</b><span>Time</span><b>15:33 JHB</b></div>
+    </div>
+    <div style="padding:20px;display:flex;flex-direction:column;gap:12px;border-left:1px solid var(--rule);border-bottom:1px solid var(--rule)">
+      <span class="rs-meta">{07} Seal</span>
+      <svg class="rs-seal" viewBox="0 0 96 96" aria-hidden="true"><defs><path id="sc" d="M48 48m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/></defs><circle cx="48" cy="48" r="46"/><text><textPath href="#sc" textLength="224" lengthAdjust="spacing">Raster · Est. 2026 · Raster · Est. 2026 ·</textPath></text><text x="48" y="54" text-anchor="middle" style="font-size:16px;letter-spacing:0">N°1</text></svg>
+    </div>
+    <div style="padding:20px;display:flex;flex-direction:column;gap:20px;border-left:1px solid var(--rule);border-bottom:1px solid var(--rule)">
+      <span class="rs-meta">{08} Counter &amp; marks</span>
+      <div class="rs-progress"><span>01</span><span>03</span></div>
+      <span class="rs-h rs-h--s">Raster<span class="rs-mark">®</span> <span class="rs-ast">*</span></span>
+    </div>
+  </div>
+</div>
+<script>
+{const w=document.getElementById('wave');w.innerHTML=Array.from({length:36},(_,i)=>`<i style="--h:${Math.round(12+86*Math.abs(Math.sin(i*.55)*Math.cos(i*.17))**.8)}%"></i>`).join('')}
+</script>

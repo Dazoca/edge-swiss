@@ -1,0 +1,239 @@
+/* Raster — generated from tokens.json */
+:root, [data-theme="paper"] {
+  --paper: #edece8; /* Page ground. Warm off-white, never pure white; in Graphite a near-black, never pure black. */
+  --paper-raised: #f6f5f3; /* Frame cells, cards and panels that sit on paper or on frame. */
+  --paper-sunk: #dad9d4; /* Recessed wells: image placeholders, input fills, the quiet tint block. */
+  --frame: #1a1a1a; /* The dark surround behind a grid of frame cells (the bento gutter). Also full-bleed dark bands. */
+  --on-frame: #f2f1ed; /* Text and marks placed directly on frame. */
+  --ink: #0a0a0a; /* Primary text, headlines, primary button fill. 17:1 on paper. */
+  --ink-muted: #5c5b57; /* Secondary text, metadata, captions. 4.5:1+ on paper, paper-raised and paper-sunk. */
+  --ink-faint: #84837e; /* Large type only (24px+): the grey second line of a two-tone headline. 3:1 on paper. Never body text. */
+  --rule: #c7c6c1; /* Hairlines between rows and columns. Decorative structure, carries no meaning on its own. */
+  --scrim: rgba(10,10,10,0.55); /* Darkening layer under text placed on a photograph. Text on scrim is on-frame. */
+  --rule-strong: var(--ink); /* The one bold rule: masthead base, table head, section start. */
+  --signal: #e8442a; /* Vermilion. The single accent: big numerals, one word in a headline, ticker bands, the active marker. Small text in signal uses signal-ink. */
+  --signal-ink: #c2321a; /* Signal at text sizes below 24px, links on hover, focus rings, errors. 4.6:1 on paper. */
+  --on-signal: #0a0a0a; /* Text on a signal fill. Ink, not white: white fails contrast at small sizes. */
+  --ok: #2e6b4c; /* Confirmation only (saved, sent, verified). Never decorative. */
+  --lime: #d4f04c; /* Acid Signal · acid lime. On ink, frame or photos only (15:1 on ink); as a fill on paper never carries meaning alone. Micro-graphic nodes, up-markers and data highlights on dark. */
+  --cobalt: #2f4bff; /* Acid Signal · cobalt. The partner to vermilion: data series, nodes and markers on paper, full-bleed campaign fields. Usable as text on paper (5:1). */
+  --on-cobalt: #f2f1ed; /* Text on a cobalt fill. */
+  --lilac: #c9b8ff; /* Acid Signal · lilac. Soft relief: campaign fields, secondary data series, quiet backgrounds. Text on lilac is ink. */
+  --rule-faint: #e2e1dc; /* Background grid lines behind diagrams and data panels. Barely visible by design. */
+}
+[data-theme="graphite"] {
+  --paper: #111111;
+  --paper-raised: #1b1b1b;
+  --paper-sunk: #272727;
+  --frame: #000000;
+  --on-frame: #f2f1ed;
+  --ink: #f2f1ed;
+  --ink-muted: #a3a29d;
+  --ink-faint: #706f6b;
+  --rule: #333333;
+  --scrim: rgba(0,0,0,0.6);
+  --rule-strong: var(--ink);
+  --signal: #ff5a3c;
+  --signal-ink: #ff5a3c;
+  --on-signal: #0a0a0a;
+  --ok: #5fb386;
+  --lime: #d4f04c;
+  --cobalt: #6b80ff;
+  --on-cobalt: #0a0a0a;
+  --lilac: #c9b8ff;
+  --rule-faint: #1e1e1e;
+}
+:root {
+  --space-1: 4px; /* Icon to label, tight stacks of metadata. */
+  --space-2: 8px; /* Between lines of a metadata block. */
+  --space-3: 12px; /* Button inner gap, table cell vertical padding. */
+  --space-4: 16px; /* Frame-grid gap, form field padding. */
+  --space-6: 24px; /* Grid gutter, button horizontal padding. */
+  --space-8: 32px; /* Frame-cell padding. */
+  --space-12: 48px; /* Page margin at desktop, space between a headline and its body. */
+  --space-16: 64px; /* Between blocks within a section. */
+  --space-24: 96px; /* Between sections. */
+  --space-32: 128px; /* Silence: the deliberate empty field around a hero. */
+  --radius-0: 0px; /* Buttons, inputs, tables, images. The default. */
+  --radius-frame: 0px; /* Frame cells and screen mocks. 0px. Raster is square: frame cells, screens and cards have square corners. Kept so older work that names it still resolves. */
+  --radius-pill: 999px; /* Tags, the round arrow button, small status chips. */
+  --grid-columns: 12; /* Columns at desktop. 6 at tablet, 4 at mobile. */
+  --grid-gutter: 24px; /* Gap between columns (space-6). 16px on mobile. */
+  --grid-margin: 48px; /* Outer page margin (space-12). 20px on mobile. */
+  --measure: 62ch; /* Max line length for body text. */
+  --rule-hair: 1px; /* Every hairline, in rule or rule-strong. */
+  --rule-bold: 2px; /* The masthead base and focus outline. */
+  --illus-stroke: 1.5px; /* Line weight for illustrations and technical plates. Micro-details stay at rule-hair (1px). */
+  --grain-opacity: 0.18; /* Strength of the film-grain overlay on photography (grain-tile.svg or .rs-grain). */
+  --grain-opacity-strong: 0.32; /* Grain on duotone and poster images, where texture is part of the look. */
+  --image-contrast: 1.15; /* CSS contrast() applied with grayscale(1) for the monochrome treatment. */
+  --ratio-portrait: 4 / 5; /* Default for people and product. */
+  --ratio-tall: 2 / 3; /* Full-height editorial images beside a spec table. */
+  --ratio-square: 1 / 1; /* Thumbnails, grids of work, social. */
+  --ratio-wide: 16 / 9; /* Hero bands, architecture, infrastructure. */
+  --ratio-pill: 2 / 1; /* Pill crops (radius-pill) for portraits in testimonials and covers. */
+  --font-display: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-text: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-poster: Anton, "Arial Narrow", Impact, sans-serif;
+  --text-mega: 600 160px/0.86 var(--font-display); /* One per page. Covers, hero words that bleed off the edge. */
+  --text-display-xl: 500 112px/0.9 var(--font-display); /* Hero headline, product names. */
+  --text-display-l: 500 72px/0.94 var(--font-display); /* Section openers, slide titles. */
+  --text-headline: 500 44px/1 var(--font-display); /* Frame-cell headlines, two-tone statements. */
+  --text-title: 500 28px/1.1 var(--font-display); /* Card titles, accordion rows, list headings. */
+  --text-stat: 600 120px/0.85 var(--font-display); /* Big numerals. Set in signal or ink, tabular figures. */
+  --text-poster: 400 200px/0.82 var(--font-poster); /* Uppercase only. Vertical side-spines and words a figure walks through. Never for sentences. */
+  --text-lead: 400 20px/28px var(--font-text); /* Intro paragraph under a headline. Max 48ch. */
+  --text-body: 400 16px/24px var(--font-text); /* Running text. Max 62ch. */
+  --text-small: 400 13px/18px var(--font-text); /* Captions, footnotes, dense side columns. */
+  --text-label: 500 13px/16px var(--font-text); /* Uppercase. Buttons, spec-table labels, nav. */
+  --text-meta: 500 11px/14px var(--font-mono); /* Uppercase. Index numbers, timestamps, page counters, coordinates. */
+  --text-meta-l: 400 14px/20px var(--font-mono); /* Larger metadata on posters and covers. */
+}
+.mega {
+  font-family: var(--font-display);
+  font-size: 160px;
+  line-height: 0.86;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 112px;
+  line-height: 0.9;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+.display-l {
+  font-family: var(--font-display);
+  font-size: 72px;
+  line-height: 0.94;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.headline {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.stat {
+  font-family: var(--font-display);
+  font-size: 120px;
+  line-height: 0.85;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+}
+.poster {
+  font-family: var(--font-poster);
+  font-size: 200px;
+  line-height: 0.82;
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+.lead {
+  font-family: var(--font-text);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.body {
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-text);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-text);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+.meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.meta-l {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Tight";
+  src: url("fonts/inter-tight-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Tight";
+  src: url("fonts/inter-tight-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Anton";
+  src: url("fonts/anton-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
