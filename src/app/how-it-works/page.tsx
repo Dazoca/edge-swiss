@@ -6,6 +6,7 @@ import { Lines } from "@/components/motion/Lines";
 import { Ticker } from "@/components/raster/Ticker";
 import { Footer } from "@/components/raster/Footer";
 import { HOW_IT_WORKS } from "@/lib/copy";
+import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 
 export const metadata = {
   title: "How it works — Edge Swiss",
@@ -119,6 +120,11 @@ export default function HowItWorksPage() {
 
                 {/* Divider */}
                 <div className="mt-6 h-px bg-rule" />
+
+                <StepIcon
+                  name={(["browse", "ticket", "pick", "lock", "judge", "win"] as StepIconName[])[i]}
+                  className="mt-6"
+                />
 
                 {/* Title + body */}
                 <h2 className="mt-5 font-display text-[22px] font-medium leading-[1.15] tracking-[-0.02em]">

@@ -183,6 +183,7 @@ export function SpotTheBall({
         aria-label="Spot the Ball image. Click to place a pick."
       >
         <canvas ref={canvasRef} className="h-full w-full cursor-crosshair" />
+        <span className="edge-brackets edge-brackets--frame" aria-hidden="true"><i className="tl" /><i className="tr" /><i className="bl" /><i className="br" /><b /></span>
 
         <div className="absolute right-3 top-3 flex gap-1">
           <button

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Brackets } from "@/components/graphics/Brackets";
 
 export type FieldTone = "cobalt" | "lilac" | "ink" | "lime" | "signal";
 
@@ -107,6 +108,7 @@ export function PrizeField({
       <span className="edge-field__word" style={{ fontSize: `${size}cqw` }} aria-hidden="true">
         {word}
       </span>
+      <Brackets />
       <span className="edge-field__v" aria-hidden="true" />
       <span className="edge-field__h" aria-hidden="true" />
       <span className="edge-field__ring" aria-hidden="true" />

@@ -339,3 +339,39 @@ html.js [data-sr="bar"][data-in="true"] { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) {
   .edge-field__word { transform: none; }
 }
+
+/* ───────── Graphics pass: measurement diagram, brackets, ruler, ticket ───────── */
+.edge-measure { color: var(--ink); }
+html.js .edge-measure [data-draw] { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1200ms var(--ease) 300ms; }
+html.js .edge-measure[data-in="true"] [data-draw] { stroke-dashoffset: 0; }
+html.js .edge-measure .edge-measure__late { opacity: 0; transition: opacity 500ms var(--ease) 1300ms; }
+html.js .edge-measure[data-in="true"] .edge-measure__late { opacity: 1; }
+
+.edge-brackets { position: absolute; inset: 44px 14px 48px; pointer-events: none; color: var(--ink); }
+.edge-brackets i { position: absolute; width: 16px; height: 16px; border: 0 solid currentColor; }
+.edge-brackets .tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.edge-brackets .tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.edge-brackets .bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.edge-brackets .br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+.edge-brackets b {
+  position: absolute; left: 28px; right: 28px; bottom: 0; height: 10px; opacity: 0.55;
+  background-image: linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to right, currentColor 1px, transparent 1px);
+  background-size: 40px 10px, 8px 5px; background-repeat: repeat-x; background-position: left bottom;
+}
+.edge-brackets--frame { color: var(--on-frame); inset: 58px 14px 48px; opacity: 0.7; }
+
+.edge-ticket { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 120px; border: 1px solid var(--ink); background: var(--paper-raised); }
+.edge-ticket__main { padding: 16px; }
+.edge-ticket__side { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; padding: 16px; border-left: 1px dashed var(--ink); }
+.edge-ticket::before, .edge-ticket::after {
+  content: ""; position: absolute; right: 113px; width: 14px; height: 14px; border-radius: 999px;
+  background: var(--paper-raised); border: 1px solid var(--ink); transform: rotate(45deg);
+}
+.edge-ticket::before { top: -8px; border-top-color: transparent; border-left-color: transparent; }
+.edge-ticket::after { bottom: -8px; border-bottom-color: transparent; border-right-color: transparent; }
+.edge-ticket__code { width: 100%; height: 28px; background: repeating-linear-gradient(to right, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 9px, var(--ink) 9px 12px, transparent 12px 14px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-measure [data-draw] { stroke-dashoffset: 0 !important; }
+  .edge-measure .edge-measure__late { opacity: 1 !important; }
+}

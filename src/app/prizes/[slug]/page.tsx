@@ -122,7 +122,7 @@ export default async function PrizePage({
               <div className="col-span-4 md:col-span-6 lg:col-span-5">
                 <p className="meta text-ink">{`{03} Tickets`}</p>
                 <div className="mt-4">
-                  <BundlePicker priceCents={competition.ticketPriceCents} href={`/play/${competition.slug}`} />
+                  <BundlePicker priceCents={competition.ticketPriceCents} href={`/play/${competition.slug}`} number={competition.number} />
                 </div>
               </div>
 

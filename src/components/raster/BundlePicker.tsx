@@ -11,7 +11,7 @@ const BUNDLES = [
   { qty: 25, note: "Save 15%" },
 ];
 
-export function BundlePicker({ priceCents, href }: { priceCents: number; href?: string }) {
+export function BundlePicker({ priceCents, href, number }: { priceCents: number; href?: string; number?: string }) {
   const [qty, setQty] = useState(5);
 
   const subtotal = qty * priceCents;
@@ -20,7 +20,7 @@ export function BundlePicker({ priceCents, href }: { priceCents: number; href?: 
     <div className="edge-stub p-6">
       <div className="flex items-baseline justify-between">
         <p className="meta text-ink">Choose your tickets</p>
-        <p className="meta text-ink-muted">The more you pick, the better your odds</p>
+        <p className="meta text-ink-muted">More picks cover more of the image</p>
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -49,16 +49,21 @@ export function BundlePicker({ priceCents, href }: { priceCents: number; href?: 
         })}
       </div>
 
-      <div className="mt-5 flex items-baseline justify-between border-t border-rule pt-4">
-        <div>
-          <p className="meta text-ink-muted">Total</p>
-          <p key={qty} className="edge-tick tabular mt-1 font-display text-[44px] font-semibold leading-none tracking-[-0.04em]">
+      <div className="edge-ticket mt-5">
+        <div className="edge-ticket__main">
+          <p className="meta text-ink-muted">
+            {number ? `${number} · ` : ""}Admit {qty} {qty === 1 ? "pick" : "picks"}
+          </p>
+          <p key={qty} className="edge-tick tabular mt-2 font-display text-[44px] font-semibold leading-none tracking-[-0.04em]">
             {rand(subtotal)}
           </p>
         </div>
-        <div className="text-right">
-          <p className="meta text-ink-muted">Per ticket</p>
-          <p className="tabular mt-1 text-[15px]">{rand(priceCents)}</p>
+        <div className="edge-ticket__side">
+          <p className="meta text-right text-ink-muted">
+            Per ticket
+            <span className="tabular mt-1 block text-[15px] normal-case tracking-normal text-ink">{rand(priceCents)}</span>
+          </p>
+          <span className="edge-ticket__code" aria-hidden="true" />
         </div>
       </div>
 

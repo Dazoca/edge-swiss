@@ -1,5 +1,6 @@
 import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
+import { Measure } from "@/components/graphics/Measure";
 import { SpecTable } from "@/components/raster/SpecTable";
 import { Stat } from "@/components/raster/Stat";
 import { Button } from "@/components/raster/Button";
@@ -174,6 +175,7 @@ export default function JudgingPage() {
             {/* Distance formula card */}
             <div className="border-t-2 border-ink pt-6">
               <MetaLabel className="text-ink">The distance formula</MetaLabel>
+              <Measure distance="d" className="mt-4" />
               <p className="mt-4 font-mono text-[18px] leading-relaxed tracking-[-0.01em]">
                 d = √((x − j<sub>x</sub>)² + (y − j<sub>y</sub>)²)
               </p>

@@ -9,6 +9,8 @@ import { BuyBar } from "@/components/raster/BuyBar";
 import { TrustBar } from "@/components/raster/TrustBar";
 import { WinnerStrip } from "@/components/raster/WinnerStrip";
 import { Lines } from "@/components/motion/Lines";
+import { Measure } from "@/components/graphics/Measure";
+import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 import { PrizeField } from "@/components/motion/PrizeField";
 import { listCompetitions, getPrize, liveCompetition } from "@/lib/data";
 import { HOW_STEPS, HOME } from "@/lib/copy";
@@ -232,7 +234,7 @@ export default function Home() {
           </div>
 
           <ol className="col-span-4 mt-10 md:col-span-6 lg:col-span-6 lg:col-start-7 lg:mt-8">
-            {HOW_STEPS.map((s) => (
+            {HOW_STEPS.map((s, i) => (
               <li
                 key={s.n}
                 className="edge-step grid grid-cols-[auto_1fr] items-start gap-x-6 border-t border-rule py-8 lg:py-12"
@@ -242,6 +244,7 @@ export default function Home() {
                   {s.n}
                 </span>
                 <div className="pt-1">
+                  <StepIcon name={(["browse", "ticket", "pick", "win"] as StepIconName[])[i]} className="mb-4" />
                   <h3 className="font-display text-[clamp(24px,2.6vw,36px)] font-medium leading-none tracking-[-0.03em]">
                     {s.title}
                   </h3>
@@ -269,6 +272,7 @@ export default function Home() {
               </span>
               <span className="ml-2 text-[0.28em] tracking-[-0.03em] text-ink-muted">px</span>
             </p>
+            <Measure distance={`${RECENT_RESULT.distancePx} px`} accent="lime" className="mt-10 max-w-[560px]" />
           </div>
 
           <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-4 lg:col-start-9 lg:mt-8 lg:self-end">
