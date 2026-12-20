@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { BasketLink } from "@/components/basket/BasketLink";
+import { priceMap } from "@/lib/data/rows";
 
 const NAV = [
   { index: "{01}", label: "Prizes", href: "/prizes" },
@@ -12,20 +13,16 @@ const NAV = [
 export function Masthead({ current }: { current?: string }) {
   return (
     <header className="page border-b-2 border-ink">
-      <div className="grid-12 items-baseline py-6">
-        <Link
-          href="/"
-          className="col-span-2 flex items-baseline gap-2 md:col-span-3"
-          aria-label="Edge Swiss home"
-        >
-          <Logo className="h-[22px] w-[22px] shrink-0 self-center text-ink" />
-          <span className="font-display text-[22px] font-semibold leading-none tracking-[-0.04em]">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pb-1 pt-4 md:py-4">
+        <Link href="/" className="flex items-center gap-3" aria-label="Edge Swiss home">
+          <Logo className="h-7 w-7 shrink-0 text-ink" />
+          <span className="whitespace-nowrap font-display text-[24px] font-semibold leading-none tracking-[-0.05em] sm:text-[28px]">
             Edge Swiss
           </span>
         </Link>
 
-        <nav aria-label="Main" className="col-span-2 hidden md:col-span-6 md:block">
-          <ul className="flex gap-6">
+        <nav aria-label="Main" className="order-3 w-full lg:order-none lg:w-auto">
+          <ul className="flex flex-wrap gap-x-5 sm:gap-x-8">
             {NAV.map((item) => {
               const active = current === item.href;
               return (
@@ -33,11 +30,9 @@ export function Masthead({ current }: { current?: string }) {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`edge-link meta leading-[14px] ${
-                      active ? "text-signal-ink" : "text-ink"
-                    }`}
+                    className={`meta inline-block border-b py-[11px] transition-colors hover:text-cobalt md:py-[15px] ${active ? "border-ink" : "border-transparent"}`}
                   >
-                    <span className="mr-1 text-ink-muted">{item.index}</span>
+                    <span className="mr-1 hidden text-ink-muted sm:inline">{item.index}</span>
                     {item.label}
                   </Link>
                 </li>
@@ -46,15 +41,7 @@ export function Masthead({ current }: { current?: string }) {
           </ul>
         </nav>
 
-        <div className="col-span-2 flex items-center gap-2 justify-self-end md:col-span-3">
-          <Link
-            href="/join"
-            className="edge-btn hidden h-8 items-center whitespace-nowrap border border-ink px-3 label text-[11px] [--wipe:var(--ink)] hover:text-paper sm:inline-flex"
-          >
-            Join free →
-          </Link>
-          <BasketLink />
-        </div>
+        <BasketLink prices={priceMap()} />
       </div>
     </header>
   );

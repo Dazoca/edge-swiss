@@ -5,7 +5,7 @@ import { Footer } from "@/components/raster/Footer";
 import { Lines } from "@/components/motion/Lines";
 import { BasketLink } from "@/components/basket/BasketLink";
 import { PlaySession } from "./PlaySession";
-import { playRows } from "@/lib/data/rows";
+import { playRows, priceMap } from "@/lib/data/rows";
 import { PLAY } from "@/lib/copy";
 
 export function PlayShell({ focus }: { focus?: string }) {
@@ -19,7 +19,7 @@ export function PlayShell({ focus }: { focus?: string }) {
           </Link>
           <div className="flex items-center gap-4">
             <Link href="/prizes" className="edge-link meta hidden sm:inline">Prizes</Link>
-            <BasketLink />
+            <BasketLink prices={priceMap()} />
           </div>
         </div>
       </header>

@@ -6,8 +6,8 @@
    beige that fights photographs. These overrides keep the structure and
    contrast ratios but lift the ground to near-white. */
 :root, [data-theme="paper"] {
-  --paper: #fbfbfa;
-  --paper-raised: #ffffff;
+  --paper: #ffffff;
+  --paper-raised: #f6f5f3;
   --paper-sunk: #efefec;
   --rule: #d6d6d2;
   --rule-faint: #eaeae6;
@@ -374,4 +374,56 @@ html.js .edge-measure[data-in="true"] .edge-measure__late { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .edge-measure [data-draw] { stroke-dashoffset: 0 !important; }
   .edge-measure .edge-measure__late { opacity: 1 !important; }
+}
+
+/* ================= Mockup pass: shop cards, hero crosshair, line ticker ================= */
+.h-shop { font: 600 clamp(56px, 10vw, 144px)/0.88 var(--font-display); letter-spacing: -0.055em; }
+
+.edge-pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+.edge-pcard { border: 1px solid var(--paper); transition: background-color 150ms, color 150ms, border-color 150ms; }
+@media (hover: hover) {
+.edge-pcard:hover { --paper: #0a0a0a; --ink: #ffffff; --ink-muted: #a3a29d; --mark: #d4f04c; border-color: #0a0a0a; }
+.edge-pcard.field-ink:hover { --paper: #2f4bff; --mark: #f2f1ed; border-color: #2f4bff; }
+}
+.edge-pcard__ph {
+  position: relative; width: 100%; overflow: hidden; container-type: inline-size;
+  border: 1px solid color-mix(in srgb, currentColor 60%, transparent);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 600ms var(--ease);
+}
+.edge-pcard__ph span { font-family: var(--font-poster); line-height: 0.82; text-transform: uppercase; white-space: nowrap; color: var(--mark); }
+@media (hover: hover) { .edge-pcard:hover .edge-pcard__ph { transform: scale(0.94); } }
+
+.edge-xh { position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 5; }
+.edge-xh[data-on="true"] { opacity: 1; }
+.edge-xh__v { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--cobalt); }
+.edge-xh__h { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--cobalt); }
+.edge-xh__node { position: absolute; left: 0; top: 0; width: 9px; height: 9px; background: var(--signal); }
+.edge-xh__label { position: absolute; left: 0; top: 0; background: var(--cobalt); color: #f2f1ed; padding: 4px 8px; white-space: nowrap; }
+
+.edge-hero-fig { position: relative; overflow: hidden; container-type: inline-size; aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; }
+.edge-hero-fig__word { font-family: var(--font-poster); font-size: 34cqw; line-height: 0.82; text-transform: uppercase; color: var(--ink); }
+.edge-hero-fig i { position: absolute; width: clamp(40px, 8cqw, 64px); height: clamp(40px, 8cqw, 64px); border: 0 solid #0a0a0a; }
+.edge-hero-fig i:first-of-type { left: 16px; top: 16px; border-left-width: 16px; border-top-width: 16px; }
+.edge-hero-fig i:last-of-type { right: 16px; bottom: 16px; border-right-width: 16px; border-bottom-width: 16px; }
+html.js .edge-hero-fig[data-sr] { opacity: 1; transform: none; }
+html.js .edge-hero-fig[data-sr] .edge-hero-fig__word { transform: scale(1.3); transition: transform 1400ms var(--ease); }
+html.js .edge-hero-fig[data-sr][data-in="true"] .edge-hero-fig__word { transform: none; }
+
+.edge-blink { animation: edge-blink 1.2s steps(2) infinite; }
+@keyframes edge-blink { 50% { opacity: 0.2; } }
+
+.rs-ticker--line { background: #0a0a0a; color: var(--lime); border-color: #0a0a0a; }
+.rs-ticker--line .rs-ticker__track { gap: 16px; padding: 16px 0; animation-duration: 60s; }
+.rs-ticker--line .rs-ticker__item { font: 500 14px/20px var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; gap: 16px; }
+.rs-ticker--line .rs-ticker__item::after { width: 7px; height: 7px; background: var(--lime); }
+
+.edge-ph { background:
+  linear-gradient(to top right, transparent calc(50% - .5px), var(--rule) calc(50% - .5px), var(--rule) calc(50% + .5px), transparent calc(50% + .5px)),
+  linear-gradient(to bottom right, transparent calc(50% - .5px), var(--rule) calc(50% - .5px), var(--rule) calc(50% + .5px), transparent calc(50% + .5px)),
+  var(--paper-sunk); }
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-blink { animation: none; }
+  .edge-pcard__ph, html.js .edge-hero-fig[data-sr] .edge-hero-fig__word { transition: none; transform: none; }
 }

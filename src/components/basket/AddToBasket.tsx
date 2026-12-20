@@ -12,12 +12,15 @@ export function AddToBasket({
   size = "md",
   block,
   quiet,
+  label,
   children,
 }: {
   slug: string;
   qty?: number;
   variant?: "ink" | "signal" | "ghost" | "lime";
-  size?: "md" | "sm";
+  size?: "lg" | "md" | "sm";
+  /** Button text before the prize is in the basket. */
+  label?: string;
   block?: boolean;
   /** Never show the basket link beside the button. */
   quiet?: boolean;
@@ -27,7 +30,7 @@ export function AddToBasket({
   return (
     <>
       <Button variant={variant} size={size} block={block} onClick={() => basket.add(slug, qty)}>
-        {n > 0 ? "Add another ticket +" : "Add to basket →"}
+        {n > 0 ? "Add another ticket +" : (label ?? "Add to basket →")}
       </Button>
       {quiet ? null : n > 0 ? <TextLink href="/cart">View basket · {n} →</TextLink> : children}
     </>

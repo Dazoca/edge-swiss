@@ -444,6 +444,20 @@ export const RECENT_RESULT = {
   players: 41,
   judges: 5,
   tieBreak: "None",
+  judgesPosition: { x: 1837, y: 851 },
+  winningPick: { x: 1840, y: 852 },
+  samplePick: { x: 1606, y: 1013 },
+  samplePickDistancePx: 282.1,
+  consensus: "Median",
+  prizeTaken: "Car",
+  imageHash: "4c1e…a97d",
+  ranking: [
+    { ticket: "N°000418", distancePx: 3.2 },
+    { ticket: "N°001377", distancePx: 4.1 },
+    { ticket: "N°000092", distancePx: 6.7 },
+    { ticket: "N°001640", distancePx: 7.3 },
+    { ticket: "N°000805", distancePx: 9.0 },
+  ],
   ledgerHeadHash: "9f2c4b1a7e6d05c8b3a1f4e7d2c9b6a0f8e5d3c1b7a9f2e4d6c8b0a3f5e7d9c1",
 };
 

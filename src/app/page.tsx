@@ -12,123 +12,77 @@ import { WinnerStrip } from "@/components/raster/WinnerStrip";
 import { Lines } from "@/components/motion/Lines";
 import { Measure } from "@/components/graphics/Measure";
 import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
-import { PrizeField } from "@/components/motion/PrizeField";
-import { listCompetitions, getPrize, liveCompetition } from "@/lib/data";
+import { PrizeCard } from "@/components/prizes/PrizeCard";
+import { HeroCrosshair } from "@/components/home/HeroCrosshair";
+import { playRows } from "@/lib/data/rows";
+import { getPrize, liveCompetition } from "@/lib/data";
 import { HOW_STEPS, HOME } from "@/lib/copy";
 import { prizeField } from "@/lib/brand";
 import { rand, randShort, num } from "@/lib/utils";
 import { RECENT_RESULT } from "@/lib/data/store";
 
-const SOLD_TARGET = 2000;
-
 export default function Home() {
   const live = liveCompetition();
   const prize = getPrize(live.prizeSlug)!;
   const field = prizeField(prize.slug);
-  const competitions = listCompetitions();
-  const soldPct = Math.min(100, (live.ticketsSold / SOLD_TARGET) * 100);
+  const rows = playRows();
+  const closes = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Africa/Johannesburg" })
+    .format(new Date(live.closesAt))
+    .replace(",", " ·");
 
   return (
     <div className="min-h-screen">
       <Masthead current="/" />
       <BuyBar slug={live.slug} priceCents={live.ticketPriceCents} closesAt={live.closesAt} />
       {/* {01} Hero */}
-      <section className="page">
-        <div className="grid-12 pt-6">
-          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{`{01} Live now · ${live.number}`}</MetaLabel>
-            <MetaLabel className="text-signal-ink">● Spot the Ball</MetaLabel>
-          </div>
+      <HeroCrosshair className="page flex flex-col gap-8 pb-16 pt-8" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
+        <div className="meta flex flex-wrap gap-x-6 gap-y-2 text-ink-muted">
+          <span>{live.number}</span>
+          <span className="text-cobalt"><span className="edge-blink">●</span> Live</span>
+          <span>Closes {closes} SAST</span>
+          <span className="ml-auto hidden md:inline">Move the cursor. Find the centre.</span>
+        </div>
+        <Lines
+          as="h1"
+          className="h-hero"
+          lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-cobalt" }]}
+        />
 
-          <div className="col-span-4 pt-8 md:col-span-6 lg:col-span-7 lg:pt-12">
-            <Lines
-              as="h1"
-              className="h-hero"
-              lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-signal" }]}
-            />
-            <p className="lead mt-8 max-w-[44ch] text-ink-muted" data-sr>
-              {prize.brand} {prize.model}, or {randShort(prize.cashAlternativeCents)} in cash.
-              A ticket costs R{live.ticketPriceCents / 100}. One pick per ticket.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-6" data-sr>
-              <AddToBasket slug={live.slug}>
-                <TextLink href="/how-it-works">How it works →</TextLink>
+        <div className="flex flex-wrap items-stretch gap-x-6 gap-y-12">
+          <div className="flex min-w-0 flex-[5_1_360px] flex-col justify-between gap-8">
+            <p className="lead max-w-[44ch]">{HOME.heroLead}</p>
+            <div className="flex flex-col gap-3">
+              <MetaLabel>— Closes in</MetaLabel>
+              <Countdown to={live.closesAt} variant="rule" />
+            </div>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+              <AddToBasket slug={live.slug} size="lg" label={`Add to basket · ${rand(live.ticketPriceCents)} a ticket →`}>
+                <Link href="/judging" className="border-b border-current py-[10px] font-medium transition-colors hover:text-cobalt">
+                  Read the rules ↗
+                </Link>
               </AddToBasket>
             </div>
-
-            <dl className="mt-12 grid grid-cols-3 gap-4 border-t-2 border-ink pt-4">
-              <div>
-                <dt><MetaLabel>Prize value</MetaLabel></dt>
-                <dd
-                  className="tabular mt-2 font-display text-[clamp(21px,3.5vw,50px)] font-semibold leading-none tracking-[-0.05em]"
-                  data-count={prize.rrpCents / 100}
-                  data-prefix="R"
-                >
-                  {randShort(prize.rrpCents)}
-                </dd>
-              </div>
-              <div>
-                <dt><MetaLabel>Or cash</MetaLabel></dt>
-                <dd
-                  className="tabular mt-2 font-display text-[clamp(21px,3.5vw,50px)] font-semibold leading-none tracking-[-0.05em] text-cobalt"
-                  data-count={prize.cashAlternativeCents / 100}
-                  data-prefix="R"
-                >
-                  {randShort(prize.cashAlternativeCents)}
-                </dd>
-              </div>
-              <div>
-                <dt><MetaLabel>Ticket</MetaLabel></dt>
-                <dd className="tabular mt-2 font-display text-[clamp(21px,3.5vw,50px)] font-semibold leading-none tracking-[-0.05em]">
-                  R{live.ticketPriceCents / 100}
-                </dd>
-              </div>
-            </dl>
           </div>
 
-          <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-5 lg:mt-12">
-            <Link href={`/prizes/${prize.slug}`} className="group block" data-sr>
-              <PrizeField
-                tone={field.tone}
-                word={field.word}
-                left={`${live.number} · ${prize.brand}`}
-                right={randShort(prize.rrpCents)}
-                alt={`${prize.brand} ${prize.model}, the live prize`}
-                imageWidth={live.imageWidth}
-                imageHeight={live.imageHeight}
-              />
+          <figure className="m-0 min-w-0 flex-[7_1_420px]">
+            <Link href={`/prizes/${prize.slug}`} className="edge-hero-fig field-lilac" data-sr aria-label={`${prize.brand} ${prize.model}, the live prize`}>
+              <span className="edge-hero-fig__word" aria-hidden="true">{field.word}</span>
+              <i aria-hidden="true" />
+              <i aria-hidden="true" />
+              <span className="meta absolute right-4 top-4 bg-lime px-3 py-2 text-[#0a0a0a]">
+                Or {randShort(prize.cashAlternativeCents)} in cash
+              </span>
             </Link>
-          </div>
+            <figcaption className="meta flex justify-between gap-4 border-b border-rule py-3 text-ink-muted">
+              <span>{"{01}"} {prize.brand} {prize.model}</span>
+              <span>Prize value {randShort(prize.rrpCents)}</span>
+            </figcaption>
+          </figure>
         </div>
-      </section>
-
-      {/* {02} Closing band */}
-      <section className="page field-ink mt-12 lg:mt-16">
-        <div className="grid-12 items-end gap-y-8 py-10 lg:py-14">
-          <div className="col-span-4 md:col-span-6 lg:col-span-7">
-            <MetaLabel>{`{02} ${live.number} closes in`}</MetaLabel>
-            <div className="mt-4">
-              <Countdown to={live.closesAt} size="lg" tone="lime" />
-            </div>
-          </div>
-          <div className="col-span-4 md:col-span-6 lg:col-span-5">
-            <div className="flex items-baseline justify-between">
-              <MetaLabel className="text-ink">
-                <span data-count={live.ticketsSold}>{num(live.ticketsSold)}</span> tickets sold
-              </MetaLabel>
-              <MetaLabel>RSA residents · 18+</MetaLabel>
-            </div>
-            <div className="mt-3 h-2 bg-paper-sunk" aria-hidden="true">
-              <div className="h-2 bg-lime" style={{ width: `${soldPct}%` }} data-sr="bar" />
-            </div>
-            <div className="mt-6">
-              <AddToBasket slug={live.slug} variant="lime" block quiet />
-            </div>
-          </div>
-        </div>
-      </section>
+      </HeroCrosshair>
 
       <Ticker
+        tone="line"
         items={[
           `${live.number} live`,
           "From R20 a ticket",
@@ -139,12 +93,12 @@ export default function Home() {
         ]}
       />
 
-      {/* {03} Prize list */}
+      {/* {02} Prize list */}
       <section className="page">
         <div className="grid-12 py-16 lg:py-24">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{`{03} ${HOME.prizeListLabel}`}</MetaLabel>
-            <MetaLabel>{competitions.length} competitions</MetaLabel>
+            <MetaLabel className="text-ink">{`{02} ${HOME.prizeListLabel}`}</MetaLabel>
+            <MetaLabel>{rows.length} competitions</MetaLabel>
           </div>
 
           <Lines
@@ -152,54 +106,8 @@ export default function Home() {
             lines={[{ text: HOME.prizeListTitle }, { text: HOME.prizeListTurn, faint: true }]}
           />
 
-          <div className="col-span-4 mt-12 grid gap-x-6 gap-y-14 md:col-span-6 md:grid-cols-2 lg:col-span-12 lg:grid-cols-3">
-            {competitions.map((c, i) => {
-              const p = getPrize(c.prizeSlug)!;
-              const f = prizeField(p.slug);
-              const isLive = c.status === "live";
-              return (
-                <article
-                  key={c.slug}
-                  className={`edge-card group ${i === 1 ? "lg:mt-16" : i === 2 ? "lg:mt-32" : ""}`}
-                  data-sr
-                >
-                  <div className="flex items-baseline justify-between border-t-2 border-ink pt-3">
-                    <MetaLabel className="text-ink">{c.number}</MetaLabel>
-                    <MetaLabel className={isLive ? "text-signal-ink" : undefined}>
-                      {isLive ? "● Live" : "Opens soon"}
-                    </MetaLabel>
-                  </div>
-                  <Link href={`/prizes/${p.slug}`} className="mt-3 block">
-                    <PrizeField
-                      tone={f.tone}
-                      word={f.word}
-                      left={p.brand}
-                      right={randShort(p.rrpCents)}
-                      alt={`${p.brand} ${p.model}`}
-                    />
-                  </Link>
-                  <h3 className="edge-card__title mt-5 font-display text-[32px] font-medium leading-none tracking-[-0.03em]">
-                    {p.model}
-                  </h3>
-                  <p className="mt-2 text-[13px] leading-[18px] text-ink-muted">
-                    {p.brand} · {randShort(p.cashAlternativeCents)} cash alternative
-                  </p>
-                  <div className="mt-5 flex items-center justify-between border-t border-rule pt-4">
-                    <p className="tabular font-display text-[28px] font-medium leading-none tracking-[-0.02em]">
-                      {rand(c.ticketPriceCents)}
-                      <span className="meta ml-2 text-ink-muted">a ticket</span>
-                    </p>
-                    {isLive ? (
-                      <AddToBasket slug={c.slug} size="sm" quiet />
-                    ) : (
-                      <Button href={`/prizes/${p.slug}`} variant="ghost" size="sm">
-                        View prize →
-                      </Button>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
+          <div className="edge-pgrid col-span-4 mt-12 md:col-span-6 lg:col-span-12">
+            {rows.map((r) => <PrizeCard key={r.slug} row={r} ratio="1 / 1" />)}
           </div>
         </div>
       </section>
@@ -213,11 +121,11 @@ export default function Home() {
         </span>
       </div>
 
-      {/* {04} How it works */}
+      {/* {03} How it works */}
       <section className="page field-lilac">
         <div className="grid-12 py-16 lg:py-24">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{`{04} ${HOME.howLabel}`}</MetaLabel>
+            <MetaLabel className="text-ink">{`{03} ${HOME.howLabel}`}</MetaLabel>
             <MetaLabel>4 steps</MetaLabel>
           </div>
 
@@ -258,11 +166,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* {05} Last result */}
+      {/* {04} Last result */}
       <section className="page field-ink">
         <div className="grid-12 py-16 lg:py-24">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{`{05} ${HOME.resultLabel}`}</MetaLabel>
+            <MetaLabel className="text-ink">{`{04} ${HOME.resultLabel}`}</MetaLabel>
             <MetaLabel>Published {RECENT_RESULT.published}</MetaLabel>
           </div>
 
@@ -305,11 +213,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* {06} Closing call */}
+      {/* {05} Closing call */}
       <section className="page field-cobalt">
         <div className="grid-12 items-end gap-y-10 py-16 lg:py-28">
           <div className="col-span-4 md:col-span-6 lg:col-span-8">
-            <MetaLabel className="text-ink">{`{06} ${live.number} · ${prize.brand} ${prize.model}`}</MetaLabel>
+            <MetaLabel className="text-ink">{`{05} ${live.number} · ${prize.brand} ${prize.model}`}</MetaLabel>
             <Lines
               className="h-hero mt-6"
               lines={[{ text: "One pick." }, { text: `${rand(live.ticketPriceCents).replace(".00", "")}.`, faint: true }]}

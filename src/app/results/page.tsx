@@ -1,10 +1,8 @@
 import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
-import { Stat } from "@/components/raster/Stat";
-import { SpecTable } from "@/components/raster/SpecTable";
+import { ResultPhoto } from "@/components/results/ResultPhoto";
 import { Button } from "@/components/raster/Button";
 import { Lines } from "@/components/motion/Lines";
-import { Ticker } from "@/components/raster/Ticker";
 import { Footer } from "@/components/raster/Footer";
 import { RECENT_RESULT } from "@/lib/data/store";
 
@@ -25,133 +23,151 @@ const PAST_RESULTS = [
 
 export default function ResultsPage() {
   const r = RECENT_RESULT;
+  const [number, prizeName] = r.competition.split(" · ");
 
   return (
     <div className="min-h-screen">
       <Masthead current="/results" />
 
-      {/* ── Latest result hero ── */}
-      <section className="page border-b border-rule">
-        <div className="grid-12 pt-6 pb-16">
-          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"{01} Latest result"}</MetaLabel>
-            <MetaLabel>Published {r.published}</MetaLabel>
+      {/* Latest result */}
+      <section className="page flex flex-wrap items-end gap-x-6 gap-y-8 py-12">
+        <div className="flex min-w-0 flex-[8_1_520px] flex-col gap-6">
+          <div className="meta flex flex-wrap gap-x-6 gap-y-2 text-ink-muted">
+            <span>{number}</span>
+            <span className="text-ink">● Result</span>
+            <span>Published {r.published}</span>
           </div>
-
           <Lines
             as="h1"
-            className="h-xl col-span-4 mt-8 md:col-span-6 lg:col-span-8"
-            lines={[
-              { text: r.winner },
-              { text: `${r.distancePx} px from the ball.`, className: "text-ink-faint" },
-            ]}
+            className="h-xl"
+            lines={[{ text: `${r.winner} won.` }, { text: "Closest to the ball.", className: "text-cobalt" }]}
           />
-
-          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-4 lg:flex lg:items-end">
-            <p className="max-w-[42ch] text-[17px] leading-[26px] text-ink-muted">
-              {r.competition}. The panel marked the ball, the attorney signed the consensus, and
-              every ticket was ranked by straight-line distance.
-            </p>
-          </div>
+        </div>
+        <div className="flex min-w-0 flex-[4_1_280px] flex-col gap-2 border-t-2 border-ink pt-3">
+          <MetaLabel>— Winning distance</MetaLabel>
+          <span className="tabular font-display text-[clamp(72px,8vw,120px)] font-semibold leading-[0.85] tracking-[-0.06em] text-signal">
+            {r.distancePx} <span className="text-[44px] tracking-[-0.03em]">px</span>
+          </span>
+          <span className="text-[13px] leading-[18px] text-ink-muted">
+            Straight-line distance from the winning pick to the judges&rsquo; position.
+          </span>
         </div>
       </section>
 
-      {/* ── Stats ── */}
-      <section className="page border-b border-rule">
-        <div className="grid-12 py-12">
-          <div className="col-span-4 md:col-span-2 lg:col-span-3">
-            <Stat
-              label="Winning distance"
-              value={`${r.distancePx}px`}
-              tone="signal"
-              size="md"
-            />
-          </div>
-          <div className="col-span-4 md:col-span-2 lg:col-span-3">
-            <Stat label="Tickets judged" value={r.ticketsJudged.toLocaleString("en-ZA")} size="md" />
-          </div>
-          <div className="col-span-4 md:col-span-2 lg:col-span-3">
-            <Stat label="Players" value={String(r.players)} size="md" />
-          </div>
-          <div className="col-span-4 md:col-span-2 lg:col-span-3">
-            <Stat label="Judges" value={String(r.judges)} size="md" />
-          </div>
-        </div>
-      </section>
-
-      <Ticker
-        items={[
-          `${r.competition}`,
-          `Winner · ${r.winner}`,
-          `${r.distancePx} px from the ball`,
-          `${r.ticketsJudged.toLocaleString("en-ZA")} tickets judged`,
-          "Attorney sign-off · complete",
-        ]}
+      <ResultPhoto
+        judges={r.judgesPosition}
+        winner={r.winningPick}
+        mine={r.samplePick}
+        ticket={r.winner.replace("Ticket ", "")}
+        distance={`${r.distancePx} px`}
+        mineDistance={`${r.samplePickDistancePx} px`}
+        caption={`{01} ${prizeName}`}
+        hash={r.imageHash}
       />
 
-      {/* ── Result detail ── */}
-      <section className="page border-b border-rule">
-        <div className="grid-12 py-16">
-          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"{02} Result detail"}</MetaLabel>
-          </div>
+      {/* Judging details + evidence */}
+      <section className="page flex flex-wrap gap-x-6 gap-y-12 pb-16 pt-24">
+        <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4">
+          <MetaLabel>{"{02} Judging details"}</MetaLabel>
+          <table className="w-full border-separate border-spacing-0 border-t-2 border-ink">
+            <tbody>
+              {[
+                ["Judges' position", `X ${r.judgesPosition.x} / Y ${r.judgesPosition.y}`],
+                ["Winning pick", `X ${r.winningPick.x} / Y ${r.winningPick.y}`],
+                ["Distance", `${r.distancePx} px`],
+                ["Consensus method", r.consensus],
+                ["Tickets judged", r.ticketsJudged.toLocaleString("en-US")],
+                ["Players", String(r.players)],
+                ["Tie-break stage", r.tieBreak],
+                ["Prize taken", r.prizeTaken],
+              ].map(([k, v]) => (
+                <tr key={k}>
+                  <th scope="row" className="meta w-[44%] border-b border-rule py-[14px] pr-4 text-left text-ink-muted">{k}</th>
+                  <td className="meta border-b border-rule py-[14px]">{v}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
-          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-5">
-            <SpecTable
-              rows={[
-                { label: "Competition",        value: r.competition },
-                { label: "Winner",             value: r.winner },
-                { label: "Winning distance",   value: `${r.distancePx} px` },
-                { label: "Tie-break stage",    value: r.tieBreak },
-                { label: "Judges",             value: String(r.judges) },
-                { label: "Tickets judged",     value: r.ticketsJudged.toLocaleString("en-ZA") },
-                { label: "Published",          value: r.published },
-                {
-                  label: "Ledger head hash",
-                  value: (
-                    <span className="font-mono text-[11px] tracking-[0.02em]">
-                      {r.ledgerHeadHash.slice(0, 20)}…
-                    </span>
-                  ),
-                },
-              ]}
-            />
-          </div>
-
-          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-5 lg:col-start-8">
-            <div className="border-t-2 border-ink pt-6">
-              <MetaLabel className="text-ink">Evidence package</MetaLabel>
-              <p className="mt-4 text-[15px] leading-6 text-ink-muted">
-                Every result is published with the full ranking CSV, judge marks, consensus
-                coordinates, image hashes and the attorney's signed validation letter.
-              </p>
-              {/* Placeholder for downloadable evidence — wire to real files when live */}
-              <div className="mt-6 flex flex-col gap-3">
-                {[
-                  "Full ranking · CSV",
-                  "Judge marks · JSON",
-                  "Validation letter · PDF",
-                ].map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-center justify-between border border-rule px-4 py-3"
-                  >
-                    <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
-                      {item}
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-ink-faint border border-dashed border-rule px-2 py-0.5">
-                      Coming
-                    </span>
-                  </div>
-                ))}
+        <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4">
+          <MetaLabel>{"{03} Evidence"}</MetaLabel>
+          <div className="flex flex-col border-t-2 border-ink">
+            {[
+              ["Validation letter", "Independent attorney · PDF"],
+              ["Full ranking", "CSV · every ticket and its distance · no names"],
+            ].map(([t, d]) => (
+              <div key={t} className="flex min-h-[64px] items-center justify-between gap-4 border-b border-rule">
+                <span className="flex flex-col">
+                  <span className="font-medium">{t}</span>
+                  <span className="meta text-ink-muted">{d}</span>
+                </span>
+                <span className="meta border border-dashed border-rule px-2 py-0.5 text-ink-faint">Coming</span>
               </div>
-              <div className="mt-8">
-                <Button href="/judging" variant="ghost">
-                  How judging works →
-                </Button>
-              </div>
+            ))}
+            <div className="flex flex-col gap-1 border-b border-rule py-3">
+              <span className="font-medium">Ledger head hash</span>
+              <span className="meta break-all text-ink-muted">SHA-256 {r.ledgerHeadHash}</span>
+              <span className="text-[13px] leading-[18px] text-ink-muted">Published at close. Check any receipt against it.</span>
             </div>
           </div>
+          <div className="edge-ph meta flex aspect-video w-full items-end p-4 text-ink-muted">Handover video 16:9</div>
+        </div>
+      </section>
+
+      {/* The panel */}
+      <section className="page pb-16">
+        <div className="flex flex-wrap gap-x-6 gap-y-4 border-t-2 border-ink pb-8 pt-4">
+          <MetaLabel className="flex-[1_1_160px]">{"{04} The panel"}</MetaLabel>
+          <h2 className="flex-[3_1_480px] font-display text-[44px] font-medium leading-none tracking-[-0.03em]" data-sr>
+            Five judges. <span className="text-cobalt">One position.</span>
+          </h2>
+        </div>
+        <div className="flex flex-wrap gap-6">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <div key={n} className="flex flex-[1_1_140px] flex-col gap-2">
+              <div className="edge-ph aspect-[4/5] w-full" />
+              <span className="font-medium">Judge {String(n).padStart(2, "0")}</span>
+              <span className="meta text-ink-muted">Football expert</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Ranking */}
+      <section id="ranking" className="page flex flex-wrap gap-6 pb-24">
+        <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-4">
+          <MetaLabel>{"{05} Ranking"}</MetaLabel>
+          <h2 className="font-display text-[44px] font-medium leading-none tracking-[-0.03em]" data-sr>
+            Every ticket. <span className="text-ink-faint">Ranked by distance.</span>
+          </h2>
+          <p className="max-w-[48ch] text-ink-muted">Ticket numbers and distances only. No names appear in the ranking.</p>
+          <div>
+            <Button href="/judging" variant="ghost">How judging works →</Button>
+          </div>
+        </div>
+        <div className="min-w-0 flex-[2_1_480px] overflow-x-auto">
+          <table className="w-full border-separate border-spacing-0 border-t-2 border-ink">
+            <thead>
+              <tr>
+                <th scope="col" className="meta w-[20%] border-b border-ink py-3 pl-3 text-left text-ink-muted">Rank</th>
+                <th scope="col" className="meta w-[50%] border-b border-ink py-3 text-left text-ink-muted">Ticket</th>
+                <th scope="col" className="meta w-[30%] border-b border-ink py-3 pr-3 text-right text-ink-muted">Distance px</th>
+              </tr>
+            </thead>
+            <tbody>
+              {r.ranking.map((row, i) => {
+                const win = i === 0 ? "bg-lime text-[#0a0a0a]" : "";
+                return (
+                  <tr key={row.ticket}>
+                    <th scope="row" className={`meta border-b border-rule py-[14px] pl-3 text-left ${win}`}>{String(i + 1).padStart(2, "0")}</th>
+                    <td className={`meta border-b border-rule py-[14px] ${win}`}>{row.ticket}{i === 0 ? " · Winner" : ""}</td>
+                    <td className={`meta border-b border-rule py-[14px] pr-3 text-right ${win}`}>{row.distancePx.toFixed(1)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -159,7 +175,7 @@ export default function ResultsPage() {
       <section className="page border-b border-rule">
         <div className="grid-12 py-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"{03} All results"}</MetaLabel>
+            <MetaLabel className="text-ink">{"{06} All results"}</MetaLabel>
             <MetaLabel>{PAST_RESULTS.length} published</MetaLabel>
           </div>
 

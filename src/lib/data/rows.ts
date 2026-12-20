@@ -8,6 +8,8 @@ export type PlayRow = {
   number: string;
   prizeSlug: string;
   prizeName: string;
+  kind: string;
+  category: string;
   priceCents: number;
   valueCents: number;
   image: string;
@@ -27,6 +29,8 @@ export function playRows(): PlayRow[] {
       number: c.number,
       prizeSlug: p.slug,
       prizeName: `${p.brand} ${p.model}`,
+      kind: p.bodyType,
+      category: p.category,
       priceCents: c.ticketPriceCents,
       valueCents: p.rrpCents,
       image: p.image,
@@ -36,4 +40,9 @@ export function playRows(): PlayRow[] {
       word: f.word,
     }];
   });
+}
+
+/** Ticket price in cents for every competition, keyed by competition slug. */
+export function priceMap(): Record<string, number> {
+  return Object.fromEntries(listCompetitions().map((c) => [c.slug, c.ticketPriceCents]));
 }

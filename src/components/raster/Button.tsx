@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type Variant = "ink" | "signal" | "ghost" | "lime";
-type Size = "md" | "sm";
+type Size = "lg" | "md" | "sm";
 
 const base =
   "edge-btn inline-flex items-center justify-center gap-3 border border-transparent text-[13px] font-medium uppercase leading-none tracking-[0.06em] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-signal-ink disabled:cursor-not-allowed";
@@ -16,6 +16,7 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
+  lg: "h-[64px] gap-12 px-8",
   md: "h-12 px-6",
   sm: "h-8 px-3 text-[11px]",
 };

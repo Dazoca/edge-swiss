@@ -34,7 +34,7 @@ const COLS = [
 
 export function Footer() {
   return (
-    <footer className="page field-ink overflow-hidden">
+    <footer className="page field-cobalt overflow-hidden">
       <div className="grid-12 py-12">
         <div className="col-span-4 md:col-span-6 lg:col-span-3">
           <Link href="/" className="flex items-baseline gap-2" aria-label="Edge Swiss home">

@@ -17,10 +17,10 @@ export const CTA = {
 } as const;
 
 export const HOME = {
-  heroTitle: "Find the ball.",
-  heroTurn: "Take the car.",
+  heroTitle: "Spot the ball.",
+  heroTurn: "Win the car.",
   heroLead:
-    "Volkswagen Polo GTI, or R240,000 in cash. A ticket costs R20. One pick per ticket.",
+    "Study the match photo. Place your pick where you judge the centre of the ball to be. The closest pick to the judges' position wins.",
   prizeListLabel: "The prize list",
   prizeListTitle: "Every prize",
   prizeListTurn: "on the board",
@@ -54,8 +54,8 @@ export const HOW_STEPS = [
 ] as const;
 
 export const PRIZES = {
-  title: "Pick your prize.",
-  turn: "Then pick the ball.",
+  title: "Prize shop.",
+  turn: "Pick your prize.",
   contractNote:
     "Every prize is skill-based. The winner is the ticket whose pick is closest to the panel's marked ball position, measured in a straight line. Each prize is available for a fixed window — when the window closes, the judging begins.",
 } as const;
