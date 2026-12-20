@@ -2,40 +2,53 @@ import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { SpecTable } from "@/components/raster/SpecTable";
 import { Button } from "@/components/raster/Button";
+import { Lines } from "@/components/motion/Lines";
+import { Ticker } from "@/components/raster/Ticker";
+import { Footer } from "@/components/raster/Footer";
 import { HOW_IT_WORKS } from "@/lib/copy";
 
-export const metadata = { title: "How it works — Edge Swiss" };
+export const metadata = {
+  title: "How it works — Edge Swiss",
+  description:
+    "Six steps from browse to win. Skill-based prize competitions, judged by an independent panel.",
+};
 
 const STEPS = [
   {
     n: "01",
-    title: "Browse the prize catalogue",
+    title: "Browse the prize catalogue.",
     body: "Cars, gold, tech, travel, watches, art, cash. Each prize is live for a fixed window. When the window closes, judging begins.",
+    tag: "Browse",
   },
   {
     n: "02",
-    title: "Add tickets to your basket",
-    body: "Pick any live prize and add tickets to your basket. Each ticket buys one pick on that prize's game image. Mix prizes in one checkout.",
+    title: "Add tickets to your basket.",
+    body: "Pick any live prize and add tickets. Each ticket buys one pick on that prize's game image. Mix and match prizes in a single checkout.",
+    tag: "Basket",
   },
   {
     n: "03",
-    title: "Place your picks",
-    body: "The ball is removed from a real match photograph. Zoom in, pan around and mark the exact pixel where you believe its centre sat. You can move any pick until you pay.",
+    title: "Place your picks.",
+    body: "The ball is removed from a real match photograph. Zoom in, pan around, and mark the exact pixel where you believe its centre sat. Move any pick freely until you pay.",
+    tag: "Play",
   },
   {
     n: "04",
-    title: "Pay once, lock everything",
-    body: "One payment locks all your picks across every prize in your basket. After payment confirms, picks are written to the entry ledger and cannot be changed.",
+    title: "Pay once. Lock everything.",
+    body: "One payment locks all picks across every prize in your basket. After payment confirms, each pick is written to the append-only entry ledger. Nothing changes after that.",
+    tag: "Lock",
   },
   {
     n: "05",
-    title: "Judges mark the ball",
-    body: "A panel of five football experts marks the ball position independently. An independent attorney reviews the marks and signs off on the consensus.",
+    title: "Five judges mark the ball.",
+    body: "A panel of five independent football experts each place their own mark on the original image — privately, without seeing other marks or any player data. An attorney reviews and signs off.",
+    tag: "Judge",
   },
   {
     n: "06",
-    title: "Closest pick wins",
-    body: "Every pick is measured against the consensus in a straight line, in image pixels. The shortest distance wins. The result is published with full judging evidence.",
+    title: "Closest pick wins.",
+    body: "Every pick is measured against the consensus position in a straight line, in image pixels. The shortest distance wins. The full ranking is published with the judging evidence.",
+    tag: "Win",
   },
 ];
 
@@ -43,60 +56,131 @@ export default function HowItWorksPage() {
   return (
     <div className="min-h-screen">
       <Masthead current="/how-it-works" />
-      <main className="px-5 py-12 md:px-12">
-        <div className="flex items-baseline justify-between border-b-2 border-ink pb-2">
-          <MetaLabel className="text-ink">{"{01} How it works"}</MetaLabel>
-          <MetaLabel>Six steps</MetaLabel>
+
+      {/* ── Hero ── */}
+      <section className="page border-b border-rule">
+        <div className="grid-12 pt-6 pb-16">
+          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
+            <MetaLabel className="text-ink">{"{01} How it works"}</MetaLabel>
+            <MetaLabel>Six steps</MetaLabel>
+          </div>
+
+          <Lines
+            as="h1"
+            className="h-xl col-span-4 mt-8 md:col-span-6 lg:col-span-8"
+            lines={[
+              { text: HOW_IT_WORKS.title },
+              { text: HOW_IT_WORKS.turn, className: "text-ink-faint" },
+            ]}
+          />
+
+          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-4 lg:flex lg:items-end">
+            <p className="max-w-[42ch] text-[17px] leading-[26px] text-ink-muted">
+              {HOW_IT_WORKS.lead}
+            </p>
+          </div>
         </div>
+      </section>
 
-        <h1 className="mt-8 max-w-[26ch] font-display text-[56px] font-medium leading-[0.92] tracking-[-0.045em] md:text-[112px]">
-          {HOW_IT_WORKS.title}
-          <span className="block text-ink-faint">{HOW_IT_WORKS.turn}</span>
-        </h1>
+      <Ticker
+        items={[
+          "Browse",
+          "Add to basket",
+          "Place picks",
+          "Pay once",
+          "Judges mark the ball",
+          "Closest pick wins",
+        ]}
+      />
 
-        <p className="mt-8 max-w-[62ch] text-[20px] leading-7 text-ink-muted">
-          {HOW_IT_WORKS.lead}
-        </p>
+      {/* ── Steps ── */}
+      <section className="page border-b border-rule">
+        <div className="grid-12 py-16">
+          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
+            <MetaLabel className="text-ink">{"{02} The steps"}</MetaLabel>
+            <MetaLabel>{STEPS.length} steps</MetaLabel>
+          </div>
 
-        <ol className="mt-16 grid gap-10 md:grid-cols-2">
-          {STEPS.map((s) => (
-            <li key={s.n} className="border-t border-rule pt-4">
-              <MetaLabel className="text-ink">{s.n}</MetaLabel>
-              <h2 className="mt-3 font-display text-[28px] font-medium leading-[1.1] tracking-[-0.02em]">
-                {s.title}
-              </h2>
-              <p className="mt-2 max-w-[56ch] text-[15px] leading-6 text-ink-muted">{s.body}</p>
-            </li>
-          ))}
-        </ol>
+          <ol className="col-span-4 mt-10 grid gap-0 md:col-span-6 lg:col-span-12 lg:grid-cols-3">
+            {STEPS.map((s, i) => (
+              <li
+                key={s.n}
+                className="border-b border-rule p-8 lg:border-b-0 lg:border-r last:border-r-0"
+              >
+                {/* Step number + tag */}
+                <div className="flex items-baseline justify-between">
+                  <span className="font-mono text-[48px] font-medium leading-none tracking-[-0.04em] text-ink-faint">
+                    {s.n}
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-faint border border-rule px-2 py-1">
+                    {s.tag}
+                  </span>
+                </div>
 
-        <section className="mt-16 border-t-2 border-ink pt-8">
-          <h2 className="font-display text-[44px] font-medium leading-none tracking-[-0.03em]">
-            {HOW_IT_WORKS.tableTitle}
-          </h2>
-          <div className="mt-6 max-w-[560px]">
+                {/* Divider */}
+                <div className="mt-6 h-px bg-rule" />
+
+                {/* Title + body */}
+                <h2 className="mt-5 font-display text-[22px] font-medium leading-[1.15] tracking-[-0.02em]">
+                  {s.title}
+                </h2>
+                <p className="mt-3 text-[15px] leading-6 text-ink-muted">{s.body}</p>
+
+                {/* Visual connector — arrow on all but last */}
+                {i < STEPS.length - 1 && (
+                  <p className="mt-6 font-mono text-[11px] text-ink-faint">↓</p>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ── Rules table ── */}
+      <section className="page border-b border-rule">
+        <div className="grid-12 py-16">
+          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
+            <MetaLabel className="text-ink">{"{03} The rules in one table"}</MetaLabel>
+          </div>
+
+          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-6">
             <SpecTable
               rows={[
-                { label: "Eligibility", value: "18+ · South African resident" },
-                { label: "Prizes", value: "Cars, gold, tech, travel, watches, art, cash" },
-                { label: "Basket", value: "Mix any live prizes in one checkout" },
-                { label: "Pick changes", value: "Allowed until payment confirms" },
-                { label: "Close time", value: "Absolute, in SAST" },
-                { label: "Winner", value: "Shortest straight-line distance" },
-                { label: "Tie-break", value: "Next-best pick → panel vote → sudden death" },
-                { label: "Oversight", value: "Independent attorney sign-off" },
-                { label: "Records", value: "Append-only hash-chained ledger" },
+                { label: "Eligibility",   value: "18+ · South African resident" },
+                { label: "Prizes",        value: "Cars, gold, tech, travel, watches, art, cash" },
+                { label: "Basket",        value: "Mix any live prizes in one checkout" },
+                { label: "Pick changes",  value: "Allowed until payment confirms" },
+                { label: "Close time",    value: "Absolute — in SAST" },
+                { label: "Winner",        value: "Shortest straight-line distance to ball" },
+                { label: "Tie-break",     value: "Next-best pick → panel vote → sudden death" },
+                { label: "Oversight",     value: "Independent attorney sign-off" },
+                { label: "Records",       value: "Append-only hash-chained ledger" },
+                { label: "Payout",        value: "Prize or 80% cash alternative" },
               ]}
             />
           </div>
-        </section>
 
-        <div className="mt-12">
-          <Button href="/prizes" variant="signal">
-            See the prizes →
-          </Button>
+          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-5 lg:col-start-8 lg:mt-8">
+            <div className="border-t-2 border-ink pt-6">
+              <p className="text-[15px] leading-6 text-ink-muted">
+                Every competition is independently overseen. The entry ledger is sealed the moment a
+                prize window closes. The judging panel never sees player data. The attorney's
+                validation letter is published with every result.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Button href="/judging" variant="ghost">
+                  How judging works →
+                </Button>
+                <Button href="/prizes" variant="signal">
+                  See the prizes →
+                </Button>
+              </div>
+            </div>
+          </div>
         </div>
-      </main>
+      </section>
+
+      <Footer />
     </div>
   );
 }
