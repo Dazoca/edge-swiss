@@ -1,8 +1,19 @@
+export type PrizeCategory =
+  | "car"
+  | "gold"
+  | "tech"
+  | "travel"
+  | "watch"
+  | "art"
+  | "cash"
+  | "luxury";
+
 export type Prize = {
   slug: string;
   brand: string;
   model: string;
   bodyType: string;
+  category: PrizeCategory;
   rrpCents: number;
   cashAlternativeCents: number;
   cashAlternativePct: number;
