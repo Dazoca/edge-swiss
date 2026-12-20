@@ -5,7 +5,7 @@ export function ScorePanel({
   price,
   tickets,
   left,
-  cap,
+  cap: _cap,
   timerPct,
   children,
 }: {
@@ -46,10 +46,10 @@ export function ScorePanel({
         </div>
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.04em] text-on-frame/60">
-            Limit
+            Closes
           </p>
-          <p className="mt-1 font-display text-[32px] font-semibold leading-none tabular-nums">
-            {cap}
+          <p className="mt-1 font-display text-[20px] font-semibold leading-none">
+            {left > 0 ? "Open" : "Closed"}
           </p>
         </div>
       </div>

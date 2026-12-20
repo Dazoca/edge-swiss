@@ -176,7 +176,7 @@ function ThemePanel({ theme }: { theme: (typeof themeBlocks)[number] }) {
               "Spot the ball",
               "R300,000 prize",
               "Ticket price R20",
-              "100 ticket limit",
+              "Cars · Gold · Tech · Watches",
               "Judged by experts",
             ]}
           />

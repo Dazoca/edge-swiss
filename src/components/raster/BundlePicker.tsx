@@ -20,7 +20,7 @@ export function BundlePicker({ priceCents, href }: { priceCents: number; href?: 
     <div className="edge-stub p-6">
       <div className="flex items-baseline justify-between">
         <p className="meta text-ink">Choose your tickets</p>
-        <p className="meta text-ink-muted">Max 100 per person</p>
+        <p className="meta text-ink-muted">The more you pick, the better your odds</p>
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">

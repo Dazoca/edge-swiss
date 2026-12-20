@@ -29,7 +29,7 @@ export default function PrizesPage() {
         <div className="grid-12 pt-6 pb-12">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{"{01} The prize list"}</MetaLabel>
-            <MetaLabel>{competitions.length} competitions</MetaLabel>
+            <MetaLabel>{competitions.length} live prizes</MetaLabel>
           </div>
 
           <Lines
@@ -54,7 +54,7 @@ export default function PrizesPage() {
         </div>
       </section>
 
-      <Ticker items={["R20 a ticket", "100 ticket limit", "Five judges", "Closest pick wins"]} />
+      <Ticker items={["From R20 a ticket", "Cars · Gold · Tech · Travel", "Five judges", "Closest pick wins", "Watches · Art · Cash · Luxury"]} />
 
       <section className="page">
         <div className="grid-12 gap-y-12 py-12">
@@ -91,17 +91,17 @@ export default function PrizesPage() {
                   {randShort(p.cashAlternativeCents)} cash alternative
                 </p>
 
-                <div className="mt-4 flex items-baseline justify-between border-t border-rule pt-3">
+                <div className="mt-4 flex items-baseline gap-8 border-t border-rule pt-3">
                   <div>
-                    <p className="meta text-ink-muted">Ticket</p>
+                    <p className="meta text-ink-muted">Per ticket</p>
                     <p className="tabular mt-1 font-display text-[28px] font-medium leading-none tracking-[-0.02em]">
                       {rand(c.ticketPriceCents)}
                     </p>
                   </div>
-                  <div className="text-right">
-                    <p className="meta text-ink-muted">Limit</p>
-                    <p className="tabular mt-1 font-display text-[28px] font-medium leading-none tracking-[-0.02em]">
-                      {c.maxPaidTicketsPerPerson}
+                  <div>
+                    <p className="meta text-ink-muted">Cash alternative</p>
+                    <p className="tabular mt-1 font-display text-[28px] font-medium leading-none tracking-[-0.02em] text-ink-muted">
+                      {randShort(p.cashAlternativeCents)}
                     </p>
                   </div>
                 </div>

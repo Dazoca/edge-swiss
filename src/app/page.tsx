@@ -114,7 +114,7 @@ export default function Home() {
               <MetaLabel className="text-ink">
                 <span data-count={live.ticketsSold}>{num(live.ticketsSold)}</span> tickets sold
               </MetaLabel>
-              <MetaLabel>{live.maxPaidTicketsPerPerson} per person</MetaLabel>
+              <MetaLabel>RSA residents · 18+</MetaLabel>
             </div>
             <div className="mt-3 h-2 bg-paper-sunk" aria-hidden="true">
               <div className="h-2 bg-lime" style={{ width: `${soldPct}%` }} data-sr="bar" />
@@ -131,9 +131,10 @@ export default function Home() {
       <Ticker
         items={[
           `${live.number} live`,
-          "R20 per ticket",
-          "100 ticket limit",
-          "Judged by five experts",
+          "From R20 a ticket",
+          "Cars · Gold · Tech · Travel",
+          "Five expert judges",
+          "Watches · Art · Cash · Luxury",
           "Overseen by an independent attorney",
         ]}
       />

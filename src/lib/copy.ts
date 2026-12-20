@@ -31,23 +31,23 @@ export const HOME = {
 export const HOW_STEPS = [
   {
     n: "01",
-    title: "Choose the prize",
-    body: "A car, or the cash alternative at 80% of its value.",
+    title: "Browse the prizes",
+    body: "Cars, gold, tech, travel, watches, art, cash. Each prize is live for a fixed window. Add any to your basket.",
   },
   {
     n: "02",
-    title: "Buy a ticket",
-    body: "One ticket buys one pick. Up to 100 per person, per competition.",
+    title: "Add tickets to your basket",
+    body: "Each ticket buys one pick on that prize's game image. Add as many as you like across any live prizes.",
   },
   {
     n: "03",
-    title: "Place your pick",
-    body: "The ball is gone from the photo. Mark where its centre sat.",
+    title: "Place your picks",
+    body: "The ball is gone from the photo. Study it. Mark where its centre sat. You can adjust any pick until you pay.",
   },
   {
     n: "04",
-    title: "Wait for the judges",
-    body: "Five experts mark the ball. The closest straight-line pick wins.",
+    title: "Closest pick wins",
+    body: "Five experts mark the ball independently. The pick with the shortest straight-line distance wins the prize.",
   },
 ] as const;
 
@@ -55,7 +55,7 @@ export const PRIZES = {
   title: "Pick your prize.",
   turn: "Then pick the ball.",
   contractNote:
-    "Every competition is skill-based. The winner is the ticket whose pick is closest to the panel's marked ball position, measured in a straight line.",
+    "Every prize is skill-based. The winner is the ticket whose pick is closest to the panel's marked ball position, measured in a straight line. Each prize is available for a fixed window — when the window closes, the judging begins.",
 } as const;
 
 export const HOW_IT_WORKS = {
@@ -114,5 +114,5 @@ export const ENTRIES = {
 
 export const FOOTER = {
   legal:
-    "Skill-based competitions for South African residents aged 18 and over. Information Officer: privacy@edge-swiss.co.za. Not affiliated with Volkswagen, Toyota or MINI.",
+    "Skill-based competitions for South African residents aged 18 and over. Information Officer: privacy@edge-swiss.co.za. Not affiliated with any prize brand or manufacturer.",
 } as const;

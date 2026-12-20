@@ -134,8 +134,7 @@ export default async function PrizePage({
                       { label: "Ticket price", value: rand(competition.ticketPriceCents) },
                       { label: "Prize value", value: randShort(prize.rrpCents) },
                       { label: "Cash alternative", value: randShort(prize.cashAlternativeCents) },
-                      { label: "Ticket limit", value: `${competition.maxPaidTicketsPerPerson} per person` },
-                      { label: "Body type", value: prize.bodyType },
+                      { label: "Category", value: prize.bodyType },
                       { label: "Closes", value: closes.toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" }) },
                     ]}
                   />

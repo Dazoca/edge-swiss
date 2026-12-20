@@ -9,33 +9,33 @@ export const metadata = { title: "How it works — Edge Swiss" };
 const STEPS = [
   {
     n: "01",
-    title: "Choose a prize",
-    body: "Every competition is a car, with a cash alternative at 80% of the prize value, rounded to the nearest R1,000.",
+    title: "Browse the prize catalogue",
+    body: "Cars, gold, tech, travel, watches, art, cash. Each prize is live for a fixed window. When the window closes, judging begins.",
   },
   {
     n: "02",
-    title: "Buy tickets",
-    body: "A ticket costs R10 to R20 depending on the car. You may hold up to 100 tickets per competition. Each ticket buys one pick.",
+    title: "Add tickets to your basket",
+    body: "Pick any live prize and add tickets to your basket. Each ticket buys one pick on that prize's game image. Mix prizes in one checkout.",
   },
   {
     n: "03",
-    title: "Place your pick",
-    body: "The ball is removed from a real match photograph. Zoom in, pan around and mark the exact pixel where you believe the centre of the ball sat. You can move a pick until you pay.",
+    title: "Place your picks",
+    body: "The ball is removed from a real match photograph. Zoom in, pan around and mark the exact pixel where you believe its centre sat. You can move any pick until you pay.",
   },
   {
     n: "04",
-    title: "The judges mark the ball",
-    body: "A panel of five football experts places their own marks independently. An independent attorney reviews the marks and signs off on the consensus position.",
+    title: "Pay once, lock everything",
+    body: "One payment locks all your picks across every prize in your basket. After payment confirms, picks are written to the entry ledger and cannot be changed.",
   },
   {
     n: "05",
-    title: "Closest pick wins",
-    body: "Every pick is measured against the consensus position in a straight line, in image pixels. The shortest distance wins. Ties follow three fixed stages, published in the rules.",
+    title: "Judges mark the ball",
+    body: "A panel of five football experts marks the ball position independently. An independent attorney reviews the marks and signs off on the consensus.",
   },
   {
     n: "06",
-    title: "Verification and payout",
-    body: "The winner verifies their identity, chooses the car or the cash, and the result is published with the judging evidence and the full ranking.",
+    title: "Closest pick wins",
+    body: "Every pick is measured against the consensus in a straight line, in image pixels. The shortest distance wins. The result is published with full judging evidence.",
   },
 ];
 
@@ -78,7 +78,8 @@ export default function HowItWorksPage() {
             <SpecTable
               rows={[
                 { label: "Eligibility", value: "18+ · South African resident" },
-                { label: "Ticket limit", value: "100 per person per competition" },
+                { label: "Prizes", value: "Cars, gold, tech, travel, watches, art, cash" },
+                { label: "Basket", value: "Mix any live prizes in one checkout" },
                 { label: "Pick changes", value: "Allowed until payment confirms" },
                 { label: "Close time", value: "Absolute, in SAST" },
                 { label: "Winner", value: "Shortest straight-line distance" },
