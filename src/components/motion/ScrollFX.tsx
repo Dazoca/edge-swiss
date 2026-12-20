@@ -62,17 +62,25 @@ export function ScrollFX() {
 
     const par = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
     const drift = Array.from(document.querySelectorAll<HTMLElement>("[data-drift]"));
+    const secs = Array.from(document.querySelectorAll<HTMLElement>("section"));
     let raf = 0;
     const frame = () => {
       raf = 0;
       const vh = window.innerHeight;
       const max = document.documentElement.scrollHeight - vh;
       if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-      const prog = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      let idx = -1;
+      let prog = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      for (let i = 0; i < secs.length; i++) {
+        const r = secs[i].getBoundingClientRect();
+        if (r.top > vh / 2) break;
+        idx = i;
+        prog = r.height > 0 ? Math.min(1, Math.max(0, (vh / 2 - r.top) / r.height)) : 0;
+      }
       if (fill.current) fill.current.style.clipPath = `inset(0 0 ${((1 - prog) * 100).toFixed(2)}% 0)`;
       if (read.current) {
-        read.current.style.transform = `translate3d(0, ${(prog * (vh - 72)).toFixed(1)}px, 0)`;
-        read.current.textContent = `Y ${String(Math.round(window.scrollY)).padStart(5, "0")}`;
+        read.current.style.transform = `translate3d(0, ${(prog * (vh - 96)).toFixed(1)}px, 0)`;
+        read.current.textContent = idx < 0 ? "" : `{${String(idx + 1).padStart(2, "0")}} ${String(Math.round(prog * 100)).padStart(3, "0")}%`;
       }
       for (const el of par) {
         const r = el.getBoundingClientRect();

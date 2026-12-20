@@ -495,17 +495,23 @@ html.js .edge-reveal[data-play="true"] .edge-reveal__scan { animation: edge-scan
 @keyframes edge-fade { to { opacity: 0; } }
 .edge-loupe { position: absolute; width: 132px; height: 132px; border-radius: 999px; border: 2px solid var(--lime); pointer-events: none; z-index: 4; box-shadow: 0 0 0 1px #0a0a0a; }
 
-/* Scroll ruler */
+/* Section ruler: ticks down the left edge fill as each section passes; the reading is the section number */
 .edge-ruler { display: none; }
-@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .edge-ruler { display: block; position: fixed; left: 0; top: 0; bottom: 0; width: 28px; z-index: 55; pointer-events: none; mix-blend-mode: difference; }
   .edge-ruler::before, .edge-ruler__fill { content: ""; position: absolute; left: 0; top: 0; bottom: 0; }
-  .edge-ruler::before { width: 5px; background: repeating-linear-gradient(to bottom, #fff 0 1px, transparent 1px 8px); opacity: 0.55; }
-  .edge-ruler__fill { width: 11px; background: repeating-linear-gradient(to bottom, #fff 0 1px, transparent 1px 8px), repeating-linear-gradient(to bottom, #fff 0 1px, transparent 1px 80px); clip-path: inset(0 0 100% 0); }
-  .edge-ruler__read { position: absolute; left: 15px; top: 8px; writing-mode: vertical-rl; color: #fff; font: 500 9px/1 var(--font-mono); letter-spacing: 0.08em; white-space: nowrap; }
+  .edge-ruler::before { width: 4px; background: repeating-linear-gradient(to bottom, #fff 0 1px, transparent 1px 8px); opacity: 0.55; }
+  .edge-ruler__fill { width: 8px; background: repeating-linear-gradient(to bottom, #fff 0 1px, transparent 1px 8px), repeating-linear-gradient(to bottom, #fff 0 1px, transparent 1px 80px); clip-path: inset(0 0 100% 0); }
+  .edge-ruler__read { display: none; position: absolute; left: 15px; top: 8px; writing-mode: vertical-rl; color: #fff; font: 500 9px/1 var(--font-mono); letter-spacing: 0.08em; white-space: nowrap; }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .edge-ruler::before { width: 5px; }
+  .edge-ruler__fill { width: 11px; }
+  .edge-ruler__read { display: block; }
 }
 
 /* Registration mark and frame reading on image panels */
+.edge-reg { position: relative; }
 .edge-reg::before {
   content: ""; position: absolute; left: 8px; bottom: 8px; width: 13px; height: 13px; pointer-events: none; opacity: 0.75; z-index: 1;
   background:
@@ -544,17 +550,22 @@ html.js .edge-pitch[data-in="true"] .edge-pitch__late { opacity: 1; }
   56% { left: 48%; top: 44%; } 70% { left: 84%; top: 58%; } 84% { left: 12%; top: 56%; }
 }
 
-/* Pointer follower */
+/* Pointer: replaces the system cursor on desktop */
 .edge-cursor { display: none; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .edge-cursor { display: block; position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 95; pointer-events: none; mix-blend-mode: difference; will-change: transform; }
-  .edge-cursor i { position: absolute; left: 14px; top: 14px; width: 7px; height: 7px; background: #fff; border: 1px solid #fff; transition: all 180ms var(--ease); }
+  html.edge-cur, html.edge-cur * { cursor: none !important; }
+  .edge-cursor { display: block; position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 110; pointer-events: none; mix-blend-mode: difference; will-change: transform; }
+  .edge-cursor i { position: absolute; left: -4px; top: -4px; width: 9px; height: 9px; background: #fff; transition: left 140ms var(--ease), top 140ms var(--ease), width 140ms var(--ease), height 140ms var(--ease), opacity 100ms linear; }
+  .edge-cursor i::after { content: "↗"; position: absolute; left: 6px; bottom: 2px; color: #fff; font: 500 22px/1 var(--font-sans, Inter, sans-serif); opacity: 0; transition: opacity 100ms linear; }
   .edge-cursor[data-mode="off"] i { opacity: 0; }
-  .edge-cursor[data-mode="link"] i { left: -18px; top: -18px; width: 36px; height: 36px; background: transparent; }
+  .edge-cursor[data-mode="link"] i { left: -2px; top: -2px; width: 5px; height: 5px; }
+  .edge-cursor[data-mode="link"] i::after { opacity: 1; }
+  .edge-cursor[data-mode="text"] i { left: 0; top: -11px; width: 1px; height: 23px; }
   .edge-cursor[data-mode="cross"] i {
-    left: -15px; top: -15px; width: 31px; height: 31px; border-color: transparent;
+    left: -15px; top: -15px; width: 31px; height: 31px;
     background: linear-gradient(#fff, #fff) center / 100% 1px no-repeat, linear-gradient(#fff, #fff) center / 1px 100% no-repeat;
   }
+  .edge-cursor[data-down="true"] i { opacity: 0.5; }
 }
 
 /* Page wipe */
@@ -567,4 +578,37 @@ html.js .edge-pitch[data-in="true"] .edge-pitch__late { opacity: 1; }
   html.js .edge-pitch [data-draw] { stroke-dashoffset: 0; transition: none; }
   html.js .edge-pitch .edge-pitch__late { opacity: 1; transition: none; }
   .edge-xh__lock { transition: none; }
+}
+
+/* ================= Finish pass ================= */
+.edge-reg--top::before { bottom: auto; top: 8px; }
+.edge-reg--top::after { bottom: auto; top: 8px; }
+.edge-crop {
+  position: absolute; inset: 4px; pointer-events: none; z-index: 1; opacity: 0.8; --c: 10px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / var(--c) 1px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 0 / 1px var(--c) no-repeat,
+    linear-gradient(currentColor, currentColor) 100% 0 / var(--c) 1px no-repeat,
+    linear-gradient(currentColor, currentColor) 100% 0 / 1px var(--c) no-repeat,
+    linear-gradient(currentColor, currentColor) 0 100% / var(--c) 1px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 100% / 1px var(--c) no-repeat,
+    linear-gradient(currentColor, currentColor) 100% 100% / var(--c) 1px no-repeat,
+    linear-gradient(currentColor, currentColor) 100% 100% / 1px var(--c) no-repeat;
+}
+.edge-regmark {
+  position: absolute; left: calc(50% - 7px); bottom: 14px; width: 13px; height: 13px; pointer-events: none; opacity: 0.75; z-index: 1; color: var(--ink);
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat,
+    radial-gradient(circle, transparent 3.5px, currentColor 3.5px, currentColor 4.5px, transparent 4.5px);
+}
+/* Holes punched through the ticket stub show the page behind it */
+.edge-ticket .edge-punch { gap: 6px; }
+.edge-ticket .edge-punch i { width: 12px; height: 12px; border-style: dashed; opacity: 0.6; }
+.edge-ticket .edge-punch i[data-on="true"] { background: #ffffff; border: 1px solid var(--ink); box-shadow: inset 0 2px 0 rgba(10, 10, 10, 0.28); opacity: 1; }
+/* Result: measured line on the photo itself */
+html.js .edge-reveal [data-rv="mline"] line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffset: 0; transition: stroke-dashoffset 500ms var(--ease) 1900ms; }
+@media (prefers-reduced-motion: reduce) {
+  html.js .edge-reveal [data-rv="mline"] line { stroke-dashoffset: 0 !important; transition: none !important; }
 }

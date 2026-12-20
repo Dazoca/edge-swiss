@@ -1,6 +1,7 @@
 "use client";
 
 import { PunchStrip } from "@/components/graphics/PunchStrip";
+import { SearchFrame } from "@/components/graphics/SearchFrame";
 import { useState } from "react";
 import { Button, TextLink } from "@/components/raster/Button";
 import { MetaLabel } from "@/components/raster/MetaLabel";
@@ -31,9 +32,11 @@ export function PlaySession({ rows, focus }: { rows: PlayRow[]; focus?: string }
 
   if (lines.length === 0) {
     return (
-      <div className="border-t-2 border-ink py-12">
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-10 border-t-2 border-ink py-12">
+        <div className="min-w-0 flex-[6_1_360px]">
         <h2 className="h-l">
           {wantedMissing ? PLAY.needTicket : PLAY.emptyTitle}
+          {wantedMissing ? null : <span className="text-signal-ink"> {PLAY.emptyTurn}</span>}
         </h2>
         <p className="mt-6 max-w-[48ch] text-[17px] leading-[26px] text-ink-muted">
           {wantedMissing ? `Add a ${wantedMissing.prizeName} ticket to your basket to place a pick. ${rand(wantedMissing.priceCents)} a ticket.` : PLAY.emptyLead}
@@ -47,6 +50,8 @@ export function PlaySession({ rows, focus }: { rows: PlayRow[]; focus?: string }
             <Button href="/prizes" variant="signal">See the prizes →</Button>
           )}
         </div>
+        </div>
+        <SearchFrame label={wantedMissing ? "No ticket" : "Basket empty"} className="min-w-0 flex-[5_1_320px]" />
       </div>
     );
   }

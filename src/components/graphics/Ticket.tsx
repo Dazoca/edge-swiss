@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PunchStrip } from "./PunchStrip";
 
 /** Perforated ticket stub: main value on the left, a tear-off side with a barcode strip. */
 export function Ticket({
@@ -6,12 +7,15 @@ export function Ticket({
   value,
   sideLabel,
   sideValue,
+  punch,
   className = "",
 }: {
   meta: ReactNode;
   value: ReactNode;
   sideLabel?: ReactNode;
   sideValue?: ReactNode;
+  /** One hole per ticket, punched through the stub as each pick is placed. */
+  punch?: { total: number; done: number };
   className?: string;
 }) {
   return (
@@ -21,6 +25,7 @@ export function Ticket({
         <p className="tabular mt-2 font-display whitespace-nowrap text-[clamp(20px,6.4vw,40px)] font-semibold leading-none tracking-[-0.04em]">
           {value}
         </p>
+        {punch ? <div className="mt-4"><PunchStrip total={punch.total} done={punch.done} /></div> : null}
       </div>
       <div className="edge-ticket__side">
         <p className="meta text-right text-ink-muted">

@@ -1,6 +1,7 @@
 import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { CountUp } from "@/components/motion/CountUp";
+import { Crop } from "@/components/graphics/Crop";
 import { ResultPhoto } from "@/components/results/ResultPhoto";
 import { Button } from "@/components/raster/Button";
 import { Lines } from "@/components/motion/Lines";
@@ -112,7 +113,7 @@ export default function ResultsPage() {
               <span className="text-[13px] leading-[18px] text-ink-muted">Published at close. Check any receipt against it.</span>
             </div>
           </div>
-          <div className="edge-ph meta flex aspect-video w-full items-end p-4 text-ink-muted">Handover video 16:9</div>
+          <div className="edge-ph edge-reg edge-reg--top meta flex aspect-video w-full items-end p-4 text-ink-muted" data-reg="16:9">Handover video<Crop /></div>
         </div>
       </section>
 
@@ -127,7 +128,7 @@ export default function ResultsPage() {
         <div className="flex flex-wrap gap-6">
           {[1, 2, 3, 4, 5].map((n) => (
             <div key={n} className="flex flex-[1_1_140px] flex-col gap-2">
-              <div className="edge-ph aspect-[4/5] w-full" />
+              <div className="edge-ph edge-reg aspect-[4/5] w-full" data-reg="4:5"><Crop /></div>
               <span className="font-medium">Judge {String(n).padStart(2, "0")}</span>
               <span className="meta text-ink-muted">Football expert</span>
             </div>

@@ -109,6 +109,7 @@ export function PrizeField({
         {word}
       </span>
       <Brackets />
+      <span className="edge-regmark" aria-hidden="true" />
       <span className="edge-field__v" aria-hidden="true" />
       <span className="edge-field__h" aria-hidden="true" />
       <span className="edge-field__ring" aria-hidden="true" />

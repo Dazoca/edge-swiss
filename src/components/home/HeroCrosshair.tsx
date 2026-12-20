@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import { tick } from "@/lib/sound";
 
 /** Hero section with a full-width crosshair that follows the pointer and reads out image coordinates. */
 export function HeroCrosshair({
@@ -21,6 +22,7 @@ export function HeroCrosshair({
   const label = useRef<HTMLSpanElement>(null);
   const raf = useRef(0);
   const lock = useRef<HTMLSpanElement>(null);
+  const last = useRef<Element | null>(null);
 
   const p4 = (n: number) => String(n).padStart(4, "0");
 
@@ -42,6 +44,15 @@ export function HeroCrosshair({
           v.current.style.transform = `translate3d(${x}px,0,0)`;
           h.current.style.transform = `translate3d(0,${y}px,0)`;
           node.current.style.transform = `translate3d(${x - 4}px,${y - 4}px,0)`;
+          if (hit !== last.current) {
+            last.current = hit;
+            if (hit) {
+              tick("snap");
+              const flick = [{ opacity: 0 }, { opacity: 1 }, { opacity: 0.25 }, { opacity: 1 }];
+              lock.current?.animate(flick, { duration: 240 });
+              label.current.animate(flick, { duration: 240 });
+            }
+          }
           if (lock.current) {
             lock.current.dataset.on = hr ? "true" : "false";
             if (hr) {
@@ -60,6 +71,7 @@ export function HeroCrosshair({
       onPointerLeave={() => {
         cancelAnimationFrame(raf.current);
         if (layer.current) layer.current.dataset.on = "false";
+        last.current = null;
       }}
     >
       {children}

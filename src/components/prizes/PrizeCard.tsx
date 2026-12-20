@@ -4,6 +4,7 @@ import Link from "next/link";
 import { basket, useBasket } from "@/lib/basket";
 import { rand } from "@/lib/utils";
 import { flyTicket } from "@/lib/fly";
+import { Crop } from "@/components/graphics/Crop";
 import type { PlayRow } from "@/lib/data/rows";
 
 /** Solid colour prize card. Turns ink on hover. "+ Ticket" adds one ticket to the basket. */
@@ -23,6 +24,7 @@ export function PrizeCard({ row, ratio = "4 / 3" }: { row: PlayRow; ratio?: stri
       <Link href={href} aria-label={`View ${row.prizeName}`} className="block" data-wipe={row.tone} data-wipe-word={row.word}>
         <div className="edge-pcard__ph edge-reg" data-reg={`${row.number} · ${ratio.replace(" / ", ":")}`} style={{ aspectRatio: ratio }}>
           <span style={{ fontSize: `${size}cqw` }}>{row.word}</span>
+          <Crop />
         </div>
       </Link>
       <h3 className="font-display text-[clamp(32px,3vw,44px)] font-medium leading-none tracking-[-0.03em]">

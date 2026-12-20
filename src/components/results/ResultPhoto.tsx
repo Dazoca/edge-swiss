@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CountUp } from "@/components/motion/CountUp";
+import { Crop } from "@/components/graphics/Crop";
 
 type Pt = { x: number; y: number };
 
@@ -72,6 +73,18 @@ export function ResultPhoto({
 
       <div ref={frame} data-play={play} data-reg={`${width} × ${height} px`} className="edge-reveal edge-reg relative aspect-[3/2] w-full overflow-hidden bg-[#272727]">
         <span aria-hidden="true" className="edge-reveal__scan" />
+        <Crop />
+        <svg data-rv="mline" className="absolute inset-0 h-full w-full" aria-hidden="true">
+          <line
+            x1={`${(judges.x / width) * 100}%`}
+            y1={`${(judges.y / height) * 100}%`}
+            x2={`${(judges.x / width) * 100 + 1.2}%`}
+            y2={`${(judges.y / height) * 100 + 2.3}%`}
+            stroke="#f2f1ed"
+            strokeWidth="1"
+            pathLength={1}
+          />
+        </svg>
         <span className="meta absolute left-4 top-4 text-[#a3a29d]">Match photo · ball restored</span>
 
         <div aria-hidden="true" className="absolute h-0 w-0" style={pos(judges)}>

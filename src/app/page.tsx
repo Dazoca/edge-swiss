@@ -11,6 +11,7 @@ import { TrustBar } from "@/components/raster/TrustBar";
 import { WinnerStrip } from "@/components/raster/WinnerStrip";
 import { Lines } from "@/components/motion/Lines";
 import { Measure } from "@/components/graphics/Measure";
+import { Pitch } from "@/components/graphics/Pitch";
 import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { HeroCrosshair } from "@/components/home/HeroCrosshair";
@@ -124,8 +125,9 @@ export default function Home() {
       </div>
 
       {/* {03} How it works */}
-      <section className="page field-lilac">
-        <div className="grid-12 py-16 lg:py-24">
+      <section className="page field-lilac relative overflow-hidden">
+        <Pitch className="pointer-events-none absolute -right-[40%] top-1/2 w-[170%] -translate-y-1/2 text-[color:var(--rule)] md:-right-[8%] md:w-[72%]" />
+        <div className="grid-12 relative py-16 lg:py-24">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{`{03} ${HOME.howLabel}`}</MetaLabel>
             <MetaLabel>4 steps</MetaLabel>

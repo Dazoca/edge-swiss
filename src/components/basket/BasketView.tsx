@@ -4,6 +4,7 @@ import Link from "next/link";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Button, TextLink } from "@/components/raster/Button";
 import { Ticket } from "@/components/graphics/Ticket";
+import { Crop } from "@/components/graphics/Crop";
 import { PunchStrip } from "@/components/graphics/PunchStrip";
 import { SearchFrame } from "@/components/graphics/SearchFrame";
 import { basket, useBasket, useHydrated } from "@/lib/basket";
@@ -56,10 +57,13 @@ export function BasketView({ rows }: { rows: PlayRow[] }) {
                     <li key={r.slug} className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-rule py-5 md:grid-cols-[96px_minmax(0,1fr)_auto] md:items-center">
                       <Link
                         href={`/prizes/${r.prizeSlug}`}
-                        className={`field-${r.tone} flex aspect-[4/5] items-end overflow-hidden p-2`}
+                        className={`field-${r.tone} relative flex aspect-[4/5] items-end overflow-hidden p-2`}
+                        data-wipe={r.tone}
+                        data-wipe-word={r.word}
                         aria-label={r.prizeName}
                       >
                         <span className="font-poster text-[20px] uppercase leading-[0.85] text-[color:var(--mark)] md:text-[26px]">{r.word}</span>
+                        <Crop />
                       </Link>
                       <div className="min-w-0">
                         <MetaLabel>{r.number} · {randShort(r.valueCents)}</MetaLabel>
@@ -94,6 +98,7 @@ export function BasketView({ rows }: { rows: PlayRow[] }) {
                 value={<span key={total} className="edge-tick inline-block">{rand(total)}</span>}
                 sideLabel="Tickets"
                 sideValue={String(tickets)}
+                punch={{ total: tickets, done: lines.reduce((n, r) => n + Math.min(b.items[r.slug], (b.picks[r.slug] ?? []).length), 0) }}
               />
               <div className="mt-5">
                 <Button href="/play" variant="signal" block>Proceed to play →</Button>
