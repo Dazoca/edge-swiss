@@ -8,9 +8,9 @@ import { rand } from "@/lib/utils";
 
 const BUNDLES = [
   { qty: 1, note: "One pick" },
-  { qty: 5, note: "Save 5%" },
-  { qty: 10, note: "Save 10%" },
-  { qty: 25, note: "Save 15%" },
+  { qty: 5, note: "Five picks" },
+  { qty: 10, note: "Ten picks" },
+  { qty: 25, note: "25 picks" },
 ];
 
 export function BundlePicker({ priceCents, slug, number }: { priceCents: number; slug?: string; number?: string }) {
@@ -23,7 +23,7 @@ export function BundlePicker({ priceCents, slug, number }: { priceCents: number;
     <div className="edge-stub p-6">
       <div className="flex items-baseline justify-between">
         <p className="meta text-ink">Choose your tickets</p>
-        <p className="meta text-ink-muted">More picks cover more of the image</p>
+        <p className="meta text-ink-muted">One ticket, one pick</p>
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">

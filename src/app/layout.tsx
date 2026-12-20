@@ -5,9 +5,9 @@ import { Cursor } from "@/components/motion/Cursor";
 import { Wipe } from "@/components/motion/Wipe";
 
 export const metadata: Metadata = {
-  title: "Edge Swiss",
+  title: "Edge Swiss — Spot the Ball prize competitions",
   description:
-    "South African skill-based prize competitions. Choose a prize, buy tickets, play Spot the Ball.",
+    "South African skill-based prize competitions. Cars, gold, watches, travel, tech and cash. Add tickets to your basket, place your picks, and the closest pick wins.",
 };
 
 export default function RootLayout({

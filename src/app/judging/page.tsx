@@ -12,7 +12,7 @@ import { JUDGING } from "@/lib/copy";
 export const metadata = {
   title: "Judging — Edge Swiss",
   description:
-    "Five independent football experts mark the ball. An attorney signs off. The result is published with full evidence.",
+    "Every prize is judged the same way. Five independent football experts mark the ball. An attorney signs off. The result is published with full evidence.",
 };
 
 const STAGES = [
@@ -24,7 +24,7 @@ const STAGES = [
   {
     n: "02",
     title: "Independent marks.",
-    body: "Five football experts each mark where they believe the centre of the ball sat — privately, without seeing any other marks or any player data.",
+    body: "Five football experts each mark where they believe the centre of the ball sat. They work privately, without seeing any other marks or any player data.",
   },
   {
     n: "03",
@@ -159,7 +159,7 @@ export default function JudgingPage() {
           <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-5">
             <SpecTable
               rows={[
-                { label: "Game image",        value: "Ball removed — public" },
+                { label: "Game image",        value: "Ball removed · public" },
                 { label: "Answer image",      value: "Private until result published" },
                 { label: "Image hashes",      value: "Recorded before window opens" },
                 { label: "Ledger",            value: "Hash-chained, append-only" },

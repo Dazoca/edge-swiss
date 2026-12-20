@@ -70,7 +70,7 @@ export const PRIZES: Prize[] = [
     cashAlternativeCents: 40_000_000,
     cashAlternativePct: 80,
     description:
-      "Ten troy ounces of 22-carat gold. The Krugerrand — South Africa's most recognised bullion coin. Delivered insured, assay-certified.",
+      "Ten troy ounces of 22-carat gold. The Krugerrand is South Africa's most recognised bullion coin. Delivered insured, assay-certified.",
     image: "/prizes/krugerrand-10oz.jpg",
   },
   {
@@ -184,7 +184,7 @@ export const PRIZES: Prize[] = [
     cashAlternativeCents: 10_000_000,
     cashAlternativePct: 100,
     description:
-      "R100,000 paid directly into your verified bank account. No car. No keys. Just cash. Verified within 7 days of winning.",
+      "R100,000 paid straight into your verified bank account. Verified within 7 days of winning.",
     image: "/prizes/cash-100k.jpg",
   },
 
@@ -494,7 +494,7 @@ export const WINNER_TESTIMONIALS: {
     location: "Cape Town, WC",
     competition: "N°035 · VW Polo GTI",
     prize: "Volkswagen Polo GTI",
-    quote: "The cash alternative. Best decision I ever made. The whole process was clear — I knew exactly what I was entering.",
+    quote: "The cash alternative. Best decision I ever made. The whole process was clear. I knew exactly what I was entering.",
     photo: null,
     distancePx: 7.1,
   },

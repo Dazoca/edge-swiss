@@ -10,7 +10,7 @@ import { RECENT_RESULT } from "@/lib/data/store";
 
 export const metadata = {
   title: "Results — Edge Swiss",
-  description: "Latest and past results from Edge Swiss skill-based prize competitions.",
+  description: "The latest result and every past result. Winning distance, judging evidence and the full ranking for each prize.",
 };
 
 // Past results archive — replace with database query when live

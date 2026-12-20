@@ -83,12 +83,12 @@ export default async function PrizePage({
                 <div className="mt-8 flex flex-wrap items-center gap-6">
                   {live ? (
                     <AddToBasket slug={competition.slug}>
-                      <TextLink href="/how-it-works">How judging works →</TextLink>
+                      <TextLink href="/how-it-works">How it works →</TextLink>
                     </AddToBasket>
                   ) : (
                     <>
                       <Button disabled>Opens soon</Button>
-                      <TextLink href="/how-it-works">How judging works →</TextLink>
+                      <TextLink href="/how-it-works">How it works →</TextLink>
                     </>
                   )}
                 </div>

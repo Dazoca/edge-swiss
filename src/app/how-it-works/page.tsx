@@ -12,38 +12,38 @@ import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 export const metadata = {
   title: "How it works — Edge Swiss",
   description:
-    "Six steps from browse to win. Skill-based prize competitions, judged by an independent panel.",
+    "Six steps from prize to result. Cars, gold, watches, travel, tech and cash. Skill-based competitions, judged by an independent panel.",
 };
 
 const STEPS = [
   {
     n: "01",
-    title: "Browse the prize catalogue.",
-    body: "Cars, gold, tech, travel, watches, art, cash. Each prize is live for a fixed window. When the window closes, judging begins.",
+    title: "Choose your prizes.",
+    body: "Cars, gold, tech, travel, watches, art, cash and luxury. Each prize is open for a fixed window. When the window closes, judging begins.",
     tag: "Browse",
   },
   {
     n: "02",
     title: "Add tickets to your basket.",
-    body: "Pick any live prize and add tickets. Each ticket buys one pick on that prize's game image. Mix and match prizes in a single checkout.",
+    body: "Add tickets for any live prize. Each ticket is one pick on that prize's match photo. Mix prizes in one basket, then proceed to play.",
     tag: "Basket",
   },
   {
     n: "03",
     title: "Place your picks.",
-    body: "The ball is removed from a real match photograph. Zoom in, pan around, and mark the exact pixel where you believe its centre sat. Move any pick freely until you pay.",
+    body: "The ball is removed from a real match photograph. Zoom in and mark where you believe its centre sat. Drag or nudge any pick until you pay.",
     tag: "Play",
   },
   {
     n: "04",
     title: "Pay once. Lock everything.",
-    body: "One payment locks all picks across every prize in your basket. After payment confirms, each pick is written to the append-only entry ledger. Nothing changes after that.",
+    body: "You pay inside the game, once every pick is placed. One payment locks every pick across every prize in your basket. After payment confirms, each pick is written to the append-only entry ledger. Nothing changes after that.",
     tag: "Lock",
   },
   {
     n: "05",
     title: "Five judges mark the ball.",
-    body: "A panel of five independent football experts each place their own mark on the original image — privately, without seeing other marks or any player data. An attorney reviews and signs off.",
+    body: "A panel of five independent football experts each place their own mark on the original image. They work privately, without seeing other marks or any player data. An attorney reviews and signs off.",
     tag: "Judge",
   },
   {
@@ -87,7 +87,7 @@ export default function HowItWorksPage() {
 
       <Ticker
         items={[
-          "Browse",
+          "Choose prizes",
           "Add to basket",
           "Place picks",
           "Pay once",
@@ -155,10 +155,10 @@ export default function HowItWorksPage() {
             <SpecTable
               rows={[
                 { label: "Eligibility",   value: "18+ · South African resident" },
-                { label: "Prizes",        value: "Cars, gold, tech, travel, watches, art, cash" },
-                { label: "Basket",        value: "Mix any live prizes in one checkout" },
+                { label: "Prizes",        value: "Cars, gold, tech, travel, watches, art, cash, luxury" },
+                { label: "Basket",        value: "Mix any live prizes. Pay once, inside the game" },
                 { label: "Pick changes",  value: "Allowed until payment confirms" },
-                { label: "Close time",    value: "Absolute — in SAST" },
+                { label: "Close time",    value: "Fixed, shown in SAST" },
                 { label: "Winner",        value: "Shortest straight-line distance to ball" },
                 { label: "Tie-break",     value: "Next-best pick → panel vote → sudden death" },
                 { label: "Oversight",     value: "Independent attorney sign-off" },

@@ -22,13 +22,13 @@ export function WinnerStrip() {
         {/* Section header */}
         <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
           <MetaLabel className="text-ink">{`{06} Past winners`}</MetaLabel>
-          <MetaLabel>{winners.length} testimonials</MetaLabel>
+          <MetaLabel>{winners.length} winners</MetaLabel>
         </div>
 
         {/* Headline */}
         <h2 className="h-l col-span-4 mt-8 max-w-[16ch] md:col-span-6 lg:col-span-7">
           Real people.{" "}
-          <span className="text-ink-faint">Real keys.</span>
+          <span className="text-ink-faint">Real prizes.</span>
         </h2>
 
         {/* Winner cards */}

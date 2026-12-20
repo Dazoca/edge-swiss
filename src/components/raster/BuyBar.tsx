@@ -9,12 +9,10 @@ import { basket, useBasket } from "@/lib/basket";
 export function BuyBar({
   slug,
   priceCents,
-  closesAt,
-}: {
+  closesAt, name }: {
   slug: string;
   priceCents: number;
-  closesAt: string;
-}) {
+  closesAt: string; name?: string }) {
   const [show, setShow] = useState(false);
   const [time, setTime] = useState("");
   const inBasket = useBasket().items[slug] ?? 0;
@@ -55,7 +53,7 @@ export function BuyBar({
       <div className="border-b border-rule bg-ink px-5 py-3 text-on-frame md:px-12">
         <div className="grid-12 items-center">
           <p className="meta col-span-2 whitespace-nowrap text-lime md:col-span-4">
-            <span className="hidden sm:inline">Live now · </span>Closes in <span className="tabular">{time}</span>
+            <span className="hidden sm:inline">{name ?? "Live now"} · </span>Closes in <span className="tabular">{time}</span>
           </p>
           <div className="col-span-2 flex justify-end md:col-span-8">
             {inBasket > 0 ? (

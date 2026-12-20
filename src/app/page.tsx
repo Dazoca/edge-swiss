@@ -32,10 +32,12 @@ export default function Home() {
     .format(new Date(live.closesAt))
     .replace(",", " ·");
 
+  const liveCount = rows.filter((r) => r.live).length;
+  const minPrice = Math.min(...rows.map((r) => r.priceCents));
   return (
     <div className="min-h-screen">
       <Masthead current="/" />
-      <BuyBar slug={live.slug} priceCents={live.ticketPriceCents} closesAt={live.closesAt} />
+      <BuyBar name={`${live.number} · ${prize.model}`} slug={live.slug} priceCents={live.ticketPriceCents} closesAt={live.closesAt} />
       {/* {01} Hero */}
       <HeroCrosshair className="page flex flex-col gap-8 pb-16 pt-8" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
         <div className="meta flex flex-wrap gap-x-6 gap-y-2 text-ink-muted">
@@ -56,30 +58,30 @@ export default function Home() {
           <div className="flex min-w-0 flex-[5_1_360px] flex-col justify-between gap-8">
             <p className="lead max-w-[44ch]">{HOME.heroLead}</p>
             <div className="flex flex-col gap-3" data-xh={`Closes ${closes} SAST`}>
-              <MetaLabel>— Closes in</MetaLabel>
+              <MetaLabel>{`— ${live.number} · ${prize.brand} ${prize.model} closes in`}</MetaLabel>
               <Countdown to={live.closesAt} variant="rule" />
             </div>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4 self-start" data-xh={`Ticket ${rand(live.ticketPriceCents)} · one pick`}>
               <AddToBasket slug={live.slug} size="lg" label={`Add to basket · ${rand(live.ticketPriceCents)} a ticket →`}>
-                <Link href="/judging" className="border-b border-current py-[10px] font-medium transition-colors hover:text-cobalt">
-                  Read the rules ↗
+                <Link href="/prizes" className="border-b border-current py-[10px] font-medium transition-colors hover:text-cobalt">
+                  See all {rows.length} prizes ↗
                 </Link>
               </AddToBasket>
             </div>
           </div>
 
-          <figure className="m-0 min-w-0 flex-[7_1_420px]" data-xh={`Prize value ${randShort(prize.rrpCents)}`}>
-            <Link href={`/prizes/${prize.slug}`} className="edge-hero-fig edge-hero-fig--video edge-reg field-ink" data-sr data-wipe="lilac" data-wipe-word={field.word} aria-label={`${prize.brand} ${prize.model}, the live prize`}>
+          <figure className="m-0 min-w-0 flex-[7_1_420px]" data-xh={`${rows.length} prizes · ${liveCount} live`}>
+            <Link href="/prizes" className="edge-hero-fig edge-hero-fig--video edge-reg field-ink" data-sr data-wipe="lilac" data-wipe-word="Prizes" aria-label={`Film of the prizes. See all ${rows.length} prizes`}>
               <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" />
               <i aria-hidden="true" />
               <i aria-hidden="true" />
               <span className="meta absolute right-4 top-4 bg-lime px-3 py-2 text-[#0a0a0a]">
-                Or {randShort(prize.cashAlternativeCents)} in cash
+                Prize or cash alternative
               </span>
             </Link>
             <figcaption className="meta flex justify-between gap-4 border-b border-rule py-3 text-ink-muted">
-              <span>{"{01}"} {prize.brand} {prize.model}</span>
-              <span>Prize value {randShort(prize.rrpCents)}</span>
+              <span>{"{01}"} Cars · Gold · Watches · Travel · Tech · Cash</span>
+              <span>{rows.length} prizes · {liveCount} live</span>
             </figcaption>
           </figure>
         </div>
@@ -88,8 +90,8 @@ export default function Home() {
       <Ticker
         tone="line"
         items={[
-          `${live.number} live`,
-          "From R20 a ticket",
+          `${liveCount} prizes live`,
+          `From ${rand(minPrice).replace(".00", "")} a ticket`,
           "Cars · Gold · Tech · Travel",
           "Five expert judges",
           "Watches · Art · Cash · Luxury",
@@ -102,7 +104,7 @@ export default function Home() {
         <div className="grid-12 py-16 lg:py-24">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{`{02} ${HOME.prizeListLabel}`}</MetaLabel>
-            <MetaLabel>{rows.length} competitions</MetaLabel>
+            <MetaLabel>{rows.length} prizes · {liveCount} live</MetaLabel>
           </div>
 
           <Lines
@@ -222,20 +224,19 @@ export default function Home() {
       <section className="page field-cobalt">
         <div className="grid-12 items-end gap-y-10 py-16 lg:py-28">
           <div className="col-span-4 md:col-span-6 lg:col-span-8">
-            <MetaLabel className="text-ink">{`{05} ${live.number} · ${prize.brand} ${prize.model}`}</MetaLabel>
+            <MetaLabel className="text-ink">{`{05} ${liveCount} prizes live now`}</MetaLabel>
             <Lines
               className="h-hero mt-6"
-              lines={[{ text: "One pick." }, { text: `${rand(live.ticketPriceCents).replace(".00", "")}.`, faint: true }]}
+              lines={[{ text: HOME.closeTitle }, { text: HOME.closeTurn, faint: true }]}
             />
           </div>
           <div className="col-span-4 md:col-span-6 lg:col-span-4" data-sr>
             <p className="lead max-w-[36ch] text-ink-muted">
-              Mark where the ball was. Five judges decide. The closest pick takes the car.
+              {HOME.closeLead}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
-              <AddToBasket slug={live.slug} variant="lime">
-                <TextLink href="/join">Join free →</TextLink>
-              </AddToBasket>
+              <Button href="/prizes" variant="lime">See the prizes →</Button>
+              <TextLink href="/join">Join free →</TextLink>
             </div>
           </div>
         </div>

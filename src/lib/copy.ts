@@ -18,33 +18,36 @@ export const CTA = {
 
 export const HOME = {
   heroTitle: "Spot the ball.",
-  heroTurn: "Win the car.",
+  heroTurn: "Win the prize.",
   heroLead:
-    "Study the match photo. Place your pick where you judge the centre of the ball to be. The closest pick to the judges' position wins.",
+    "Cars, gold, watches, travel, tech and cash. Choose a prize, study the match photo and mark where the centre of the ball was. The closest pick wins it.",
   prizeListLabel: "The prize list",
   prizeListTitle: "Every prize",
   prizeListTurn: "on the board",
   howLabel: "How it works",
   howTitle: "Four steps",
-  howTurn: "to a car",
+  howTurn: "to a prize",
   resultLabel: "Last result",
+  closeTitle: "One ticket.",
+  closeTurn: "One pick.",
+  closeLead: "Choose a prize. Mark where the ball was. Five judges decide. The closest pick wins it.",
 } as const;
 
 export const HOW_STEPS = [
   {
     n: "01",
     title: "Browse the prizes",
-    body: "Cars, gold, tech, travel, watches, art, cash. Each prize is live for a fixed window. Add any to your basket.",
+    body: "Cars, gold, tech, travel, watches, art, cash and luxury. Each prize is open for a fixed window. Add any live prize to your basket.",
   },
   {
     n: "02",
     title: "Add tickets to your basket",
-    body: "Each ticket buys one pick on that prize's game image. Add as many as you like across any live prizes.",
+    body: "Each ticket is one pick on that prize's match photo. Mix prizes in one basket.",
   },
   {
     n: "03",
     title: "Place your picks",
-    body: "The ball is gone from the photo. Study it. Mark where its centre sat. You can adjust any pick until you pay.",
+    body: "The ball is gone from the photo. Study it. Mark where its centre sat. Drag any pick to adjust it until you pay, inside the game.",
   },
   {
     n: "04",
@@ -57,14 +60,14 @@ export const PRIZES = {
   title: "Prize shop.",
   turn: "Pick your prize.",
   contractNote:
-    "Every prize is skill-based. The winner is the ticket whose pick is closest to the panel's marked ball position, measured in a straight line. Each prize is available for a fixed window — when the window closes, the judging begins.",
+    "Every prize is skill-based. The winner is the ticket whose pick is closest to the panel's marked ball position, measured in a straight line. Each prize is open for a fixed window. When the window closes, judging begins.",
 } as const;
 
 export const HOW_IT_WORKS = {
   title: "Skill, not luck.",
   turn: "A straight line.",
   lead:
-    "Edge Swiss is a skill competition. There is no draw, no random number and no odds. The winner is the person whose pick lands closest to where the judges say the ball was.",
+    "Edge Swiss is a skill competition. The paid competitions have no draw and no random number. Whatever the prize, the winner is the person whose pick lands closest to where the judges say the ball was.",
   tableTitle: "The rules in one table",
 } as const;
 
