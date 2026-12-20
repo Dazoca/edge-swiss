@@ -1,0 +1,64 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+function parts(ms: number) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  return {
+    days: Math.floor(total / 86400),
+    hours: Math.floor((total % 86400) / 3600),
+    minutes: Math.floor((total % 3600) / 60),
+    seconds: total % 60,
+  };
+}
+
+export function Countdown({
+  to,
+  tone = "ink",
+  size = "md",
+}: {
+  to: string;
+  tone?: "ink" | "lime";
+  size?: "md" | "lg";
+}) {
+  const target = new Date(to).getTime();
+  const [now, setNow] = useState<number | null>(null);
+
+  useEffect(() => {
+    setNow(Date.now());
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const remaining = now === null ? target - Date.now() : target - now;
+  const p = parts(remaining);
+  const cells = [
+    { label: "Days", value: p.days },
+    { label: "Hours", value: p.hours },
+    { label: "Minutes", value: p.minutes },
+    { label: "Seconds", value: p.seconds },
+  ];
+
+  return (
+    <div className="flex gap-4">
+      {cells.map((cell) => (
+        <div key={cell.label}>
+          <p
+            className={`font-mono text-[10px] uppercase tracking-[0.04em] ${
+              tone === "lime" ? "text-on-frame/60" : "text-ink-muted"
+            }`}
+          >
+            {cell.label}
+          </p>
+          <p
+            className={`font-display font-semibold leading-none tabular-nums tracking-[-0.04em] ${
+              size === "lg" ? "text-[44px] md:text-[72px]" : "text-[28px]"
+            } ${tone === "lime" ? "text-lime" : "text-ink"}`}
+          >
+            {now === null ? "—" : String(cell.value).padStart(2, "0")}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
