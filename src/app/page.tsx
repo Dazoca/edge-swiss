@@ -12,6 +12,7 @@ import { WinnerStrip } from "@/components/raster/WinnerStrip";
 import { Lines } from "@/components/motion/Lines";
 import { Measure } from "@/components/graphics/Measure";
 import { Pitch } from "@/components/graphics/Pitch";
+import { HeroVideo } from "@/components/home/HeroVideo";
 import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { HeroCrosshair } from "@/components/home/HeroCrosshair";
@@ -68,8 +69,8 @@ export default function Home() {
           </div>
 
           <figure className="m-0 min-w-0 flex-[7_1_420px]" data-xh={`Prize value ${randShort(prize.rrpCents)}`}>
-            <Link href={`/prizes/${prize.slug}`} className="edge-hero-fig edge-reg field-lilac" data-sr data-wipe="lilac" data-wipe-word={field.word} aria-label={`${prize.brand} ${prize.model}, the live prize`}>
-              <span className="edge-hero-fig__word" aria-hidden="true">{field.word}</span>
+            <Link href={`/prizes/${prize.slug}`} className="edge-hero-fig edge-hero-fig--video edge-reg field-ink" data-sr data-wipe="lilac" data-wipe-word={field.word} aria-label={`${prize.brand} ${prize.model}, the live prize`}>
+              <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" />
               <i aria-hidden="true" />
               <i aria-hidden="true" />
               <span className="meta absolute right-4 top-4 bg-lime px-3 py-2 text-[#0a0a0a]">
