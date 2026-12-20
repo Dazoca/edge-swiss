@@ -1,21 +1,22 @@
 import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Stepper } from "@/components/raster/Stepper";
-import { Field, TextInput, Checkbox } from "@/components/raster/Field";
-import { Button } from "@/components/raster/Button";
+import { JoinForm } from "@/components/auth/JoinForm";
+import { signInMethods } from "@/lib/data/auth";
 import { Footer } from "@/components/raster/Footer";
 import { Lines } from "@/components/motion/Lines";
-import { JOIN, CTA } from "@/lib/copy";
+import { JOIN } from "@/lib/copy";
 
-export const metadata = { title: "Join free — Edge Swiss" };
+export const metadata = { title: "Join free · Edge Swiss" };
 
 const POINTS = [
   { n: "01", title: "Free to join", body: "No purchase, no ticket, no payment of any kind." },
   { n: "02", title: "Entered every month", body: "Members go into the monthly draw automatically." },
-  { n: "03", title: "One link, no password", body: "We email a magic link and confirm your phone with a one-time code." },
+  { n: "03", title: "One link, no password", body: "We email a sign-in link. The same link signs you in next time." },
 ];
 
-export default function JoinPage() {
+export default async function JoinPage() {
+  const { google } = await signInMethods();
   return (
     <div className="min-h-screen">
       <Masthead current="/join" />
@@ -42,22 +43,9 @@ export default function JoinPage() {
       <section className="page border-b border-rule">
         <div className="grid-12 py-16">
           <div className="col-span-4 md:col-span-6 lg:col-span-6" data-sr>
-            <Stepper steps={["Email", "Phone", "SA ID", "Name", "Consents"]} current={0} />
+            <Stepper steps={["Email", "Sign-in link", "Your details"]} current={0} />
 
-            <form className="mt-10 space-y-6">
-              <Field label="Email address" id="join-email" hint="We send one magic link. No password.">
-                <TextInput id="join-email" type="email" placeholder="you@example.co.za" />
-              </Field>
-              <Field label="Phone number" id="join-phone" hint="We send a one-time code by WhatsApp or SMS.">
-                <TextInput id="join-phone" type="tel" placeholder="082 000 0000" />
-              </Field>
-              <Checkbox id="join-terms" label="I am 18 or older, I live in South Africa and I accept the rules and privacy notice." />
-              <div>
-                <Button variant="signal" type="submit">
-                  {CTA.join}
-                </Button>
-              </div>
-            </form>
+            <JoinForm google={google} />
 
             <p className="mt-8 max-w-[62ch] text-[13px] leading-[18px] text-ink-muted">{JOIN.note}</p>
           </div>

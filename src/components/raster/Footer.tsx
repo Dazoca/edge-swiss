@@ -17,6 +17,7 @@ const COLS = [
     title: "Account",
     links: [
       { label: "Join free", href: "/join" },
+      { label: "Account", href: "/account" },
       { label: "My entries", href: "/account/entries" },
       { label: "Basket", href: "/cart" },
       { label: "Play", href: "/play" },

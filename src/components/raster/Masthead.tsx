@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { BasketLink } from "@/components/basket/BasketLink";
 import { priceMap } from "@/lib/data/rows";
+import { AccountLink } from "@/components/auth/AccountLink";
 
 const NAV = [
   { index: "{01}", label: "Prizes", href: "/prizes" },
@@ -38,6 +39,9 @@ export async function Masthead({ current }: { current?: string }) {
                 </li>
               );
             })}
+            <li>
+              <AccountLink active={current === "/join" || current === "/account"} />
+            </li>
           </ul>
         </nav>
 

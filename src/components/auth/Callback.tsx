@@ -1,0 +1,51 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import type { EmailOtpType } from "@supabase/supabase-js";
+import { Button } from "@/components/raster/Button";
+import { supabase } from "@/lib/supabase";
+import { AUTH } from "@/lib/copy";
+
+/** Finishes sign-in: an email link arrives with token_hash, Google arrives with code. */
+export function Callback() {
+  const router = useRouter();
+  const ran = useRef(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (ran.current) return;
+    ran.current = true;
+    (async () => {
+      const sb = supabase();
+      const q = new URLSearchParams(window.location.search);
+      if (!sb || q.get("error") || q.get("error_description")) return setFailed(true);
+      const tokenHash = q.get("token_hash");
+      const code = q.get("code");
+      let ok = false;
+      if (tokenHash) {
+        const { error } = await sb.auth.verifyOtp({ token_hash: tokenHash, type: (q.get("type") as EmailOtpType) ?? "email" });
+        ok = !error;
+      } else if (code) {
+        const { error } = await sb.auth.exchangeCodeForSession(code);
+        ok = !error;
+      } else {
+        ok = Boolean((await sb.auth.getSession()).data.session);
+      }
+      if (ok) router.replace("/account");
+      else setFailed(true);
+    })();
+  }, [router]);
+
+  if (!failed) {
+    return <p className="meta text-ink-muted" role="status" data-auth="working">{AUTH.working}</p>;
+  }
+  return (
+    <div data-auth="failed">
+      <p className="max-w-[52ch] text-[17px] leading-[26px] text-ink-muted">{AUTH.linkFailed}</p>
+      <div className="mt-8">
+        <Button href="/join" variant="signal">{AUTH.newLink}</Button>
+      </div>
+    </div>
+  );
+}
