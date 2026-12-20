@@ -6,6 +6,8 @@ import { Countdown } from "@/components/raster/Countdown";
 import { Ticker } from "@/components/raster/Ticker";
 import { Footer } from "@/components/raster/Footer";
 import { BuyBar } from "@/components/raster/BuyBar";
+import { TrustBar } from "@/components/raster/TrustBar";
+import { WinnerStrip } from "@/components/raster/WinnerStrip";
 import { Lines } from "@/components/motion/Lines";
 import { PrizeField } from "@/components/motion/PrizeField";
 import { listCompetitions, getPrize, liveCompetition } from "@/lib/data";
@@ -27,6 +29,7 @@ export default function Home() {
     <div className="min-h-screen">
       <Masthead current="/" />
       <BuyBar href={`/play/${live.slug}`} priceCents={live.ticketPriceCents} closesAt={live.closesAt} />
+      <TrustBar />
 
       {/* {01} Hero */}
       <section className="page">
@@ -318,6 +321,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <WinnerStrip />
 
       <Footer />
     </div>

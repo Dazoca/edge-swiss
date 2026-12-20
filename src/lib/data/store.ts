@@ -106,3 +106,52 @@ export const RECENT_RESULT = {
 };
 
 export const TICKETS_SEED: TicketRow[] = [];
+
+/**
+ * Winner testimonials.
+ * CONTENT TODO: replace photo (null) with "/winners/name.jpg" once handover shoot done.
+ * Update name from placeholder once publicity consent is signed.
+ */
+export const WINNER_TESTIMONIALS: {
+  id: string;
+  name: string;
+  location: string;
+  competition: string;
+  prize: string;
+  quote: string;
+  photo: string | null;
+  distancePx: number;
+}[] = [
+  {
+    id: "w001",
+    name: "Sibusiso M.",
+    location: "Johannesburg, GP",
+    competition: "N°038 · Toyota Hilux Legend",
+    prize: "Toyota Hilux 2.8 GD-6 Legend",
+    quote: "I honestly didn't think I'd win. I spent 20 minutes studying that photo. When I got the call I thought it was a scam.",
+    photo: null,
+    distancePx: 3.2,
+  },
+  {
+    id: "w002",
+    name: "Lerato K.",
+    location: "Cape Town, WC",
+    competition: "N°035 · VW Polo GTI",
+    prize: "Volkswagen Polo GTI",
+    quote: "The cash alternative. Best decision I ever made. The whole process was clear — I knew exactly what I was entering.",
+    photo: null,
+    distancePx: 7.1,
+  },
+];
+
+/**
+ * Trust stats shown on the homepage TrustBar.
+ * Update as real numbers come in.
+ */
+export const TRUST_STATS = {
+  competitionsCompleted: 41,
+  ticketsJudged: 68_432,
+  judgeCount: 5,
+  attorneyOversight: true,
+  paymentMethods: ["Visa", "Mastercard", "Instant EFT", "Capitec Pay"],
+};
