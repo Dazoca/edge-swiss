@@ -5,6 +5,12 @@ import type { Competition, Prize } from "./types";
 const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
+/** URL for game_images.public_image_path (seeded rows use site paths like /prizes/x.jpg). */
+function gameImageUrl(path: string): string {
+  if (path.startsWith("/") || path.startsWith("http")) return path;
+  return `${URL}/storage/v1/object/public/game-images/${path}`;
+}
+
 export type Catalogue = { prizes: Prize[]; competitions: Competition[]; source: "database" | "fixtures" };
 
 async function rest<T>(path: string): Promise<T[]> {
@@ -40,7 +46,7 @@ export const catalogue = cache(async (): Promise<Catalogue> => {
       // Players never see draft or archived competitions.
       rest<CompetitionRow>("competitions?select=*&status=not.in.(draft,archived)&archived_at=is.null&order=number"),
       rest<{ competition_id: string; prize_id: string }>("competition_prizes?select=competition_id,prize_id"),
-      rest<{ competition_id: string; width_px: number; height_px: number }>("game_images_public?select=competition_id,width_px,height_px"),
+      rest<{ competition_id: string; public_image_path: string; width_px: number; height_px: number }>("game_images_public?select=competition_id,public_image_path,width_px,height_px"),
       rest<{ competition_id: string; tickets_sold: number }>("competition_ticket_counts?select=*"),
     ]);
     if (prizeRows.length === 0 || compRows.length === 0) return fixtures;
@@ -80,6 +86,7 @@ export const catalogue = cache(async (): Promise<Catalogue> => {
         ticketsSold: counts.find((n) => n.competition_id === c.id)?.tickets_sold ?? 0,
         imageWidth: img?.width_px ?? 3200,
         imageHeight: img?.height_px ?? 2133,
+        gameImage: img ? gameImageUrl(img.public_image_path) : undefined,
       }];
     });
     // Live prizes first, then by competition number

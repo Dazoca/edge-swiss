@@ -185,8 +185,9 @@ export function CompetitionsManager({ initial, prizes }: { initial: AdminCompeti
             <div className="font-mono text-[12px] text-ink-muted">{fmt(c.opensAt)}</div>
             <div className="font-mono text-[12px] text-ink-muted">{fmt(c.closesAt)}</div>
             <div><span className={`inline-block font-mono text-[10px] uppercase tracking-[0.06em] px-2 py-0.5 ${STATUS_COLORS[c.status] ?? "border border-rule text-ink-muted"}`}>{c.status}</span></div>
-            <div className="font-mono text-[12px]">{c.tickets}</div>
+            <div className="font-mono text-[12px]"><a href={`/admin/competitions/${c.id}/picks`} className="underline decoration-rule hover:decoration-ink" title="Player coordinates">{c.tickets}</a></div>
             <div className="flex gap-2">
+              <a className={btn} href={`/admin/competitions/${c.id}/picks`}>Picks</a>
               <button className={btn} onClick={() => { setForm(toForm(c)); setError(null); setNotice(null); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Edit</button>
               {c.status !== "archived" && <button className={btn} disabled={busy} onClick={() => remove(c)}>{c.tickets > 0 ? "Archive" : "Delete"}</button>}
             </div>

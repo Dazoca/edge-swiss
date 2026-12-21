@@ -12,7 +12,11 @@ export type PlayRow = {
   category: string;
   priceCents: number;
   valueCents: number;
+  /** The game image: the competition's game_images row, else the prize photo (legacy fixture). */
   image: string;
+  /** Pixel size of `image`; picks are stored in this space, origin top-left. */
+  imageWidth: number;
+  imageHeight: number;
   closesAt: string;
   live: boolean;
   tone: FieldTone;
@@ -34,7 +38,9 @@ export async function playRows(): Promise<PlayRow[]> {
       category: p.category,
       priceCents: c.ticketPriceCents,
       valueCents: p.rrpCents,
-      image: p.image,
+      image: c.gameImage ?? p.image,
+      imageWidth: c.gameImage ? c.imageWidth : 3200,
+      imageHeight: c.gameImage ? c.imageHeight : 2133,
       closesAt: c.closesAt,
       live: c.status === "live",
       tone: f.tone,

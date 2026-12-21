@@ -41,6 +41,8 @@ export type Competition = {
   ticketsSold: number;
   imageWidth: number;
   imageHeight: number;
+  /** Public URL of the ball-removed game image (game_images), when one is uploaded. */
+  gameImage?: string;
 };
 
 export type TicketRow = {

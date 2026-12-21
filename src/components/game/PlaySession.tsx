@@ -130,6 +130,8 @@ export function PlaySession({ rows, focus }: { rows: PlayRow[]; focus?: string }
           <SpotTheBall
             key={cur.slug}
             imageSrc={cur.image}
+            imageWidth={cur.imageWidth}
+            imageHeight={cur.imageHeight}
             picks={curPicks}
             cap={qty(cur.slug)}
             selected={selected}

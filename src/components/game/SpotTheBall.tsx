@@ -5,12 +5,15 @@ import { Button } from "@/components/raster/Button";
 import type { Pick } from "@/lib/basket";
 import { tick } from "@/lib/sound";
 
-const IMG_W = 3200;
-const IMG_H = 2133;
+/** Legacy fixture size, used when a competition has no game_images row yet. */
+const FALLBACK_W = 3200;
+const FALLBACK_H = 2133;
 
 /** The game image. Picks are owned by the caller (the basket), one per ticket, up to `cap`. */
 export function SpotTheBall({
   imageSrc,
+  imageWidth = FALLBACK_W,
+  imageHeight = FALLBACK_H,
   picks,
   cap,
   selected,
@@ -18,12 +21,17 @@ export function SpotTheBall({
   onPicks,
 }: {
   imageSrc: string;
+  /** Pixel size of the image. Picks are in this pixel space, origin top-left (same as judge marks). */
+  imageWidth?: number;
+  imageHeight?: number;
   picks: Pick[];
   cap: number;
   selected: string | null;
   onSelect: (id: string | null) => void;
   onPicks: (picks: Pick[]) => void;
 }) {
+  const IMG_W = imageWidth;
+  const IMG_H = imageHeight;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
 
@@ -52,7 +60,7 @@ export function SpotTheBall({
         y: clamp(Math.round(cy / scale + IMG_H / 2), 0, IMG_H),
       };
     },
-    [zoom],
+    [zoom, IMG_W, IMG_H],
   );
 
   useEffect(() => {
@@ -168,7 +176,7 @@ export function SpotTheBall({
     return () => {
       stale = true;
     };
-  }, [picks, selected, zoom, pending, imageSrc, size, loupe]);
+  }, [picks, selected, zoom, pending, imageSrc, size, loupe, IMG_W, IMG_H]);
 
   useEffect(() => {
     if (!pulse) return;
@@ -226,8 +234,8 @@ export function SpotTheBall({
       tabIndex={0}
       onKeyDown={onKeyDown}
       onPointerMove={(e) => setCursor(toImage(e.clientX, e.clientY))}
-      className="relative aspect-[3/2] w-full overflow-hidden bg-frame outline-none ring-signal-ink focus-visible:ring-2"
-      style={{ touchAction: "none" }}
+      className="relative w-full overflow-hidden bg-frame outline-none ring-signal-ink focus-visible:ring-2"
+      style={{ touchAction: "none", aspectRatio: `${IMG_W} / ${IMG_H}` }}
       aria-label="Spot the Ball image. Click to place a pick."
     >
       <canvas
@@ -258,7 +266,7 @@ export function SpotTheBall({
               ? { left: clamp(loupe.sx - 66, 4, Math.max(4, size - 136)), top: loupe.sy - 160 }
               : {
                   left: loupe.sx > size / 2 ? Math.max(4, loupe.sx - 176) : Math.min(Math.max(4, size - 136), loupe.sx + 44),
-                  top: clamp(loupe.sy - 66, 4, Math.max(4, (size * 2) / 3 - 136)),
+                  top: clamp(loupe.sy - 66, 4, Math.max(4, (size * IMG_H) / IMG_W - 136)),
                 }
           }
         />

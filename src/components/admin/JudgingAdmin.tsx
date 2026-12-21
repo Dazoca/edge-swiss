@@ -99,7 +99,10 @@ export function JudgingAdmin({ view }: { view: JudgingView }) {
       <section>
         <div className="flex items-baseline justify-between mb-3">
           <h2 className="font-display text-[28px] font-medium tracking-[-0.02em]">Judges · {marks.length} of 5</h2>
-          {image && editable && !complete ? <Link href={`/admin/judging/${c.id}/judge`} className={btn}>Open judge game →</Link> : null}
+          <div className="flex gap-2">
+            <Link href={`/admin/competitions/${c.id}/picks`} className={btn}>Player picks →</Link>
+            {image && editable && !complete ? <Link href={`/admin/judging/${c.id}/judge`} className={btn}>Open judge game →</Link> : null}
+          </div>
         </div>
         <table className="w-full text-[14px]">
           <thead><tr className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted text-left border-b border-rule"><th className="py-2">Slot</th><th>Judge</th><th>Mark</th><th>Marked</th><th /></tr></thead>
