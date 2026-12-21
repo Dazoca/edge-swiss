@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { supabaseService } from "@/lib/supabase-server";
 import { judgingView } from "@/lib/admin/judging";
 import { JudgingAdmin } from "@/components/admin/JudgingAdmin";
+import { winnerView } from "@/lib/admin/winners";
+import { WinnerPanel } from "@/components/admin/WinnerPanel";
 
 export const metadata = { title: "Judging — Edge Swiss Admin", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -10,7 +12,8 @@ export const dynamic = "force-dynamic";
 // TODO(auth): admin auth deferred by owner. "Confirm winner" must be owner-only once auth exists.
 export default async function JudgingDetailPage({ params }: { params: Promise<{ competition: string }> }) {
   const { competition } = await params;
-  const view = await judgingView(supabaseService(), competition);
+  const db = supabaseService();
+  const [view, winner] = await Promise.all([judgingView(db, competition), winnerView(db, competition)]);
   if (!view) notFound();
   const c = view.competition;
   return (
@@ -28,6 +31,7 @@ export default async function JudgingDetailPage({ params }: { params: Promise<{ 
         <h1 className="font-display text-[48px] font-medium leading-[0.92] tracking-[-0.045em] mb-2">{c.title ?? c.slug}</h1>
         <p className="text-ink-muted mb-10 text-[15px]">{view.ticketCount} tickets · closes {new Date(c.closesAt).toLocaleString("en-GB")}</p>
         <JudgingAdmin view={view} />
+        {winner ? <WinnerPanel key={JSON.stringify(winner.form) + winner.competitionStatus} view={winner} /> : null}
       </main>
     </div>
   );

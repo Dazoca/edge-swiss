@@ -21,9 +21,10 @@ import { catalogue, getPrize, liveCompetition } from "@/lib/data";
 import { HOW_STEPS, HOME } from "@/lib/copy";
 import { prizeField } from "@/lib/brand";
 import { rand, randShort, num } from "@/lib/utils";
-import { RECENT_RESULT } from "@/lib/data/store";
+import { latestResult } from "@/lib/data/results";
 
 export default async function Home() {
+  const RECENT_RESULT = await latestResult();
   const live = await liveCompetition();
   const prize = (await getPrize(live.prizeSlug))!;
   const field = prizeField(prize.slug, prize);
@@ -213,7 +214,7 @@ export default async function Home() {
               ))}
             </dl>
             <div className="mt-8" data-sr>
-              <Button href="/results" variant="lime">
+              <Button href={RECENT_RESULT.href} variant="lime">
                 View the result →
               </Button>
             </div>

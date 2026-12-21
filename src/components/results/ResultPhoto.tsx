@@ -18,18 +18,22 @@ export function ResultPhoto({
   hash,
   width = 3200,
   height = 2133,
+  imageSrc,
 }: {
   judges: Pt;
   winner: Pt;
-  mine: Pt;
+  mine?: Pt;
   ticket: string;
   distance: number;
-  mineDistance: string;
+  mineDistance?: string;
   caption: string;
   hash: string;
   width?: number;
   height?: number;
+  /** Real game image (ball removed). Fixtures have none and use a placeholder with a visual offset. */
+  imageSrc?: string | null;
 }) {
+  const real = !!imageSrc;
   const [show, setShow] = useState(false);
   const [play, setPlay] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
@@ -54,38 +58,39 @@ export function ResultPhoto({
         <div className="meta flex flex-wrap gap-x-6 gap-y-2">
           <span className={key}><span aria-hidden="true" className="h-2 w-2 bg-lime" />Judges&rsquo; position</span>
           <span className={key}><span aria-hidden="true" className="h-2 w-2 bg-[#f2f1ed]" />Winning pick</span>
-          {show ? <span className={key}><span aria-hidden="true" className="h-2 w-2 border border-[#f2f1ed]" />Sample pick · {mineDistance}</span> : null}
+          {show && mine ? <span className={key}><span aria-hidden="true" className="h-2 w-2 border border-[#f2f1ed]" />Sample pick · {mineDistance}</span> : null}
         </div>
         <div className="flex gap-2">
         <button type="button" onClick={replay} className="meta edge-press min-h-[44px] border border-[#55544f] px-6 text-[#a3a29d] transition-colors hover:border-[#f2f1ed] hover:text-[#f2f1ed]">
           Replay ↺
         </button>
-        <button
+        {mine ? <button
           type="button"
           aria-pressed={show}
           onClick={() => setShow((s) => !s)}
           className={`meta edge-press min-h-[44px] border border-[#f2f1ed] px-6 transition-colors ${show ? "bg-[#f2f1ed] text-[#0a0a0a]" : "text-[#f2f1ed]"}`}
         >
           {show ? "Hide my pick" : "Show my pick"}
-        </button>
+        </button> : null}
         </div>
       </div>
 
-      <div ref={frame} data-play={play} data-reg={`${width} × ${height} px`} className="edge-reveal edge-reg relative aspect-[3/2] w-full overflow-hidden bg-[#272727]">
+      <div ref={frame} data-play={play} data-reg={`${width} × ${height} px`} className="edge-reveal edge-reg relative w-full overflow-hidden bg-[#272727]" style={{ aspectRatio: `${width} / ${height}` }}>
         <span aria-hidden="true" className="edge-reveal__scan" />
-        <Crop />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {real ? <img src={imageSrc!} alt="" className="absolute inset-0 h-full w-full object-cover" /> : <Crop />}
         <svg data-rv="mline" className="absolute inset-0 h-full w-full" aria-hidden="true">
           <line
             x1={`${(judges.x / width) * 100}%`}
             y1={`${(judges.y / height) * 100}%`}
-            x2={`${(judges.x / width) * 100 + 1.2}%`}
-            y2={`${(judges.y / height) * 100 + 2.3}%`}
+            x2={real ? pos(winner).left : `${(judges.x / width) * 100 + 1.2}%`}
+            y2={real ? pos(winner).top : `${(judges.y / height) * 100 + 2.3}%`}
             stroke="#f2f1ed"
             strokeWidth="1"
             pathLength={1}
           />
         </svg>
-        <span className="meta absolute left-4 top-4 text-[#a3a29d]">Match photo · ball restored</span>
+        <span className="meta absolute left-4 top-4 text-[#a3a29d]">{real ? "Game image · ball removed" : "Match photo · ball restored"}</span>
 
         <div aria-hidden="true" className="absolute h-0 w-0" style={pos(judges)}>
           <span data-rv="x" className="absolute -left-6 top-0 h-px w-[49px] bg-lime" />
@@ -94,13 +99,13 @@ export function ResultPhoto({
           <span data-rv="ring" className="absolute -left-[14px] -top-[14px] h-[29px] w-[29px] rounded-full border border-lime" />
           <span data-rv="fade" style={{ ["--d" as string]: "900ms" }} className="meta absolute -top-7 right-3 whitespace-nowrap text-lime sm:left-3 sm:right-auto">Judges · X {judges.x} / Y {judges.y}</span>
         </div>
-        <div aria-hidden="true" data-rv="drop" className="absolute h-0 w-0" style={{ left: `calc(${pos(winner).left} + 1.2%)`, top: `calc(${pos(winner).top} + 2.3%)` }}>
+        <div aria-hidden="true" data-rv="drop" className="absolute h-0 w-0" style={real ? pos(winner) : { left: `calc(${pos(winner).left} + 1.2%)`, top: `calc(${pos(winner).top} + 2.3%)` }}>
           <span className="absolute -left-3 top-0 h-px w-[25px] bg-[#f2f1ed]" />
           <span className="absolute -top-3 left-0 h-[25px] w-px bg-[#f2f1ed]" />
           <span className="absolute -left-[2px] -top-[2px] h-[5px] w-[5px] bg-[#f2f1ed]" />
           <span className="meta absolute left-3 top-[10px] whitespace-nowrap">{ticket} · Won</span>
         </div>
-        {show ? (
+        {show && mine ? (
           <div aria-hidden="true" className="absolute h-0 w-0" style={pos(mine)}>
             <span className="absolute -left-3 top-0 h-px w-[25px] bg-[#f2f1ed]" />
             <span className="absolute -top-3 left-0 h-[25px] w-px bg-[#f2f1ed]" />

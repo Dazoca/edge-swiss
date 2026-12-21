@@ -8,7 +8,7 @@ import { judge, JUDGES_PER_COMPETITION, type JudgingOutcome, type Mark, type Tic
 export const GAME_BUCKET = "game-images"; // public: the ball-removed image players see
 export const ANSWER_BUCKET = "game-answers"; // private: the original with the ball
 export const GAME_IMAGE_MAX_BYTES = 25 * 1024 * 1024;
-export const JUDGING_STATUSES = ["closed", "judging", "verifying"] as const;
+export const JUDGING_STATUSES = ["closed", "judging", "verifying", "published"] as const;
 /** Marks may be placed / reset / re-run only while the competition is in one of these. */
 export const OPEN_FOR_MARKS = ["closed", "judging"] as const;
 
