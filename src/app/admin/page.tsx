@@ -56,6 +56,13 @@ export default async function AdminPage() {
             <p className="text-[13px] text-ink-muted group-hover:text-paper/70">Game images, the judges' Spot the Ball game, ranking and winner confirmation.</p>
             <div className="mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink group-hover:text-paper">Open judging →</div>
           </Link>
+
+          <Link href="/admin/users" className="group border-2 border-ink p-6 hover:bg-ink hover:text-paper transition-colors">
+            <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted group-hover:text-paper/60 mb-3">04</div>
+            <h2 className="font-display text-[28px] font-medium leading-none tracking-[-0.02em] mb-2">Users</h2>
+            <p className="text-[13px] text-ink-muted group-hover:text-paper/70">Search members, tickets, orders and credit. Suspend, reinstate, edit, resend links, POPIA erasure.</p>
+            <div className="mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink group-hover:text-paper">Open users →</div>
+          </Link>
         </div>
       </main>
     </div>

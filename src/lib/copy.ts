@@ -107,6 +107,7 @@ export const AUTH = {
   googleFailed: "Google sign-in could not start. Try the email link.",
   notConnected: "Sign-in is not connected yet.",
   working: "Signing you in",
+  suspended: "This account is suspended. You cannot sign in, play or check out. If you think this is a mistake, email support@edgeswiss.co.za.",
   linkFailed: "This sign-in link has expired or was already used. Ask for a new one.",
   newLink: "Get a sign-in link →",
   signedInAs: "Signed in as",

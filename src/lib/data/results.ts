@@ -105,7 +105,7 @@ async function loadPublished(slug?: string): Promise<PublicResult[]> {
       tieBreak: TIE[r.tie_break_stage ?? "none"] ?? String(r.tie_break_stage),
       judgesPosition: { x: round(Number(r.judged_x)), y: round(Number(r.judged_y)) },
       winningPick: win ? { x: round(Number(win.x)), y: round(Number(win.y)) } : { x: 0, y: 0 },
-      consensus: "Median",
+      consensus: "Mean of 5 judges",
       prizeTaken: PRIZE_TAKEN[w.prize_choice ?? ""] ?? "—",
       imageHash: img?.sha256_public ?? "—",
       imageSrc: img ? publicImageUrl(img.public_image_path) : null,

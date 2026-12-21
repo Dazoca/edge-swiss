@@ -5,14 +5,14 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Field, TextInput } from "@/components/raster/Field";
 import { Button } from "@/components/raster/Button";
 import { supabase } from "@/lib/supabase";
-import { useMember } from "@/lib/member";
+import { isBannedError, useMember } from "@/lib/member";
 import { nextFromUrl, rememberNext } from "@/lib/next";
 import { AUTH, CTA } from "@/lib/copy";
 
 type State = "idle" | "sending" | "sent";
 
 export function JoinForm({ google }: { google: boolean }) {
-  const { member, ready } = useMember();
+  const { member, ready, suspended } = useMember();
   const [email, setEmail] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [state, setState] = useState<State>("idle");
@@ -38,7 +38,7 @@ export function JoinForm({ google }: { google: boolean }) {
     });
     if (err) {
       setState("idle");
-      return setError(err.status === 429 ? AUTH.tooMany : AUTH.sendFailed);
+      return setError(isBannedError(err) ? AUTH.suspended : err.status === 429 ? AUTH.tooMany : AUTH.sendFailed);
     }
     setState("sent");
   }
@@ -84,6 +84,9 @@ export function JoinForm({ google }: { google: boolean }) {
 
   return (
     <form className="mt-10 space-y-6" onSubmit={sendLink} noValidate>
+      {suspended ? (
+        <p className="border border-signal px-4 py-3 text-[15px] font-medium leading-[22px] text-signal-ink" role="alert" data-auth-suspended>{AUTH.suspended}</p>
+      ) : null}
       {next ? (
         <p className="border border-ink px-4 py-3 text-[15px] font-medium leading-[22px]" data-gate-note>{AUTH.forPlay}</p>
       ) : null}

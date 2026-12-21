@@ -29,7 +29,7 @@ const STAGES = [
   {
     n: "03",
     title: "Consensus agreed.",
-    body: "The panel agrees a consensus position. Where the rules require it, the median of the five marks is used. The consensus coordinates are recorded.",
+    body: "Each of the five judges marks the ball independently. The official position is the mean (average) of the five marks, and those coordinates are recorded.",
   },
   {
     n: "04",

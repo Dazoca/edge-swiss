@@ -13,7 +13,7 @@ type Profile = { first_name: string; last_name: string; marketing_consent_at: st
 
 export function AccountPanel() {
   const router = useRouter();
-  const { member, ready } = useMember();
+  const { member, ready, suspended } = useMember();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [first, setFirst] = useState("");
   const [last, setLast] = useState("");
@@ -69,7 +69,7 @@ export function AccountPanel() {
   if (!member) {
     return (
       <div data-auth="out">
-        <p className="max-w-[52ch] text-[17px] leading-[26px] text-ink-muted">{AUTH.signedOut}</p>
+        <p className="max-w-[52ch] text-[17px] leading-[26px] text-ink-muted" data-auth-suspended={suspended ? "" : undefined}>{suspended ? AUTH.suspended : AUTH.signedOut}</p>
         <div className="mt-8">
           <Button href="/join" variant="signal">{AUTH.newLink}</Button>
         </div>
