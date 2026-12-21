@@ -136,7 +136,7 @@ export function PlaySession({ rows, focus }: { rows: PlayRow[]; focus?: string }
             cap={qty(cur.slug)}
             selected={selected}
             onSelect={setSelected}
-            onPicks={(p) => basket.setPicks(cur.slug, p)}
+            onPicks={(p) => basket.setPicks(cur.slug, p, cur.prizeId)}
           />
           <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
             <MetaLabel>{cur.number} · {rand(cur.priceCents)} a ticket · arrow keys nudge the selected pick</MetaLabel>
@@ -189,7 +189,7 @@ export function PlaySession({ rows, focus }: { rows: PlayRow[]; focus?: string }
                         <button
                           type="button"
                           onClick={() => {
-                            basket.setPicks(cur.slug, curPicks.filter((x) => x.id !== p.id));
+                            basket.setPicks(cur.slug, curPicks.filter((x) => x.id !== p.id), cur.prizeId);
                             if (selected === p.id) setSelected(null);
                           }}
                           aria-label={`Remove pick ${i + 1}`}

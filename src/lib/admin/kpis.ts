@@ -7,6 +7,8 @@ export type Headline = { revenue_cents: number; orders: number; tickets: number;
 export type KpiCompetition = {
   id: string; number: string; slug: string; title: string | null; status: string; opens_at: string | null; closes_at: string | null;
   max_paid_tickets_per_person: number | null; tickets_total: number; tickets_period: number; players: number; revenue_cents: number; revenue_period_cents: number;
+  /** The prizes in the period. */
+  prizes?: { prize_id: string; slug: string; name: string; ticket_price_cents: number; tickets_total: number; tickets_period: number; players: number; revenue_cents: number }[];
 };
 export type KpiData = {
   from: string; to: string; prev_from: string; current: Headline; previous: Headline;

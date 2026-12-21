@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { distance, judge, judgedPoint, rankingCsv, type Mark, type TicketPick } from "./judging";
+import { distance, judge, judgedPoint, rankingCsv, wonPrizeId, type Mark, type TicketPick } from "./judging";
 
 const marks = (pts: [number, number][]): Mark[] => pts.map(([x, y], i) => ({ x, y, slot: i + 1 }));
 const five = marks([[1000, 500], [1010, 510], [990, 490], [1005, 495], [995, 505]]); // mean (1000, 500)
@@ -58,5 +58,37 @@ describe("judge", () => {
   it("csv lists every ticket", () => {
     n = 0;
     expect(rankingCsv(judge(five, [t(1003, 504)]))).toContain("1,1,1003,504,5.0000");
+  });
+});
+
+describe("one competition period, many prizes", () => {
+  it("ranks tickets across all prizes; the winner's prize is the one their ticket was bought for", () => {
+    n = 0;
+    const o = judge(five, [
+      t(1050, 500, "a", undefined, { prizeId: "polo" }), // 50 px, best Polo ticket
+      t(1006, 508, "b", undefined, { prizeId: "rolex" }), // 10 px, overall closest
+      t(1020, 500, "c", undefined, { prizeId: "polo" }), // 20 px
+      t(900, 500, "d", undefined, { prizeId: "gold" }),
+    ]);
+    expect(o.ranking.map((r) => r.prizeId)).toEqual(["rolex", "polo", "polo", "gold"]);
+    expect(o.winner?.userId).toBe("b");
+    expect(o.winner?.distance).toBe(10);
+    expect(wonPrizeId(o)).toBe("rolex");
+    expect(rankingCsv(o)).toContain("1,2,1006,508,10.0000,rolex");
+  });
+  it("a tie broken by next-best picks counts picks on every prize; the prize is still the winning ticket's", () => {
+    n = 0;
+    const o = judge(five, [
+      t(1010, 500, "a", undefined, { prizeId: "polo" }),
+      t(990, 500, "b", undefined, { prizeId: "gold" }),
+      t(1000, 530, "b", undefined, { prizeId: "rolex" }), // b's next-best, on another prize
+      t(1000, 560, "a", undefined, { prizeId: "polo" }),
+    ]);
+    expect(o.tieBreakStage).toBe("next_best");
+    expect(o.winner?.userId).toBe("b");
+    expect(wonPrizeId(o)).toBe("gold");
+  });
+  it("no winner, no prize", () => {
+    expect(wonPrizeId(judge(five, []))).toBeNull();
   });
 });

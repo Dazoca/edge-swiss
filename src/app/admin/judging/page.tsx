@@ -35,12 +35,12 @@ export default async function JudgingListPage() {
       </header>
       <main className="max-w-5xl mx-auto px-6 py-12">
         <h1 className="font-display text-[56px] font-medium leading-[0.92] tracking-[-0.045em] mb-2">Judging</h1>
-        <p className="text-ink-muted mb-10 text-[15px]">Five judges mark each closed competition. Their mean is the judged point; the closest pick is the provisional winner until the owner confirms.</p>
+        <p className="text-ink-muted mb-10 text-[15px]">One judging per competition period: five judges mark its single game image, their mean is the judged point, and the closest ticket across all the period's prizes is the provisional winner (of the prize it was bought for) until the owner confirms.</p>
 
         <h2 className="font-display text-[28px] font-medium tracking-[-0.02em] mb-3">Closed for judging</h2>
-        {judging.length === 0 ? <p className="text-ink-muted mb-10">No competitions are closed for judging.</p> : (
+        {judging.length === 0 ? <p className="text-ink-muted mb-10">No competition periods are closed for judging.</p> : (
           <table className="w-full text-[14px] mb-12">
-            <thead><tr className={th}><th className="py-2">N°</th><th>Competition</th><th>Status</th><th>Image</th><th>Marks</th><th>Result</th><th /></tr></thead>
+            <thead><tr className={th}><th className="py-2">N°</th><th>Period</th><th>Status</th><th>Image</th><th>Marks</th><th>Result</th><th /></tr></thead>
             <tbody>{judging.map((c) => { const n = count(c.id); const r = res(c.id); return (
               <tr key={c.id} className="border-b border-rule">
                 <td className="py-3 font-mono">{c.number}</td><td>{c.title ?? c.slug}</td><td className="font-mono text-[12px] uppercase">{c.status}</td>
@@ -52,10 +52,10 @@ export default async function JudgingListPage() {
           </table>
         )}
 
-        <h2 className="font-display text-[28px] font-medium tracking-[-0.02em] mb-3">Game images · other competitions</h2>
+        <h2 className="font-display text-[28px] font-medium tracking-[-0.02em] mb-3">Game images · other periods</h2>
         <p className="text-ink-muted mb-3 text-[14px]">Upload the ball-removed image (and the private answer image) ahead of closing.</p>
         <table className="w-full text-[14px]">
-          <thead><tr className={th}><th className="py-2">N°</th><th>Competition</th><th>Status</th><th>Image</th><th /></tr></thead>
+          <thead><tr className={th}><th className="py-2">N°</th><th>Period</th><th>Status</th><th>Image</th><th /></tr></thead>
           <tbody>{others.map((c) => { const g = img(c.id); return (
             <tr key={c.id} className="border-b border-rule">
               <td className="py-3 font-mono">{c.number}</td><td>{c.title ?? c.slug}</td><td className="font-mono text-[12px] uppercase">{c.status}</td>

@@ -25,8 +25,11 @@ export type TicketPick = {
   y: number | null;
   lockedAt: string | null;
   voided?: boolean;
+  /** The prize this ticket was bought for. The winning ticket's prize is the prize won. */
+  prizeId?: string | null;
 };
-export type RankedTicket = { id: string; number: string; userId: string; x: number; y: number; lockedAt: string | null; distance: number; rank: number };
+/** One ranking spans every ticket in the competition period, whichever prize it was bought for. */
+export type RankedTicket = { id: string; number: string; userId: string; x: number; y: number; lockedAt: string | null; distance: number; rank: number; prizeId: string | null };
 export type TieBreakStage = "none" | "next_best" | "panel_vote";
 export type JudgingOutcome = {
   judged: Point;
@@ -62,12 +65,15 @@ function earliest(a: RankedTicket, b: RankedTicket) {
   return time(a.lockedAt) - time(b.lockedAt) || a.number.localeCompare(b.number, "en", { numeric: true }) || a.id.localeCompare(b.id);
 }
 
-/** Rank every valid ticket and pick the provisional winner. */
+/**
+ * Rank every valid ticket in the period (across all its prizes) and pick the provisional winner.
+ * The prize won is the winning ticket's prizeId (see wonPrizeId).
+ */
 export function judge(marks: Mark[], tickets: TicketPick[], expected = JUDGES_PER_COMPETITION): JudgingOutcome {
   const judged = judgedPoint(marks, expected);
   const valid = tickets.filter((t) => !t.voided && Number.isFinite(t.x) && Number.isFinite(t.y) && t.x !== null && t.y !== null);
   const sorted = valid
-    .map((t) => ({ id: t.id, number: t.number, userId: t.userId, x: t.x as number, y: t.y as number, lockedAt: t.lockedAt, distance: distance(judged, { x: t.x as number, y: t.y as number }), rank: 0 }))
+    .map((t) => ({ id: t.id, number: t.number, userId: t.userId, x: t.x as number, y: t.y as number, lockedAt: t.lockedAt, distance: distance(judged, { x: t.x as number, y: t.y as number }), rank: 0, prizeId: t.prizeId ?? null }))
     .sort((a, b) => (same(a.distance, b.distance) ? earliest(a, b) : a.distance - b.distance));
   // Equal distances share a rank (1, 2, 2, 4 ...).
   sorted.forEach((r, i) => { r.rank = i > 0 && same(r.distance, sorted[i - 1].distance) ? sorted[i - 1].rank : i + 1; });
@@ -96,6 +102,11 @@ export function judge(marks: Mark[], tickets: TicketPick[], expected = JUDGES_PE
 
 /** Full ranking as CSV (ticket numbers and distances only, no names) for the ranking snapshot. */
 export function rankingCsv(o: JudgingOutcome): string {
-  const head = `# judged_x=${o.judged.x},judged_y=${o.judged.y}\nrank,ticket,pick_x,pick_y,distance_px\n`;
-  return head + o.ranking.map((r) => `${r.rank},${r.number},${r.x},${r.y},${r.distance.toFixed(4)}`).join("\n") + "\n";
+  const head = `# judged_x=${o.judged.x},judged_y=${o.judged.y}\nrank,ticket,pick_x,pick_y,distance_px,prize_id\n`;
+  return head + o.ranking.map((r) => `${r.rank},${r.number},${r.x},${r.y},${r.distance.toFixed(4)},${r.prizeId ?? ""}`).join("\n") + "\n";
+}
+
+/** The prize won: the prize the winning ticket was bought for (null when there is no winner). */
+export function wonPrizeId(o: JudgingOutcome): string | null {
+  return o.winner?.prizeId ?? null;
 }

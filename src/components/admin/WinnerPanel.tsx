@@ -45,6 +45,7 @@ export function WinnerPanel({ view }: { view: WinnerView }) {
       </div>
 
       <dl className="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-4 border border-rule p-5 mb-8">
+        <div><dt className={label}>Prize won</dt><dd className="text-[15px] font-semibold">{view.prize?.name ?? "—"}</dd></div>
         <div><dt className={label}>Ticket</dt><dd className="font-mono text-[15px]">{t ? `N°${t.number}` : "—"}</dd></div>
         <div><dt className={label}>Player</dt><dd className="text-[15px]">{view.player?.name ?? "—"}</dd></div>
         <div><dt className={label}>Contact</dt><dd className="text-[13px] break-all">{[view.player?.email, view.player?.phone].filter(Boolean).join(" · ") || "—"}</dd></div>

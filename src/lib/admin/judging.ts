@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { judge, JUDGES_PER_COMPETITION, type JudgingOutcome, type Mark, type TicketPick } from "@/lib/judging";
+import { judge, JUDGES_PER_COMPETITION, type JudgingOutcome, type Mark, type TicketPick, wonPrizeId } from "@/lib/judging";
 
 // TODO(auth): admin and judge routes are deliberately unauthenticated for now (owner decision).
 // Before launch, gate /admin/judging and /api/admin/judging behind admin / judge sessions, and tie
@@ -81,12 +81,30 @@ export async function loadResult(db: SupabaseClient, competitionId: string) {
 async function loadTickets(db: SupabaseClient, competitionId: string): Promise<TicketPick[]> {
   const out: TicketPick[] = [];
   for (let from = 0; ; from += 1000) {
-    const { data, error } = await db.from("tickets").select("id, number, user_id, pick_x, pick_y, locked_at, voided").eq("competition_id", competitionId).order("id").range(from, from + 999);
+    const { data, error } = await db.from("tickets").select("id, number, user_id, pick_x, pick_y, locked_at, voided, prize_id").eq("competition_id", competitionId).order("id").range(from, from + 999);
     if (error) throw new Error(error.message);
-    for (const t of data ?? []) out.push({ id: t.id, number: t.number, userId: t.user_id, x: t.pick_x, y: t.pick_y, lockedAt: t.locked_at, voided: t.voided });
+    for (const t of data ?? []) out.push({ id: t.id, number: t.number, userId: t.user_id, x: t.pick_x, y: t.pick_y, lockedAt: t.locked_at, voided: t.voided, prizeId: t.prize_id });
     if (!data || data.length < 1000) break;
   }
   return out;
+}
+
+export type PeriodPrize = { id: string; slug: string; name: string; priceCents: number; tickets: number };
+
+/** The prizes in a competition period, with their ticket price and (non-voided) ticket count. */
+export async function loadPeriodPrizes(db: SupabaseClient, competitionId: string): Promise<PeriodPrize[]> {
+  const [{ data: links, error }, { data: counts }] = await Promise.all([
+    db.from("competition_prizes").select("prize_id, ticket_price_cents, sort_order, prizes(slug, brand, model)").eq("competition_id", competitionId).order("sort_order"),
+    db.from("prize_ticket_counts").select("prize_id, tickets_sold").eq("competition_id", competitionId),
+  ]);
+  if (error) throw new Error(error.message);
+  return (links ?? []).map((l: any) => ({
+    id: l.prize_id,
+    slug: l.prizes?.slug ?? "",
+    name: `${l.prizes?.brand ?? ""} ${l.prizes?.model ?? ""}`.trim(),
+    priceCents: Number(l.ticket_price_cents),
+    tickets: (counts ?? []).find((c: any) => c.prize_id === l.prize_id)?.tickets_sold ?? 0,
+  }));
 }
 
 /** Run the calculation on the current marks + tickets. Throws unless all 5 marks are in. */
@@ -103,6 +121,8 @@ export function resultRow(competitionId: string, o: JudgingOutcome) {
     competition_id: competitionId,
     status: "provisional",
     winning_ticket_id: o.winner?.id ?? null,
+    // The prize won is the prize the winning ticket was bought for.
+    prize_id: wonPrizeId(o),
     distance_px: o.winner ? Number(o.winner.distance.toFixed(4)) : null,
     tie_break_stage: o.tieBreakStage,
     judged_x: Number(o.judged.x.toFixed(4)),
@@ -131,10 +151,12 @@ export async function computeProvisional(db: SupabaseClient, competitionId: stri
 export async function judgingView(db: SupabaseClient, id: string): Promise<import("./judging-types").JudgingView | null> {
   const comp = await loadCompetition(db, id);
   if (!comp) return null;
-  const [img, marks, result, tickets] = await Promise.all([
+  const [img, marks, result, tickets, prizes] = await Promise.all([
     loadGameImage(db, comp.id), loadMarks(db, comp.id), loadResult(db, comp.id),
     db.from("tickets").select("id", { count: "exact", head: true }).eq("competition_id", comp.id),
+    loadPeriodPrizes(db, comp.id),
   ]);
+  const prizeName = (id: string | null | undefined) => (id ? prizes.find((p) => p.id === id)?.name ?? "Unknown prize" : null);
   const complete = marks.length === JUDGES_PER_COMPETITION;
   let answerSrc: string | null = null;
   if (img?.answer_image_path) {
@@ -147,11 +169,13 @@ export async function judgingView(db: SupabaseClient, id: string): Promise<impor
     image: img ? { src: publicImageUrl(img.public_image_path), width: img.width_px, height: img.height_px, sha256: img.sha256_public, answerSrc, sha256Answer: img.sha256_answer } : null,
     marks: marks.map((m) => ({ slot: m.judge_slot, name: m.judge_name, markedAt: m.marked_at, ...(complete ? { x: m.x, y: m.y } : {}) })),
     ticketCount: tickets.count ?? 0,
+    prizes,
     result: r ? {
+      prizeId: r.prize_id ?? null, prizeName: prizeName(r.prize_id),
       status: r.status, judgedX: Number(r.judged_x), judgedY: Number(r.judged_y), ticketCount: r.ticket_count ?? 0,
       distance: r.distance_px === null ? null : Number(r.distance_px), winningTicketId: r.winning_ticket_id, tieBreakStage: r.tie_break_stage,
       needsPanelVote: !!r.ranking?.needsPanelVote, excluded: r.ranking?.excluded ?? 0,
-      top: (r.ranking?.top ?? []).map((t: any) => ({ id: t.id, number: t.number, x: t.x, y: t.y, distance: t.distance, rank: t.rank, lockedAt: t.lockedAt })),
+      top: (r.ranking?.top ?? []).map((t: any) => ({ id: t.id, number: t.number, x: t.x, y: t.y, distance: t.distance, rank: t.rank, lockedAt: t.lockedAt, prizeId: t.prizeId ?? null, prizeName: prizeName(t.prizeId) })),
       computedAt: r.computed_at, confirmedAt: r.confirmed_at, rankingSha256: r.ranking_sha256,
     } : null,
   };

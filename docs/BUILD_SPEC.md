@@ -410,3 +410,10 @@ WCAG 2.2 AA: contrast (the Raster tokens pass when used as specified: `ink-faint
 - Members' draw prize ([R10,000] a month) and the referral challenge ([20] referrals, [R5,000]).
 - Pay-per-ticket or subscription at launch.
 - Final legal texts (terms, competition rules, privacy, PAIA manual) from the lawyers.
+
+## Competition periods (owner decision, 2026-12-21; supersedes one-competition-per-prize)
+- One competition PERIOD is live at a time (`competitions` row; partial unique index `competitions_one_live`). Admin "Set active" calls `set_active_period` and closes any other live period atomically.
+- All prizes on offer live under the period in `competition_prizes` (per-prize `ticket_price_cents`, optional per-prize cap; the period cap always applies).
+- One game image per period; five judges mark it once; the judged point is the mean of the 5 marks.
+- Each ticket is bought for one prize in the period (`tickets.prize_id` NOT NULL, FK to the period's prize) and carries an X/Y pick on the period image.
+- One ranking spans every ticket in the period. The single closest ticket wins (tie rules 8.6 unchanged, also across prizes); the prize won is that ticket's prize (`results.prize_id`, `winners.prize_id`). The owner confirms.

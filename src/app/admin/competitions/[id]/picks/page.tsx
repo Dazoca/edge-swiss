@@ -22,7 +22,7 @@ export default async function PicksPage({ params, searchParams }: { params: Prom
     <div className="min-h-screen bg-paper text-ink">
       <header className="border-b border-rule px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Link href="/admin/competitions" className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted hover:text-ink">← Competitions</Link>
+          <Link href="/admin/competitions" className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted hover:text-ink">← Competition periods</Link>
           <span className="text-rule">|</span>
           <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink">{c.number} · Player coordinates</span>
           <span className="text-rule">|</span>

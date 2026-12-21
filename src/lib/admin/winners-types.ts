@@ -20,6 +20,8 @@ export type WinnerView = {
   competitionStatus: string;
   slug: string;
   publishedAt: string | null;
+  /** The prize won: the prize the winning ticket was bought for. */
+  prize: { id: string; name: string } | null;
   ticket: { id: string; number: string; pickX: number; pickY: number; lockedAt: string | null } | null;
   player: { id: string; name: string; email: string | null; phone: string | null; publicityConsent: boolean } | null;
   judged: { x: number; y: number };

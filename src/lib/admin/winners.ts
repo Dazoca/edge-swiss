@@ -52,6 +52,7 @@ export async function winnerView(db: SupabaseClient, competitionId: string): Pro
   const { data: u } = t?.user_id
     ? await db.from("users").select("id, first_name, last_name, email, phone, publicity_consent").eq("id", t.user_id).maybeSingle()
     : { data: null };
+  const { data: pz } = r.prize_id ? await db.from("prizes").select("id, brand, model").eq("id", r.prize_id).maybeSingle() : { data: null };
   const w = await loadWinner(db, competitionId);
   const form = formFrom(w, shortName(u?.first_name, u?.last_name));
   return {
@@ -59,6 +60,7 @@ export async function winnerView(db: SupabaseClient, competitionId: string): Pro
     competitionStatus: comp.status,
     slug: comp.slug,
     publishedAt: r.published_at,
+    prize: pz ? { id: pz.id, name: `${pz.brand} ${pz.model}` } : null,
     ticket: t ? { id: t.id, number: t.number, pickX: Number(t.pick_x), pickY: Number(t.pick_y), lockedAt: t.locked_at } : null,
     player: u ? { id: u.id, name: [u.first_name, u.last_name].filter(Boolean).join(" ") || "(no name)", email: u.email, phone: u.phone, publicityConsent: !!u.publicity_consent } : null,
     judged: { x: Number(r.judged_x), y: Number(r.judged_y) },

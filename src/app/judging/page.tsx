@@ -12,14 +12,14 @@ import { JUDGING } from "@/lib/copy";
 export const metadata = {
   title: "Judging — Edge Swiss",
   description:
-    "Every prize is judged the same way. Five independent football experts mark the ball. An attorney signs off. The result is published with full evidence.",
+    "One competition, one match photo, one judging. Five independent football experts mark the ball. The closest pick across every prize wins the prize it was bought for. An attorney signs off.",
 };
 
 const STAGES = [
   {
     n: "01",
     title: "Ledger sealed.",
-    body: "The moment a prize window closes, the entry ledger is sealed and its head hash is published. No ticket can be added or changed from this point.",
+    body: "The moment the competition closes, the entry ledger is sealed and its head hash is published. No ticket can be added or changed from this point.",
   },
   {
     n: "02",
@@ -39,7 +39,7 @@ const STAGES = [
   {
     n: "05",
     title: "Full ranking published.",
-    body: "Every ticket is measured: distance = √((x − jx)² + (y − jy)²) in image pixels. The full ranking CSV is published with its hash. The closest pick wins.",
+    body: "Every ticket is measured: distance = √((x − jx)² + (y − jy)²) in image pixels. One ranking spans every prize in the competition. The full ranking CSV is published with its hash. The closest pick wins the prize its ticket was bought for.",
   },
 ];
 

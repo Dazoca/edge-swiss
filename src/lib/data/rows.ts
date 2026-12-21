@@ -2,9 +2,15 @@ import { catalogue } from "./index";
 import { prizeField, uploadedImages } from "@/lib/brand";
 import type { FieldTone } from "@/components/motion/PrizeField";
 
-/** Plain competition rows for the basket and the game (safe to pass to client components). */
+/**
+ * One row per prize on offer in the active period, for the basket and the game (safe to pass to client
+ * components). `slug` is the prize slug: every basket line and pick is tied to that prize.
+ */
 export type PlayRow = {
   slug: string;
+  /** prizes.id, stored on each ticket (database only). */
+  prizeId?: string;
+  periodSlug: string;
   number: string;
   prizeSlug: string;
   prizeName: string;
@@ -12,7 +18,7 @@ export type PlayRow = {
   category: string;
   priceCents: number;
   valueCents: number;
-  /** The game image: the competition's game_images row, else the prize photo (legacy fixture). */
+  /** The period's game image (shared by every prize in the period), else the prize photo (legacy fixture). */
   image: string;
   /** Pixel size of `image`; picks are stored in this space, origin top-left. */
   imageWidth: number;
@@ -26,13 +32,15 @@ export type PlayRow = {
 };
 
 export async function playRows(): Promise<PlayRow[]> {
-  const { prizes, competitions } = await catalogue();
-  return competitions.flatMap((c) => {
+  const { prizes, offers } = await catalogue();
+  return offers.flatMap((c) => {
     const p = prizes.find((x) => x.slug === c.prizeSlug);
     if (!p) return [];
     const f = prizeField(p.slug, p);
     return [{
       slug: c.slug,
+      prizeId: c.prizeId,
+      periodSlug: c.periodSlug,
       number: c.number,
       prizeSlug: p.slug,
       prizeName: `${p.brand} ${p.model}`,
@@ -52,7 +60,7 @@ export async function playRows(): Promise<PlayRow[]> {
   });
 }
 
-/** Ticket price in cents for every competition, keyed by competition slug. */
+/** Ticket price in cents for every prize in the active period, keyed by prize slug. */
 export async function priceMap(): Promise<Record<string, number>> {
-  return Object.fromEntries((await catalogue()).competitions.map((c) => [c.slug, c.ticketPriceCents]));
+  return Object.fromEntries((await catalogue()).offers.map((c) => [c.slug, c.ticketPriceCents]));
 }

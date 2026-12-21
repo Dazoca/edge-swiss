@@ -5,8 +5,7 @@ import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Countdown } from "@/components/raster/Countdown";
 import { Ticker } from "@/components/raster/Ticker";
 import { Footer } from "@/components/raster/Footer";
-import { AddToBasket } from "@/components/basket/AddToBasket";
-import { BuyBar } from "@/components/raster/BuyBar";
+import { OpensSoon } from "@/components/raster/OpensSoon";
 import { TrustBar } from "@/components/raster/TrustBar";
 import { WinnerStrip } from "@/components/raster/WinnerStrip";
 import { Lines } from "@/components/motion/Lines";
@@ -17,19 +16,24 @@ import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { HeroCrosshair } from "@/components/home/HeroCrosshair";
 import { playRows } from "@/lib/data/rows";
-import { catalogue, getPrize, liveCompetition } from "@/lib/data";
+import { catalogue } from "@/lib/data";
 import { HOW_STEPS, HOME } from "@/lib/copy";
-import { prizeField } from "@/lib/brand";
 import { rand, randShort, num } from "@/lib/utils";
 import { latestResult } from "@/lib/data/results";
 
 export default async function Home() {
   const RECENT_RESULT = await latestResult();
-  const live = await liveCompetition();
-  const prize = (await getPrize(live.prizeSlug))!;
-  const field = prizeField(prize.slug, prize);
   const rows = await playRows();
-  const { source } = await catalogue();
+  const { source, period: live } = await catalogue();
+  if (!live || rows.length === 0) {
+    return (
+      <div className="min-h-screen" data-catalogue={source}>
+        <Masthead current="/" />
+        <OpensSoon />
+        <Footer />
+      </div>
+    );
+  }
   const closes = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Africa/Johannesburg" })
     .format(new Date(live.closesAt))
     .replace(",", " ·");
@@ -39,7 +43,6 @@ export default async function Home() {
   return (
     <div className="min-h-screen" data-catalogue={source}>
       <Masthead current="/" />
-      <BuyBar name={`${live.number} · ${prize.model}`} slug={live.slug} priceCents={live.ticketPriceCents} closesAt={live.closesAt} />
       {/* {01} Hero */}
       <HeroCrosshair className="page flex flex-col gap-8 pb-16 pt-8" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
         <div className="meta flex flex-wrap gap-x-6 gap-y-2 text-ink-muted">
@@ -60,15 +63,14 @@ export default async function Home() {
           <div className="flex min-w-0 flex-[5_1_360px] flex-col justify-between gap-8">
             <p className="lead max-w-[44ch]">{HOME.heroLead}</p>
             <div className="flex flex-col gap-3" data-xh={`Closes ${closes} SAST`}>
-              <MetaLabel>{`— ${live.number} · ${prize.brand} ${prize.model} closes in`}</MetaLabel>
+              <MetaLabel>{`— ${live.number} · all ${rows.length} prizes close in`}</MetaLabel>
               <Countdown to={live.closesAt} variant="rule" />
             </div>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 self-start" data-xh={`Ticket ${rand(live.ticketPriceCents)} · one pick`}>
-              <AddToBasket slug={live.slug} size="lg" label={`Add to basket · ${rand(live.ticketPriceCents)} a ticket →`}>
-                <Link href="/prizes" className="border-b border-current py-[10px] font-medium transition-colors hover:text-cobalt">
-                  See all {rows.length} prizes ↗
-                </Link>
-              </AddToBasket>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 self-start" data-xh={`From ${rand(minPrice)} a ticket · one pick`}>
+              <Button href="#prizes" variant="ink">{`Choose your prize · from ${rand(minPrice)} a ticket →`}</Button>
+              <Link href="/prizes" className="border-b border-current py-[10px] font-medium transition-colors hover:text-cobalt">
+                See all {rows.length} prizes ↗
+              </Link>
             </div>
           </div>
 
@@ -102,7 +104,7 @@ export default async function Home() {
       />
 
       {/* {02} Prize list */}
-      <section className="page">
+      <section className="page" id="prizes">
         <div className="grid-12 py-16 lg:py-24">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{`{02} ${HOME.prizeListLabel}`}</MetaLabel>

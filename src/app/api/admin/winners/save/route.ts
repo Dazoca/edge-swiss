@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
     const { data: t } = result.winning_ticket_id ? await db.from("tickets").select("id, user_id").eq("id", result.winning_ticket_id).maybeSingle() : { data: null };
     const row = {
       ...v.row,
-      competition_id: comp.id, result_id: result.id, ticket_id: t?.id ?? null, user_id: t?.user_id ?? null,
+      competition_id: comp.id, result_id: result.id, ticket_id: t?.id ?? null, user_id: t?.user_id ?? null, prize_id: result.prize_id ?? null,
       fulfilled_at: ["delivered", "cash_paid"].includes(String(v.row.fulfilment_status)) ? (before?.fulfilled_at ?? new Date().toISOString()) : null,
       updated_at: new Date().toISOString(),
     };

@@ -6,6 +6,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 export const ADMIN_STATUSES = ["draft", "scheduled", "live", "closed", "judging", "verifying", "published", "cancelled"] as const;
 export type AdminStatus = (typeof ADMIN_STATUSES)[number] | "archived";
 
+/** A prize in a competition period, with its own ticket price (and optional per-prize cap). */
+export type PeriodPrizeInput = { prizeId: string; ticketPriceCents: number; maxPaidTicketsPerPerson?: number | null };
+export type PeriodPrizeRow = { prize_id: string; ticket_price_cents: number; max_paid_tickets_per_person: number | null; sort_order: number };
+
+/** A competition PERIOD: dates, title, status and the prizes on offer in it. */
 export type CompetitionInput = {
   title?: string;
   slug?: string;
@@ -13,10 +18,9 @@ export type CompetitionInput = {
   opensAt?: string;
   closesAt?: string;
   status?: string;
-  ticketPriceCents?: number;
   maxPaidTicketsPerPerson?: number;
   maxFreeTicketsPerPerson?: number;
-  prizeIds?: string[];
+  prizes?: PeriodPrizeInput[];
 };
 
 export function slugify(s: string): string {
@@ -24,7 +28,7 @@ export function slugify(s: string): string {
 }
 
 /** Validate and normalise a create/update payload. Returns an error message or the DB row. */
-export function validate(input: CompetitionInput): { error: string } | { row: Record<string, unknown>; prizeIds: string[] } {
+export function validate(input: CompetitionInput): { error: string } | { row: Record<string, unknown>; prizes: PeriodPrizeRow[] } {
   const title = (input.title ?? "").trim();
   const slug = slugify(input.slug?.trim() || title);
   if (!title) return { error: "Title is required" };
@@ -35,20 +39,28 @@ export function validate(input: CompetitionInput): { error: string } | { row: Re
   if (close <= open) return { error: "End must be after start" };
   const status = input.status ?? "draft";
   if (!(ADMIN_STATUSES as readonly string[]).includes(status)) return { error: `Invalid status: ${status}` };
-  const price = Math.round(Number(input.ticketPriceCents));
-  if (!Number.isFinite(price) || price < 0) return { error: "Ticket price must be 0 or more" };
   const maxPaid = Math.round(Number(input.maxPaidTicketsPerPerson ?? 100));
   const maxFree = Math.round(Number(input.maxFreeTicketsPerPerson ?? 0));
   if (!Number.isFinite(maxPaid) || maxPaid < 1) return { error: "Paid ticket cap must be at least 1" };
   if (!Number.isFinite(maxFree) || maxFree < 0) return { error: "Free ticket cap must be 0 or more" };
-  const prizeIds = Array.from(new Set((input.prizeIds ?? []).filter(Boolean)));
-  if (prizeIds.length === 0) return { error: "Link at least one prize" };
+  const seen = new Set<string>();
+  const prizes: PeriodPrizeRow[] = [];
+  for (const p of input.prizes ?? []) {
+    if (!p?.prizeId || seen.has(p.prizeId)) continue;
+    seen.add(p.prizeId);
+    const price = Math.round(Number(p.ticketPriceCents));
+    if (!Number.isFinite(price) || price < 0) return { error: "Every prize needs a ticket price of 0 or more" };
+    const cap = p.maxPaidTicketsPerPerson == null || (p.maxPaidTicketsPerPerson as unknown) === "" ? null : Math.round(Number(p.maxPaidTicketsPerPerson));
+    if (cap !== null && (!Number.isFinite(cap) || cap < 1)) return { error: "A per-prize cap must be at least 1 (or empty)" };
+    prizes.push({ prize_id: p.prizeId, ticket_price_cents: price, max_paid_tickets_per_person: cap, sort_order: prizes.length });
+  }
+  if (prizes.length === 0) return { error: "Add at least one prize to the period" };
   return {
-    prizeIds,
+    prizes,
     row: {
       title, slug, status,
       opens_at: open.toISOString(), closes_at: close.toISOString(),
-      ticket_price_cents: price, max_paid_tickets_per_person: maxPaid, max_free_tickets_per_person: maxFree,
+      max_paid_tickets_per_person: maxPaid, max_free_tickets_per_person: maxFree,
     },
   };
 }
@@ -59,15 +71,37 @@ export async function nextNumber(db: SupabaseClient): Promise<string> {
   return `N°${String(max + 1).padStart(3, "0")}`;
 }
 
-export async function setPrizes(db: SupabaseClient, competitionId: string, prizeIds: string[], priceCents: number) {
-  const del = await db.from("competition_prizes").delete().eq("competition_id", competitionId);
-  if (del.error) throw new Error(del.error.message);
-  const ins = await db.from("competition_prizes").insert(prizeIds.map((prize_id) => ({ competition_id: competitionId, prize_id, ticket_price_cents: priceCents })));
-  if (ins.error) throw new Error(ins.error.message);
+/**
+ * Set the prizes in a period. Upserts the kept/new ones (price, cap, order) and removes the dropped ones.
+ * A prize that already has tickets in the period cannot be removed (tickets reference it).
+ */
+export async function setPrizes(db: SupabaseClient, competitionId: string, prizes: PeriodPrizeRow[]) {
+  const keep = prizes.map((p) => p.prize_id);
+  const { data: existing, error: e0 } = await db.from("competition_prizes").select("prize_id").eq("competition_id", competitionId);
+  if (e0) throw new Error(e0.message);
+  const drop = (existing ?? []).map((r) => r.prize_id as string).filter((id) => !keep.includes(id));
+  if (drop.length) {
+    const { count } = await db.from("tickets").select("id", { count: "exact", head: true }).eq("competition_id", competitionId).in("prize_id", drop);
+    if (count) throw new Error(`Cannot remove a prize that already has tickets in this period (${count} tickets)`);
+    const del = await db.from("competition_prizes").delete().eq("competition_id", competitionId).in("prize_id", drop);
+    if (del.error) throw new Error(del.error.message);
+  }
+  const up = await db.from("competition_prizes").upsert(prizes.map((p) => ({ competition_id: competitionId, ...p })), { onConflict: "competition_id,prize_id" });
+  if (up.error) throw new Error(up.error.message);
+}
+
+/**
+ * Make a period the one live period, atomically (Postgres function set_active_period): any other live
+ * period becomes `others` ("closed" by default, or "scheduled").
+ */
+export async function setActive(db: SupabaseClient, id: string, others: "closed" | "scheduled" = "closed") {
+  const { data, error } = await db.rpc("set_active_period", { p_id: id, p_others: others });
+  if (error) throw new Error(error.message);
+  return data as { live: string; deactivated: string[]; others_now: string };
 }
 
 export async function snapshot(db: SupabaseClient, id: string) {
-  const { data } = await db.from("competitions").select("*, competition_prizes(prize_id)").eq("id", id).maybeSingle();
+  const { data } = await db.from("competitions").select("*, competition_prizes(prize_id, ticket_price_cents, max_paid_tickets_per_person, sort_order)").eq("id", id).maybeSingle();
   return data;
 }
 

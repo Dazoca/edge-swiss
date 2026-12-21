@@ -62,6 +62,7 @@ export const prizes = pgTable("prizes", {
   description: text("description").notNull().default(""),
 });
 
+/** A competition PERIOD: one live at a time; one game image, judging, result and winner. */
 export const competitions = pgTable("competitions", {
   id: uuid("id").primaryKey().defaultRandom(),
   number: text("number").notNull().unique(),
@@ -70,7 +71,8 @@ export const competitions = pgTable("competitions", {
   status: text("status").notNull().default("draft"),
   opensAt: timestamp("opens_at", { withTimezone: true }).notNull(),
   closesAt: timestamp("closes_at", { withTimezone: true }).notNull(),
-  ticketPriceCents: bigint("ticket_price_cents", { mode: "number" }).notNull(),
+  /** Legacy, unused: prices are per prize in competition_prizes. */
+  ticketPriceCents: bigint("ticket_price_cents", { mode: "number" }),
   maxPaidTicketsPerPerson: integer("max_paid_tickets_per_person").notNull().default(100),
   maxFreeTicketsPerPerson: integer("max_free_tickets_per_person").notNull().default(0),
   gameType: text("game_type").notNull().default("spot_the_ball"),
@@ -83,6 +85,8 @@ export const competitionPrizes = pgTable("competition_prizes", {
   competitionId: uuid("competition_id").notNull().references(() => competitions.id),
   prizeId: uuid("prize_id").notNull().references(() => prizes.id),
   ticketPriceCents: bigint("ticket_price_cents", { mode: "number" }).notNull(),
+  maxPaidTicketsPerPerson: integer("max_paid_tickets_per_person"),
+  sortOrder: integer("sort_order").notNull().default(0),
 });
 
 export const gameImages = pgTable("game_images", {
@@ -102,7 +106,7 @@ export const cartItems = pgTable("cart_items", {
   id: uuid("id").primaryKey().defaultRandom(),
   userId: uuid("user_id").notNull().references(() => users.id),
   competitionId: uuid("competition_id").notNull().references(() => competitions.id),
-  prizeId: uuid("prize_id").references(() => prizes.id),
+  prizeId: uuid("prize_id").notNull().references(() => prizes.id),
   pickX: integer("pick_x").notNull(),
   pickY: integer("pick_y").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -131,7 +135,7 @@ export const tickets = pgTable(
     id: uuid("id").primaryKey().defaultRandom(),
     number: text("number").notNull(),
     competitionId: uuid("competition_id").notNull().references(() => competitions.id),
-    prizeId: uuid("prize_id").references(() => prizes.id),
+    prizeId: uuid("prize_id").notNull().references(() => prizes.id),
     userId: uuid("user_id").notNull().references(() => users.id),
     orderId: uuid("order_id").references(() => orders.id),
     pickX: integer("pick_x").notNull(),
@@ -170,6 +174,8 @@ export const results = pgTable("results", {
   id: uuid("id").primaryKey().defaultRandom(),
   competitionId: uuid("competition_id").notNull().references(() => competitions.id),
   winningTicketId: uuid("winning_ticket_id").references(() => tickets.id),
+  /** The prize won: the winning ticket's prize. */
+  prizeId: uuid("prize_id").references(() => prizes.id),
   distancePx: decimal("distance_px", { precision: 12, scale: 4 }),
   tieBreakStage: text("tie_break_stage").notNull().default("none"),
   ledgerHeadHash: text("ledger_head_hash"),

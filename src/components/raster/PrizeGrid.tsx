@@ -1,5 +1,6 @@
 "use client";
 
+import { Countdown } from "./Countdown";
 import { useState } from "react";
 import { MetaLabel } from "./MetaLabel";
 import { Lines } from "@/components/motion/Lines";
@@ -38,17 +39,15 @@ function Chips<T extends string>({ label, options, value, onChange }: { label: s
 }
 
 /** Prize shop: headline, pill filters and the card grid. */
-export function PrizeGrid({ rows }: { rows: PlayRow[] }) {
+export function PrizeGrid({ rows, period }: { rows: PlayRow[]; period?: { number: string; closesAt: string } }) {
   const [band, setBand] = useState<string>("all");
   const [type, setType] = useState<string>("all");
-  const [status, setStatus] = useState<string>("all");
 
   const types = ["all", ...Object.keys(TYPES).filter((t) => t !== "all" && rows.some((r) => r.category === t))];
   const list = rows.filter(
     (r) =>
       BANDS.find((b) => b.id === band)!.test(r.priceCents) &&
-      (type === "all" || r.category === type) &&
-      (status === "all" || (status === "live") === r.live),
+      (type === "all" || r.category === type),
   );
   const p2 = (n: number) => String(n).padStart(2, "0");
 
@@ -63,8 +62,13 @@ export function PrizeGrid({ rows }: { rows: PlayRow[] }) {
         <div className="flex flex-wrap gap-x-12 gap-y-4 border-t-2 border-ink pt-4">
           <Chips label="Ticket price" options={BANDS.map((b) => ({ id: b.id as string, label: b.label }))} value={band} onChange={setBand} />
           <Chips label="Prize type" options={types.map((t) => ({ id: t, label: TYPES[t] }))} value={type} onChange={setType} />
-          <Chips label="Status" options={[{ id: "all", label: "All" }, { id: "live", label: "Live" }, { id: "soon", label: "Opens soon" }]} value={status} onChange={setStatus} />
         </div>
+        {period ? (
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-t border-rule pt-4">
+            <MetaLabel>{`— ${period.number} · one competition, ${rows.length} prizes · closes in`}</MetaLabel>
+            <Countdown to={period.closesAt} variant="rule" />
+          </div>
+        ) : null}
       </section>
 
       <section className="page pb-24">

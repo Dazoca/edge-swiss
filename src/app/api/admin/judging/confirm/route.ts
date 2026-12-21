@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
       await audit(db, req, "game_image.judged_point", "game_image", img.id, { judges_x: img.judges_x, judges_y: img.judges_y }, { judges_x: Math.round(outcome.judged.x), judges_y: Math.round(outcome.judged.y) });
     }
     await db.from("competitions").update({ status: "verifying" }).eq("id", comp.id).eq("status", "judging");
-    await audit(db, req, "competition.status", "competition", comp.id, { status: "judging" }, { status: "verifying", reason: "winner confirmed by owner", winning_ticket_id: outcome.winner.id });
+    await audit(db, req, "competition.status", "competition", comp.id, { status: "judging" }, { status: "verifying", reason: "winner confirmed by owner", winning_ticket_id: outcome.winner.id, prize_id: outcome.winner.prizeId ?? null });
     return NextResponse.json({ ok: true, result: after });
   } catch (err) {
     return NextResponse.json({ error: String(err instanceof Error ? err.message : err) }, { status: 500 });

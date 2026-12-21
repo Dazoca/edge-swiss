@@ -30,19 +30,19 @@ export const HOME = {
   resultLabel: "Last result",
   closeTitle: "One ticket.",
   closeTurn: "One pick.",
-  closeLead: "Choose a prize. Mark where the ball was. Five judges decide. The closest pick wins it.",
+  closeLead: "Choose a prize. Mark where the ball was. Five judges decide. The closest pick in the competition wins the prize it was played for.",
 } as const;
 
 export const HOW_STEPS = [
   {
     n: "01",
     title: "Browse the prizes",
-    body: "Cars, gold, tech, travel, watches, art, cash and luxury. Each prize is open for a fixed window. Add any live prize to your basket.",
+    body: "One competition is open at a time, with many prizes in it: cars, gold, tech, travel, watches, art, cash and luxury. Choose the prize you want to play for.",
   },
   {
     n: "02",
     title: "Add tickets to your basket",
-    body: "Each ticket is one pick on that prize's match photo. Mix prizes in one basket.",
+    body: "Each ticket is bought for one prize, at that prize's price, and is one pick on the competition's match photo. Mix prizes in one basket.",
   },
   {
     n: "03",
@@ -52,7 +52,7 @@ export const HOW_STEPS = [
   {
     n: "04",
     title: "Closest pick wins",
-    body: "Five experts mark the ball independently. The pick with the shortest straight-line distance wins the prize.",
+    body: "Five experts mark the ball independently. The single closest pick in the whole competition wins, and it wins the prize that ticket was bought for.",
   },
 ] as const;
 
@@ -60,7 +60,7 @@ export const PRIZES = {
   title: "Prize shop.",
   turn: "Pick your prize.",
   contractNote:
-    "Every prize is skill-based. The winner is the ticket whose pick is closest to the panel's marked ball position, measured in a straight line. Each prize is open for a fixed window. When the window closes, judging begins.",
+    "One competition, many prizes, one match photo. Each ticket is bought for one prize. When the competition closes, five judges mark the ball and the ticket closest to the panel's mean mark, measured in a straight line, wins the prize it was bought for.",
 } as const;
 
 export const HOW_IT_WORKS = {

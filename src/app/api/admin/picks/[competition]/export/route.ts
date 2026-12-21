@@ -14,11 +14,12 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ comp
   const db = supabaseService();
   const comp = await loadCompetition(db, (await params).competition);
   if (!comp) return NextResponse.json({ error: "Competition not found" }, { status: 404 });
+  const prize = /^[0-9a-f-]{36}$/i.test(req.nextUrl.searchParams.get("prize") ?? "") ? req.nextUrl.searchParams.get("prize")! : undefined;
   const { count } = await db.from("tickets").select("id", { count: "exact", head: true }).eq("competition_id", comp.id);
-  await audit(db, req, "picks.export", "competition", comp.id, null, { number: comp.number, rows: count ?? 0, format: "csv" });
+  await audit(db, req, "picks.export", "competition", comp.id, null, { number: comp.number, rows: count ?? 0, format: "csv", prize: prize ?? "all" });
 
   const enc = new TextEncoder();
-  const it = allPicks(db, comp.id);
+  const it = allPicks(db, comp.id, 1000, prize);
   let started = false;
   const stream = new ReadableStream<Uint8Array>({
     async pull(controller) {

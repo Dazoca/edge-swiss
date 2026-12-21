@@ -100,26 +100,37 @@ export default async function KpisPage({ searchParams }: { searchParams: Promise
         </section>
 
         <section>
-          <h2 className="font-display text-[28px] font-medium tracking-[-0.02em] mb-1">Per competition</h2>
-          <p className="text-ink-muted text-[13px] mb-4">Lifetime totals, with this period in brackets. Competitions have no overall ticket cap (only a per-person cap), so sell-through is shown only if one is set.</p>
-          {k.competitions.length === 0 ? <p className="border border-rule p-6 text-ink-muted">No competitions yet.</p> : (
+          <h2 className="font-display text-[28px] font-medium tracking-[-0.02em] mb-1">Per competition period, and per prize</h2>
+          <p className="text-ink-muted text-[13px] mb-4">Lifetime totals, with the selected date range in brackets. Indented rows are the prizes in each period (revenue = paid tickets × that prize's price). There is no overall ticket cap (only a per-person cap).</p>
+          {k.competitions.length === 0 ? <p className="border border-rule p-6 text-ink-muted">No competition periods yet.</p> : (
             <div className="overflow-x-auto border border-rule">
               <table className="w-full text-[13px]">
-                <thead><tr className={`${lab} text-left`}>{["Competition", "Status", "Tickets", "Sell-through", "Revenue", "Players", "Days left"].map((h) => <th key={h} className="px-3 py-2 border-b border-rule">{h}</th>)}</tr></thead>
+                <thead><tr className={`${lab} text-left`}>{["Period / prize", "Status", "Tickets", "Sell-through", "Revenue", "Players", "Days left"].map((h) => <th key={h} className="px-3 py-2 border-b border-rule">{h}</th>)}</tr></thead>
                 <tbody>
                   {k.competitions.map((x) => {
                     const left = daysLeft(x.closes_at, now);
-                    return (
-                      <tr key={x.id} className="border-b border-rule last:border-0">
-                        <td className="px-3 py-2"><Link href={`/admin/competitions/${x.id}`} className="hover:underline">{x.number}{x.title ? ` · ${x.title}` : ` · ${x.slug}`}</Link></td>
+                    return [
+                      <tr key={x.id} className="border-b border-rule last:border-0 bg-ink/5">
+                        <td className="px-3 py-2 font-semibold"><Link href={`/admin/competitions/${x.id}/picks`} className="hover:underline">{x.number}{x.title ? ` · ${x.title}` : ` · ${x.slug}`}</Link></td>
                         <td className="px-3 py-2 font-mono text-[11px] uppercase">{x.status}</td>
                         <td className="px-3 py-2 font-mono">{int(x.tickets_total)} <span className="text-ink-muted">({int(x.tickets_period)})</span></td>
                         <td className="px-3 py-2 font-mono text-ink-muted">no cap</td>
                         <td className="px-3 py-2 font-mono">{zar(x.revenue_cents)} <span className="text-ink-muted">({zar(x.revenue_period_cents)})</span></td>
                         <td className="px-3 py-2 font-mono">{int(x.players)}</td>
                         <td className="px-3 py-2 font-mono">{left === null ? "—" : x.closes_at && new Date(x.closes_at).getTime() < now ? "closed" : left}</td>
-                      </tr>
-                    );
+                      </tr>,
+                      ...(x.prizes ?? []).map((pz) => (
+                        <tr key={`${x.id}-${pz.prize_id}`} className="border-b border-rule last:border-0">
+                          <td className="px-3 py-2 pl-8">{pz.name} <span className="text-ink-muted font-mono text-[11px]">{zar(pz.ticket_price_cents)}/ticket</span></td>
+                          <td className="px-3 py-2" />
+                          <td className="px-3 py-2 font-mono">{int(pz.tickets_total)} <span className="text-ink-muted">({int(pz.tickets_period)})</span></td>
+                          <td className="px-3 py-2" />
+                          <td className="px-3 py-2 font-mono">{zar(pz.revenue_cents)}</td>
+                          <td className="px-3 py-2 font-mono">{int(pz.players)}</td>
+                          <td className="px-3 py-2" />
+                        </tr>
+                      )),
+                    ];
                   })}
                 </tbody>
               </table>

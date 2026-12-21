@@ -86,6 +86,19 @@ export function JudgingAdmin({ view }: { view: JudgingView }) {
       {msg ? <p className={`border px-4 py-3 text-[14px] ${msg.ok ? "border-ink" : "border-signal text-signal"}`}>{msg.text}</p> : null}
 
       <section>
+        <h2 className="font-display text-[28px] font-medium tracking-[-0.02em] mb-3">Prizes in this period</h2>
+        <p className="text-[14px] text-ink-muted mb-3">One image, one judging, one ranking across every prize. The closest ticket wins the prize it was bought for.</p>
+        <table className="w-full text-[14px]">
+          <thead><tr className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted text-left border-b border-rule"><th className="py-2">Prize</th><th>Ticket price</th><th>Tickets</th><th /></tr></thead>
+          <tbody>{view.prizes.map((p) => (
+            <tr key={p.id} className={`border-b border-rule ${result?.prizeId === p.id ? "font-semibold text-signal" : ""}`}>
+              <td className="py-2">{p.name}</td><td className="font-mono">R{(p.priceCents / 100).toFixed(2)}</td><td className="font-mono">{p.tickets}</td>
+              <td className="font-mono text-[11px] uppercase">{result?.prizeId === p.id ? (confirmed ? "Won" : "Provisional winner") : ""}</td>
+            </tr>))}</tbody>
+        </table>
+      </section>
+
+      <section>
         <h2 className="font-display text-[28px] font-medium tracking-[-0.02em] mb-3">Game image</h2>
         {image ? (
           <p className="font-mono text-[11px] text-ink-muted mb-3 break-all">{image.width}×{image.height}px · SHA-256 {image.sha256 ?? "—"}{image.sha256Answer ? ` · answer SHA-256 ${image.sha256Answer}` : " · no answer image"}</p>
@@ -134,6 +147,7 @@ export function JudgingAdmin({ view }: { view: JudgingView }) {
               {[
                 ["Judged point", `X ${fmt(result.judgedX)} / Y ${fmt(result.judgedY)}`],
                 ["Winning ticket", winner ? `N°${winner.number}` : "No valid picks"],
+                ["Prize won", result.prizeName ?? "—"],
                 ["Distance", result.distance === null ? "—" : `${fmt(result.distance)} px`],
                 ["Tickets judged", `${result.ticketCount}${result.excluded ? ` (+${result.excluded} void/no pick)` : ""}`],
               ].map(([k, v]) => (
@@ -157,11 +171,11 @@ export function JudgingAdmin({ view }: { view: JudgingView }) {
 
           {result?.top.length ? (
             <table className="mt-6 w-full text-[14px]">
-              <thead><tr className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted text-left border-b border-rule"><th className="py-2">Rank</th><th>Ticket</th><th>Pick</th><th>Distance</th><th>Locked</th></tr></thead>
+              <thead><tr className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted text-left border-b border-rule"><th className="py-2">Rank</th><th>Ticket</th><th>Pick</th><th>Prize</th><th>Distance</th><th>Locked</th></tr></thead>
               <tbody>{result.top.map((t) => (
                 <tr key={t.id} className={`border-b border-rule ${t.id === result.winningTicketId ? "font-semibold text-signal" : ""}`}>
                   <td className="py-2 font-mono">{t.rank}</td><td className="font-mono">N°{t.number}</td><td className="font-mono">X {t.x} / Y {t.y}</td>
-                  <td className="font-mono">{fmt(t.distance)} px</td><td className="font-mono text-[12px] text-ink-muted">{t.lockedAt ? new Date(t.lockedAt).toLocaleString("en-GB") : "—"}</td>
+                  <td>{t.prizeName ?? "—"}</td><td className="font-mono">{fmt(t.distance)} px</td><td className="font-mono text-[12px] text-ink-muted">{t.lockedAt ? new Date(t.lockedAt).toLocaleString("en-GB") : "—"}</td>
                 </tr>))}</tbody>
             </table>
           ) : null}
@@ -171,7 +185,7 @@ export function JudgingAdmin({ view }: { view: JudgingView }) {
               <>
                 <button type="button" className={btn} disabled={busy} onClick={() => act(() => post("/api/admin/judging/compute", { competitionId: c.id }), "Re-run complete")}>Re-run</button>
                 <button type="button" className={btnSignal} disabled={busy || !winner || !result || result.needsPanelVote || c.status !== "judging"}
-                  onClick={() => winner && confirm(`Confirm ticket N°${winner.number} as the winner? This is final: the result is stored and the competition moves to verifying.`) &&
+                  onClick={() => winner && confirm(`Confirm ticket N°${winner.number} as the winner of the ${result?.prizeName ?? "prize"}? This is final: the result is stored and the competition moves to verifying.`) &&
                     act(() => post("/api/admin/judging/confirm", { competitionId: c.id, ticketId: winner.id }), "Winner confirmed. Competition moved to verifying.")}>
                   Confirm winner (owner)
                 </button>

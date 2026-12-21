@@ -1,6 +1,6 @@
 import { cache } from "react";
-import { COMPETITIONS, PRIZES } from "./store";
-import type { Competition, Prize } from "./types";
+import { FIXTURE_OFFERS, FIXTURE_PERIOD, PRIZES } from "./store";
+import type { Offer, Period, Prize } from "./types";
 
 const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -11,7 +11,11 @@ function gameImageUrl(path: string): string {
   return `${URL}/storage/v1/object/public/game-images/${path}`;
 }
 
-export type Catalogue = { prizes: Prize[]; competitions: Competition[]; source: "database" | "fixtures" };
+/**
+ * What the public site sells: the ACTIVE competition period (null when none is live) and the prizes
+ * on offer in it, each with its own ticket price. `prizes` is the full (unarchived) prize catalogue.
+ */
+export type Catalogue = { prizes: Prize[]; period: Period | null; offers: Offer[]; source: "database" | "fixtures" };
 
 async function rest<T>(path: string): Promise<T[]> {
   const res = await fetch(`${URL}/rest/v1/${path}`, {
@@ -27,29 +31,27 @@ type PrizeRow = {
   rrp_cents: number; cash_alternative_cents: number; cash_alternative_pct: number; images: string[]; description: string;
   field_word: string | null; field_tone: string | null;
 };
-type CompetitionRow = {
-  id: string; number: string; slug: string; lane: string; status: string; opens_at: string; closes_at: string;
-  ticket_price_cents: number; max_paid_tickets_per_person: number; game_type: string; rules_version: string;
+type PeriodRow = {
+  id: string; number: string; slug: string; title: string | null; lane: string; status: string; opens_at: string; closes_at: string;
+  max_paid_tickets_per_person: number; game_type: string; rules_version: string;
 };
+type LinkRow = { prize_id: string; ticket_price_cents: number; max_paid_tickets_per_person: number | null; sort_order: number };
 
 /**
- * The prize catalogue. Read from Supabase with the publishable key (read-only by row level security),
- * refreshed every minute. Falls back to the fixtures when the database is not configured or not reachable.
+ * Read from Supabase with the publishable key (read-only by row level security), refreshed every minute.
+ * Falls back to the fixtures only when the database is not configured or not reachable.
  */
 export const catalogue = cache(async (): Promise<Catalogue> => {
-  const fixtures: Catalogue = { prizes: PRIZES, competitions: COMPETITIONS, source: "fixtures" };
+  const fixtures: Catalogue = { prizes: PRIZES, period: FIXTURE_PERIOD, offers: FIXTURE_OFFERS, source: "fixtures" };
   if (!URL || !KEY) return fixtures;
   try {
-    const [prizeRows, compRows, links, images, counts] = await Promise.all([
+    const [prizeRows, live] = await Promise.all([
       // Archived prizes are hidden from the public site.
       rest<PrizeRow>("prizes?select=*&archived_at=is.null"),
-      // Players never see draft or archived competitions.
-      rest<CompetitionRow>("competitions?select=*&status=not.in.(draft,archived)&archived_at=is.null&order=number"),
-      rest<{ competition_id: string; prize_id: string }>("competition_prizes?select=competition_id,prize_id"),
-      rest<{ competition_id: string; public_image_path: string; width_px: number; height_px: number }>("game_images_public?select=competition_id,public_image_path,width_px,height_px"),
-      rest<{ competition_id: string; tickets_sold: number }>("competition_ticket_counts?select=*"),
+      // At most one live period (enforced by a unique index).
+      rest<PeriodRow>("competitions?select=*&status=eq.live&archived_at=is.null&limit=1"),
     ]);
-    if (prizeRows.length === 0 || compRows.length === 0) return fixtures;
+    if (prizeRows.length === 0) return fixtures;
 
     const prizes: Prize[] = prizeRows.map((p) => ({
       slug: p.slug,
@@ -66,32 +68,56 @@ export const catalogue = cache(async (): Promise<Catalogue> => {
       fieldWord: p.field_word ?? undefined,
       fieldTone: (p.field_tone ?? undefined) as Prize["fieldTone"],
     }));
-    const slugById = new Map(prizeRows.map((p) => [p.id, p.slug]));
-    const competitions: Competition[] = compRows.flatMap((c) => {
-      const prizeSlug = slugById.get(links.find((l) => l.competition_id === c.id)?.prize_id ?? "");
-      if (!prizeSlug) return [];
-      const img = images.find((i) => i.competition_id === c.id);
-      return [{
-        slug: c.slug,
-        number: c.number,
-        lane: c.lane as Competition["lane"],
-        status: c.status as Competition["status"],
-        prizeSlug,
-        ticketPriceCents: Number(c.ticket_price_cents),
-        maxPaidTicketsPerPerson: c.max_paid_tickets_per_person,
-        opensAt: c.opens_at,
-        closesAt: c.closes_at,
-        gameType: c.game_type,
-        rulesVersion: c.rules_version,
-        ticketsSold: counts.find((n) => n.competition_id === c.id)?.tickets_sold ?? 0,
-        imageWidth: img?.width_px ?? 3200,
-        imageHeight: img?.height_px ?? 2133,
-        gameImage: img ? gameImageUrl(img.public_image_path) : undefined,
-      }];
-    });
-    // Live prizes first, then by competition number
-    competitions.sort((a, b) => Number(b.status === "live") - Number(a.status === "live") || a.number.localeCompare(b.number));
-    return { prizes, competitions, source: "database" };
+
+    const c = live[0];
+    if (!c) return { prizes, period: null, offers: [], source: "database" };
+
+    const [links, images, counts] = await Promise.all([
+      rest<LinkRow>(`competition_prizes?select=prize_id,ticket_price_cents,max_paid_tickets_per_person,sort_order&competition_id=eq.${c.id}`),
+      rest<{ public_image_path: string; width_px: number; height_px: number }>(`game_images_public?select=public_image_path,width_px,height_px&competition_id=eq.${c.id}`),
+      rest<{ prize_id: string; tickets_sold: number }>(`prize_ticket_counts?select=prize_id,tickets_sold&competition_id=eq.${c.id}`),
+    ]);
+    const img = images[0];
+    const period: Period = {
+      slug: c.slug,
+      number: c.number,
+      title: c.title || `Competition ${c.number}`,
+      lane: c.lane as Period["lane"],
+      status: c.status as Period["status"],
+      opensAt: c.opens_at,
+      closesAt: c.closes_at,
+      gameType: c.game_type,
+      rulesVersion: c.rules_version,
+      maxPaidTicketsPerPerson: c.max_paid_tickets_per_person,
+      ticketsSold: counts.reduce((a, n) => a + n.tickets_sold, 0),
+      imageWidth: img?.width_px ?? 3200,
+      imageHeight: img?.height_px ?? 2133,
+      gameImage: img ? gameImageUrl(img.public_image_path) : undefined,
+    };
+    const byId = new Map(prizeRows.map((p) => [p.id, p]));
+    const offers: Offer[] = [...links]
+      .sort((a, b) => a.sort_order - b.sort_order)
+      .flatMap((l) => {
+        const p = byId.get(l.prize_id);
+        if (!p) return [];
+        return [{
+          slug: p.slug,
+          prizeSlug: p.slug,
+          prizeId: p.id,
+          periodSlug: period.slug,
+          number: period.number,
+          status: period.status,
+          ticketPriceCents: Number(l.ticket_price_cents),
+          maxPaidTicketsPerPerson: Math.min(l.max_paid_tickets_per_person ?? period.maxPaidTicketsPerPerson, period.maxPaidTicketsPerPerson),
+          opensAt: period.opensAt,
+          closesAt: period.closesAt,
+          ticketsSold: counts.find((n) => n.prize_id === p.id)?.tickets_sold ?? 0,
+          imageWidth: period.imageWidth,
+          imageHeight: period.imageHeight,
+          gameImage: period.gameImage,
+        }];
+      });
+    return { prizes, period, offers, source: "database" };
   } catch (e) {
     console.error("catalogue: database read failed, using fixtures", e);
     return fixtures;
@@ -102,19 +128,20 @@ export async function listPrizes(): Promise<Prize[]> {
   return (await catalogue()).prizes;
 }
 
-export async function listCompetitions(): Promise<Competition[]> {
-  return (await catalogue()).competitions;
+/** The active competition period, or null when none is live. */
+export async function activePeriod(): Promise<Period | null> {
+  return (await catalogue()).period;
 }
 
-export async function getCompetition(slug: string): Promise<Competition | undefined> {
-  return (await catalogue()).competitions.find((c) => c.slug === slug);
+/** The prizes on offer in the active period. */
+export async function listOffers(): Promise<Offer[]> {
+  return (await catalogue()).offers;
+}
+
+export async function getOffer(prizeSlug: string): Promise<Offer | undefined> {
+  return (await catalogue()).offers.find((o) => o.prizeSlug === prizeSlug);
 }
 
 export async function getPrize(slug: string): Promise<Prize | undefined> {
   return (await catalogue()).prizes.find((p) => p.slug === slug);
-}
-
-export async function liveCompetition(): Promise<Competition> {
-  const { competitions } = await catalogue();
-  return competitions.find((c) => c.status === "live") ?? competitions[0];
 }

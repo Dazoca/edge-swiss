@@ -2,11 +2,16 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-/** Basket: tickets per competition, plus the picks placed for them. Kept in the browser until checkout. */
-export type Pick = { id: string; x: number; y: number };
+/**
+ * Basket: tickets per PRIZE in the active competition period (keyed by prize slug), plus the picks placed
+ * for them. Every pick is one ticket and carries the prize it was bought for (prizeSlug, and prizeId when the
+ * catalogue comes from the database), so checkout can write tickets.prize_id. Kept in the browser until checkout.
+ */
+export type Pick = { id: string; x: number; y: number; prizeSlug?: string; prizeId?: string };
 export type Basket = { items: Record<string, number>; picks: Record<string, Pick[]> };
 
-const KEY = "edge-basket-v1";
+/** v2: keys are prize slugs (v1 keyed per-prize competitions and is dropped). */
+const KEY = "edge-basket-v2";
 const MAX = 999;
 const EMPTY: Basket = { items: {}, picks: {} };
 
@@ -79,9 +84,11 @@ export const basket = {
     delete picks[slug];
     commit({ items, picks });
   },
-  setPicks(slug: string, picks: Pick[]) {
+  /** Store the picks for one prize; each pick is stamped with that prize. */
+  setPicks(slug: string, picks: Pick[], prizeId?: string) {
     load();
-    commit({ ...cache, picks: { ...cache.picks, [slug]: picks } });
+    const stamped = picks.map((p) => ({ ...p, prizeSlug: slug, ...(prizeId ? { prizeId } : {}) }));
+    commit({ ...cache, picks: { ...cache.picks, [slug]: stamped } });
   },
 };
 
@@ -98,4 +105,11 @@ export function useHydrated(): boolean {
 
 export function ticketCount(b: Basket): number {
   return Object.values(b.items).reduce((a, n) => a + n, 0);
+}
+
+/** Flat list of tickets with a pick, each tied to the prize it was bought for (what checkout sends). */
+export function basketTickets(b: Basket): { prizeSlug: string; prizeId?: string; x: number; y: number }[] {
+  return Object.entries(b.picks).flatMap(([slug, picks]) =>
+    picks.slice(0, b.items[slug] ?? 0).map((p) => ({ prizeSlug: p.prizeSlug ?? slug, prizeId: p.prizeId, x: p.x, y: p.y })),
+  );
 }

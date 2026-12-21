@@ -19,13 +19,13 @@ const STEPS = [
   {
     n: "01",
     title: "Choose your prizes.",
-    body: "Cars, gold, tech, travel, watches, art, cash and luxury. Each prize is open for a fixed window. When the window closes, judging begins.",
+    body: "One competition runs at a time, with many prizes in it: cars, gold, tech, travel, watches, art, cash and luxury. It is open for a fixed window. When the window closes, judging begins.",
     tag: "Browse",
   },
   {
     n: "02",
     title: "Add tickets to your basket.",
-    body: "Add tickets for any live prize. Each ticket is one pick on that prize's match photo. Mix prizes in one basket, then proceed to play.",
+    body: "Each ticket is bought for one prize, at that prize's ticket price. Every ticket is a pick on the same match photo. Mix prizes in one basket, then proceed to play.",
     tag: "Basket",
   },
   {
@@ -49,7 +49,7 @@ const STEPS = [
   {
     n: "06",
     title: "Closest pick wins.",
-    body: "Every pick is measured against the consensus position in a straight line, in image pixels. The shortest distance wins. The full ranking is published with the judging evidence.",
+    body: "Every pick in the competition, whichever prize it was bought for, is measured against the consensus position in a straight line, in image pixels. The single shortest distance wins the prize that ticket was bought for. The full ranking is published with the judging evidence.",
     tag: "Win",
   },
 ];

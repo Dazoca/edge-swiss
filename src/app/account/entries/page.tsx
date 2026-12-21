@@ -6,7 +6,8 @@ import { Countdown } from "@/components/raster/Countdown";
 import { Footer } from "@/components/raster/Footer";
 import { Lines } from "@/components/motion/Lines";
 import { Ticket } from "@/components/graphics/Ticket";
-import { liveCompetition, getPrize } from "@/lib/data";
+import { activePeriod } from "@/lib/data";
+import { FIXTURE_PERIOD } from "@/lib/data/store";
 import { num } from "@/lib/utils";
 import { ENTRIES } from "@/lib/copy";
 
@@ -19,9 +20,8 @@ const TICKETS = [
 ];
 
 export default async function EntriesPage() {
-  const c = await liveCompetition();
-  const prize = await getPrize(c.prizeSlug);
-  const prizeName = prize ? `${prize.brand} ${prize.model}` : "";
+  const c = (await activePeriod()) ?? FIXTURE_PERIOD;
+  const prizeName = c.title;
 
   return (
     <div className="min-h-screen">

@@ -8,7 +8,7 @@ const label = "font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted"
 const SIZES = [25, 50, 100, 200];
 
 type Page = { rows: PickRow[]; total: number; page: number; size: number; pages: number };
-type Query = { q: string; player?: string; sort: PickSort; dir: "asc" | "desc"; page: number; size: number };
+type Query = { q: string; player?: string; prize?: string; sort: PickSort; dir: "asc" | "desc"; page: number; size: number };
 
 const fmt = (n: number | null | undefined, d = 1) => (n === null || n === undefined || Number.isNaN(n) ? "—" : Number(n).toFixed(d));
 
@@ -27,6 +27,7 @@ export function PicksAdmin({ data, initialPage, initialQuery }: { data: PicksDat
     if (first.current) { first.current = false; return; }
     const sp = new URLSearchParams({ q: query.q, sort: query.sort, dir: query.dir, page: String(query.page), size: String(query.size) });
     if (query.player) sp.set("player", query.player);
+    if (query.prize) sp.set("prize", query.prize);
     window.history.replaceState(null, "", `?${sp}`);
     const ctl = new AbortController();
     setLoading(true);
@@ -102,10 +103,14 @@ export function PicksAdmin({ data, initialPage, initialQuery }: { data: PicksDat
       <section>
         <div className="flex items-baseline justify-between mb-3 flex-wrap gap-3">
           <h2 className="font-display text-[28px] font-medium tracking-[-0.02em]">Picks · {page.total.toLocaleString()}</h2>
-          <a className={btn} href={`${base}/export`}>Export CSV (all picks)</a>
+          <a className={btn} href={`${base}/export${query.prize ? `?prize=${query.prize}` : ""}`}>{query.prize ? "Export CSV (this prize)" : "Export CSV (all picks)"}</a>
         </div>
         <div className="flex gap-3 items-center mb-3 flex-wrap">
           <input className="border border-rule bg-paper px-3 py-1.5 text-[14px] w-72" placeholder="Search player, email or ticket ref" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <select className="border border-rule bg-paper px-2 py-1.5 text-[14px]" value={query.prize ?? ""} onChange={(e) => setQuery((q) => ({ ...q, prize: e.target.value || undefined, page: 1 }))} aria-label="Filter by prize">
+            <option value="">All prizes ({data.prizes.reduce((n, p) => n + p.tickets, 0)})</option>
+            {data.prizes.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.tickets})</option>)}
+          </select>
           {query.player ? (
             <span className="font-mono text-[12px] border border-ink px-2 py-1">Player: {playerEmail} <button className="ml-2" onClick={() => setQuery((q) => ({ ...q, player: undefined, page: 1 }))}>×</button></span>
           ) : null}
@@ -121,7 +126,7 @@ export function PicksAdmin({ data, initialPage, initialQuery }: { data: PicksDat
           <table className="w-full text-[14px]">
             <thead>
               <tr className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted text-left border-b border-rule">
-                {th("ticket", "Ticket")}{th("player", "Player")}{th("x", "X")}{th("y", "Y")}{th("created", "Created")}<th className="py-2 pr-3">Voided</th>{th("distance", "Distance")}{th("rank", "Rank")}
+                {th("ticket", "Ticket")}{th("player", "Player")}{th("prize", "Prize")}{th("x", "X")}{th("y", "Y")}{th("created", "Created")}<th className="py-2 pr-3">Voided</th>{th("distance", "Distance")}{th("rank", "Rank")}
               </tr>
             </thead>
             <tbody>
@@ -132,6 +137,7 @@ export function PicksAdmin({ data, initialPage, initialQuery }: { data: PicksDat
                     {r.name ? <div>{r.name}</div> : null}
                     <button className="font-mono text-[12px] underline decoration-rule hover:decoration-ink" title="Show only this player's picks" onClick={(e) => { e.stopPropagation(); setQuery((q) => ({ ...q, player: r.userId, page: 1 })); }}>{r.email ?? r.userId.slice(0, 8)}</button>
                   </td>
+                  <td className="py-2 pr-3 text-[13px]">{r.prizeName}</td>
                   <td className="py-2 pr-3 font-mono text-[12px]">{r.x}</td>
                   <td className="py-2 pr-3 font-mono text-[12px]">{r.y}</td>
                   <td className="py-2 pr-3 font-mono text-[12px]">{new Date(r.lockedAt).toLocaleString("en-GB")}</td>

@@ -71,10 +71,12 @@ async function loadPublished(slug?: string): Promise<PublicResult[]> {
   if (error) throw error;
   if (!comps?.length) return [];
   const ids = comps.map((c) => c.id);
+  // The prize won is the prize the winning ticket was bought for (results.prize_id).
+  const wonIds = comps.map((c) => ((Array.isArray(c.results) ? c.results[0] : c.results) as Record<string, any>)?.prize_id).filter(Boolean);
   const [winners, images, links, tickets] = await Promise.all([
     db.from("winners").select("competition_id, ticket_id, display_name, headline, story, town, photos, publicity_consent, prize_choice").in("competition_id", ids),
     db.from("game_images").select("competition_id, public_image_path, width_px, height_px, sha256_public").in("competition_id", ids),
-    db.from("competition_prizes").select("competition_id, prizes(brand, model)").in("competition_id", ids),
+    db.from("prizes").select("id, brand, model").in("id", wonIds.length ? wonIds : ["00000000-0000-0000-0000-000000000000"]),
     db.from("tickets").select("competition_id, user_id").in("competition_id", ids),
   ]);
   const out: PublicResult[] = [];
@@ -83,7 +85,7 @@ async function loadPublished(slug?: string): Promise<PublicResult[]> {
     const w = winners.data?.find((x) => x.competition_id === c.id);
     if (!r || !w || !w.publicity_consent) continue; // never show a winner without consent
     const img = images.data?.find((x) => x.competition_id === c.id);
-    const prize = (links.data?.find((x) => x.competition_id === c.id)?.prizes ?? null) as unknown as { brand: string; model: string } | null;
+    const prize = links.data?.find((x) => x.id === r.prize_id) ?? null;
     const top = (r.ranking?.top ?? []) as { id: string; number: string; x: number; y: number; distance: number }[];
     const win = top.find((t) => t.id === r.winning_ticket_id) ?? top[0];
     const prizeName = prize ? `${prize.brand} ${prize.model}` : c.title ?? c.slug;

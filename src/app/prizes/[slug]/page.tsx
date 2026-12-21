@@ -14,11 +14,11 @@ import { prizeField, uploadedImages } from "@/lib/brand";
 import { VerticalType } from "@/components/raster/VerticalType";
 import { BundlePicker } from "@/components/raster/BundlePicker";
 import { Footer } from "@/components/raster/Footer";
-import { listCompetitions, getPrize } from "@/lib/data";
+import { listOffers, getPrize } from "@/lib/data";
 import { rand, randShort } from "@/lib/utils";
 
 export async function generateStaticParams() {
-  return (await listCompetitions()).map((c) => ({ slug: c.prizeSlug }));
+  return (await listOffers()).map((c) => ({ slug: c.prizeSlug }));
 }
 
 export default async function PrizePage({
@@ -29,7 +29,7 @@ export default async function PrizePage({
   const { slug } = await params;
   const prize = await getPrize(slug);
   if (!prize) notFound();
-  const competition = (await listCompetitions()).find((c) => c.prizeSlug === slug);
+  const competition = (await listOffers()).find((c) => c.prizeSlug === slug);
   if (!competition) notFound();
 
   const live = competition.status === "live";
@@ -129,7 +129,7 @@ export default async function PrizePage({
             <section className="page field-ink">
               <div className="flex flex-wrap items-end justify-between gap-6 py-8">
                 <div>
-                  <MetaLabel>{`${competition.number} closes in`}</MetaLabel>
+                  <MetaLabel>{`${competition.number} · the whole competition closes in`}</MetaLabel>
                   <div className="mt-3">
                     <Countdown to={competition.closesAt} size="lg" tone="lime" />
                   </div>
