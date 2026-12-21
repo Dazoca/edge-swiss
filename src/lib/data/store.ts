@@ -448,7 +448,7 @@ export const RECENT_RESULT = {
   winningPick: { x: 1840, y: 852 },
   samplePick: { x: 1606, y: 1013 },
   samplePickDistancePx: 282.1,
-  consensus: "Median",
+  consensus: "Mean of 5 judges",
   prizeTaken: "Car",
   imageHash: "4c1e…a97d",
   ranking: [

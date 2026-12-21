@@ -82,7 +82,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     const now = new Date().toISOString();
     const { error: e2 } = await db.from("users").update({
       email: placeholder, phone: null, first_name: "", last_name: "", sa_id_hash: null, sa_id_encrypted: null, date_of_birth: null,
-      instagram_user_id: null, instagram_handle: null, marketing_consent_at: null, publicity_consent: null,
+      instagram_user_id: null, instagram_handle: null, marketing_consent_at: null, publicity_consent: "undecided",
       suspended_at: before.suspended_at ?? now, suspended_reason: "Anonymised (POPIA erasure)", anonymised_at: now,
     }).eq("id", id);
     if (e2) return err(e2.message, 500);
