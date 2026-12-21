@@ -157,7 +157,9 @@ export const creditLedger = pgTable("credit_ledger", {
 export const judgeMarks = pgTable("judge_marks", {
   id: uuid("id").primaryKey().defaultRandom(),
   competitionId: uuid("competition_id").notNull().references(() => competitions.id),
-  judgeUserId: uuid("judge_user_id").notNull(),
+  judgeUserId: uuid("judge_user_id"), // TODO(auth): link to the judge's user once judges sign in
+  judgeSlot: integer("judge_slot"), // 1-5, unique per competition (smallint in DB)
+  judgeName: text("judge_name"),
   x: integer("x").notNull(),
   y: integer("y").notNull(),
   markedAt: timestamp("marked_at", { withTimezone: true }).notNull().defaultNow(),
@@ -172,6 +174,16 @@ export const results = pgTable("results", {
   tieBreakStage: text("tie_break_stage").notNull().default("none"),
   ledgerHeadHash: text("ledger_head_hash"),
   publishedAt: timestamp("published_at", { withTimezone: true }),
+  status: text("status").notNull().default("provisional"), // provisional | confirmed; unique per competition
+  judgedX: decimal("judged_x", { precision: 12, scale: 4 }),
+  judgedY: decimal("judged_y", { precision: 12, scale: 4 }),
+  ticketCount: integer("ticket_count"),
+  ranking: jsonb("ranking"),
+  computedAt: timestamp("computed_at", { withTimezone: true }),
+  confirmedAt: timestamp("confirmed_at", { withTimezone: true }),
+  confirmedBy: text("confirmed_by"),
+  rankingSnapshotPath: text("ranking_snapshot_path"),
+  rankingSha256: text("ranking_sha256"),
 });
 
 export const auditLog = pgTable("audit_log", {

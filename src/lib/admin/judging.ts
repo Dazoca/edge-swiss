@@ -1,0 +1,158 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { judge, JUDGES_PER_COMPETITION, type JudgingOutcome, type Mark, type TicketPick } from "@/lib/judging";
+
+// TODO(auth): admin and judge routes are deliberately unauthenticated for now (owner decision).
+// Before launch, gate /admin/judging and /api/admin/judging behind admin / judge sessions, and tie
+// judge_marks.judge_user_id to the signed-in judge instead of a typed slot + name.
+
+export const GAME_BUCKET = "game-images"; // public: the ball-removed image players see
+export const ANSWER_BUCKET = "game-answers"; // private: the original with the ball
+export const GAME_IMAGE_MAX_BYTES = 25 * 1024 * 1024;
+export const JUDGING_STATUSES = ["closed", "judging", "verifying"] as const;
+/** Marks may be placed / reset / re-run only while the competition is in one of these. */
+export const OPEN_FOR_MARKS = ["closed", "judging"] as const;
+
+/** Width/height from a PNG (IHDR) or JPEG (SOFn) header. */
+export function imageSize(b: Uint8Array): { width: number; height: number } | null {
+  if (b.length > 24 && b[0] === 0x89 && b[1] === 0x50) {
+    const v = new DataView(b.buffer, b.byteOffset, b.byteLength);
+    return { width: v.getUint32(16), height: v.getUint32(20) };
+  }
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < b.length) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1];
+      const len = (b[i + 2] << 8) | b[i + 3];
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) {
+        return { height: (b[i + 5] << 8) | b[i + 6], width: (b[i + 7] << 8) | b[i + 8] };
+      }
+      i += 2 + len;
+    }
+  }
+  return null;
+}
+
+export async function sha256Hex(buf: ArrayBuffer): Promise<string> {
+  const h = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(h)).map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+
+/** URL for a game_images.public_image_path (seeded rows use site paths like /prizes/x.jpg). */
+export function publicImageUrl(path: string): string {
+  if (path.startsWith("/") || path.startsWith("http")) return path;
+  return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${GAME_BUCKET}/${path}`;
+}
+
+export async function audit(db: SupabaseClient, req: Request, action: string, entity: string, entityId: string | null, before: unknown, after: unknown) {
+  const { error } = await db.from("audit_log").insert({
+    actor_user_id: null, // TODO(auth): set to the admin / judge user id once auth exists
+    action, entity, entity_id: entityId, before, after,
+    ip: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null,
+    user_agent: req.headers.get("user-agent"),
+  });
+  if (error) console.error("audit_log insert failed", error);
+}
+
+export type MarkRow = { id: string; competition_id: string; judge_slot: number; judge_name: string | null; x: number; y: number; marked_at: string };
+
+export async function loadCompetition(db: SupabaseClient, id: string) {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const { data } = await db.from("competitions").select("id, number, slug, title, status, closes_at").eq("id", id).maybeSingle();
+  return data as { id: string; number: string; slug: string; title: string | null; status: string; closes_at: string } | null;
+}
+
+export async function loadGameImage(db: SupabaseClient, competitionId: string) {
+  const { data } = await db.from("game_images").select("*").eq("competition_id", competitionId).maybeSingle();
+  return data as null | { id: string; competition_id: string; public_image_path: string; answer_image_path: string | null; width_px: number; height_px: number; sha256_public: string | null; sha256_answer: string | null; judges_x: number | null; judges_y: number | null };
+}
+
+export async function loadMarks(db: SupabaseClient, competitionId: string): Promise<MarkRow[]> {
+  const { data, error } = await db.from("judge_marks").select("id, competition_id, judge_slot, judge_name, x, y, marked_at").eq("competition_id", competitionId).order("judge_slot");
+  if (error) throw new Error(error.message);
+  return (data ?? []) as MarkRow[];
+}
+
+export async function loadResult(db: SupabaseClient, competitionId: string) {
+  const { data } = await db.from("results").select("*").eq("competition_id", competitionId).maybeSingle();
+  return data as null | Record<string, unknown> & { id: string; status: string; winning_ticket_id: string | null; tie_break_stage: string };
+}
+
+async function loadTickets(db: SupabaseClient, competitionId: string): Promise<TicketPick[]> {
+  const out: TicketPick[] = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await db.from("tickets").select("id, number, user_id, pick_x, pick_y, locked_at, voided").eq("competition_id", competitionId).order("id").range(from, from + 999);
+    if (error) throw new Error(error.message);
+    for (const t of data ?? []) out.push({ id: t.id, number: t.number, userId: t.user_id, x: t.pick_x, y: t.pick_y, lockedAt: t.locked_at, voided: t.voided });
+    if (!data || data.length < 1000) break;
+  }
+  return out;
+}
+
+/** Run the calculation on the current marks + tickets. Throws unless all 5 marks are in. */
+export async function runJudging(db: SupabaseClient, competitionId: string): Promise<JudgingOutcome> {
+  const marks = await loadMarks(db, competitionId);
+  if (marks.length !== JUDGES_PER_COMPETITION) throw new Error(`${marks.length} of ${JUDGES_PER_COMPETITION} marks in`);
+  const tickets = await loadTickets(db, competitionId);
+  return judge(marks.map((m): Mark => ({ x: m.x, y: m.y, slot: m.judge_slot })), tickets);
+}
+
+/** Provisional results row for an outcome (never public: status provisional, published_at null). */
+export function resultRow(competitionId: string, o: JudgingOutcome) {
+  return {
+    competition_id: competitionId,
+    status: "provisional",
+    winning_ticket_id: o.winner?.id ?? null,
+    distance_px: o.winner ? Number(o.winner.distance.toFixed(4)) : null,
+    tie_break_stage: o.tieBreakStage,
+    judged_x: Number(o.judged.x.toFixed(4)),
+    judged_y: Number(o.judged.y.toFixed(4)),
+    ticket_count: o.ranking.length,
+    ranking: { top: o.ranking.slice(0, 10), tied: o.tied.map((t) => t.id), needsPanelVote: o.needsPanelVote, excluded: o.excluded },
+    computed_at: new Date().toISOString(),
+    confirmed_at: null, confirmed_by: null, ranking_snapshot_path: null, ranking_sha256: null, published_at: null,
+  };
+}
+
+/** Compute and upsert the provisional result. Refuses once confirmed. */
+export async function computeProvisional(db: SupabaseClient, competitionId: string) {
+  const before = await loadResult(db, competitionId);
+  if (before?.status === "confirmed") throw new Error("Result already confirmed");
+  const outcome = await runJudging(db, competitionId);
+  const { error } = await db.from("results").upsert(resultRow(competitionId, outcome), { onConflict: "competition_id" });
+  if (error) throw new Error(error.message);
+  return { before, after: await loadResult(db, competitionId), outcome };
+}
+
+/**
+ * Everything the admin / judge pages need. Mark coordinates are withheld until all 5 marks are in,
+ * so no judge can see another judge's mark first.
+ */
+export async function judgingView(db: SupabaseClient, id: string): Promise<import("./judging-types").JudgingView | null> {
+  const comp = await loadCompetition(db, id);
+  if (!comp) return null;
+  const [img, marks, result, tickets] = await Promise.all([
+    loadGameImage(db, comp.id), loadMarks(db, comp.id), loadResult(db, comp.id),
+    db.from("tickets").select("id", { count: "exact", head: true }).eq("competition_id", comp.id),
+  ]);
+  const complete = marks.length === JUDGES_PER_COMPETITION;
+  let answerSrc: string | null = null;
+  if (img?.answer_image_path) {
+    const { data } = await db.storage.from(ANSWER_BUCKET).createSignedUrl(img.answer_image_path, 3600);
+    answerSrc = data?.signedUrl ?? null;
+  }
+  const r = result as null | Record<string, any>;
+  return {
+    competition: { id: comp.id, number: comp.number, title: comp.title, slug: comp.slug, status: comp.status, closesAt: comp.closes_at },
+    image: img ? { src: publicImageUrl(img.public_image_path), width: img.width_px, height: img.height_px, sha256: img.sha256_public, answerSrc, sha256Answer: img.sha256_answer } : null,
+    marks: marks.map((m) => ({ slot: m.judge_slot, name: m.judge_name, markedAt: m.marked_at, ...(complete ? { x: m.x, y: m.y } : {}) })),
+    ticketCount: tickets.count ?? 0,
+    result: r ? {
+      status: r.status, judgedX: Number(r.judged_x), judgedY: Number(r.judged_y), ticketCount: r.ticket_count ?? 0,
+      distance: r.distance_px === null ? null : Number(r.distance_px), winningTicketId: r.winning_ticket_id, tieBreakStage: r.tie_break_stage,
+      needsPanelVote: !!r.ranking?.needsPanelVote, excluded: r.ranking?.excluded ?? 0,
+      top: (r.ranking?.top ?? []).map((t: any) => ({ id: t.id, number: t.number, x: t.x, y: t.y, distance: t.distance, rank: t.rank, lockedAt: t.lockedAt })),
+      computedAt: r.computed_at, confirmedAt: r.confirmed_at, rankingSha256: r.ranking_sha256,
+    } : null,
+  };
+}

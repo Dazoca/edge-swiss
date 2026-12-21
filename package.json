@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:judging": "vitest run src/lib/judging.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",
