@@ -178,6 +178,7 @@ function HeatMap({ data, show, selected }: { data: PicksData; show: Record<"heat
   }, []);
 
   const heat = useMemo(() => {
+    if (typeof document === "undefined") return null; // SSR: canvas work is client-only
     const cell = data.stats.cell, cols = Math.ceil(W / cell) + 1, rows = Math.ceil(H / cell) + 1;
     let g = new Float32Array(cols * rows);
     for (const [cx, cy, n] of data.stats.grid) if (cx >= 0 && cy >= 0 && cx < cols && cy < rows) g[cy * cols + cx] += n;
@@ -211,7 +212,7 @@ function HeatMap({ data, show, selected }: { data: PicksData; show: Record<"heat
     ctx.fillStyle = "#e9e6df"; ctx.fillRect(0, 0, w, h);
     if (show.image && img) ctx.drawImage(img, 0, 0, w, h);
     if (show.image && img) { ctx.fillStyle = "rgba(0,0,0,0.25)"; ctx.fillRect(0, 0, w, h); }
-    if (show.heat) {
+    if (show.heat && heat) {
       ctx.imageSmoothingEnabled = true;
       // Grid cell (cx,cy) covers image px [cx*cell, (cx+1)*cell); one offscreen pixel per cell.
       ctx.drawImage(heat.off, 0, 0, heat.cols, heat.rows, 0, 0, heat.cols * heat.cell * s, heat.rows * heat.cell * s);
