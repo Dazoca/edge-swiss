@@ -21,6 +21,9 @@ export type Prize = {
   image: string;
   /** All prize photos — first is the hero. Populated from Supabase storage. */
   images?: string[];
+  /** Poster word and colour field override (admin copy). Falls back to lib/brand. */
+  fieldWord?: string;
+  fieldTone?: "cobalt" | "lilac" | "ink" | "lime" | "signal";
 };
 
 export type Competition = {

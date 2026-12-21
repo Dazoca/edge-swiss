@@ -9,7 +9,8 @@ import { Lines } from "@/components/motion/Lines";
 import { AddToBasket } from "@/components/basket/AddToBasket";
 import { BuyBar } from "@/components/raster/BuyBar";
 import { Countdown } from "@/components/raster/Countdown";
-import { prizeField } from "@/lib/brand";
+import Image from "next/image";
+import { prizeField, uploadedImages } from "@/lib/brand";
 import { VerticalType } from "@/components/raster/VerticalType";
 import { BundlePicker } from "@/components/raster/BundlePicker";
 import { Footer } from "@/components/raster/Footer";
@@ -32,6 +33,8 @@ export default async function PrizePage({
   if (!competition) notFound();
 
   const live = competition.status === "live";
+  const field = prizeField(prize.slug, prize);
+  const photos = uploadedImages(prize.images);
   const closes = new Date(competition.closesAt);
 
   return (
@@ -97,8 +100,9 @@ export default async function PrizePage({
               <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-5 lg:mt-8">
                 <div className="group" data-sr>
                   <PrizeField
-                    tone={prizeField(prize.slug).tone}
-                    word={prizeField(prize.slug).word}
+                    tone={field.tone}
+                    word={field.word}
+                    src={photos[0]}
                     left={`${competition.number} · ${prize.brand}`}
                     right={randShort(prize.rrpCents)}
                     alt={`${prize.brand} ${prize.model}`}
@@ -109,6 +113,21 @@ export default async function PrizePage({
               </div>
             </div>
           </section>
+
+          {photos.length > 1 ? (
+            <section className="page border-b border-rule">
+              <div className="py-10">
+                <p className="meta text-ink">{`{02} Photos`}</p>
+                <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
+                  {photos.map((src, i) => (
+                    <div key={src} className="relative aspect-[4/3] overflow-hidden border border-rule">
+                      <Image src={src} alt={`${prize.brand} ${prize.model} — photo ${i + 1}`} fill sizes="(min-width: 768px) 33vw, 50vw" className="object-cover" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          ) : null}
 
           {live ? (
             <section className="page field-ink">

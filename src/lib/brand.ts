@@ -26,6 +26,12 @@ const FIELDS: Record<string, { tone: FieldTone; word: string }> = {
   "louis-vuitton-wardrobe":{ tone: "signal",  word: "LV" },
 };
 
-export function prizeField(slug: string): { tone: FieldTone; word: string } {
-  return FIELDS[slug] ?? { tone: "cobalt", word: "EDGE" };
+export function prizeField(slug: string, override?: { fieldWord?: string; fieldTone?: FieldTone }): { tone: FieldTone; word: string } {
+  const base = FIELDS[slug] ?? { tone: "cobalt" as FieldTone, word: "EDGE" };
+  return { tone: override?.fieldTone ?? base.tone, word: override?.fieldWord || base.word };
+}
+
+/** Uploaded (storage-hosted) photos only; seeded /prizes/*.jpg placeholders keep the flat colour field. */
+export function uploadedImages(images?: string[]): string[] {
+  return (images ?? []).filter((u) => u.startsWith("https://"));
 }

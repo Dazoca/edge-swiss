@@ -9,6 +9,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  images: {
+    // Prize photos uploaded in the admin live in Supabase storage (bucket prize-images).
+    remotePatterns: [{ protocol: "https", hostname: "ptogbbesemosgxratdft.supabase.co", pathname: "/storage/v1/object/public/**" }],
+  },
   async redirects() {
     // Checkout happens inside the game.
     return [{ source: "/checkout", destination: "/play", permanent: false }];

@@ -26,7 +26,7 @@ import { RECENT_RESULT } from "@/lib/data/store";
 export default async function Home() {
   const live = await liveCompetition();
   const prize = (await getPrize(live.prizeSlug))!;
-  const field = prizeField(prize.slug);
+  const field = prizeField(prize.slug, prize);
   const rows = await playRows();
   const { source } = await catalogue();
   const closes = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Africa/Johannesburg" })

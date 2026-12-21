@@ -24,7 +24,7 @@ export async function playRows(): Promise<PlayRow[]> {
   return competitions.flatMap((c) => {
     const p = prizes.find((x) => x.slug === c.prizeSlug);
     if (!p) return [];
-    const f = prizeField(p.slug);
+    const f = prizeField(p.slug, p);
     return [{
       slug: c.slug,
       number: c.number,

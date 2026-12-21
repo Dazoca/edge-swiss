@@ -19,6 +19,7 @@ async function rest<T>(path: string): Promise<T[]> {
 type PrizeRow = {
   id: string; slug: string; brand: string; model: string; body_type: string | null; category: string;
   rrp_cents: number; cash_alternative_cents: number; cash_alternative_pct: number; images: string[]; description: string;
+  field_word: string | null; field_tone: string | null;
 };
 type CompetitionRow = {
   id: string; number: string; slug: string; lane: string; status: string; opens_at: string; closes_at: string;
@@ -34,7 +35,8 @@ export const catalogue = cache(async (): Promise<Catalogue> => {
   if (!URL || !KEY) return fixtures;
   try {
     const [prizeRows, compRows, links, images, counts] = await Promise.all([
-      rest<PrizeRow>("prizes?select=*"),
+      // Archived prizes are hidden from the public site.
+      rest<PrizeRow>("prizes?select=*&archived_at=is.null"),
       // Players never see draft or archived competitions.
       rest<CompetitionRow>("competitions?select=*&status=not.in.(draft,archived)&archived_at=is.null&order=number"),
       rest<{ competition_id: string; prize_id: string }>("competition_prizes?select=competition_id,prize_id"),
@@ -54,6 +56,9 @@ export const catalogue = cache(async (): Promise<Catalogue> => {
       cashAlternativePct: p.cash_alternative_pct,
       description: p.description,
       image: p.images?.[0] ?? "",
+      images: p.images ?? [],
+      fieldWord: p.field_word ?? undefined,
+      fieldTone: (p.field_tone ?? undefined) as Prize["fieldTone"],
     }));
     const slugById = new Map(prizeRows.map((p) => [p.id, p.slug]));
     const competitions: Competition[] = compRows.flatMap((c) => {
