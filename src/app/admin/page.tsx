@@ -1,33 +1,54 @@
-import { Masthead } from "@/components/raster/Masthead";
-import { MetaLabel } from "@/components/raster/MetaLabel";
-import { SpecTable } from "@/components/raster/SpecTable";
+import Link from "next/link";
+import { catalogue } from "@/lib/data";
 
 export const metadata = { title: "Admin — Edge Swiss", robots: { index: false } };
 
-export default function AdminPage() {
+export default async function AdminPage() {
+  const { prizes, competitions } = await catalogue();
+  const live = competitions.filter((c) => c.status === "live").length;
+
   return (
-    <div className="min-h-screen">
-      <Masthead />
-      <main className="px-5 py-12 md:px-12">
-        <div className="flex items-baseline justify-between border-b-2 border-ink pb-2">
-          <MetaLabel className="text-ink">{"{01} Admin console"}</MetaLabel>
-          <MetaLabel>Role-gated · noindex</MetaLabel>
+    <div className="min-h-screen bg-paper text-ink">
+      <header className="border-b border-rule px-6 py-4 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <Link href="/" className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted hover:text-ink">← Site</Link>
+          <span className="text-rule">|</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink">Edge Swiss Admin</span>
         </div>
-        <h1 className="mt-8 font-display text-[56px] font-medium leading-[0.92] tracking-[-0.045em] md:text-[112px]">
-          Back office
-        </h1>
-        <div className="mt-10 max-w-[620px]">
-          <SpecTable
-            rows={[
-              { label: "Competitions", value: "Create · schedule · images · prices" },
-              { label: "Prizes", value: "3 on the board" },
-              { label: "Entries", value: "Ledger view · void with reason" },
-              { label: "Judging", value: "Assign judges · consensus · ranking" },
-              { label: "Winners", value: "Verification · choice · fulfilment" },
-              { label: "Draws", value: "Seed commitment · reveal" },
-              { label: "Audit log", value: "Append-only" },
-            ]}
-          />
+        <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-signal">No auth · dev mode</span>
+      </header>
+
+      <main className="max-w-5xl mx-auto px-6 py-12">
+        <h1 className="font-display text-[56px] font-medium leading-[0.92] tracking-[-0.045em] mb-2">Back office</h1>
+        <p className="text-ink-muted mb-12 text-[15px]">Manage prizes, competitions and periods.</p>
+
+        <div className="grid grid-cols-3 gap-4 mb-12">
+          {[
+            { label: "Prizes", value: prizes.length },
+            { label: "Competitions", value: competitions.length },
+            { label: "Live now", value: live },
+          ].map((s) => (
+            <div key={s.label} className="border border-rule p-5">
+              <div className="font-display text-[48px] font-semibold leading-none tracking-[-0.04em]">{s.value}</div>
+              <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">{s.label}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Link href="/admin/prizes" className="group border-2 border-ink p-6 hover:bg-ink hover:text-paper transition-colors">
+            <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted group-hover:text-paper/60 mb-3">01</div>
+            <h2 className="font-display text-[28px] font-medium leading-none tracking-[-0.02em] mb-2">Prizes</h2>
+            <p className="text-[13px] text-ink-muted group-hover:text-paper/70">Add and edit prizes. Upload photos. Set prize value and cash alternative.</p>
+            <div className="mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink group-hover:text-paper">{prizes.length} prizes →</div>
+          </Link>
+
+          <Link href="/admin/competitions" className="group border-2 border-ink p-6 hover:bg-ink hover:text-paper transition-colors">
+            <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted group-hover:text-paper/60 mb-3">02</div>
+            <h2 className="font-display text-[28px] font-medium leading-none tracking-[-0.02em] mb-2">Competitions</h2>
+            <p className="text-[13px] text-ink-muted group-hover:text-paper/70">Set open/close dates for each competition. Mark as live. Upload game images.</p>
+            <div className="mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink group-hover:text-paper">{competitions.length} competitions →</div>
+          </Link>
         </div>
       </main>
     </div>

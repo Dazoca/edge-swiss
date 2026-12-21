@@ -19,6 +19,8 @@ export type Prize = {
   cashAlternativePct: number;
   description: string;
   image: string;
+  /** All prize photos — first is the hero. Populated from Supabase storage. */
+  images?: string[];
 };
 
 export type Competition = {
