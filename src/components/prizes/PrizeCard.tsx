@@ -22,8 +22,12 @@ export function PrizeCard({ row, ratio = "4 / 3" }: { row: PlayRow; ratio?: stri
         <span>{row.live ? row.kind : `${row.kind} · Opens soon`}</span>
       </div>
       <Link href={href} aria-label={`View ${row.prizeName}`} className="block" data-wipe={row.tone} data-wipe-word={row.word}>
-        <div className="edge-pcard__ph edge-reg" data-reg={`${row.number} · ${ratio.replace(" / ", ":")}`} style={{ aspectRatio: ratio }}>
-          <span style={{ fontSize: `${size}cqw` }}>{row.word}</span>
+        <div className={`edge-pcard__ph edge-reg${row.photo ? " has-photo" : ""}`} data-reg={`${row.number} · ${ratio.replace(" / ", ":")}`} style={{ aspectRatio: ratio }}>
+          {row.photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={row.photo} alt={row.prizeName} loading="lazy" className="edge-photo" />
+          ) : null}
+          <span style={{ fontSize: `${row.photo ? Math.min(size, 16) : size}cqw` }}>{row.word}</span>
           <Crop />
         </div>
       </Link>

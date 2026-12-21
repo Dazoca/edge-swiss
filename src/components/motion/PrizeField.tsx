@@ -98,14 +98,14 @@ export function PrizeField({
       ref={root}
       role="img"
       aria-label={alt}
-      className={`edge-field field-${tone}`}
+      className={`edge-field field-${tone}${src ? " has-photo" : ""}`}
       style={{ aspectRatio: ratio }}
     >
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" className="edge-field__img" />
+        <img src={src} alt="" className="edge-photo" />
       ) : null}
-      <span className="edge-field__word" style={{ fontSize: `${size}cqw` }} aria-hidden="true">
+      <span className="edge-field__word" style={{ fontSize: `${src ? Math.min(size, 18) : size}cqw` }} aria-hidden="true">
         {word}
       </span>
       <Brackets />

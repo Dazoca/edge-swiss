@@ -282,6 +282,15 @@ html.js [data-sr="bar"][data-in="true"] { transform: scaleX(1); }
 .edge-btn:active, .edge-press:active { transform: scale(0.98); }
 .edge-link::after { background: currentColor; }
 
+/* Uploaded prize photo: full colour, contained on a light neutral backing (works for white-background product shots and full-bleed photos) */
+.edge-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 6%; background: #f2f1ed; filter: none; mix-blend-mode: normal; }
+.has-photo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; pointer-events: none; background: linear-gradient(to top, rgba(10,10,10,0.55), rgba(10,10,10,0)); }
+.has-photo > span, .has-photo .edge-field__word { z-index: 2; }
+.edge-field.has-photo .edge-field__word, .edge-pcard__ph.has-photo > span { color: #f2f1ed; }
+.edge-field.has-photo .edge-field__bot { z-index: 3; color: #f2f1ed; }
+.edge-pcard__ph.has-photo { align-items: flex-end; justify-content: flex-start; }
+.edge-pcard__ph.has-photo > span { position: relative; margin: 0 0 5cqw 5cqw; }
+
 /* Prize field */
 .edge-field {
   --x: 0.62; --y: 0.4;

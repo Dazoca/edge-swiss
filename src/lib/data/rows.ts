@@ -1,5 +1,5 @@
 import { catalogue } from "./index";
-import { prizeField } from "@/lib/brand";
+import { prizeField, uploadedImages } from "@/lib/brand";
 import type { FieldTone } from "@/components/motion/PrizeField";
 
 /** Plain competition rows for the basket and the game (safe to pass to client components). */
@@ -21,6 +21,8 @@ export type PlayRow = {
   live: boolean;
   tone: FieldTone;
   word: string;
+  /** First uploaded (storage-hosted) prize photo, if any. */
+  photo?: string;
 };
 
 export async function playRows(): Promise<PlayRow[]> {
@@ -45,6 +47,7 @@ export async function playRows(): Promise<PlayRow[]> {
       live: c.status === "live",
       tone: f.tone,
       word: f.word,
+      photo: uploadedImages(p.images)[0],
     }];
   });
 }

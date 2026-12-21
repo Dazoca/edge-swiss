@@ -114,7 +114,7 @@ export default async function PrizePage({
             </div>
           </section>
 
-          {photos.length > 1 ? (
+          {photos.length > 0 ? (
             <section className="page border-b border-rule">
               <div className="py-10">
                 <p className="meta text-ink">{`{02} Photos`}</p>
