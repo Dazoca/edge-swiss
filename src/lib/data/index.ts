@@ -35,7 +35,8 @@ export const catalogue = cache(async (): Promise<Catalogue> => {
   try {
     const [prizeRows, compRows, links, images, counts] = await Promise.all([
       rest<PrizeRow>("prizes?select=*"),
-      rest<CompetitionRow>("competitions?select=*&order=number"),
+      // Players never see draft or archived competitions.
+      rest<CompetitionRow>("competitions?select=*&status=not.in.(draft,archived)&archived_at=is.null&order=number"),
       rest<{ competition_id: string; prize_id: string }>("competition_prizes?select=competition_id,prize_id"),
       rest<{ competition_id: string; width_px: number; height_px: number }>("game_images_public?select=competition_id,width_px,height_px"),
       rest<{ competition_id: string; tickets_sold: number }>("competition_ticket_counts?select=*"),
