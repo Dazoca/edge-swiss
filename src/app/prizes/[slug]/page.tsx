@@ -9,7 +9,7 @@ import { Lines } from "@/components/motion/Lines";
 import { AddToBasket } from "@/components/basket/AddToBasket";
 import { BuyBar } from "@/components/raster/BuyBar";
 import { Countdown } from "@/components/raster/Countdown";
-import Image from "next/image";
+import { PhotoViewerProvider, PhotoGallery, ViewPhotosButton } from "@/components/prizes/PhotoViewer";
 import { prizeField, uploadedImages } from "@/lib/brand";
 import { VerticalType } from "@/components/raster/VerticalType";
 import { BundlePicker } from "@/components/raster/BundlePicker";
@@ -38,6 +38,7 @@ export default async function PrizePage({
   const closes = new Date(competition.closesAt);
 
   return (
+    <PhotoViewerProvider photos={photos} label={competition.number} alt={`${prize.brand} ${prize.model}`}>
     <div className="min-h-screen">
       <Masthead current="/prizes" />
       {live ? (
@@ -98,7 +99,7 @@ export default async function PrizePage({
               </div>
 
               <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-5 lg:mt-8">
-                <div className="group" data-sr>
+                <div className="group relative" data-sr>
                   <PrizeField
                     tone={field.tone}
                     word={field.word}
@@ -109,6 +110,7 @@ export default async function PrizePage({
                     imageWidth={competition.imageWidth}
                     imageHeight={competition.imageHeight}
                   />
+                  <ViewPhotosButton />
                 </div>
               </div>
             </div>
@@ -118,13 +120,7 @@ export default async function PrizePage({
             <section className="page border-b border-rule">
               <div className="py-10">
                 <p className="meta text-ink">{`{02} Photos`}</p>
-                <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
-                  {photos.map((src, i) => (
-                    <div key={src} className="relative aspect-[4/3] overflow-hidden border border-rule">
-                      <Image src={src} alt={`${prize.brand} ${prize.model} — photo ${i + 1}`} fill sizes="(min-width: 768px) 33vw, 50vw" className="object-cover" />
-                    </div>
-                  ))}
-                </div>
+                <PhotoGallery photos={photos} alt={`${prize.brand} ${prize.model}`} />
               </div>
             </section>
           ) : null}
@@ -187,5 +183,6 @@ export default async function PrizePage({
         </main>
       </div>
     </div>
+    </PhotoViewerProvider>
   );
 }
