@@ -125,8 +125,8 @@ export default async function Home() {
             lines={[{ text: HOME.prizeListTitle }, { text: HOME.prizeListTurn, faint: true }]}
           />
 
-          <div className="edge-pgrid5 col-span-4 mt-12 md:col-span-6 lg:col-span-12">
-            {featured.map((r) => <PrizeCard key={r.slug} row={r} />)}
+          <div className="edge-bento col-span-4 mt-12 md:col-span-6 lg:col-span-12" data-bento>
+            {featured.map((r, i) => <PrizeCard key={r.slug} row={r} variant={i === 0 ? "feature" : "small"} />)}
           </div>
 
           <div className="col-span-4 mt-10 flex flex-col items-center gap-3 md:col-span-6 lg:col-span-12">
