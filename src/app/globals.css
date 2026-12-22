@@ -429,10 +429,10 @@ html.js .edge-hero-fig[data-sr][data-in="true"] .edge-hero-fig__word { transform
 .edge-blink { animation: edge-blink 1.2s steps(2) infinite; }
 @keyframes edge-blink { 50% { opacity: 0.2; } }
 
-.rs-ticker--line { background: #0a0a0a; color: var(--lime); border-color: #0a0a0a; }
-.rs-ticker--line .rs-ticker__track { gap: 16px; padding: 16px 0; animation-duration: 60s; }
-.rs-ticker--line .rs-ticker__item { font: 500 14px/20px var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; gap: 16px; }
-.rs-ticker--line .rs-ticker__item::after { width: 7px; height: 7px; background: var(--lime); }
+.rs-ticker--line { background: #e8442a; color: #0a0a0a; border-color: #e8442a; }
+.rs-ticker--line .rs-ticker__track { gap: 24px; padding: 28px 0; animation-duration: 60s; }
+.rs-ticker--line .rs-ticker__item { font: 600 18px/24px var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; gap: 24px; }
+.rs-ticker--line .rs-ticker__item::after { width: 9px; height: 9px; background: #0a0a0a; }
 
 .edge-ph { background:
   linear-gradient(to top right, transparent calc(50% - .5px), var(--rule) calc(50% - .5px), var(--rule) calc(50% + .5px), transparent calc(50% + .5px)),
