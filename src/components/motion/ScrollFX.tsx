@@ -22,8 +22,11 @@ export function ScrollFX() {
     const seen = Array.from(document.querySelectorAll<HTMLElement>("[data-sr], [data-count]"));
 
     if (reduce || !("IntersectionObserver" in window)) {
-      seen.forEach((el) => el.setAttribute("data-in", "true"));
-      return;
+      const show = () => document.querySelectorAll<HTMLElement>("[data-sr]:not([data-in]), [data-count]:not([data-in])").forEach((el) => el.setAttribute("data-in", "true"));
+      show();
+      const mo = new MutationObserver(show);
+      mo.observe(document.body, { childList: true, subtree: true });
+      return () => mo.disconnect();
     }
 
     const fmt = (n: number, d: number) =>
@@ -59,6 +62,16 @@ export function ScrollFX() {
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
     seen.forEach((el) => io.observe(el));
+    // Pick up nodes mounted after this effect (client-rendered / suspended sections).
+    const tracked = new WeakSet<Element>(seen);
+    const mo = new MutationObserver(() => {
+      document.querySelectorAll<HTMLElement>("[data-sr]:not([data-in]), [data-count]:not([data-in])").forEach((el) => {
+        if (tracked.has(el)) return;
+        tracked.add(el);
+        io.observe(el);
+      });
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
 
     const par = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
     const drift = Array.from(document.querySelectorAll<HTMLElement>("[data-drift]"));
@@ -80,7 +93,7 @@ export function ScrollFX() {
       if (fill.current) fill.current.style.clipPath = `inset(0 0 ${((1 - prog) * 100).toFixed(2)}% 0)`;
       if (read.current) {
         read.current.style.transform = `translate3d(0, ${(prog * (vh - 96)).toFixed(1)}px, 0)`;
-        read.current.textContent = idx < 0 ? "" : `{${String(idx + 1).padStart(2, "0")}} ${String(Math.round(prog * 100)).padStart(3, "0")}%`;
+        read.current.textContent = idx < 0 ? "" : `${String(Math.round(prog * 100)).padStart(3, "0")}%`;
       }
       for (const el of par) {
         const r = el.getBoundingClientRect();
@@ -103,6 +116,7 @@ export function ScrollFX() {
     window.addEventListener("resize", onScroll);
     return () => {
       io.disconnect();
+      mo.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);

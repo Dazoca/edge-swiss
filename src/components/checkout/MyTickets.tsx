@@ -23,7 +23,7 @@ export function MyTickets() {
 
   const head = (n: string) => (
     <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-      <MetaLabel className="text-ink">{"{02} Locked tickets"}</MetaLabel>
+      <MetaLabel className="text-ink">{"Locked tickets"}</MetaLabel>
       <MetaLabel>{n}</MetaLabel>
     </div>
   );

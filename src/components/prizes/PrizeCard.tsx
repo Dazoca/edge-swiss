@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { rand } from "@/lib/utils";
 import type { PlayRow } from "@/lib/data/rows";
 
@@ -13,8 +14,7 @@ export function PrizeCard({ row }: { row: PlayRow; ratio?: string }) {
       <Link href={href} aria-label={`View ${row.prizeName}`} className="edge-pc__link">
         <div className={`edge-pc__img${row.photo ? "" : ` field-${row.tone}`}`}>
           {row.photo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={row.photo} alt={row.prizeName} loading="lazy" />
+            <Image src={row.photo} alt={row.prizeName} fill sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw" />
           ) : (
             <span className="edge-pc__word" style={{ fontSize: `${size}cqw` }}>{row.word}</span>
           )}

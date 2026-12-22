@@ -15,7 +15,7 @@ export function WinnersStrip({ winners }: { winners: PastWinner[] }) {
     <section className="page border-b border-rule" aria-label="Recent winners">
       <div className="py-12 lg:py-16">
         <div className="flex items-baseline justify-between border-b border-rule pb-2">
-          <MetaLabel className="text-ink">{"{01} Recent winners"}</MetaLabel>
+          <MetaLabel className="text-ink">{"Recent winners"}</MetaLabel>
           <Link href="/winners" className="meta text-ink underline-offset-4 hover:underline">See all winners →</Link>
         </div>
         <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">

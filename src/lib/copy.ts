@@ -132,7 +132,7 @@ export const PLAY = {
   label: "Spot the Ball",
   title: "Where was the ball?",
   emptyTitle: "Your basket is empty.",
-  emptyTurn: "The ball is not here.",
+  emptyTurn: "No tickets to play.",
   emptyLead: "Add tickets from any live prize first. Each ticket is one pick in the game.",
   needTicket: "You need a ticket to play.",
   gateTitle: "Create your account.",
@@ -166,7 +166,7 @@ export const CART = {
   next:
     "Next you place one pick for each ticket. You pay inside the game, once every pick is placed. Nothing is charged before then.",
   emptyTitle: "Your basket is empty.",
-  emptyTurn: "The ball is not here.",
+  emptyTurn: "Nothing in here yet.",
   emptyLead:
     "Add tickets from any live prize. Then open your basket, proceed to play, place your picks and pay inside the game.",
 } as const;

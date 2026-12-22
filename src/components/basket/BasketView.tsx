@@ -10,6 +10,8 @@ import { SearchFrame } from "@/components/graphics/SearchFrame";
 import { basket, useBasket, useHydrated } from "@/lib/basket";
 import { useMember } from "@/lib/member";
 import { rand, randShort } from "@/lib/utils";
+import { PlayResponsibly } from "@/components/trust/PlayResponsibly";
+import { PaymentTrust } from "@/components/trust/PaymentTrust";
 import { CART } from "@/lib/copy";
 import type { PlayRow } from "@/lib/data/rows";
 import { priceOrder, type DiscountTier } from "@/lib/discount";
@@ -29,7 +31,7 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
     <section className="page border-b border-rule">
       <div className="grid-12 min-h-[520px] pt-6 pb-16">
         <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-          <MetaLabel className="text-ink">{"{01} Your basket"}</MetaLabel>
+          <MetaLabel className="text-ink">{"Your basket"}</MetaLabel>
           <MetaLabel>{ready ? `${tickets} ${tickets === 1 ? "ticket" : "tickets"}` : ""}</MetaLabel>
         </div>
 
@@ -109,6 +111,8 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
               <DiscountRows priced={priced} className="mt-4" />
               <div className="mt-5">
                 <Button href={needsAccount ? "/join?next=/play" : "/play"} variant="signal" block>Proceed to play →</Button>
+                <PlayResponsibly className="mt-3" />
+                <PaymentTrust className="mt-4" />
               </div>
               {needsAccount ? <p className="mt-3 text-[13px] font-medium leading-[18px] text-ink" data-gate-note>{CART.needAccount}</p> : null}
               <p className="mt-3 text-[13px] leading-[18px] text-ink-muted">{CART.next}</p>

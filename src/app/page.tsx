@@ -86,7 +86,7 @@ export default async function Home() {
               </span>
             </Link>
             <figcaption className="meta flex justify-between gap-4 border-b border-rule py-3 text-ink-muted">
-              <span>{"{01}"} Cars · Gold · Watches · Travel · Tech · Cash</span>
+              <span>Cars · Gold · Watches · Travel · Tech · Cash</span>
               <span>{rows.length} prizes · {liveCount} live</span>
             </figcaption>
           </figure>
@@ -112,7 +112,7 @@ export default async function Home() {
       <section className="page" id="prizes">
         <div className="grid-12 py-16 lg:py-24">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{`{02} ${HOME.prizeListLabel}`}</MetaLabel>
+            <MetaLabel className="text-ink">{`${HOME.prizeListLabel}`}</MetaLabel>
             <MetaLabel>{rows.length} prizes · {liveCount} live</MetaLabel>
           </div>
 
@@ -146,7 +146,7 @@ export default async function Home() {
         <Pitch className="pointer-events-none absolute -right-[40%] top-1/2 w-[170%] -translate-y-1/2 text-[color:var(--rule)] md:-right-[8%] md:w-[72%]" />
         <div className="grid-12 relative py-16 lg:py-24">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{`{03} ${HOME.howLabel}`}</MetaLabel>
+            <MetaLabel className="text-ink">{`${HOME.howLabel}`}</MetaLabel>
             <MetaLabel>4 steps</MetaLabel>
           </div>
 
@@ -191,7 +191,7 @@ export default async function Home() {
       <section className="page field-ink">
         <div className="grid-12 py-16 lg:py-24">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{`{04} ${HOME.resultLabel}`}</MetaLabel>
+            <MetaLabel className="text-ink">{`${HOME.resultLabel}`}</MetaLabel>
             <MetaLabel>Published {RECENT_RESULT.published}</MetaLabel>
           </div>
 
@@ -238,7 +238,7 @@ export default async function Home() {
       <section className="page field-cobalt">
         <div className="grid-12 items-end gap-y-10 py-16 lg:py-28">
           <div className="col-span-4 md:col-span-6 lg:col-span-8">
-            <MetaLabel className="text-ink">{`{05} ${liveCount} prizes live now`}</MetaLabel>
+            <MetaLabel className="text-ink">{`${liveCount} prizes live now`}</MetaLabel>
             <Lines
               className="h-hero mt-6"
               lines={[{ text: HOME.closeTitle }, { text: HOME.closeTurn, faint: true }]}

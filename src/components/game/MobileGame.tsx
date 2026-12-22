@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Pick } from "@/lib/basket";
 import type { Priced } from "@/lib/discount";
@@ -341,6 +342,7 @@ export function MobileGame(p: Props) {
           <button type="button" onClick={mainAction} disabled={mainDisabled} data-main className="min-h-[52px] w-full rounded bg-lime px-3 font-display text-[17px] font-semibold text-black disabled:opacity-40">
             {mainLabel}
           </button>
+          <p className="mt-1.5 text-center text-[11px] leading-[14px] text-white/60">18+ · SA residents · <Link href="/responsible-play" className="underline">Play responsibly</Link></p>
         </div>
       </div>
 

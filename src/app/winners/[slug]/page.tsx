@@ -9,9 +9,9 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const r = await publishedResult((await params).slug);
-  if (!r) return { title: "Result not found — Edge Swiss", robots: { index: false } };
+  if (!r) return { title: "Result not found · Edge Swiss", robots: { index: false } };
   return {
-    title: `${r.number} ${r.prizeName} result — Edge Swiss`,
+    title: `${r.number} ${r.prizeName} result · Edge Swiss`,
     description: `${r.winner} won the ${r.prizeName}, ${r.distancePx} px from the judges' position.`,
     openGraph: r.story?.photos[0] ? { images: [r.story.photos[0]] } : undefined,
   };

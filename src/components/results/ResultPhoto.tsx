@@ -79,7 +79,7 @@ export function ResultPhoto({
       <div ref={frame} data-play={play} data-reg={`${width} × ${height} px`} className="edge-reveal edge-reg relative w-full overflow-hidden bg-[#272727]" style={{ aspectRatio: `${width} / ${height}` }}>
         <span aria-hidden="true" className="edge-reveal__scan" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {real ? <img src={imageSrc!} alt="" className="absolute inset-0 h-full w-full object-cover" /> : <Crop />}
+        {real ? <img src={imageSrc!} alt={`Spot the Ball photo with the ball removed, showing the judges' position and the winning pick. ${caption}`} className="absolute inset-0 h-full w-full object-cover" /> : <Crop />}
         <svg data-rv="mline" className="absolute inset-0 h-full w-full" aria-hidden="true">
           <line
             x1={`${(judges.x / width) * 100}%`}

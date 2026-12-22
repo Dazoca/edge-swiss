@@ -10,7 +10,7 @@ import { activePeriod } from "@/lib/data";
 import { FIXTURE_PERIOD } from "@/lib/data/store";
 import { ENTRIES } from "@/lib/copy";
 
-export const metadata = { title: "My entries — Edge Swiss" };
+export const metadata = { title: "My entries · Edge Swiss", robots: { index: false, follow: false } };
 
 export default async function EntriesPage() {
   const c = (await activePeriod()) ?? FIXTURE_PERIOD;
@@ -23,7 +23,7 @@ export default async function EntriesPage() {
       <section className="page border-b border-rule">
         <div className="grid-12 pt-6 pb-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"{01} My entries"}</MetaLabel>
+            <MetaLabel className="text-ink">{"My entries"}</MetaLabel>
             <MetaLabel>{c.number} · {prizeName}</MetaLabel>
           </div>
 

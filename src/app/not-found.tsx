@@ -5,7 +5,7 @@ import { Button, TextLink } from "@/components/raster/Button";
 import { Lines } from "@/components/motion/Lines";
 import { SearchFrame } from "@/components/graphics/SearchFrame";
 
-export const metadata = { title: "Page not found — Edge Swiss" };
+export const metadata = { title: "Page not found · Edge Swiss" };
 
 export default function NotFound() {
   return (

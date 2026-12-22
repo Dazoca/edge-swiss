@@ -3,6 +3,7 @@
 import { Countdown } from "./Countdown";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { PlayResponsibly } from "@/components/trust/PlayResponsibly";
 import { MetaLabel } from "./MetaLabel";
 import { Lines } from "@/components/motion/Lines";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
@@ -59,7 +60,7 @@ function Pills({ label, options, value, onChange }: { label: string; options: { 
           type="button"
           aria-pressed={value === o.id}
           onClick={() => onChange(o.id)}
-          className={"meta min-h-[44px] rounded-full border border-ink px-4 transition-colors " + (value === o.id ? "bg-ink text-paper" : "hover:bg-paper-sunk")}
+          className={"meta min-h-[44px] whitespace-nowrap rounded-full border border-ink px-3.5 transition-colors md:px-4 " + (value === o.id ? "bg-ink text-paper" : "hover:bg-paper-sunk")}
         >
           {o.label}
         </button>
@@ -68,15 +69,15 @@ function Pills({ label, options, value, onChange }: { label: string; options: { 
   );
 }
 
-function SortSelect({ value, onChange, sorts, id }: { value: string; onChange: (v: string) => void; sorts: { id: string; label: string }[]; id: string }) {
+function SortSelect({ value, onChange, sorts, id, block }: { value: string; onChange: (v: string) => void; sorts: { id: string; label: string }[]; id: string; block?: boolean }) {
   return (
-    <label htmlFor={id} className="flex items-center gap-2">
+    <label htmlFor={id} className={block ? "flex flex-col gap-2" : "flex items-center gap-2"}>
       <span className="meta text-ink-muted">Sort</span>
       <select
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="meta min-h-[44px] rounded-full border border-ink bg-paper px-4 pr-8"
+        className={"meta h-11 min-h-[44px] rounded-full border border-ink bg-paper px-4 pr-8 " + (block ? "w-full" : "")}
       >
         {sorts.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
       </select>
@@ -85,10 +86,26 @@ function SortSelect({ value, onChange, sorts, id }: { value: string; onChange: (
 }
 
 /** Prize shop: headline, sticky filter bar (sheet on mobile) and the card grid. */
-export function PrizeGrid({ rows, period }: { rows: PlayRow[]; period?: { number: string; closesAt: string } }) {
+type GridProps = { rows: PlayRow[]; period?: { number: string; closesAt: string } };
+
+/** Live grid: reads filters from the URL (client only, so it sits inside <Suspense>). */
+export function PrizeGrid(props: GridProps) {
+  const sp = useSearchParams();
+  return <PrizeGridView {...props} sp={sp} />;
+}
+
+const EMPTY_SP = new URLSearchParams();
+/**
+ * Server-renderable fallback: the same grid with default filters. Used as the Suspense fallback so the
+ * server HTML already contains the heading, countdown and cards (no blank page, no layout shift).
+ */
+export function PrizeGridStatic(props: GridProps) {
+  return <PrizeGridView {...props} sp={EMPTY_SP} />;
+}
+
+function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchParams, "get" | "toString"> }) {
   const router = useRouter();
   const pathname = usePathname();
-  const sp = useSearchParams();
 
   const bands = useMemo(() => buildBands(rows.map((r) => r.priceCents)), [rows]);
   const types = useMemo(() => {
@@ -175,7 +192,7 @@ export function PrizeGrid({ rows, period }: { rows: PlayRow[]; period?: { number
     <>
       <section className="page flex flex-col gap-8 pb-6 pt-12">
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-2">
-          <MetaLabel>{"{01} Prize shop"}</MetaLabel>
+          <MetaLabel>{"Prize shop"}</MetaLabel>
           <MetaLabel>{p2(list.length)} of {p2(rows.length)} prizes</MetaLabel>
         </div>
         <Lines as="h1" className="h-shop" lines={[{ text: PRIZES.title }, { text: PRIZES.turn, className: "text-cobalt" }]} />
@@ -241,7 +258,7 @@ export function PrizeGrid({ rows, period }: { rows: PlayRow[]; period?: { number
               {bands.length ? <Pills label="Ticket price" options={priceOpts} value={draft.price} onChange={(v) => setDraft({ ...draft, price: v })} /> : null}
               <Pills label="Prize type" options={typeOpts} value={draft.type} onChange={(v) => setDraft({ ...draft, type: v })} />
               <div className="border-t border-rule pt-4">
-                <SortSelect id="sort-mobile" value={draft.sort} onChange={(v) => setDraft({ ...draft, sort: v })} sorts={sorts} />
+                <SortSelect id="sort-mobile" value={draft.sort} onChange={(v) => setDraft({ ...draft, sort: v })} sorts={sorts} block />
               </div>
             </div>
             <div className="flex items-center gap-3 border-t-2 border-ink px-5 py-3">
@@ -271,6 +288,7 @@ export function PrizeGrid({ rows, period }: { rows: PlayRow[]; period?: { number
             {list.map((r) => <PrizeCard key={r.slug} row={r} />)}
           </div>
         )}
+        {list.length ? <PlayResponsibly className="mt-6" /> : null}
       </section>
     </>
   );

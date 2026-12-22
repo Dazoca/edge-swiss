@@ -16,6 +16,8 @@ import { Footer } from "@/components/raster/Footer";
 import { listOffers, getPrize } from "@/lib/data";
 import { discountTiers } from "@/lib/data/rows";
 import { rand, randShort } from "@/lib/utils";
+import { PlayResponsibly } from "@/components/trust/PlayResponsibly";
+import { PaymentTrust } from "@/components/trust/PaymentTrust";
 
 export async function generateStaticParams() {
   return (await listOffers()).map((c) => ({ slug: c.prizeSlug }));
@@ -50,7 +52,7 @@ export default async function PrizePage({
           <section className="page border-b border-rule">
             <div className="grid-12 pt-6 pb-10">
               <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-                <MetaLabel className="text-ink">{`{01} ${competition.number}`}</MetaLabel>
+                <MetaLabel className="text-ink">{competition.number}</MetaLabel>
                 <MetaLabel className={live ? "text-signal-ink" : undefined}>
                   {live ? "● Live now" : "Opens soon"}
                 </MetaLabel>
@@ -92,6 +94,7 @@ export default async function PrizePage({
                     </>
                   )}
                 </div>
+                {live ? <PlayResponsibly className="mt-3" /> : null}
               </div>
 
               <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-6 lg:mt-8">
@@ -115,7 +118,7 @@ export default async function PrizePage({
           {photos.length > 0 ? (
             <section className="page border-b border-rule">
               <div className="py-10">
-                <p className="meta text-ink">{`{02} Photos`}</p>
+                <p className="meta text-ink">Photos</p>
                 <PhotoGallery photos={photos} alt={`${prize.brand} ${prize.model}`} />
               </div>
             </section>
@@ -138,14 +141,16 @@ export default async function PrizePage({
           <section className="page border-b border-rule">
             <div className="grid-12 py-12">
               <div className="col-span-4 md:col-span-6 lg:col-span-5">
-                <p className="meta text-ink">{`{03} Tickets`}</p>
+                <p className="meta text-ink">Tickets</p>
                 <div className="mt-4">
                   <BundlePicker tiers={await discountTiers()} priceCents={competition.ticketPriceCents} slug={live ? competition.slug : undefined} number={competition.number} />
                 </div>
+                {live ? <PlayResponsibly className="mt-3" /> : null}
+                <PaymentTrust className="mt-4" />
               </div>
 
               <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-5 lg:col-start-8 lg:mt-0">
-                <p className="meta text-ink">{`{04} The details`}</p>
+                <p className="meta text-ink">The details</p>
                 <div className="mt-4">
                   <SpecTable
                     rows={[

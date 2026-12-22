@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SoundToggle } from "@/components/motion/SoundToggle";
 import { Logo } from "./Logo";
 import { FOOTER } from "@/lib/copy";
+import { SUPPORT_EMAIL, COMPANY_NAME, COMPANY_REG, ADDRESS } from "@/lib/site-config";
 
 const COLS = [
   {
@@ -11,6 +12,8 @@ const COLS = [
       { label: "How it works", href: "/how-it-works" },
       { label: "Judging", href: "/judging" },
       { label: "Winners", href: "/winners" },
+      { label: "Help", href: "/help" },
+      { label: "Responsible play", href: "/responsible-play" },
     ],
   },
   {
@@ -27,7 +30,8 @@ const COLS = [
     title: "Legal",
     links: [
       { label: "Privacy", href: "/legal/privacy" },
-      { label: "Terms", href: "/legal/terms" },
+      { label: "Rules", href: "/terms" },
+      { label: "Terms", href: "/terms" },
       { label: "Cookies", href: "/legal/cookies" },
       { label: "PAIA", href: "/legal/paia" },
     ],
@@ -53,12 +57,12 @@ export function Footer() {
         {COLS.map((col) => (
           <div key={col.title} className="col-span-2 mt-8 md:col-span-2 lg:col-span-3 lg:mt-0">
             <p className="meta text-ink-muted">{col.title}</p>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-3 space-y-0 md:space-y-2">
               {col.links.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="edge-link text-[13px] leading-[18px]"
+                    className="edge-link edge-tap text-[13px] leading-[18px]"
                   >
                     {l.label}
                   </Link>
@@ -71,6 +75,10 @@ export function Footer() {
         <div className="col-span-4 mt-10 border-t border-rule pt-4 md:col-span-6 lg:col-span-12">
           <p className="max-w-[62ch] text-[13px] leading-[18px] text-ink-muted">
             {FOOTER.legal}
+          </p>
+          <p className="mt-2 text-[13px] leading-[18px] text-ink-muted">
+            Help: <a href={`mailto:${SUPPORT_EMAIL}`} className="underline">{SUPPORT_EMAIL}</a> · {COMPANY_NAME} · {COMPANY_REG} · {ADDRESS} · 18+ ·{" "}
+            <Link href="/responsible-play" className="underline">Play responsibly</Link>
           </p>
           <div className="mt-1 flex flex-wrap items-center justify-between gap-x-6">
             <p className="meta text-ink-muted">©2026 Edge Swiss</p>

@@ -264,6 +264,12 @@ html.js [data-sr="lines"] .ln:nth-child(2) > span { transition-delay: 90ms; }
 html.js [data-sr="lines"] .ln:nth-child(3) > span { transition-delay: 180ms; }
 html.js [data-sr="lines"][data-in="true"] .ln > span { transform: none; }
 
+/* Page titles: visible by default; rise on load is pure CSS (no JS gate) */
+.lines-load .ln > span { animation: edge-rise 900ms var(--ease) both; }
+.lines-load .ln:nth-child(2) > span { animation-delay: 90ms; }
+.lines-load .ln:nth-child(3) > span { animation-delay: 180ms; }
+@media (prefers-reduced-motion: reduce) { .lines-load .ln > span { animation: none; } }
+
 html.js [data-sr="rule"] { opacity: 1; transform: scaleX(0); transform-origin: left; transition: transform 1100ms var(--ease); }
 html.js [data-sr="rule"][data-in="true"] { transform: scaleX(1); }
 
@@ -686,3 +692,28 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 }
 
 @keyframes stbpop { 0% { transform: scale(.4); opacity: 0 } 60% { transform: scale(1.25); opacity: 1 } 100% { transform: scale(1) } }
+
+
+/* ───────── Accessibility + trust pass (2026-12-22) ───────── */
+:where(a, button, select, input, textarea, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid #e8442a !important;
+  outline-offset: 2px !important;
+}
+/* Footer + nav links: 44px tap targets on touch screens */
+@media (max-width: 767.98px) {
+  .edge-tap { display: inline-flex; align-items: center; min-height: 44px; }
+}
+.edge-legal-line { font-size: 12px; line-height: 16px; color: var(--ink-muted, #555); }
+.edge-legal-line a { text-decoration: underline; text-underline-offset: 2px; }
+.edge-trust { border-top: 1px solid var(--rule, #d9d7d0); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; line-height: 16px; color: var(--ink-muted, #555); }
+.edge-trust__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.edge-trust__card { display: inline-flex; align-items: center; height: 22px; padding: 0 6px; border: 1px solid var(--rule, #d9d7d0); background: #fff; }
+.edge-trust a { text-decoration: underline; text-underline-offset: 2px; }
+
+.edge-prose h2 { margin-top: 40px; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.edge-prose h2:first-child { margin-top: 0; }
+.edge-prose p, .edge-prose ul { margin-top: 12px; font-size: 15px; line-height: 24px; color: var(--ink-muted, #555); }
+.edge-prose ul { list-style: disc; padding-left: 20px; }
+.edge-prose li + li { margin-top: 6px; }
+.edge-prose a { text-decoration: underline; text-underline-offset: 2px; color: var(--ink, #0a0a0a); }
+.edge-prose details summary::-webkit-details-marker { display: none; }

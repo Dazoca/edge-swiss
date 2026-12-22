@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
       { source: "/checkout", destination: "/play", permanent: false },
       // "Results" was renamed to "Winners"; keep old links working.
       { source: "/results", destination: "/winners", permanent: true },
+      // Terms live at /terms; old footer links pointed at /legal/terms.
+      { source: "/legal/terms", destination: "/terms", permanent: true },
+      { source: "/rules", destination: "/terms", permanent: true },
       { source: "/results/:slug", destination: "/winners/:slug", permanent: true },
     ];
   },

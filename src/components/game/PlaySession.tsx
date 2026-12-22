@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { PunchStrip } from "@/components/graphics/PunchStrip";
 import { SearchFrame } from "@/components/graphics/SearchFrame";
 import { useState } from "react";
@@ -356,6 +357,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
               ) : (
                 <p className="mt-3 text-[13px] leading-[18px] text-ink-muted">{CHECKOUT.note}</p>
               )}
+              <p className="mt-2 text-[12px] leading-[16px] opacity-75">18+ · SA residents · <Link href="/responsible-play" className="underline">Play responsibly</Link></p>
             </>
           )}
         </aside>

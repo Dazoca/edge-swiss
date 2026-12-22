@@ -12,7 +12,7 @@ export default function AuthCallbackPage() {
       <section className="page border-b border-rule">
         <div className="grid-12 pt-6 pb-24">
           <div className="col-span-4 border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"{01} Sign in"}</MetaLabel>
+            <MetaLabel className="text-ink">{"Sign in"}</MetaLabel>
           </div>
           <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-8">
             <Callback />

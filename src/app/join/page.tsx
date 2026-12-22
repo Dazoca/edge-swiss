@@ -7,7 +7,7 @@ import { Footer } from "@/components/raster/Footer";
 import { Lines } from "@/components/motion/Lines";
 import { JOIN } from "@/lib/copy";
 
-export const metadata = { title: "Join free · Edge Swiss" };
+export const metadata = { title: "Join free · Edge Swiss", robots: { index: false, follow: false } };
 
 const POINTS = [
   { n: "01", title: "Free to join", body: "No purchase, no ticket, no payment of any kind." },
@@ -24,7 +24,7 @@ export default async function JoinPage() {
       <section className="page field-lilac">
         <div className="grid-12 pt-6 pb-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"{01} Free membership"}</MetaLabel>
+            <MetaLabel className="text-ink">{"Free membership"}</MetaLabel>
             <MetaLabel>{JOIN.label}</MetaLabel>
           </div>
 

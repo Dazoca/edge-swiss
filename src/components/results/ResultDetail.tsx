@@ -42,7 +42,7 @@ export function ResultDetail({ r }: { r: PublicResult }) {
           ticket={r.ticket}
           distance={r.distancePx}
           mineDistance={r.samplePickDistancePx === undefined ? undefined : `${r.samplePickDistancePx} px`}
-          caption={`{01} ${r.prizeName}`}
+          caption={`${r.prizeName}`}
           hash={r.imageHash}
           imageSrc={r.imageSrc}
           width={r.width}
@@ -69,7 +69,7 @@ export function ResultDetail({ r }: { r: PublicResult }) {
         {/* Judging details + evidence */}
         <section className="page flex flex-wrap gap-x-6 gap-y-12 pb-16 pt-24">
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4">
-            <MetaLabel>{"{02} Judging details"}</MetaLabel>
+            <MetaLabel>{"Judging details"}</MetaLabel>
             <table className="w-full border-separate border-spacing-0 border-t-2 border-ink">
               <tbody>
                 {[
@@ -93,7 +93,7 @@ export function ResultDetail({ r }: { r: PublicResult }) {
           </div>
   
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4">
-            <MetaLabel>{"{03} Evidence"}</MetaLabel>
+            <MetaLabel>{"Evidence"}</MetaLabel>
             <div className="flex flex-col border-t-2 border-ink">
               {[
                 ["Validation letter", "Independent attorney · PDF"],
@@ -120,7 +120,7 @@ export function ResultDetail({ r }: { r: PublicResult }) {
         {/* The panel */}
         <section className="page pb-16">
           <div className="flex flex-wrap gap-x-6 gap-y-4 border-t-2 border-ink pb-8 pt-4">
-            <MetaLabel className="flex-[1_1_160px]">{"{04} The panel"}</MetaLabel>
+            <MetaLabel className="flex-[1_1_160px]">{"The panel"}</MetaLabel>
             <h2 className="flex-[3_1_480px] font-display text-[44px] font-medium leading-none tracking-[-0.03em]" data-sr>
               Five judges. <span className="text-cobalt">One position.</span>
             </h2>
@@ -139,7 +139,7 @@ export function ResultDetail({ r }: { r: PublicResult }) {
         {/* Ranking */}
         <section id="ranking" className="page flex flex-wrap gap-6 pb-24">
           <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-4">
-            <MetaLabel>{"{05} Ranking"}</MetaLabel>
+            <MetaLabel>{"Ranking"}</MetaLabel>
             <h2 className="font-display text-[44px] font-medium leading-none tracking-[-0.03em]" data-sr>
               Every ticket. <span className="text-ink-faint">Ranked by distance.</span>
             </h2>

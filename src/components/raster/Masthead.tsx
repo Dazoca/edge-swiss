@@ -10,6 +10,7 @@ const NAV = [
   { index: "{02}", label: "How it works", href: "/how-it-works" },
   { index: "{03}", label: "Judging", href: "/judging" },
   { index: "{04}", label: "Winners", href: "/winners" },
+  { index: "{05}", label: "Help", href: "/help" },
 ];
 
 export async function Masthead({ current }: { current?: string }) {
@@ -33,7 +34,7 @@ export async function Masthead({ current }: { current?: string }) {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`meta inline-block border-b py-[10px] transition-colors hover:text-cobalt md:py-[15px] ${active ? "border-ink" : "border-transparent"}`}
+                    className={`meta inline-flex min-h-[44px] items-center border-b py-[10px] transition-colors hover:text-cobalt md:py-[15px] ${active ? "border-ink" : "border-transparent"}`}
                   >
                     <span className="mr-1 hidden text-ink-muted sm:inline">{item.index}</span>
                     {item.label}

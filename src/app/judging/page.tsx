@@ -10,7 +10,7 @@ import { Footer } from "@/components/raster/Footer";
 import { JUDGING } from "@/lib/copy";
 
 export const metadata = {
-  title: "Judging — Edge Swiss",
+  title: "Judging · Edge Swiss",
   description:
     "One competition, one match photo, one judging. Five independent football experts mark the ball. The closest pick across every prize wins the prize it was bought for. An attorney signs off.",
 };
@@ -52,7 +52,7 @@ export default function JudgingPage() {
       <section className="page border-b border-rule">
         <div className="grid-12 pt-6 pb-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"{01} Judging"}</MetaLabel>
+            <MetaLabel className="text-ink">{"Judging"}</MetaLabel>
             <MetaLabel>{JUDGING.label}</MetaLabel>
           </div>
 
@@ -108,7 +108,7 @@ export default function JudgingPage() {
       <section className="page border-b border-rule">
         <div className="grid-12 py-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"{02} The process"}</MetaLabel>
+            <MetaLabel className="text-ink">{"The process"}</MetaLabel>
             <MetaLabel>Five stages</MetaLabel>
           </div>
 
@@ -153,7 +153,7 @@ export default function JudgingPage() {
       <section className="page border-b border-rule">
         <div className="grid-12 py-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"{03} Transparency record"}</MetaLabel>
+            <MetaLabel className="text-ink">{"Transparency record"}</MetaLabel>
           </div>
 
           <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-5">

@@ -7,7 +7,7 @@ export function HeroPrize({ prize }: { prize: Prize }) {
     <ImageFrame
       alt={`${prize.brand} ${prize.model} — the live prize`}
       ratio="portrait"
-      meta={{ left: "{02}", right: "4:5" }}
+      meta={{ left: "", right: "4:5" }}
       caption={`${prize.brand} ${prize.model} · ${randShort(prize.rrpCents)}`}
     />
   );

@@ -10,7 +10,7 @@ import { Pitch } from "@/components/graphics/Pitch";
 import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 
 export const metadata = {
-  title: "How it works — Edge Swiss",
+  title: "How it works · Edge Swiss",
   description:
     "Six steps from prize to result. Cars, gold, watches, travel, tech and cash. Skill-based competitions, judged by an independent panel.",
 };
@@ -64,7 +64,7 @@ export default function HowItWorksPage() {
         <Pitch className="pointer-events-none absolute -right-[30%] top-[54%] w-[150%] -translate-y-1/2 text-[color:var(--rule)] md:-right-[4%] md:w-[60%]" />
         <div className="grid-12 relative pt-6 pb-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"{01} How it works"}</MetaLabel>
+            <MetaLabel className="text-ink">{"How it works"}</MetaLabel>
             <MetaLabel>Six steps</MetaLabel>
           </div>
 
@@ -100,7 +100,7 @@ export default function HowItWorksPage() {
       <section className="page border-b border-rule">
         <div className="grid-12 py-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"{02} The steps"}</MetaLabel>
+            <MetaLabel className="text-ink">{"The steps"}</MetaLabel>
             <MetaLabel>{STEPS.length} steps</MetaLabel>
           </div>
 
@@ -148,7 +148,7 @@ export default function HowItWorksPage() {
       <section className="page border-b border-rule">
         <div className="grid-12 py-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"{03} The rules in one table"}</MetaLabel>
+            <MetaLabel className="text-ink">{"The rules in one table"}</MetaLabel>
           </div>
 
           <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-6">

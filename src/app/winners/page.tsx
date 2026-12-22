@@ -11,7 +11,7 @@ import { playRows } from "@/lib/data/rows";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Winners — Edge Swiss",
+  title: "Winners · Edge Swiss",
   description: "Past winners, the latest result and every past result. Winning distance, judging evidence and the full ranking for each prize.",
 };
 
@@ -44,7 +44,7 @@ export default async function WinnersPage() {
       <section className="page border-b border-rule">
         <div className="grid-12 py-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"{06} All winners"}</MetaLabel>
+            <MetaLabel className="text-ink">{"All winners"}</MetaLabel>
             <MetaLabel>{archive.length} published</MetaLabel>
           </div>
 

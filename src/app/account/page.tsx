@@ -5,7 +5,7 @@ import { Lines } from "@/components/motion/Lines";
 import { AccountPanel } from "@/components/auth/AccountPanel";
 import { AUTH } from "@/lib/copy";
 
-export const metadata = { title: "Account · Edge Swiss", robots: { index: false } };
+export const metadata = { title: "Account · Edge Swiss", robots: { index: false, follow: false } };
 
 export default function AccountPage() {
   return (
@@ -14,7 +14,7 @@ export default function AccountPage() {
       <section className="page border-b border-rule">
         <div className="grid-12 pt-6 pb-10">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"{01} Account"}</MetaLabel>
+            <MetaLabel className="text-ink">{"Account"}</MetaLabel>
             <MetaLabel>Member</MetaLabel>
           </div>
           <Lines
