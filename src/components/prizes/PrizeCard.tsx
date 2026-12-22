@@ -27,9 +27,9 @@ export function PrizeCard({ row }: { row: PlayRow; ratio?: string }) {
           <span className="truncate">{row.kind}</span>
         </div>
         <h3 className="edge-pc__name">{row.prizeName}</h3>
-        <div className="meta tabular mt-auto flex justify-between gap-3 border-t border-rule pt-2">
-          <span className="text-ink">from {rand(row.priceCents)}</span>
-          <span className="text-ink-muted">closes {closesFmt.format(new Date(row.closesAt))}</span>
+        <div className="meta tabular mt-auto flex flex-col gap-0.5 border-t border-rule pt-2 text-[11px] sm:flex-row sm:justify-between sm:gap-3 sm:text-[inherit]">
+          <span className="whitespace-nowrap text-ink">from {rand(row.priceCents)}</span>
+          <span className="whitespace-nowrap text-ink-muted">closes {closesFmt.format(new Date(row.closesAt))}</span>
         </div>
       </div>
     </Link>

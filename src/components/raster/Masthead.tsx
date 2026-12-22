@@ -3,6 +3,7 @@ import { Logo } from "./Logo";
 import { BasketLink } from "@/components/basket/BasketLink";
 import { priceMap } from "@/lib/data/rows";
 import { AccountLink } from "@/components/auth/AccountLink";
+import { HeaderHeight } from "./HeaderHeight";
 
 const NAV = [
   { index: "{01}", label: "Prizes", href: "/prizes" },
@@ -13,17 +14,18 @@ const NAV = [
 
 export async function Masthead({ current }: { current?: string }) {
   return (
-    <header className="page sticky top-0 z-20 border-b-2 border-ink bg-paper">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pb-1 pt-4 md:py-4">
+    <header data-masthead className="page sticky top-0 z-20 border-b-2 border-ink bg-paper">
+      <HeaderHeight />
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-0 pt-2 md:py-4">
         <Link href="/" className="flex items-center gap-3" aria-label="Edge Swiss home">
-          <Logo className="h-7 w-7 shrink-0 text-ink" />
-          <span className="whitespace-nowrap font-display text-[24px] font-semibold leading-none tracking-[-0.05em] sm:text-[28px]">
+          <Logo className="h-6 w-6 shrink-0 sm:h-7 sm:w-7 text-ink" />
+          <span className="whitespace-nowrap font-display text-[22px] font-semibold leading-none tracking-[-0.05em] sm:text-[28px]">
             Edge Swiss
           </span>
         </Link>
 
-        <nav aria-label="Main" className="order-3 w-full lg:order-none lg:w-auto">
-          <ul className="flex flex-wrap gap-x-5 sm:gap-x-8">
+        <nav aria-label="Main" className="order-3 -mx-5 w-[calc(100%+40px)] overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:w-full md:px-0 lg:order-none lg:w-auto [&::-webkit-scrollbar]:hidden">
+          <ul className="flex flex-nowrap gap-x-5 whitespace-nowrap sm:gap-x-8">
             {NAV.map((item) => {
               const active = current === item.href;
               return (
@@ -31,7 +33,7 @@ export async function Masthead({ current }: { current?: string }) {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`meta inline-block border-b py-[11px] transition-colors hover:text-cobalt md:py-[15px] ${active ? "border-ink" : "border-transparent"}`}
+                    className={`meta inline-block border-b py-[10px] transition-colors hover:text-cobalt md:py-[15px] ${active ? "border-ink" : "border-transparent"}`}
                   >
                     <span className="mr-1 hidden text-ink-muted sm:inline">{item.index}</span>
                     {item.label}

@@ -136,15 +136,6 @@ export function PrizeGrid({ rows, period }: { rows: PlayRow[]; period?: { number
   const filtersActive = activeCount > 0;
   const clear = () => router.push(pathname, { scroll: false });
 
-  // Sit exactly beneath the sticky masthead, whatever its height.
-  const [top, setTop] = useState(0);
-  useEffect(() => {
-    const h = document.querySelector("header");
-    if (!h) return;
-    const ro = new ResizeObserver(() => setTop(h.getBoundingClientRect().height));
-    ro.observe(h);
-    return () => ro.disconnect();
-  }, []);
 
   // Mobile sheet: draft state, applied on "Show N prizes".
   const [open, setOpen] = useState(false);
@@ -196,7 +187,7 @@ export function PrizeGrid({ rows, period }: { rows: PlayRow[]; period?: { number
         ) : null}
       </section>
 
-      <div data-filterbar className="page sticky z-10 border-b border-rule border-t-2 border-t-ink bg-paper" style={{ top }}>
+      <div data-filterbar className="page sticky z-[19] border-b border-rule border-t-2 border-t-ink bg-paper [transform:translateZ(0)]" style={{ top: "calc(var(--hdr-h, 64px) - 2px)" }}>
         {/* Desktop */}
         <div className="hidden flex-col gap-3 py-3 md:flex">
           <div className="flex flex-wrap items-center gap-x-10 gap-y-3">
