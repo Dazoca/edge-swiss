@@ -106,7 +106,7 @@ export default async function Home() {
       />
 
       {/* Past winners (mock data until real results are published) */}
-      <WinnersCarousel winners={PAST_WINNERS} />
+      <WinnersCarousel winners={PAST_WINNERS.map((w) => ({ ...w, prizeImage: w.prizeImage ?? rows.find((r) => r.prizeSlug === w.prizeSlug && r.photo)?.photo }))} />
 
       {/* {02} Prize list */}
       <section className="page" id="prizes">
