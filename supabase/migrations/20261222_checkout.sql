@@ -106,7 +106,8 @@ begin
   if o.status = 'paid' then
     return jsonb_build_object('status', 'paid', 'already', true, 'tickets', (select count(*) from tickets where order_id = o.id));
   end if;
-  if o.status not in ('pending', 'expired', 'failed', 'cancelled') then
+  -- a provider decline/cancel is final; only pending (or timed-out) orders can still be paid
+  if o.status not in ('pending', 'expired') then
     return jsonb_build_object('status', o.status, 'already', true, 'tickets', 0);
   end if;
   if p_amount_cents is distinct from o.total_cents then
