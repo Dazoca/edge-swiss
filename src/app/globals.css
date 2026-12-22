@@ -738,6 +738,8 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-qa__hero img { object-fit: cover; }
 .edge-qa__hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,.35), transparent 45%); pointer-events: none; }
 .edge-qa__word { font-family: var(--font-poster); text-transform: uppercase; color: #f2f1ed; font-size: 72px; line-height: .85; letter-spacing: -.02em; }
+.edge-qa__hero.field-lilac .edge-qa__word { color: #0a0a0a; }
+.edge-qa__hero.field-lilac::after { display: none; }
 .edge-qa__reg { position: absolute; width: 18px; height: 18px; z-index: 1; pointer-events: none; }
 .edge-qa__reg::before, .edge-qa__reg::after { content: ""; position: absolute; background: #f2f1ed; }
 .edge-qa__reg::before { left: 50%; top: 0; bottom: 0; width: 1px; } .edge-qa__reg::after { top: 50%; left: 0; right: 0; height: 1px; }
