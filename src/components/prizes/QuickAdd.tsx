@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { basket, ticketCount, useBasket } from "@/lib/basket";
-import { flyTicket } from "@/lib/fly";
+import { flyTicket, confetti } from "@/lib/fly";
 import { activeTiers, pct, priceOrder, type DiscountTier } from "@/lib/discount";
 import { rand } from "@/lib/utils";
 import type { PlayRow } from "@/lib/data/rows";
@@ -233,6 +233,7 @@ export function QuickAddHost({ tiers = [] }: { tiers?: DiscountTier[] }) {
                 onClick={(e) => {
                   basket.add(row.slug, qty);
                   flyTicket(e.currentTarget, qty);
+                  confetti(e.currentTarget);
                   setAdded(qty);
                 }}
               >

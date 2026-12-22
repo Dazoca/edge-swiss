@@ -77,14 +77,14 @@ export function JudgeCanvas({ imageSrc, width: IMG_W, height: IMG_H, mark, onMar
       overlay?.marks?.forEach((m) => cross(m, "#d4f04c", 9, m.label));
       if (overlay?.judged) {
         const s = toScreen(overlay.judged);
-        ctx.strokeStyle = "#f2f1ed"; ctx.lineWidth = 2;
+        ctx.strokeStyle = "#f7f3ea"; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(s.x, s.y, 12, 0, Math.PI * 2); ctx.stroke();
-        cross(overlay.judged, "#f2f1ed", 18, overlay.judged.label, 2);
+        cross(overlay.judged, "#f7f3ea", 18, overlay.judged.label, 2);
       }
       if (mark) {
         cross(mark, "#e8442a", 12, `X ${mark.x} / Y ${mark.y}`, 2);
         const s = toScreen(mark);
-        ctx.strokeStyle = "#f2f1ed"; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.arc(s.x, s.y, 16, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = "#f7f3ea"; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.arc(s.x, s.y, 16, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
       }
       const lc = loupeRef.current, lctx = lc?.getContext("2d");
       if (lc && lctx && mark) {

@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Button, TextLink } from "@/components/raster/Button";
 import { basket, useBasket } from "@/lib/basket";
-import { flyTicket } from "@/lib/fly";
+import { flyTicket, confetti } from "@/lib/fly";
 
 /** Adds tickets for one prize to the basket. Once the prize is in the basket, a link to the basket takes the place of `children`. */
 export function AddToBasket({
@@ -33,6 +33,7 @@ export function AddToBasket({
       <Button variant={variant} size={size} block={block} onClick={(e) => {
           basket.add(slug, qty);
           flyTicket(e.currentTarget, qty);
+          confetti(e.currentTarget);
         }}>
         {n > 0 ? "Add another ticket +" : (label ?? "Add to basket →")}
       </Button>

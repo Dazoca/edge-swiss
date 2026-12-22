@@ -68,9 +68,9 @@ export default async function PrizePage({
                 <p className="lead mt-6 max-w-[48ch] text-ink-muted">{prize.description}</p>
 
                 <div className="mt-8 flex items-end gap-8 border-t border-rule pt-5">
-                  <div>
+                  <div className="edge-wow">
                     <MetaLabel>Prize value</MetaLabel>
-                    <p className="tabular mt-1 font-display text-[44px] font-semibold leading-none tracking-[-0.04em]" data-count={prize.rrpCents / 100} data-prefix="R">
+                    <p className="tabular mt-1 font-display text-[44px] md:text-[56px] font-semibold leading-none tracking-[-0.04em]" data-count={prize.rrpCents / 100} data-prefix="R">
                       {randShort(prize.rrpCents)}
                     </p>
                   </div>

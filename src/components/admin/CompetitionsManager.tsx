@@ -17,7 +17,7 @@ export type AdminCompetition = {
 /** "live" is set only through "Set active" (one live period at a time). */
 const STATUSES = ["draft", "scheduled", "closed", "judging", "verifying", "published", "cancelled"];
 const STATUS_COLORS: Record<string, string> = {
-  live: "bg-lime text-[#0a0a0a]",
+  live: "bg-lime text-[#0b0f1f]",
   scheduled: "bg-ink/10 text-ink",
   draft: "border border-dashed border-rule text-ink-muted",
   closed: "bg-rule text-ink-muted",

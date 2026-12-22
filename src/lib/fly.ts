@@ -43,3 +43,40 @@ export function flyTicket(from: Element, qty = 1) {
   anim.onfinish = done;
   anim.oncancel = done;
 }
+
+const CONFETTI = ["#d4f04c", "#d4f04c", "#d4f04c", "#2f4bff", "#e8442a", "#c9b8ff", "#0b0f1f"];
+
+/** Small paper-confetti burst from a button. Lime-led; ~28 DOM squares animated with WAAPI, removed after. Skipped under reduced motion. */
+export function confetti(from: Element, count = 28) {
+  if (typeof window === "undefined") return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = from.getBoundingClientRect();
+  const cx = r.left + r.width / 2;
+  const cy = r.top + r.height / 2;
+  const layer = document.createElement("div");
+  layer.className = "edge-confetti";
+  layer.setAttribute("aria-hidden", "true");
+  document.body.appendChild(layer);
+  let left = count;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("i");
+    const w = 6 + Math.random() * 6;
+    const strip = Math.random() < 0.4;
+    p.style.cssText = `left:${cx}px;top:${cy}px;width:${strip ? w * 0.5 : w}px;height:${strip ? w * 1.6 : w}px;background:${CONFETTI[i % CONFETTI.length]}`;
+    layer.appendChild(p);
+    const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3;
+    const v = 90 + Math.random() * 130;
+    const dx = Math.cos(a) * v;
+    const dy = Math.sin(a) * v;
+    const rot = (Math.random() - 0.5) * 720;
+    const anim = p.animate(
+      [
+        { transform: "translate(-50%,-50%) rotate(0deg) scale(.4)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${rot / 2}deg) scale(1)`, opacity: 1, offset: 0.45 },
+        { transform: `translate(calc(-50% + ${dx * 1.25}px), calc(-50% + ${dy + 160}px)) rotate(${rot}deg) scale(.9)`, opacity: 0 },
+      ],
+      { duration: 900 + Math.random() * 400, easing: "cubic-bezier(.2,.7,.3,1)", fill: "forwards" },
+    );
+    anim.onfinish = () => { if (--left === 0) layer.remove(); };
+  }
+}

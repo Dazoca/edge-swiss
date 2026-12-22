@@ -116,13 +116,13 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
                 </div>
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" aria-hidden="true" />
-              <span className="meta absolute left-4 top-4 bg-lime px-3 py-2 text-[#0a0a0a]">Won · {w.competition}</span>
+              <span className="meta absolute left-4 top-4 bg-lime px-3 py-2 text-[#0b0f1f]">Won · {w.competition}</span>
               <figcaption className="absolute inset-x-0 bottom-0 p-5 lg:p-8">
-                <p className="meta text-[#f2f1ed]/70">The prize</p>
-                <p className="edge-wf__word mt-2 font-display text-[clamp(52px,9vw,140px)] font-semibold leading-[0.86] tracking-[-0.06em] text-[#f2f1ed]">
+                <p className="meta text-[#f7f3ea]/70">The prize</p>
+                <p className="edge-wf__word mt-2 font-display text-[clamp(52px,9vw,140px)] font-semibold leading-[0.86] tracking-[-0.06em] text-[#f7f3ea]">
                   {w.prizeWord}
                 </p>
-                <p className="mt-3 text-[15px] text-[#f2f1ed]/80">{w.prize}</p>
+                <p className="mt-3 text-[15px] text-[#f7f3ea]/80">{w.prize}</p>
               </figcaption>
             </figure>
 

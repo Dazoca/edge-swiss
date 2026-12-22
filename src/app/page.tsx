@@ -82,7 +82,7 @@ export default async function Home() {
               <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" />
               <i aria-hidden="true" />
               <i aria-hidden="true" />
-              <span className="meta absolute right-4 top-4 bg-[#f2f1ed] px-3 py-2 text-[#0a0a0a]">
+              <span className="meta absolute right-4 top-4 bg-[#f7f3ea] px-3 py-2 text-[#0b0f1f]">
                 Prize or cash alternative
               </span>
             </Link>

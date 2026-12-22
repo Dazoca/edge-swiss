@@ -46,6 +46,7 @@ export function Countdown({
   const remaining = now === null ? target - Date.now() : target - now;
   const p = parts(remaining);
   const lastHour = now !== null && remaining > 0 && remaining < 3600000;
+  const urgency = now === null || remaining <= 0 ? "calm" : remaining < 86400000 ? "now" : remaining < 7 * 86400000 ? "soon" : "calm";
   const cells = [
     { label: "Days", value: p.days },
     { label: "Hours", value: p.hours },
@@ -55,7 +56,7 @@ export function Countdown({
 
   if (variant === "rule") {
     return (
-      <div role="timer" className="flex border-b border-rule border-t-4 border-t-heat">
+      <div role="timer" data-urgency={urgency} className="edge-cd flex border-b border-rule border-t-4 border-t-heat">
         {cells.map((cell, i) => (
           <div key={cell.label} className={`flex flex-1 flex-col gap-1 py-3 ${i ? "border-l border-rule pl-4" : ""}`}>
             <span className={`font-display text-[clamp(44px,5.4vw,72px)] font-semibold leading-[0.94] tabular-nums tracking-[-0.04em] ${i === 3 ? "" : ""}`}>
@@ -69,7 +70,7 @@ export function Countdown({
   }
 
   return (
-    <div className="flex gap-4">
+    <div role="timer" data-urgency={urgency} className={`edge-cd edge-cd--plain flex gap-4${tone === "lime" ? " edge-cd--lime" : ""}`}>
       {cells.map((cell, i) => (
         <div key={cell.label}>
           <p

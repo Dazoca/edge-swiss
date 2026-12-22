@@ -137,7 +137,7 @@ export function SpotTheBall({
 
       if (pending) {
         const s = toScreen(pending);
-        ctx.strokeStyle = "#f2f1ed";
+        ctx.strokeStyle = "#f7f3ea";
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
