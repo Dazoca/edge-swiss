@@ -140,6 +140,9 @@ export const PLAY = {
   gateLead: "Every pick belongs to a member. Join free or sign in, and your basket is waiting when you come back.",
   gateCta: "Join free or sign in →",
   payHint: "You pay here once every pick is placed.",
+  mobileHint: "Drag and pinch to line up the crosshair, then lock your pick.",
+  mobileLocked: (n: number) => `Pick ${n} locked. Revealed when judging is done.`,
+  mobilePlay: "Play",
   note:
     "The ball has been removed from the original match photograph. Mark where you believe its centre sat. Each ticket in your basket is one pick. You pay here, inside the game, once every pick is placed. Picks lock when payment confirms and cannot be changed after that.",
 } as const;

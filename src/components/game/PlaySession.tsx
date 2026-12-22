@@ -8,6 +8,7 @@ import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Countdown } from "@/components/raster/Countdown";
 import { AddToBasket } from "@/components/basket/AddToBasket";
 import { SpotTheBall } from "./SpotTheBall";
+import { MobileGame, useIsMobile, variantSrc } from "./MobileGame";
 import { basket, basketTickets, useBasket, useHydrated } from "@/lib/basket";
 import { memberFetch } from "@/lib/api-client";
 
@@ -35,6 +36,8 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
   const [method, setMethod] = useState(0);
   const [agree, setAgree] = useState(false);
   const [notice, setNotice] = useState(false);
+  const [gameOpen, setGameOpen] = useState(false);
+  const isMobile = useIsMobile();
 
   if (!ready || !memberReady) return <div className="min-h-[60vh]" />;
 
@@ -153,8 +156,53 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
         })}
       </div>
 
+      {/* Mobile (<768px): a Play card that opens the immersive full-screen game. */}
+      <div className="mt-4 md:hidden" data-stb-play-card>
+        <div className="relative overflow-hidden bg-[#1c1c1c]" style={{ aspectRatio: "4 / 5" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={variantSrc(cur.image, 1280)}
+            alt={`Match photograph for ${cur.prizeName}, ball removed`}
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: cur.mobileFocus ? `${(cur.mobileFocus.x / cur.imageWidth) * 100}% ${(cur.mobileFocus.y / cur.imageHeight) * 100}%` : "50% 50%" }}
+          />
+          {curPicks.length > 0 ? (
+            <span className="absolute left-3 top-3 bg-ink px-2 py-1 font-mono text-[12px] text-lime">{curPicks.length} / {qty(cur.slug)} placed</span>
+          ) : null}
+        </div>
+        <p className="mt-3 text-[15px] leading-[22px] text-ink-muted">{PLAY.mobileHint}</p>
+        <div className="mt-3">
+          <Button variant="signal" onClick={() => setGameOpen(true)} block>
+            {`${PLAY.mobilePlay} · ${curPicks.length} / ${qty(cur.slug)} placed`}
+          </Button>
+        </div>
+      </div>
+      {isMobile && gameOpen ? (
+        <MobileGame
+          key={cur.slug}
+          prizeName={cur.prizeName}
+          number={cur.number}
+          closesAt={cur.closesAt}
+          image={cur.image}
+          master={{ width: cur.imageWidth, height: cur.imageHeight }}
+          focus={cur.mobileFocus}
+          picks={curPicks}
+          cap={qty(cur.slug)}
+          onPicks={(p) => basket.setPicks(cur.slug, p, cur.prizeId)}
+          onClose={() => setGameOpen(false)}
+          priced={priced}
+          leftOverall={left}
+          next={nextOpen ? { label: `Next prize · ${nextOpen.prizeName} →`, go: () => go(nextOpen.slug) } : null}
+          onPay={() => {
+            setGameOpen(false);
+            setStage("pay");
+            setTimeout(() => document.getElementById("stb-pay")?.scrollIntoView({ block: "start" }), 50);
+          }}
+        />
+      ) : null}
+
       <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <div>
+        <div className="hidden md:block">
           <SpotTheBall
             key={cur.slug}
             imageSrc={cur.image}
@@ -176,7 +224,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
           </div>
         </div>
 
-        <aside className="field-ink p-6 lg:self-start">
+        <aside id="stb-pay" className={`field-ink p-6 lg:self-start ${stage === "place" ? "hidden md:block" : ""}`}>
           {stage === "place" ? (
             <>
               <MetaLabel>{`Now playing · ${cur.number}`}</MetaLabel>

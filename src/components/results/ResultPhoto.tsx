@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CountUp } from "@/components/motion/CountUp";
 import { Crop } from "@/components/graphics/Crop";
+import { toPercent } from "@/lib/stb/coords";
 
 type Pt = { x: number; y: number };
 
@@ -49,7 +50,7 @@ export function ResultPhoto({
     setPlay(false);
     requestAnimationFrame(() => requestAnimationFrame(() => setPlay(true)));
   };
-  const pos = (p: Pt) => ({ left: `${(p.x / width) * 100}%`, top: `${(p.y / height) * 100}%` });
+  const pos = (p: Pt) => toPercent(p, { width, height });
   const key = "flex items-center gap-2";
 
   return (

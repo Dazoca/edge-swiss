@@ -1,0 +1,406 @@
+"use client";
+
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { Pick } from "@/lib/basket";
+import type { Priced } from "@/lib/discount";
+import { pct } from "@/lib/discount";
+import { PLAY } from "@/lib/copy";
+import { rand } from "@/lib/utils";
+import { fitScale, initialMobileTransform, toScreen, variantWidth, type Pt, type Size } from "@/lib/stb/coords";
+import { PanZoom } from "@/lib/stb/panzoom";
+
+/** Next image optimiser URL for a width variant; the full master is the original file. */
+export function variantSrc(src: string, w: 1280 | 2560 | "full"): string {
+  if (w === "full") return src;
+  return "/_next/image?url=" + encodeURIComponent(src) + "&w=" + w + "&q=80";
+}
+
+export function compactCountdown(to: string, now = Date.now()): string {
+  const ms = Math.max(0, new Date(to).getTime() - now);
+  const d = Math.floor(ms / 86400000), h = Math.floor(ms / 3600000) % 24, m = Math.floor(ms / 60000) % 60;
+  const p = (n: number) => String(n).padStart(2, "0");
+  return d + "D " + p(h) + "H " + p(m) + "M";
+}
+
+const newId = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Math.random()).slice(2));
+const MAG = 96;
+const MAG_ZOOM = 3;
+
+type Props = {
+  prizeName: string;
+  number: string;
+  closesAt: string;
+  image: string;
+  master: Size;
+  focus: Pt | null;
+  picks: Pick[];
+  cap: number;
+  onPicks: (p: Pick[]) => void;
+  onClose: () => void;
+  priced: Priced;
+  /** Picks still to place across the whole basket (all prizes). */
+  leftOverall: number;
+  next?: { label: string; go: () => void } | null;
+  onPay: () => void;
+  editHref?: string;
+};
+
+export function MobileGame(p: Props) {
+  const { master, picks, cap } = p;
+  const stageRef = useRef<HTMLDivElement>(null);
+  const layerRef = useRef<HTMLDivElement>(null);
+  const magImgRef = useRef<HTMLImageElement>(null);
+  const coordsRef = useRef<HTMLSpanElement>(null);
+  const pinRefs = useRef(new Map<string, HTMLDivElement>());
+  const pz = useRef<PanZoom | null>(null);
+  const raf = useRef(0);
+  const [imgReady, setImgReady] = useState(false);
+  const [imgError, setImgError] = useState(false);
+  const [src, setSrc] = useState(() => variantSrc(p.image, 1280));
+  const srcLevel = useRef<1280 | 2560 | "full">(1280);
+  const [grid, setGrid] = useState(false);
+  const [sheet, setSheet] = useState(false);
+  const [editing, setEditing] = useState<string | null>(null);
+  const [live, setLive] = useState("");
+  const [toast, setToast] = useState<string | null>(null);
+  const [justLocked, setJustLocked] = useState<string | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+  const sizeOk = master.width > 0 && master.height > 0;
+  const closeRef = useRef(p.onClose);
+  closeRef.current = p.onClose;
+
+  // Apply the transform straight to the DOM — no React render per pointer move.
+  const apply = useCallback(() => {
+    raf.current = 0;
+    const z = pz.current;
+    const layer = layerRef.current;
+    if (!z || !layer) return;
+    const { scale, tx, ty } = z.t;
+    layer.style.transform = "translate3d(" + tx + "px," + ty + "px,0) scale(" + scale + ")";
+    pinRefs.current.forEach((el, id) => {
+      const pk = picks.find((q) => q.id === id);
+      if (!pk) return;
+      const s = toScreen(pk, z.t);
+      el.style.transform = "translate3d(" + s.x + "px," + s.y + "px,0)";
+    });
+    const c = z.crosshair();
+    if (coordsRef.current) coordsRef.current.textContent = "X " + c.x + " / Y " + c.y;
+    const mi = magImgRef.current;
+    if (mi) {
+      const ms = scale * MAG_ZOOM;
+      mi.style.transform = "translate3d(" + (MAG / 2 - (c.x + 0.5) * ms) + "px," + (MAG / 2 - (c.y + 0.5) * ms) + "px,0) scale(" + ms + ")";
+    }
+    // upgrade the image once the zoom needs it (1280 → 2560 → full master past 2×)
+    const want = variantWidth(scale, z.minScale, master, typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1);
+    const rank = { 1280: 0, 2560: 1, full: 2 } as const;
+    if (rank[want] > rank[srcLevel.current]) {
+      srcLevel.current = want;
+      const next = variantSrc(p.image, want);
+      const im = new Image();
+      im.onload = () => setSrc(next);
+      im.src = next;
+    }
+  }, [picks, master, p.image]);
+
+  const schedule = useCallback(() => {
+    if (!raf.current) raf.current = requestAnimationFrame(apply);
+  }, [apply]);
+
+  // init + resize / orientation change
+  useLayoutEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const measure = () => {
+      const r = el.getBoundingClientRect();
+      const view = { width: r.width, height: r.height };
+      if (!view.width || !view.height) return;
+      if (!pz.current) pz.current = new PanZoom(master, view, initialMobileTransform(view, master, p.focus));
+      else pz.current.setView(view);
+      apply();
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    window.addEventListener("orientationchange", measure);
+    return () => { ro.disconnect(); window.removeEventListener("orientationchange", measure); };
+  }, [master, p.focus, apply]);
+
+  useEffect(() => { apply(); }, [apply, picks]);
+
+  // lock page scroll + Escape
+  useEffect(() => {
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeRef.current(); };
+    window.addEventListener("keydown", onKey);
+    const t = setInterval(() => setNow(Date.now()), 30000);
+    return () => { document.documentElement.style.overflow = prev; window.removeEventListener("keydown", onKey); clearInterval(t); };
+  }, []);
+
+  const local = (e: { clientX: number; clientY: number }) => {
+    const r = stageRef.current!.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+
+  const onDown = (e: React.PointerEvent) => {
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    pz.current?.down(e.pointerId, local(e));
+  };
+  const onMove = (e: React.PointerEvent) => { if (pz.current) { pz.current.move(e.pointerId, local(e)); schedule(); } };
+  const onUp = (e: React.PointerEvent) => {
+    // A tap never places a pick; a double-tap zooms around the crosshair.
+    pz.current?.up(e.pointerId, e.timeStamp);
+    schedule();
+  };
+  const onWheel = (e: React.WheelEvent) => {
+    const z = pz.current; if (!z) return;
+    z.zoomTo(z.t.scale * Math.exp(-e.deltaY * 0.0015));
+    schedule();
+  };
+
+  // nudge pad: 1 master px per tap, hold to repeat
+  const hold = useRef<{ t?: ReturnType<typeof setTimeout>; i?: ReturnType<typeof setInterval> }>({});
+  const stopHold = () => { clearTimeout(hold.current.t); clearInterval(hold.current.i); hold.current = {}; };
+  const nudge = (dx: number, dy: number) => { pz.current?.nudge(dx, dy); schedule(); };
+  const startHold = (dx: number, dy: number) => {
+    stopHold();
+    nudge(dx, dy);
+    hold.current.t = setTimeout(() => { hold.current.i = setInterval(() => nudge(dx, dy), 50); }, 350);
+  };
+  useEffect(() => stopHold, []);
+
+  const full = picks.length >= cap;
+  const canLock = imgReady && sizeOk && !!pz.current;
+
+  const lock = () => {
+    const z = pz.current; if (!z || !canLock) return;
+    const c = z.crosshair();
+    if (editing) {
+      const n = picks.findIndex((q) => q.id === editing) + 1;
+      p.onPicks(picks.map((q) => (q.id === editing ? { ...q, x: c.x, y: c.y } : q)));
+      setLive("Pick " + n + " moved to X " + c.x + ", Y " + c.y);
+      setEditing(null);
+      return;
+    }
+    if (full) return;
+    const pick: Pick = { id: newId(), x: c.x, y: c.y };
+    const n = picks.length + 1;
+    p.onPicks([...picks, pick]);
+    navigator.vibrate?.(10);
+    setJustLocked(pick.id);
+    setLive("Pick " + n + " locked at X " + c.x + ", Y " + c.y);
+    setToast(PLAY.mobileLocked(n));
+    setTimeout(() => setToast(null), 2600);
+    setTimeout(() => setJustLocked(null), 500);
+  };
+
+  const focusPick = (id: string) => {
+    const pk = picks.find((q) => q.id === id); if (!pk || !pz.current) return;
+    pz.current.centreOn(pk, Math.max(pz.current.t.scale, pz.current.minScale * 2));
+    setEditing(id);
+    setSheet(false);
+    schedule();
+  };
+  const removePick = (id: string) => {
+    const n = picks.findIndex((q) => q.id === id) + 1;
+    p.onPicks(picks.filter((q) => q.id !== id));
+    setEditing(null);
+    setLive("Pick " + n + " deleted");
+  };
+
+  const editingN = editing ? picks.findIndex((q) => q.id === editing) + 1 : 0;
+  const allPlaced = p.leftOverall === 0;
+  let mainLabel: string;
+  let mainAction: () => void;
+  if (editing) { mainLabel = "Move pick " + editingN + " here"; mainAction = lock; }
+  else if (!full) { mainLabel = "Lock pick " + (picks.length + 1) + " of " + cap; mainAction = lock; }
+  else if (!allPlaced && p.next) { mainLabel = p.next.label; mainAction = p.next.go; }
+  else { mainLabel = "Pay " + rand(p.priced.totalCents) + " and lock picks"; mainAction = p.onPay; }
+  const mainDisabled = (editing || !full) ? !canLock : false;
+
+  // swipe the sheet handle up/down
+  const swipe = useRef<number | null>(null);
+
+  const btn = "flex min-h-[44px] min-w-[44px] items-center justify-center";
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={"Spot the Ball · " + p.prizeName}
+      data-stb-mobile
+      className="fixed inset-0 z-[100] flex flex-col bg-black text-white"
+      style={{ height: "100dvh", paddingTop: "env(safe-area-inset-top)", paddingLeft: "env(safe-area-inset-left)", paddingRight: "env(safe-area-inset-right)" }}
+    >
+      {/* top bar */}
+      <div className="flex items-center gap-2 border-b border-white/15 px-1 py-1">
+        <button type="button" onClick={p.onClose} className={btn + " text-[22px]"} aria-label="Close game">✕</button>
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-display text-[16px] font-medium leading-tight">{p.prizeName}</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-white/60" aria-label={"Closes in " + compactCountdown(p.closesAt, now)}>{p.number} · {compactCountdown(p.closesAt, now)}</p>
+        </div>
+        <p className="px-2 font-mono text-[15px] tabular-nums text-lime" aria-label={picks.length + " of " + cap + " picks placed"} data-progress>{picks.length} / {cap}</p>
+      </div>
+
+      {/* photo stage */}
+      <div
+        ref={stageRef}
+        className="relative min-h-0 flex-1 touch-none select-none overflow-hidden bg-[#1c1c1c]"
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={(e) => { pz.current?.up(e.pointerId); }}
+        onWheel={onWheel}
+        data-stage
+      >
+        <div ref={layerRef} className="absolute left-0 top-0 origin-top-left will-change-transform" style={{ width: master.width, height: master.height }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={src}
+            alt={"Match photograph for " + p.prizeName + ", ball removed"}
+            draggable={false}
+            width={master.width}
+            height={master.height}
+            onLoad={() => { setImgReady(true); setImgError(false); }}
+            onError={() => { if (srcLevel.current !== "full") { srcLevel.current = "full"; setSrc(p.image); } else setImgError(true); }}
+            className="pointer-events-none block h-full w-full max-w-none"
+            style={{ width: master.width, height: master.height }}
+          />
+          {grid ? (
+            <svg className="pointer-events-none absolute inset-0" width={master.width} height={master.height} aria-hidden="true">
+              <defs><pattern id="stbgrid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="rgba(255,255,255,.35)" strokeWidth="1" vectorEffect="non-scaling-stroke" /></pattern></defs>
+              <rect width="100%" height="100%" fill="url(#stbgrid)" />
+            </svg>
+          ) : null}
+        </div>
+
+        {!imgReady ? (
+          <div className="absolute inset-0 animate-pulse bg-gradient-to-b from-white/10 to-white/5 motion-reduce:animate-none" role="status" aria-label="Loading photo">
+            {imgError ? <p className="absolute inset-x-0 top-1/3 text-center text-[15px]">The photo could not load. Check your connection.</p> : null}
+          </div>
+        ) : null}
+
+        {/* pins */}
+        {picks.map((pk, i) => (
+          <div
+            key={pk.id}
+            ref={(el) => { if (el) pinRefs.current.set(pk.id, el); else pinRefs.current.delete(pk.id); }}
+            className="pointer-events-none absolute left-0 top-0"
+            aria-hidden="true"
+          >
+            <span className={"absolute -left-[13px] -top-[13px] flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 font-mono text-[12px] font-bold " + (pk.id === editing ? "border-white bg-white text-black" : "border-black bg-lime text-black") + (pk.id === justLocked ? " motion-safe:animate-[stbpop_.45s_ease-out]" : "")}>{i + 1}</span>
+          </div>
+        ))}
+
+        {/* fixed crosshair */}
+        <div className="pointer-events-none absolute left-1/2 top-1/2" aria-hidden="true">
+          <svg width="44" height="44" viewBox="-22 -22 44 44" className="absolute -left-[22px] -top-[22px] overflow-visible">
+            <circle r="12" fill="none" stroke="black" strokeWidth="3" /><circle r="12" fill="none" stroke="white" strokeWidth="1.5" />
+            <path d="M-22 0H-5M5 0H22M0 -22V-5M0 5V22" stroke="black" strokeWidth="3" /><path d="M-22 0H-5M5 0H22M0 -22V-5M0 5V22" stroke="#d4ff3a" strokeWidth="1.5" />
+            <circle r="1.2" fill="#d4ff3a" />
+          </svg>
+          {/* magnifier, 3× current zoom, above the crosshair */}
+          <div className="absolute overflow-hidden rounded-full border-2 border-white bg-black shadow-lg" style={{ width: MAG, height: MAG, left: -MAG / 2, top: -MAG - 40 }} data-magnifier>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img ref={magImgRef} src={src} alt="" draggable={false} className="absolute left-0 top-0 block max-w-none origin-top-left" style={{ width: master.width, height: master.height }} />
+            <span className="absolute left-1/2 top-0 h-full w-px bg-lime/80" /><span className="absolute left-0 top-1/2 h-px w-full bg-lime/80" />
+          </div>
+        </div>
+
+        {/* hint / coords */}
+        <p className="pointer-events-none absolute inset-x-3 top-2 text-center text-[13px] leading-5 text-white [text-shadow:0_1px_2px_#000]">{editing ? "Line up pick " + editingN + ", then move it here." : PLAY.mobileHint}</p>
+        <span ref={coordsRef} className="pointer-events-none absolute bottom-2 left-2 rounded bg-black/70 px-2 py-1 font-mono text-[12px] tabular-nums" data-coords>X – / Y –</span>
+        <button type="button" onClick={() => setGrid((g) => !g)} aria-pressed={grid} className={btn + " absolute bottom-1 right-1 rounded bg-black/70 px-3 font-mono text-[12px] uppercase"}>Grid {grid ? "on" : "off"}</button>
+        {toast ? <p className="pointer-events-none absolute inset-x-6 top-12 rounded bg-lime px-3 py-2 text-center text-[14px] font-medium text-black motion-safe:animate-[stbpop_.3s_ease-out]">{toast}</p> : null}
+      </div>
+
+      {/* nudge pad + main action */}
+      <div className="flex items-center gap-2 border-t border-white/15 px-2 py-2">
+        <div className="grid grid-cols-3 grid-rows-2 gap-1" aria-label="Nudge the crosshair one pixel" role="group">
+          {([["↑", 0, -1, "Nudge up", "col-start-2"], ["←", -1, 0, "Nudge left", "col-start-1 row-start-2"], ["↓", 0, 1, "Nudge down", "col-start-2 row-start-2"], ["→", 1, 0, "Nudge right", "col-start-3 row-start-2"]] as const).map(([g, dx, dy, label, pos]) => (
+            <button
+              key={label}
+              type="button"
+              aria-label={label}
+              className={"flex h-[44px] w-[44px] items-center justify-center rounded border border-white/25 bg-white/10 text-[18px] active:bg-white/30 " + pos}
+              onPointerDown={(e) => { e.preventDefault(); startHold(dx, dy); }}
+              onPointerUp={stopHold}
+              onPointerLeave={stopHold}
+              onPointerCancel={stopHold}
+              onClick={(e) => { if (e.detail === 0) nudge(dx, dy); }}
+              onContextMenu={(e) => e.preventDefault()}
+            >{g}</button>
+          ))}
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          {editing ? (
+            <div className="flex gap-1">
+              <button type="button" onClick={() => removePick(editing)} className={btn + " flex-1 rounded border border-white/30 text-[14px]"}>Delete pick {editingN}</button>
+              <button type="button" onClick={() => setEditing(null)} className={btn + " flex-1 rounded border border-white/30 text-[14px]"}>Cancel</button>
+            </div>
+          ) : null}
+          <button type="button" onClick={mainAction} disabled={mainDisabled} data-main className="min-h-[52px] w-full rounded bg-lime px-3 font-display text-[17px] font-semibold text-black disabled:opacity-40">
+            {mainLabel}
+          </button>
+        </div>
+      </div>
+
+      {/* bottom sheet */}
+      <div className="border-t border-white/15 bg-[#111]" style={{ paddingBottom: "env(safe-area-inset-bottom)" }} data-sheet={sheet ? "open" : "closed"}>
+        <button
+          type="button"
+          aria-expanded={sheet}
+          aria-controls="stb-sheet"
+          onClick={() => setSheet((s) => !s)}
+          onPointerDown={(e) => { swipe.current = e.clientY; }}
+          onPointerUp={(e) => { if (swipe.current != null) { const d = e.clientY - swipe.current; if (d < -24) setSheet(true); if (d > 24) setSheet(false); } swipe.current = null; }}
+          className="flex min-h-[44px] w-full flex-col items-center justify-center"
+        >
+          <span className="h-1 w-10 rounded bg-white/40" aria-hidden="true" />
+          <span className="sr-only">{sheet ? "Hide order details" : "Show order details"}</span>
+        </button>
+        <div className="flex items-center gap-2 px-3 pb-2">
+          <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto" role="list" aria-label="Your picks">
+            {Array.from({ length: cap }, (_, i) => {
+              const pk = picks[i];
+              return pk ? (
+                <button key={pk.id} type="button" role="listitem" onClick={() => focusPick(pk.id)} aria-label={"Pick " + (i + 1) + " at X " + pk.x + ", Y " + pk.y + ". Move or delete."} className={"flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full font-mono text-[14px] font-bold " + (pk.id === editing ? "bg-white text-black" : "bg-lime text-black")}>{i + 1}</button>
+              ) : (
+                <span key={"e" + i} role="listitem" aria-label={"Pick " + (i + 1) + " not placed"} className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border-2 border-dashed border-white/40 font-mono text-[14px] text-white/50">{i + 1}</span>
+              );
+            })}
+          </div>
+          <p className="shrink-0 font-mono text-[15px] tabular-nums" data-total>{rand(p.priced.totalCents)}</p>
+        </div>
+        {sheet ? (
+          <div id="stb-sheet" className="space-y-2 border-t border-white/10 px-3 py-3 text-[15px]">
+            <div className="flex justify-between"><span>Subtotal · {p.priced.qty} {p.priced.qty === 1 ? "ticket" : "tickets"}</span><span className="font-mono">{rand(p.priced.subtotalCents)}</span></div>
+            {p.priced.discountCents > 0 && p.priced.tier ? (
+              <div className="flex justify-between text-lime"><span>Bulk discount · {pct(p.priced.tier.percent)}</span><span className="font-mono">−{rand(p.priced.discountCents)}</span></div>
+            ) : null}
+            <div className="flex justify-between font-semibold"><span>Total</span><span className="font-mono">{rand(p.priced.totalCents)}</span></div>
+            {p.priced.next ? (
+              <p className="rounded bg-white/10 px-3 py-2 text-[14px]">Add {p.priced.next.need} more {p.priced.next.need === 1 ? "ticket" : "tickets"} for {pct(p.priced.next.tier.percent)} off your order.</p>
+            ) : null}
+            <a href={p.editHref ?? "/cart"} className="flex min-h-[44px] items-center justify-center rounded border border-white/30">Edit basket</a>
+          </div>
+        ) : null}
+      </div>
+      <p aria-live="polite" className="sr-only" data-live>{live}</p>
+    </div>
+  );
+}
+
+/** Small screens get the immersive game; desktop keeps its layout. */
+export function useIsMobile(): boolean {
+  const [m, setM] = useState(false);
+  useEffect(() => {
+    const q = window.matchMedia("(max-width: 767px)");
+    const f = () => setM(q.matches);
+    f();
+    q.addEventListener("change", f);
+    return () => q.removeEventListener("change", f);
+  }, []);
+  return m;
+}
+
+export const fitFor = fitScale;

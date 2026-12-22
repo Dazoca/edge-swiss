@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { coverTransform, pickAt } from "@/lib/stb/coords";
 
 export type OverlayPoint = { x: number; y: number; label: string };
 export type Overlay = { marks?: OverlayPoint[]; judged?: OverlayPoint | null; picks?: (OverlayPoint & { winner?: boolean })[] };
@@ -30,10 +31,9 @@ export function JudgeCanvas({ imageSrc, width: IMG_W, height: IMG_H, mark, onMar
 
   const toImage = useCallback((sx: number, sy: number) => {
     const rect = wrapRef.current!.getBoundingClientRect();
-    const cx = (sx - rect.left - rect.width / 2) / zoom;
-    const cy = (sy - rect.top - rect.height / 2) / zoom;
-    const scale = Math.max(rect.width / IMG_W, rect.height / IMG_H);
-    return { x: clamp(Math.round(cx / scale + IMG_W / 2), 0, IMG_W), y: clamp(Math.round(cy / scale + IMG_H / 2), 0, IMG_H) };
+    // Shared Spot-the-Ball maths: same master-pixel space as player picks.
+    const m = { width: IMG_W, height: IMG_H };
+    return pickAt({ x: sx - rect.left, y: sy - rect.top }, coverTransform({ width: rect.width, height: rect.height }, m, zoom), m);
   }, [zoom, IMG_W, IMG_H]);
 
   useEffect(() => {

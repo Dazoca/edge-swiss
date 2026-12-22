@@ -75,7 +75,7 @@ export const catalogue = cache(async (): Promise<Catalogue> => {
 
     const [links, images, counts] = await Promise.all([
       rest<LinkRow>(`competition_prizes?select=prize_id,ticket_price_cents,max_paid_tickets_per_person,sort_order&competition_id=eq.${c.id}`),
-      rest<{ public_image_path: string; width_px: number; height_px: number }>(`game_images_public?select=public_image_path,width_px,height_px&competition_id=eq.${c.id}`),
+      rest<{ public_image_path: string; width_px: number; height_px: number; mobile_focus_x: number | null; mobile_focus_y: number | null }>(`game_images_public?select=public_image_path,width_px,height_px,mobile_focus_x,mobile_focus_y&competition_id=eq.${c.id}`),
       rest<{ prize_id: string; tickets_sold: number }>(`prize_ticket_counts?select=prize_id,tickets_sold&competition_id=eq.${c.id}`),
     ]);
     const img = images[0];
@@ -95,6 +95,7 @@ export const catalogue = cache(async (): Promise<Catalogue> => {
       imageWidth: img?.width_px ?? 3200,
       imageHeight: img?.height_px ?? 2133,
       gameImage: img ? gameImageUrl(img.public_image_path) : undefined,
+      mobileFocus: img && img.mobile_focus_x != null && img.mobile_focus_y != null ? { x: img.mobile_focus_x, y: img.mobile_focus_y } : null,
     };
     const byId = new Map(prizeRows.map((p) => [p.id, p]));
     const offers: Offer[] = [...links]
@@ -117,6 +118,7 @@ export const catalogue = cache(async (): Promise<Catalogue> => {
           imageWidth: period.imageWidth,
           imageHeight: period.imageHeight,
           gameImage: period.gameImage,
+          mobileFocus: period.mobileFocus,
         }];
       });
     return { prizes, period, offers, source: "database" };

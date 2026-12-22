@@ -39,6 +39,11 @@ export async function POST(req: NextRequest) {
     if (kind === "answer" && (dims.width !== before!.width_px || dims.height !== before!.height_px)) {
       return reject(`The answer image must match the ball-removed image size (${before!.width_px}×${before!.height_px}); got ${dims.width}×${dims.height}`);
     }
+    if (kind === "public" && before && (dims.width !== before.width_px || dims.height !== before.height_px)) {
+      // Picks are master-pixel coordinates; a different master size would silently move every pick.
+      const { count } = await db.from("order_lines").select("id", { count: "exact", head: true }).eq("competition_id", comp.id);
+      if ((count ?? 0) > 0) return reject(`Picks already exist in ${before.width_px}×${before.height_px} pixel space; a replacement must be the same size (got ${dims.width}×${dims.height})`, 409);
+    }
     const sha = await sha256Hex(buf);
 
     const patch = kind === "public"

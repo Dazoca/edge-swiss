@@ -24,6 +24,8 @@ export type PlayRow = {
   /** Pixel size of `image`; picks are stored in this space, origin top-left. */
   imageWidth: number;
   imageHeight: number;
+  /** Optional mobile focus point in master px. */
+  mobileFocus: { x: number; y: number } | null;
   closesAt: string;
   live: boolean;
   tone: FieldTone;
@@ -52,6 +54,7 @@ export async function playRows(): Promise<PlayRow[]> {
       image: c.gameImage ?? p.image,
       imageWidth: c.gameImage ? c.imageWidth : 3200,
       imageHeight: c.gameImage ? c.imageHeight : 2133,
+      mobileFocus: c.gameImage ? c.mobileFocus ?? null : null,
       closesAt: c.closesAt,
       live: c.status === "live",
       tone: f.tone,

@@ -9,7 +9,7 @@ export type JudgingResult = {
 };
 export type JudgingView = {
   competition: { id: string; number: string; title: string | null; slug: string; status: string; closesAt: string };
-  image: null | { src: string; width: number; height: number; sha256: string | null; answerSrc: string | null; sha256Answer: string | null };
+  image: null | { src: string; width: number; height: number; sha256: string | null; answerSrc: string | null; sha256Answer: string | null; focus: { x: number; y: number } | null };
   marks: JudgingMark[]; ticketCount: number;
   /** The prizes in this period, with ticket price and ticket count. */
   prizes: { id: string; slug: string; name: string; priceCents: number; tickets: number }[];

@@ -50,6 +50,8 @@ export type Period = {
   imageHeight: number;
   /** Public URL of the period's ball-removed game image (game_images), when one is uploaded. */
   gameImage?: string;
+  /** Admin-set point (master px) the mobile portrait window opens on. */
+  mobileFocus?: { x: number; y: number } | null;
 };
 
 /**
@@ -73,6 +75,7 @@ export type Offer = {
   imageWidth: number;
   imageHeight: number;
   gameImage?: string;
+  mobileFocus?: { x: number; y: number } | null;
 };
 
 export type TicketRow = {

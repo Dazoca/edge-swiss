@@ -64,7 +64,7 @@ export async function loadCompetition(db: SupabaseClient, id: string) {
 
 export async function loadGameImage(db: SupabaseClient, competitionId: string) {
   const { data } = await db.from("game_images").select("*").eq("competition_id", competitionId).maybeSingle();
-  return data as null | { id: string; competition_id: string; public_image_path: string; answer_image_path: string | null; width_px: number; height_px: number; sha256_public: string | null; sha256_answer: string | null; judges_x: number | null; judges_y: number | null };
+  return data as null | { id: string; competition_id: string; public_image_path: string; answer_image_path: string | null; width_px: number; height_px: number; sha256_public: string | null; sha256_answer: string | null; mobile_focus_x: number | null; mobile_focus_y: number | null; judges_x: number | null; judges_y: number | null };
 }
 
 export async function loadMarks(db: SupabaseClient, competitionId: string): Promise<MarkRow[]> {
@@ -166,7 +166,7 @@ export async function judgingView(db: SupabaseClient, id: string): Promise<impor
   const r = result as null | Record<string, any>;
   return {
     competition: { id: comp.id, number: comp.number, title: comp.title, slug: comp.slug, status: comp.status, closesAt: comp.closes_at },
-    image: img ? { src: publicImageUrl(img.public_image_path), width: img.width_px, height: img.height_px, sha256: img.sha256_public, answerSrc, sha256Answer: img.sha256_answer } : null,
+    image: img ? { src: publicImageUrl(img.public_image_path), width: img.width_px, height: img.height_px, sha256: img.sha256_public, answerSrc, sha256Answer: img.sha256_answer, focus: img.mobile_focus_x != null && img.mobile_focus_y != null ? { x: img.mobile_focus_x, y: img.mobile_focus_y } : null } : null,
     marks: marks.map((m) => ({ slot: m.judge_slot, name: m.judge_name, markedAt: m.marked_at, ...(complete ? { x: m.x, y: m.y } : {}) })),
     ticketCount: tickets.count ?? 0,
     prizes,

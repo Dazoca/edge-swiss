@@ -31,6 +31,35 @@ const btn = "border-2 border-ink px-4 py-2 font-mono text-[11px] uppercase track
 const btnSignal = "border-2 border-signal bg-signal px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-paper hover:opacity-90 disabled:opacity-40 disabled:pointer-events-none";
 const fmt = (n: number) => n.toLocaleString("en-CH", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
 
+/** Optional "mobile focus point": where the portrait 4:5 mobile game window opens (master px). */
+function MobileFocus({ comp, image, onDone }: { comp: string; image: { width: number; height: number; focus: { x: number; y: number } | null }; onDone: (m: string, ok: boolean) => void }) {
+  const [x, setX] = useState(image.focus ? String(image.focus.x) : "");
+  const [y, setY] = useState(image.focus ? String(image.focus.y) : "");
+  const [busy, setBusy] = useState(false);
+  const save = async (clear: boolean) => {
+    setBusy(true);
+    try {
+      await post("/api/admin/judging/game-image/focus", { competitionId: comp, x: clear ? null : Number(x), y: clear ? null : Number(y) });
+      if (clear) { setX(""); setY(""); }
+      onDone(clear ? "Mobile focus point cleared (centre of image)" : `Mobile focus point set to X ${x}, Y ${y}`, true);
+    } catch (e) { onDone(e instanceof Error ? e.message : String(e), false); }
+    setBusy(false);
+  };
+  const inp = "w-24 border-2 border-ink bg-paper px-2 py-1 font-mono text-[13px]";
+  return (
+    <div className="mt-4 border border-rule p-4" data-mobile-focus>
+      <p className="font-mono text-[11px] uppercase tracking-[0.08em]">Mobile focus point (optional)</p>
+      <p className="mt-1 text-[14px] text-ink-muted">Phones open on a portrait 4:5 window of the image centred here. Image pixels, 0–{image.width - 1} × 0–{image.height - 1}. Empty = image centre. Does not affect picks.</p>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <label className="flex items-center gap-2 font-mono text-[12px]">X <input className={inp} inputMode="numeric" value={x} onChange={(e) => setX(e.target.value.replace(/\D/g, ""))} aria-label="Mobile focus X" /></label>
+        <label className="flex items-center gap-2 font-mono text-[12px]">Y <input className={inp} inputMode="numeric" value={y} onChange={(e) => setY(e.target.value.replace(/\D/g, ""))} aria-label="Mobile focus Y" /></label>
+        <button type="button" className={btn} disabled={busy || x === "" || y === ""} onClick={() => save(false)}>Save focus</button>
+        <button type="button" className={btn} disabled={busy || !image.focus} onClick={() => save(true)}>Clear</button>
+      </div>
+    </div>
+  );
+}
+
 function Upload({ comp, kind, label, hint, disabled, onDone }: { comp: string; kind: "public" | "answer"; label: string; hint: string; disabled?: boolean; onDone: (m: string) => void }) {
   const ref = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<string | null>(null);
@@ -107,6 +136,7 @@ export function JudgingAdmin({ view }: { view: JudgingView }) {
           <Upload comp={c.id} kind="public" label="Ball-removed image" hint="Public. What players and judges see. Locked once a judge has marked it." disabled={busy || confirmed || marks.length > 0} onDone={(t) => { setMsg({ ok: true, text: t }); router.refresh(); }} />
           <Upload comp={c.id} kind="answer" label="Answer image (optional)" hint="Private. The original photo with the ball, same pixel size." disabled={busy || confirmed || !image} onDone={(t) => { setMsg({ ok: true, text: t }); router.refresh(); }} />
         </div>
+        {image ? <MobileFocus comp={c.id} image={image} onDone={(t, ok) => { setMsg({ ok, text: t }); router.refresh(); }} /> : null}
       </section>
 
       <section>

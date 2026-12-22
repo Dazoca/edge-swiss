@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { Button } from "@/components/raster/Button";
 import type { Pick } from "@/lib/basket";
 import { tick } from "@/lib/sound";
+import { coverTransform, pickAt } from "@/lib/stb/coords";
 
 /** Legacy fixture size, used when a competition has no game_images row yet. */
 const FALLBACK_W = 3200;
@@ -52,12 +53,10 @@ export function SpotTheBall({
       const el = wrapRef.current;
       if (!el) return { x: 0, y: 0 };
       const rect = el.getBoundingClientRect();
-      const cx = (sx - rect.left - rect.width / 2) / zoom;
-      const cy = (sy - rect.top - rect.height / 2) / zoom;
-      const scale = Math.max(rect.width / IMG_W, rect.height / IMG_H);
+      // Shared maths (src/lib/stb/coords): master px from the stored master size, never the loaded variant.
+      const t = coverTransform({ width: rect.width, height: rect.height }, { width: IMG_W, height: IMG_H }, zoom);
       return {
-        x: clamp(Math.round(cx / scale + IMG_W / 2), 0, IMG_W),
-        y: clamp(Math.round(cy / scale + IMG_H / 2), 0, IMG_H),
+        ...pickAt({ x: sx - rect.left, y: sy - rect.top }, t, { width: IMG_W, height: IMG_H }),
       };
     },
     [zoom, IMG_W, IMG_H],
@@ -213,7 +212,7 @@ export function SpotTheBall({
     if (!selected) return;
     onPicks(
       picks.map((p) =>
-        p.id === selected ? { ...p, x: clamp(p.x + dx, 0, IMG_W), y: clamp(p.y + dy, 0, IMG_H) } : p,
+        p.id === selected ? { ...p, x: clamp(p.x + dx, 0, IMG_W - 1), y: clamp(p.y + dy, 0, IMG_H - 1) } : p,
       ),
     );
   };

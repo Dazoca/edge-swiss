@@ -684,3 +684,5 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
   .edge-pc__name { font-size: 20px; }
   .edge-pc__cta { min-height: 48px; margin: 0 14px 14px; font-size: 13px; }
 }
+
+@keyframes stbpop { 0% { transform: scale(.4); opacity: 0 } 60% { transform: scale(1.25); opacity: 1 } 100% { transform: scale(1) } }

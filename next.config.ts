@@ -10,6 +10,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
+    // Spot the Ball serves 1280 / 2560 variants of the game image; the full master loads past 2× zoom.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1280, 1920, 2048, 2560, 3840],
     // Prize photos uploaded in the admin live in Supabase storage (bucket prize-images).
     remotePatterns: [{ protocol: "https", hostname: "ptogbbesemosgxratdft.supabase.co", pathname: "/storage/v1/object/public/**" }],
   },
