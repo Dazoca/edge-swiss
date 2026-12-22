@@ -65,7 +65,7 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
                     <li key={r.slug} className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-rule py-5 md:grid-cols-[96px_minmax(0,1fr)_auto] md:items-center">
                       <Link
                         href={`/prizes/${r.prizeSlug}`}
-                        className={`field-ink relative flex aspect-[4/5] items-end overflow-hidden p-2`}
+                        className={`field-lilac relative flex aspect-[4/5] items-end overflow-hidden p-2`}
                         data-wipe={r.tone}
                         data-wipe-word={r.word}
                         aria-label={r.prizeName}

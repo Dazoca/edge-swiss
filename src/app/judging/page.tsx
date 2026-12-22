@@ -61,7 +61,7 @@ export default function JudgingPage() {
             className="h-xl col-span-4 mt-8 md:col-span-6 lg:col-span-8"
             lines={[
               { text: JUDGING.title },
-              { text: JUDGING.turn, className: "text-ink-faint" },
+              { text: JUDGING.turn, className: "text-cobalt" },
             ]}
           />
 
@@ -105,7 +105,7 @@ export default function JudgingPage() {
       />
 
       {/* ── Process stages ── */}
-      <section className="page border-b border-rule">
+      <section className="page field-lilac">
         <div className="grid-12 py-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{"The process"}</MetaLabel>

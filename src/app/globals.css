@@ -233,7 +233,11 @@ a:hover .edge-img img {
    component placed inside reads correctly without its own dark or colour variant. */
 .field-ink    { --paper:#0a0a0a; --paper-raised:#161616; --paper-sunk:#1f1f1f; --ink:#f2f1ed; --ink-muted:#a3a29d; --ink-faint:#6f6e6a; --rule:#333333; --rule-faint:#1e1e1e; --signal: #2f4bff; --signal-ink:#7a8cff; --mark:#f2f1ed; }
 /* Decorative fields retired: every prize/section field is ink. Blue = action only. */
-.field-cobalt, .field-lilac, .field-lime, .field-signal { --paper:#0a0a0a; --paper-raised:#161616; --paper-sunk:#1f1f1f; --ink:#f2f1ed; --ink-muted:#a3a29d; --ink-faint:#6f6e6a; --rule:#333333; --rule-faint:#1e1e1e; --signal: #2f4bff; --signal-ink:#7a8cff; --mark:#f2f1ed; }
+.field-cobalt { --paper:#2f4bff; --paper-raised:#3d57ff; --paper-sunk:#2540e6; --ink:#f2f1ed; --ink-muted:#e4e7ff; --ink-faint:rgba(242,241,237,.7); --rule:rgba(242,241,237,.35); --rule-faint:rgba(242,241,237,.14); --signal:#f2f1ed; --on-signal:#0a0a0a; --signal-ink:#f2f1ed; --action:#f2f1ed; --on-action:#0a0a0a; --action-ink:#f2f1ed; --cobalt:#f2f1ed; --mark:#f2f1ed; }
+/* Lilac: big calm blocks + every photo-less prize tile. Blue buttons stay blue on it. Lime/signal tones fold into lilac. */
+.field-lilac, .field-lime, .field-signal { --paper:#c9b8ff; --paper-raised:#d6c9ff; --paper-sunk:#b9a6f5; --ink:#0a0a0a; --ink-muted:#3b3552; --ink-faint:rgba(10,10,10,.55); --rule:rgba(10,10,10,.28); --rule-faint:rgba(10,10,10,.12); --signal-ink:#1d33d6; --action-ink:#1d33d6; --mark:#0a0a0a; }
+.edge-pc--feature .field-lilac { --paper:#2f4bff; --paper-sunk:#2540e6; --ink:#f2f1ed; --ink-muted:#e4e7ff; --rule:rgba(242,241,237,.35); --mark:#f2f1ed; }
+.field-cobalt .rs-ticker__item::after { background:#f2f1ed; }
 .field-ink, .field-cobalt, .field-lilac, .field-lime, .field-signal {
   background: var(--paper);
   color: var(--ink);
@@ -436,7 +440,7 @@ html.js .edge-hero-fig[data-sr][data-in="true"] .edge-hero-fig__word { transform
 .rs-ticker--line { background: var(--action); color: #ffffff; border-color: var(--action); }
 .rs-ticker--line .rs-ticker__track { gap: 24px; padding: 28px 0; animation-duration: 60s; }
 .rs-ticker--line .rs-ticker__item { font: 600 18px/24px var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; gap: 24px; }
-.rs-ticker--line .rs-ticker__item::after { width: 9px; height: 9px; background: #0a0a0a; }
+.rs-ticker--line .rs-ticker__item::after { width: 9px; height: 9px; background: #c9b8ff; }
 
 .edge-ph { background:
   linear-gradient(to top right, transparent calc(50% - .5px), var(--rule) calc(50% - .5px), var(--rule) calc(50% + .5px), transparent calc(50% + .5px)),
@@ -730,7 +734,7 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-qa__handle span { display: block; width: 44px; height: 4px; background: #0a0a0a; opacity: .3; }
 .edge-qa__handle:focus-visible span { opacity: 1; }
 .edge-qa__panel { will-change: transform; }
-.edge-qa__hero { position: relative; margin: 0 -16px; height: 168px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #0a0a0a; }
+.edge-qa__hero { position: relative; margin: 0 -16px; height: 168px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--paper); color: var(--mark, var(--ink)); }
 .edge-qa__hero img { object-fit: cover; }
 .edge-qa__hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,.35), transparent 45%); pointer-events: none; }
 .edge-qa__word { font-family: var(--font-poster); text-transform: uppercase; color: #f2f1ed; font-size: 72px; line-height: .85; letter-spacing: -.02em; }

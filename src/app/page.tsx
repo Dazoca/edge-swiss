@@ -58,7 +58,7 @@ export default async function Home() {
           <Lines
             as="h1"
             className="h-hero"
-            lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-ink-faint" }]}
+            lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-cobalt" }]}
           />
         </div>
 
@@ -147,7 +147,7 @@ export default async function Home() {
       </div>
 
       {/* {03} How it works */}
-      <section className="page relative overflow-hidden">
+      <section className="page field-lilac relative overflow-hidden">
         <Pitch className="pointer-events-none absolute -right-[40%] top-1/2 w-[170%] -translate-y-1/2 text-[color:var(--rule)] md:-right-[8%] md:w-[72%]" />
         <div className="grid-12 relative py-16 lg:py-24">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
@@ -240,7 +240,7 @@ export default async function Home() {
       </section>
 
       {/* {05} Closing call */}
-      <section className="page field-ink">
+      <section className="page field-cobalt">
         <div className="grid-12 items-end gap-y-10 py-16 lg:py-28">
           <div className="col-span-4 md:col-span-6 lg:col-span-8">
             <MetaLabel className="text-ink">{`${liveCount} prizes live now`}</MetaLabel>

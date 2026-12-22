@@ -73,7 +73,7 @@ export default function HowItWorksPage() {
             className="h-xl col-span-4 mt-8 md:col-span-6 lg:col-span-8"
             lines={[
               { text: HOW_IT_WORKS.title },
-              { text: HOW_IT_WORKS.turn, className: "text-ink-faint" },
+              { text: HOW_IT_WORKS.turn, className: "text-cobalt" },
             ]}
           />
 
@@ -97,7 +97,7 @@ export default function HowItWorksPage() {
       />
 
       {/* ── Steps ── */}
-      <section className="page border-b border-rule">
+      <section className="page field-lilac">
         <div className="grid-12 py-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{"The steps"}</MetaLabel>

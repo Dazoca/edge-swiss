@@ -12,7 +12,7 @@ export function WinnersStrip({ winners }: { winners: PastWinner[] }) {
   const list = winners.slice(0, 6);
   if (list.length === 0) return null;
   return (
-    <section className="page border-b border-rule" aria-label="Recent winners">
+    <section className="page field-lilac" aria-label="Recent winners">
       <div className="py-12 lg:py-16">
         <div className="flex items-baseline justify-between border-b border-rule pb-2">
           <MetaLabel className="text-ink">{"Recent winners"}</MetaLabel>

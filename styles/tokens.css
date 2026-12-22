@@ -23,7 +23,7 @@
   --lime: var(--win); /* Acid Signal · acid lime. On ink, frame or photos only (15:1 on ink); as a fill on paper never carries meaning alone. Micro-graphic nodes, up-markers and data highlights on dark. */
   --cobalt: var(--action); /* Acid Signal · cobalt. The partner to vermilion: data series, nodes and markers on paper, full-bleed campaign fields. Usable as text on paper (5:1). */
   --on-cobalt: #f2f1ed; /* Text on a cobalt fill. */
-  --lilac: #0a0a0a; /* retired: decorative lilac now ink */ /* Acid Signal · lilac. Soft relief: campaign fields, secondary data series, quiet backgrounds. Text on lilac is ink. */
+  --lilac: #c9b8ff; /* Lilac. Big calm colour blocks (how it works, trust, winners) and every photo-less prize tile. Text on lilac is ink (11:1). */ /* Acid Signal · lilac. Soft relief: campaign fields, secondary data series, quiet backgrounds. Text on lilac is ink. */
   --rule-faint: #e2e1dc; /* Background grid lines behind diagrams and data panels. Barely visible by design. */
 }
 [data-theme="graphite"] {
