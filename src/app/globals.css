@@ -652,3 +652,22 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 @media (prefers-reduced-motion: reduce) {
   .edge-wf__slide, .edge-wf__slide .edge-wf__img, .edge-wf__slide .edge-wf__word { animation: none; }
 }
+
+/* Compact photo-led prize card */
+.edge-pgrid5 { display: grid !important; grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 12px !important; }
+.edge-pgrid5 > * { grid-column: auto !important; }
+@media (min-width: 768px) { .edge-pgrid5 { grid-template-columns: repeat(3, minmax(0,1fr)) !important; gap: 16px !important; } }
+@media (min-width: 1024px) { .edge-pgrid5 { grid-template-columns: repeat(5, minmax(0,1fr)) !important; } }
+.edge-pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)) !important; gap: 16px !important; }
+@media (max-width: 767.98px) { .edge-pgrid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 12px !important; } }
+.edge-pc { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--rule); background: var(--paper); transition: border-color 150ms; }
+.edge-pc:hover { border-color: var(--ink); }
+.edge-pc__img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; container-type: inline-size; display: flex; align-items: center; justify-content: center; background: var(--paper-sunk, #e8e7e2); }
+.edge-pc__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms; }
+.edge-pc:hover .edge-pc__img img { transform: scale(1.04); }
+.edge-pc__word { font-family: var(--font-poster); line-height: 0.82; text-transform: uppercase; white-space: nowrap; color: var(--mark); }
+.edge-pc__tag { position: absolute; left: 8px; top: 8px; background: #f2f1ed; color: #0a0a0a; padding: 2px 6px; font-size: 10px; }
+.edge-pc__tag.is-live { color: #0a0a0a; }
+.edge-pc__body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 10px 12px 12px; }
+.edge-pc__name { font-family: var(--font-display); font-weight: 500; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
+@media (max-width: 767.98px) { .edge-pc__body .meta { font-size: 10px; } }
