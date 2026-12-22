@@ -388,6 +388,12 @@ html.js .edge-measure[data-in="true"] .edge-measure__late { opacity: 1; }
 /* ================= Mockup pass: shop cards, hero crosshair, line ticker ================= */
 .h-shop { font: 600 clamp(56px, 10vw, 144px)/0.88 var(--font-display); letter-spacing: -0.055em; }
 
+html { scroll-padding-top: 120px; }
+.edge-pgrid5 { display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; }
+@media (min-width: 768px) { .edge-pgrid5 { grid-template-columns: repeat(2, minmax(0,1fr)); } .edge-pgrid5 > :nth-child(1) { grid-column: 1 / -1; } }
+@media (min-width: 1024px) { .edge-pgrid5 { grid-template-columns: repeat(6, minmax(0,1fr)); } .edge-pgrid5 > * { grid-column: span 2; } .edge-pgrid5 > :nth-child(-n+2) { grid-column: span 3; } }
+.edge-wcar { scrollbar-width: none; scroll-padding-left: 0; }
+.edge-wcar::-webkit-scrollbar { display: none; }
 .edge-pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; }
 .edge-pcard { border: 1px solid var(--paper); transition: background-color 150ms, color 150ms, border-color 150ms; }
 @media (hover: hover) {

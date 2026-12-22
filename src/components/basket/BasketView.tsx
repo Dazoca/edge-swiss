@@ -93,7 +93,7 @@ export function BasketView({ rows }: { rows: PlayRow[] }) {
               </div>
             </div>
 
-            <aside className="col-span-4 mt-12 md:col-span-6 lg:col-span-4 lg:col-start-9 lg:mt-8 lg:self-start lg:sticky lg:top-6">
+            <aside className="col-span-4 mt-12 md:col-span-6 lg:col-span-4 lg:col-start-9 lg:mt-8 lg:self-start lg:sticky lg:top-28">
               <MetaLabel className="text-ink">Your ticket</MetaLabel>
               <Ticket
                 className="mt-3"

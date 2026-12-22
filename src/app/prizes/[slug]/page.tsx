@@ -11,7 +11,6 @@ import { BuyBar } from "@/components/raster/BuyBar";
 import { Countdown } from "@/components/raster/Countdown";
 import { PhotoViewerProvider, PhotoGallery, ViewPhotosButton } from "@/components/prizes/PhotoViewer";
 import { prizeField, uploadedImages } from "@/lib/brand";
-import { VerticalType } from "@/components/raster/VerticalType";
 import { BundlePicker } from "@/components/raster/BundlePicker";
 import { Footer } from "@/components/raster/Footer";
 import { listOffers, getPrize } from "@/lib/data";
@@ -45,11 +44,7 @@ export default async function PrizePage({
         <BuyBar slug={competition.slug} priceCents={competition.ticketPriceCents} closesAt={competition.closesAt} />
       ) : null}
 
-      <div className="grid grid-cols-1 md:grid-cols-[120px_minmax(0,1fr)]">
-        <div className="sticky top-0 hidden h-screen md:block">
-          <VerticalType>{prize.brand}</VerticalType>
-        </div>
-
+      <div>
         <main className="min-w-0">
           <section className="page border-b border-rule">
             <div className="grid-12 pt-6 pb-10">
@@ -60,7 +55,7 @@ export default async function PrizePage({
                 </MetaLabel>
               </div>
 
-              <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-7">
+              <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-6">
                 <Lines
                   as="h1"
                   className="h-xl"
@@ -98,7 +93,7 @@ export default async function PrizePage({
                 </div>
               </div>
 
-              <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-5 lg:mt-8">
+              <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-6 lg:mt-8">
                 <div className="group relative" data-sr>
                   <PrizeField
                     tone={field.tone}

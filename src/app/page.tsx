@@ -15,6 +15,8 @@ import { HeroVideo } from "@/components/home/HeroVideo";
 import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { HeroCrosshair } from "@/components/home/HeroCrosshair";
+import { WinnersCarousel } from "@/components/home/WinnersCarousel";
+import { PAST_WINNERS } from "@/lib/mock/past-winners";
 import { playRows } from "@/lib/data/rows";
 import { catalogue } from "@/lib/data";
 import { HOW_STEPS, HOME } from "@/lib/copy";
@@ -40,6 +42,7 @@ export default async function Home() {
 
   const liveCount = rows.filter((r) => r.live).length;
   const minPrice = Math.min(...rows.map((r) => r.priceCents));
+  const featured = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)].slice(0, 5);
   return (
     <div className="min-h-screen" data-catalogue={source}>
       <Masthead current="/" />
@@ -103,6 +106,9 @@ export default async function Home() {
         ]}
       />
 
+      {/* Past winners (mock data until real results are published) */}
+      <WinnersCarousel winners={PAST_WINNERS} />
+
       {/* {02} Prize list */}
       <section className="page" id="prizes">
         <div className="grid-12 py-16 lg:py-24">
@@ -116,8 +122,13 @@ export default async function Home() {
             lines={[{ text: HOME.prizeListTitle }, { text: HOME.prizeListTurn, faint: true }]}
           />
 
-          <div className="edge-pgrid col-span-4 mt-12 md:col-span-6 lg:col-span-12">
-            {rows.map((r) => <PrizeCard key={r.slug} row={r} ratio="1 / 1" />)}
+          <div className="edge-pgrid5 col-span-4 mt-12 md:col-span-6 lg:col-span-12">
+            {featured.map((r, i) => <PrizeCard key={r.slug} row={r} ratio={i < 2 ? "16 / 10" : "1 / 1"} />)}
+          </div>
+
+          <div className="col-span-4 mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-rule pt-6 md:col-span-6 lg:col-span-12">
+            <MetaLabel>Showing {featured.length} of {rows.length} prizes</MetaLabel>
+            <Button href="/prizes" variant="ink">{`See all ${rows.length} prizes →`}</Button>
           </div>
         </div>
       </section>
@@ -141,7 +152,7 @@ export default async function Home() {
           </div>
 
           <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-5">
-            <div className="lg:sticky lg:top-24">
+            <div className="lg:sticky lg:top-32">
               <Lines
                 className="h-xl"
                 lines={[{ text: HOME.howTitle }, { text: HOME.howTurn, faint: true }]}

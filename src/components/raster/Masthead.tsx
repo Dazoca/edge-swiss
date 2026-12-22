@@ -13,7 +13,7 @@ const NAV = [
 
 export async function Masthead({ current }: { current?: string }) {
   return (
-    <header className="page border-b-2 border-ink">
+    <header className="page sticky top-0 z-20 border-b-2 border-ink bg-paper">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pb-1 pt-4 md:py-4">
         <Link href="/" className="flex items-center gap-3" aria-label="Edge Swiss home">
           <Logo className="h-7 w-7 shrink-0 text-ink" />
