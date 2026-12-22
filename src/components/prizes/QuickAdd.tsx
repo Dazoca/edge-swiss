@@ -70,7 +70,6 @@ export function QuickAddHost({ tiers = [] }: { tiers?: DiscountTier[] }) {
   if (!row) return null;
   const price = row.priceCents;
   const list = activeTiers(tiers);
-  // Best value = the largest option that earns the top tier reachable among the options.
   const opt = OPTIONS.map((n) => ({ n, p: priceOrder(tiers, n, n * price) }));
   const bestPct = Math.max(0, ...opt.map((o) => o.p.tier?.percent ?? 0));
   const best = bestPct > 0 ? opt.find((o) => (o.p.tier?.percent ?? 0) === bestPct)?.n : undefined;
@@ -78,25 +77,33 @@ export function QuickAddHost({ tiers = [] }: { tiers?: DiscountTier[] }) {
   const basketPriced = priceOrder(tiers, after, 0);
   const next = basketPriced.next;
   const own = priceOrder(tiers, qty, qty * price);
+  const top = list.length ? Math.max(...list.map((t) => t.minQty)) : 0;
+  const fill = top ? Math.min(1, after / top) : 0;
 
   return (
     <div className="edge-qa" data-quick-add-dialog>
       <div className="edge-qa__overlay" onClick={close} aria-hidden="true" />
       <div ref={panel} className="edge-qa__panel" role="dialog" aria-modal="true" aria-labelledby="edge-qa-title">
-        <button type="button" className="edge-qa__x" onClick={close} aria-label="Close">✕</button>
-        <div className="flex items-center gap-3 pr-12">
-          <div className={`edge-qa__thumb${row.photo ? "" : ` field-${row.tone}`}`}>
-            {row.photo ? <Image src={row.photo} alt="" fill sizes="96px" /> : <span>{row.word}</span>}
+        <span className="edge-qa__handle" aria-hidden="true" />
+        <div className={`edge-qa__hero${row.photo ? "" : ` field-${row.tone}`}`}>
+          {row.photo ? <Image src={row.photo} alt="" fill sizes="(min-width:640px) 520px, 100vw" /> : <span className="edge-qa__word" aria-hidden="true">{row.word}</span>}
+          <span className="edge-qa__reg edge-qa__reg--tl" aria-hidden="true" />
+          <span className="edge-qa__reg edge-qa__reg--br" aria-hidden="true" />
+          <div className="edge-qa__chips">
+            {row.live ? <span className="edge-qa__live meta"><i />Live</span> : null}
+            <Countdown to={row.closesAt} />
           </div>
-          <div className="min-w-0">
-            <p className="meta text-ink-muted">{row.number} · {rand(price)} per ticket</p>
-            <h2 id="edge-qa-title" className="mt-1 font-display text-[20px] font-medium leading-[1.1] tracking-[-0.02em]">{row.prizeName}</h2>
-          </div>
+          <button type="button" className="edge-qa__x" onClick={close} aria-label="Close">✕</button>
+        </div>
+        <div className="edge-qa__head">
+          <p className="meta text-ink-muted">{row.number} · {rand(price)} per ticket</p>
+          <h2 id="edge-qa-title" className="edge-qa__title">{row.prizeName}</h2>
+          {row.valueCents ? <p className="edge-qa__worth">Worth <b className="tabular">{rand(row.valueCents)}</b></p> : null}
         </div>
 
         {added === null ? (
           <>
-            <div role="radiogroup" aria-label="How many tickets" className="mt-5 grid grid-cols-2 gap-2">
+            <div role="radiogroup" aria-label="How many tickets" className="edge-qa__opts">
               {opt.map(({ n, p }, i) => {
                 const on = qty === n;
                 return (
@@ -108,14 +115,19 @@ export function QuickAddHost({ tiers = [] }: { tiers?: DiscountTier[] }) {
                     data-qty={n}
                     {...(i === 2 ? { "data-autofocus": true } : {})}
                     onClick={() => setQty(n)}
-                    className={`edge-qa__opt${on ? " is-on" : ""}`}
+                    className={`edge-qa__opt${on ? " is-on" : ""}${best === n ? " is-best" : ""}`}
                   >
                     {best === n ? <span className="edge-qa__best meta">Best value</span> : null}
-                    <span className="block text-[15px] font-medium">{n} {n === 1 ? "ticket" : "tickets"}</span>
-                    <span className="tabular mt-1 block text-[18px] font-semibold">{rand(p.totalCents)}</span>
-                    <span className="meta mt-1 block opacity-75">
-                      {p.tier ? <><s className="tabular">{rand(p.subtotalCents)}</s> · save {pct(p.tier.percent)}</> : "Full price"}
-                    </span>
+                    {on ? <span className="edge-qa__check" aria-hidden="true">✓</span> : null}
+                    <span className="edge-qa__n tabular">{n}</span>
+                    <span className="meta block">{n === 1 ? "ticket" : "tickets"}</span>
+                    <span className="tabular mt-2 block text-[17px] font-semibold">{rand(p.totalCents)}</span>
+                    {p.tier ? (
+                      <span className="mt-1 flex flex-wrap items-center gap-1">
+                        <s className="tabular text-[12px] opacity-60">{rand(p.subtotalCents)}</s>
+                        <span className="edge-qa__stamp meta">Save {pct(p.tier.percent)}</span>
+                      </span>
+                    ) : <span className="meta mt-1 block opacity-60">Full price</span>}
                   </button>
                 );
               })}
@@ -135,29 +147,43 @@ export function QuickAddHost({ tiers = [] }: { tiers?: DiscountTier[] }) {
             </div>
 
             {list.length ? (
-              <p className="mt-4 border border-dashed border-rule px-3 py-2 text-[13px] leading-[18px]" data-qa-basket-note>
-                Discounts count across your whole basket. {inBasket > 0 ? <>You have {inBasket} {inBasket === 1 ? "ticket" : "tickets"} already; this makes {after}. </> : null}
-                {basketPriced.tier ? <>That earns {pct(basketPriced.tier.percent)} off. </> : null}
-                {next ? <>Add {next.need} more for {pct(next.tier.percent)} off.</> : <>You&apos;re on the top discount.</>}
-              </p>
+              <div className="edge-qa__prog" data-qa-basket-note>
+                <p className="meta flex justify-between gap-2">
+                  <span>{next ? <><b className="tabular">{after} of {next.tier.minQty}</b> tickets to {pct(next.tier.percent)} off</> : <>Top discount unlocked · {pct(basketPriced.tier?.percent ?? 0)} off</>}</span>
+                  {inBasket > 0 ? <span className="text-ink-muted">incl. {inBasket} in basket</span> : null}
+                </p>
+                <div className="edge-qa__bar" role="progressbar" aria-valuemin={0} aria-valuemax={top} aria-valuenow={Math.min(after, top)} aria-label="Progress to bulk discount">
+                  <span className="edge-qa__fill" style={{ transform: `scaleX(${fill})` }} />
+                  {list.map((t) => (
+                    <span key={t.minQty} className={`edge-qa__tick${after >= t.minQty ? " is-hit" : ""}`} style={{ left: `${(t.minQty / top) * 100}%` }}>
+                      <em className="meta">{t.minQty}</em>
+                    </span>
+                  ))}
+                </div>
+                <p className="mt-5 text-[12px] leading-[16px] text-ink-muted">Discounts count across your whole basket.{basketPriced.tier ? <> This basket earns {pct(basketPriced.tier.percent)} off.</> : null}</p>
+              </div>
             ) : null}
 
-            <button
-              type="button"
-              className="edge-qa__cta mt-4"
-              data-qa-add
-              onClick={(e) => {
-                basket.add(row.slug, qty);
-                flyTicket(e.currentTarget, qty);
-                setAdded(qty);
-              }}
-            >
-              Add {qty} {qty === 1 ? "ticket" : "tickets"} · {rand(own.totalCents)}
-            </button>
+            <div className="edge-qa__dock">
+              <button
+                type="button"
+                className="edge-qa__cta edge-qa__cta--big"
+                data-qa-add
+                onClick={(e) => {
+                  basket.add(row.slug, qty);
+                  flyTicket(e.currentTarget, qty);
+                  setAdded(qty);
+                }}
+              >
+                Add {qty} {qty === 1 ? "ticket" : "tickets"} · <span key={own.totalCents} className="edge-qa__tickn tabular">{rand(own.totalCents)}</span>
+              </button>
+              {own.discountCents > 0 ? <p className="edge-qa__save meta">You save <b className="tabular">{rand(own.discountCents)}</b></p> : null}
+            </div>
           </>
         ) : (
-          <div className="mt-5" role="status" data-qa-success>
-            <p className="font-display text-[22px] font-medium leading-[1.15] tracking-[-0.02em]">
+          <div className="edge-qa__done" role="status" data-qa-success>
+            <span className="edge-qa__burst" aria-hidden="true"><i /><i /><i /><i /></span>
+            <p className="font-display text-[26px] font-medium leading-[1.1] tracking-[-0.02em]">
               ✓ {added} {added === 1 ? "ticket" : "tickets"} added
             </p>
             <p className="mt-1 text-[14px] text-ink-muted">Basket: {inBasket} {inBasket === 1 ? "ticket" : "tickets"}{priceOrder(tiers, inBasket, 0).tier ? ` · ${pct(priceOrder(tiers, inBasket, 0).tier!.percent)} bulk discount` : ""}</p>
@@ -169,10 +195,21 @@ export function QuickAddHost({ tiers = [] }: { tiers?: DiscountTier[] }) {
           </div>
         )}
 
-        <p className="mt-4 text-[12px] leading-[16px] text-ink-muted">
+        <p className="edge-qa__legal text-[12px] leading-[16px] text-ink-muted">
           18+ only. Play responsibly. Each ticket is one pick in a game of skill; prices are confirmed at checkout. Secure payment, no card details stored.
         </p>
       </div>
     </div>
   );
+}
+
+function Countdown({ to }: { to: string }) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => { const t = window.setInterval(() => setNow(Date.now()), 1000); return () => window.clearInterval(t); }, []);
+  const ms = new Date(to).getTime() - now;
+  if (!Number.isFinite(ms)) return null;
+  if (ms <= 0) return <span className="edge-qa__cd meta">Closed</span>;
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60;
+  const p2 = (x: number) => String(x).padStart(2, "0");
+  return <span className="edge-qa__cd meta tabular">Closes {d > 0 ? `${d}d ` : ""}{p2(h)}:{p2(m)}:{p2(sec)}</span>;
 }
