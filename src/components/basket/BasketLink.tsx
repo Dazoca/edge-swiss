@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useBasket, ticketCount } from "@/lib/basket";
 import { rand } from "@/lib/utils";
+import { priceOrder, type DiscountTier } from "@/lib/discount";
 
 /** Header basket button: ticket count and running total. Lime once it holds a ticket. */
-export function BasketLink({ prices = {}, className = "" }: { prices?: Record<string, number>; className?: string }) {
+export function BasketLink({ prices = {}, tiers = [], className = "" }: { prices?: Record<string, number>; tiers?: DiscountTier[]; className?: string }) {
   const b = useBasket();
   const n = ticketCount(b);
-  const total = Object.entries(b.items).reduce((a, [slug, q]) => a + q * (prices[slug] ?? 0), 0);
+  const subtotal = Object.entries(b.items).reduce((a, [slug, q]) => a + q * (prices[slug] ?? 0), 0);
+  const total = priceOrder(tiers, n, subtotal).totalCents;
   return (
     <Link
       href="/cart"

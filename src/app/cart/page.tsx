@@ -1,7 +1,7 @@
 import { Masthead } from "@/components/raster/Masthead";
 import { Footer } from "@/components/raster/Footer";
 import { BasketView } from "@/components/basket/BasketView";
-import { playRows } from "@/lib/data/rows";
+import { discountTiers, playRows } from "@/lib/data/rows";
 
 export const metadata = { title: "Basket — Edge Swiss" };
 
@@ -9,7 +9,7 @@ export default async function BasketPage() {
   return (
     <div className="min-h-screen">
       <Masthead />
-      <BasketView rows={await playRows()} />
+      <BasketView rows={await playRows()} tiers={await discountTiers()} />
       <Footer />
     </div>
   );

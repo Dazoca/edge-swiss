@@ -5,19 +5,22 @@ import { useRouter } from "next/navigation";
 import { basket } from "@/lib/basket";
 import { Button } from "./Button";
 import { rand } from "@/lib/utils";
+import { pct, priceOrder, type DiscountTier } from "@/lib/discount";
+import { TierLadder } from "@/components/basket/Discount";
 
 const BUNDLES = [
   { qty: 1, note: "One pick" },
+  { qty: 3, note: "Three picks" },
   { qty: 5, note: "Five picks" },
   { qty: 10, note: "Ten picks" },
-  { qty: 25, note: "25 picks" },
 ];
 
-export function BundlePicker({ priceCents, slug, number }: { priceCents: number; slug?: string; number?: string }) {
+export function BundlePicker({ priceCents, slug, number, tiers = [] }: { priceCents: number; slug?: string; number?: string; tiers?: DiscountTier[] }) {
   const [qty, setQty] = useState(5);
   const router = useRouter();
 
   const subtotal = qty * priceCents;
+  const priced = priceOrder(tiers, qty, subtotal);
 
   return (
     <div className="edge-stub p-6">
@@ -52,14 +55,21 @@ export function BundlePicker({ priceCents, slug, number }: { priceCents: number;
         })}
       </div>
 
+      <TierLadder tiers={tiers} qty={qty} className="mt-4" />
+
       <div className="edge-ticket mt-5">
         <div className="edge-ticket__main">
           <p className="meta text-ink-muted">
             {number ? `${number} · ` : ""}Admit {qty} {qty === 1 ? "pick" : "picks"}
           </p>
           <p key={qty} className="edge-tick tabular mt-2 font-display text-[44px] font-semibold leading-none tracking-[-0.04em]">
-            {rand(subtotal)}
+            {rand(priced.totalCents)}
           </p>
+          {priced.tier ? (
+            <p className="meta mt-2 text-ink-muted">
+              <s className="tabular">{rand(subtotal)}</s> · {pct(priced.tier.percent)} bulk discount
+            </p>
+          ) : null}
         </div>
         <div className="edge-ticket__side">
           <p className="meta text-right text-ink-muted">

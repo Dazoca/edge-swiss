@@ -18,9 +18,11 @@ import { useMember } from "@/lib/member";
 import { rand } from "@/lib/utils";
 import { CHECKOUT, CTA, PLAY } from "@/lib/copy";
 import type { PlayRow } from "@/lib/data/rows";
+import { priceOrder, type DiscountTier } from "@/lib/discount";
+import { DiscountRows } from "@/components/basket/Discount";
 
 /** The game for everything in the basket: place one pick per ticket, then pay here. */
-export function PlaySession({ rows, focus, initialStage }: { rows: PlayRow[]; focus?: string; initialStage?: "place" | "pay" }) {
+export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: PlayRow[]; tiers?: DiscountTier[]; focus?: string; initialStage?: "place" | "pay" }) {
   const b = useBasket();
   const ready = useHydrated();
   const { member, ready: memberReady } = useMember();
@@ -93,7 +95,8 @@ export function PlaySession({ rows, focus, initialStage }: { rows: PlayRow[]; fo
   const tickets = lines.reduce((a, r) => a + qty(r.slug), 0);
   const placed = lines.reduce((a, r) => a + picksOf(r.slug).length, 0);
   const left = tickets - placed;
-  const total = lines.reduce((a, r) => a + qty(r.slug) * r.priceCents, 0);
+  const priced = priceOrder(tiers, tickets, lines.reduce((a, r) => a + qty(r.slug) * r.priceCents, 0));
+  const total = priced.totalCents;
   const nextOpen = lines.find((r) => r.slug !== cur.slug && picksOf(r.slug).length < qty(r.slug));
 
   const pay = async () => {
@@ -102,7 +105,7 @@ export function PlaySession({ rows, focus, initialStage }: { rows: PlayRow[]; fo
     try {
       const ids = Object.fromEntries(rows.map((r) => [r.slug, r.prizeId]));
       const picks = basketTickets(b).map((t) => ({ prizeId: t.prizeId ?? ids[t.prizeSlug], x: t.x, y: t.y }));
-      const r = await memberFetch<{ redirectUrl: string }>("/api/checkout", { method: "POST", body: { tickets: picks, idempotencyKey: idem } });
+      const r = await memberFetch<{ redirectUrl: string }>("/api/checkout", { method: "POST", body: { tickets: picks, idempotencyKey: idem, expectedTotalCents: total } });
       window.location.href = r.redirectUrl;
     } catch (e) {
       const status = (e as { status?: number }).status;
@@ -228,7 +231,8 @@ export function PlaySession({ rows, focus, initialStage }: { rows: PlayRow[]; fo
                 )}
               </div>
 
-              <div className="mt-6 flex items-baseline justify-between border-t border-rule pt-4">
+              <DiscountRows priced={priced} className="mt-6 border-t border-rule pt-3" />
+              <div className="mt-3 flex items-baseline justify-between border-t border-rule pt-4">
                 <MetaLabel>Total</MetaLabel>
                 <p className="tabular font-display text-[28px] font-semibold leading-none tracking-[-0.03em]">{rand(total)}</p>
               </div>
@@ -264,6 +268,7 @@ export function PlaySession({ rows, focus, initialStage }: { rows: PlayRow[]; fo
                     <span className="tabular shrink-0">{rand(qty(r.slug) * r.priceCents)}</span>
                   </li>
                 ))}
+                {priced.tier || priced.next ? <li className="border-b border-rule py-2"><DiscountRows priced={priced} /></li> : null}
                 <li className="flex items-baseline justify-between py-3">
                   <MetaLabel className="text-ink">Total · {tickets} {tickets === 1 ? "pick" : "picks"}</MetaLabel>
                   <span className="tabular font-display text-[32px] font-semibold leading-none tracking-[-0.03em] text-lime">{rand(total)}</span>

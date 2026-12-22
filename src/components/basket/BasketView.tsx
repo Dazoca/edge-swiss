@@ -12,15 +12,18 @@ import { useMember } from "@/lib/member";
 import { rand, randShort } from "@/lib/utils";
 import { CART } from "@/lib/copy";
 import type { PlayRow } from "@/lib/data/rows";
+import { priceOrder, type DiscountTier } from "@/lib/discount";
+import { DiscountRows } from "./Discount";
 
-export function BasketView({ rows }: { rows: PlayRow[] }) {
+export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: DiscountTier[] }) {
   const b = useBasket();
   const ready = useHydrated();
   const { member, ready: memberReady } = useMember();
   const needsAccount = memberReady && !member;
   const lines = rows.filter((r) => (b.items[r.slug] ?? 0) > 0);
   const tickets = lines.reduce((a, r) => a + b.items[r.slug], 0);
-  const total = lines.reduce((a, r) => a + b.items[r.slug] * r.priceCents, 0);
+  const priced = priceOrder(tiers, tickets, lines.reduce((a, r) => a + b.items[r.slug] * r.priceCents, 0));
+  const total = priced.totalCents;
 
   return (
     <section className="page border-b border-rule">
@@ -103,6 +106,7 @@ export function BasketView({ rows }: { rows: PlayRow[] }) {
                 sideValue={String(tickets)}
                 punch={{ total: tickets, done: lines.reduce((n, r) => n + Math.min(b.items[r.slug], (b.picks[r.slug] ?? []).length), 0) }}
               />
+              <DiscountRows priced={priced} className="mt-4" />
               <div className="mt-5">
                 <Button href={needsAccount ? "/join?next=/play" : "/play"} variant="signal" block>Proceed to play →</Button>
               </div>

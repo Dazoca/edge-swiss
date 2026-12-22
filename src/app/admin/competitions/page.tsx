@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { supabaseService } from "@/lib/supabase-server";
 import { CompetitionsManager, type AdminCompetition, type AdminPrize } from "@/components/admin/CompetitionsManager";
+import { DiscountTiersPanel, type TierPeriod } from "@/components/admin/DiscountTiersPanel";
+import { parseTiers } from "@/lib/discount";
 
 export const metadata = { title: "Competition periods — Admin", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -9,6 +11,7 @@ export const dynamic = "force-dynamic";
 export default async function AdminCompetitionsPage() {
   let competitions: AdminCompetition[] = [];
   let prizes: AdminPrize[] = [];
+  let tierPeriods: TierPeriod[] = [];
   let loadError: string | null = null;
   try {
     const db = supabaseService();
@@ -26,6 +29,7 @@ export default async function AdminCompetitionsPage() {
       perPrize.set(`${r.competition_id}:${r.prize_id}`, (perPrize.get(`${r.competition_id}:${r.prize_id}`) ?? 0) + 1);
     }
     prizes = p.data ?? [];
+    tierPeriods = (c.data ?? []).filter((r) => !r.archived_at).map((r) => ({ id: r.id, number: r.number, title: r.title ?? "", status: r.status, tiers: parseTiers(r.discount_tiers) }));
     competitions = (c.data ?? []).map((r) => ({
       id: r.id, number: r.number, slug: r.slug, title: r.title ?? "", status: r.status,
       opensAt: r.opens_at, closesAt: r.closes_at, archivedAt: r.archived_at,
@@ -54,7 +58,10 @@ export default async function AdminCompetitionsPage() {
         {loadError ? (
           <p className="font-mono text-[12px] text-signal">Could not load competition periods: {loadError}</p>
         ) : (
-          <CompetitionsManager initial={competitions} prizes={prizes} />
+          <>
+            <CompetitionsManager initial={competitions} prizes={prizes} />
+            <DiscountTiersPanel periods={tierPeriods} />
+          </>
         )}
       </main>
     </div>

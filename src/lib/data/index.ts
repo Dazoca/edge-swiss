@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { FIXTURE_OFFERS, FIXTURE_PERIOD, PRIZES } from "./store";
 import type { Offer, Period, Prize } from "./types";
+import { parseTiers } from "@/lib/discount";
 
 const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -33,7 +34,7 @@ type PrizeRow = {
 };
 type PeriodRow = {
   id: string; number: string; slug: string; title: string | null; lane: string; status: string; opens_at: string; closes_at: string;
-  max_paid_tickets_per_person: number; game_type: string; rules_version: string;
+  max_paid_tickets_per_person: number; game_type: string; rules_version: string; discount_tiers?: unknown;
 };
 type LinkRow = { prize_id: string; ticket_price_cents: number; max_paid_tickets_per_person: number | null; sort_order: number };
 
@@ -89,6 +90,7 @@ export const catalogue = cache(async (): Promise<Catalogue> => {
       gameType: c.game_type,
       rulesVersion: c.rules_version,
       maxPaidTicketsPerPerson: c.max_paid_tickets_per_person,
+      discountTiers: parseTiers(c.discount_tiers),
       ticketsSold: counts.reduce((a, n) => a + n.tickets_sold, 0),
       imageWidth: img?.width_px ?? 3200,
       imageHeight: img?.height_px ?? 2133,

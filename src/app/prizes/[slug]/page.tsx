@@ -14,6 +14,7 @@ import { prizeField, uploadedImages } from "@/lib/brand";
 import { BundlePicker } from "@/components/raster/BundlePicker";
 import { Footer } from "@/components/raster/Footer";
 import { listOffers, getPrize } from "@/lib/data";
+import { discountTiers } from "@/lib/data/rows";
 import { rand, randShort } from "@/lib/utils";
 
 export async function generateStaticParams() {
@@ -139,7 +140,7 @@ export default async function PrizePage({
               <div className="col-span-4 md:col-span-6 lg:col-span-5">
                 <p className="meta text-ink">{`{03} Tickets`}</p>
                 <div className="mt-4">
-                  <BundlePicker priceCents={competition.ticketPriceCents} slug={live ? competition.slug : undefined} number={competition.number} />
+                  <BundlePicker tiers={await discountTiers()} priceCents={competition.ticketPriceCents} slug={live ? competition.slug : undefined} number={competition.number} />
                 </div>
               </div>
 

@@ -1,3 +1,4 @@
+import type { DiscountTier } from "@/lib/discount";
 export type PrizeCategory =
   | "car"
   | "gold"
@@ -42,6 +43,8 @@ export type Period = {
   rulesVersion: string;
   /** Period-wide cap on paid tickets per person (across all its prizes). */
   maxPaidTicketsPerPerson: number;
+  /** Bulk discount tiers (on total tickets per order). */
+  discountTiers?: DiscountTier[];
   ticketsSold: number;
   imageWidth: number;
   imageHeight: number;

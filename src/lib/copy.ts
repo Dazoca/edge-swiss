@@ -42,7 +42,7 @@ export const HOW_STEPS = [
   {
     n: "02",
     title: "Add tickets to your basket",
-    body: "Each ticket is bought for one prize, at that prize's price, and is one pick on the competition's match photo. Mix prizes in one basket.",
+    body: "Each ticket is bought for one prize, at that prize's price, and is one pick on the competition's match photo. Mix prizes in one basket. Bulk discounts count every ticket in the basket: 3+ tickets 5% off, 5+ 10%, 10+ 15%.",
   },
   {
     n: "03",

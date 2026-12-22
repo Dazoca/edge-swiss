@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { BasketLink } from "@/components/basket/BasketLink";
-import { priceMap } from "@/lib/data/rows";
+import { discountTiers, priceMap } from "@/lib/data/rows";
 import { AccountLink } from "@/components/auth/AccountLink";
 import { HeaderHeight } from "./HeaderHeight";
 
@@ -46,7 +46,7 @@ export async function Masthead({ current }: { current?: string }) {
 
         <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
           <AccountLink active={current === "/join" || current === "/account"} />
-          <BasketLink prices={await priceMap()} />
+          <BasketLink prices={await priceMap()} tiers={await discountTiers()} />
         </div>
       </div>
     </header>

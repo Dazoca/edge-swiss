@@ -1,4 +1,5 @@
 import { catalogue } from "./index";
+import type { DiscountTier } from "@/lib/discount";
 import { prizeField, uploadedImages } from "@/lib/brand";
 import type { FieldTone } from "@/components/motion/PrizeField";
 
@@ -63,4 +64,9 @@ export async function playRows(): Promise<PlayRow[]> {
 /** Ticket price in cents for every prize in the active period, keyed by prize slug. */
 export async function priceMap(): Promise<Record<string, number>> {
   return Object.fromEntries((await catalogue()).offers.map((c) => [c.slug, c.ticketPriceCents]));
+}
+
+/** Bulk discount tiers of the active period (empty when none is live). */
+export async function discountTiers(): Promise<DiscountTier[]> {
+  return (await catalogue()).period?.discountTiers ?? [];
 }
