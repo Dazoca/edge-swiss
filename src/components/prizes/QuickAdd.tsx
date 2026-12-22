@@ -22,6 +22,7 @@ export function QuickAddHost({ tiers = [] }: { tiers?: DiscountTier[] }) {
   const [added, setAdded] = useState<number | null>(null);
   const opener = useRef<HTMLElement | null>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const overlay = useRef<HTMLDivElement>(null);
   const b = useBasket();
   const inBasket = ticketCount(b);
 
@@ -67,6 +68,66 @@ export function QuickAddHost({ tiers = [] }: { tiers?: DiscountTier[] }) {
     return () => { document.body.style.overflow = prev; window.clearTimeout(t); document.removeEventListener("keydown", onKey); };
   }, [row, added, close]);
 
+  // Mobile bottom sheet: swipe down to close (handle/hero anywhere; body only when scrolled to top).
+  useEffect(() => {
+    const el = panel.current;
+    if (!row || !el) return;
+    const reduce = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let y0 = 0, x0 = 0, dy = 0, armed = false, drag = false, zone = false;
+    let samples: { y: number; t: number }[] = [];
+    const set = (v: number, anim: boolean) => {
+      el.style.transition = anim && !reduce() ? "transform 260ms cubic-bezier(.2,.8,.2,1)" : "none";
+      el.style.transform = v ? `translateY(${v}px)` : "";
+      const o = overlay.current;
+      if (o) { o.style.transition = el.style.transition.replace("transform", "opacity"); o.style.opacity = String(Math.max(0, 1 - v / (el.offsetHeight || 1))); }
+    };
+    const start = (e: TouchEvent) => {
+      if (window.matchMedia("(min-width: 640px)").matches || e.touches.length !== 1) { armed = false; return; }
+      const t = e.target as HTMLElement;
+      zone = !!t.closest(".edge-qa__handle, .edge-qa__hero");
+      armed = zone || el.scrollTop <= 0;
+      drag = false; dy = 0;
+      y0 = e.touches[0].clientY; x0 = e.touches[0].clientX;
+      samples = [{ y: y0, t: e.timeStamp }];
+    };
+    const move = (e: TouchEvent) => {
+      if (!armed) return;
+      const y = e.touches[0].clientY, d = y - y0;
+      if (!drag) {
+        if (Math.abs(e.touches[0].clientX - x0) > Math.abs(d) && Math.abs(d) > 6) { armed = false; return; }
+        if (d < -6 && !zone) { armed = false; return; }
+        if (d > 6 && (zone || el.scrollTop <= 0)) { drag = true; y0 = y; } else return;
+      }
+      e.preventDefault();
+      const raw = y - y0;
+      dy = raw >= 0 ? raw : -Math.sqrt(-raw) * 2;
+      samples.push({ y, t: e.timeStamp }); if (samples.length > 6) samples.shift();
+      set(dy, false);
+    };
+    const end = () => {
+      if (!armed || !drag) { armed = false; return; }
+      armed = drag = false;
+      const a = samples[0], b = samples[samples.length - 1];
+      const v = b && a && b.t > a.t ? (b.y - a.y) / (b.t - a.t) : 0;
+      const h = el.offsetHeight || 1;
+      if (dy > h * 0.3 || (v > 0.5 && dy > 0)) {
+        if (reduce()) { close(); return; }
+        set(h, true);
+        window.setTimeout(close, 240);
+      } else set(0, true);
+    };
+    el.addEventListener("touchstart", start, { passive: true });
+    el.addEventListener("touchmove", move, { passive: false });
+    el.addEventListener("touchend", end);
+    el.addEventListener("touchcancel", end);
+    return () => {
+      el.removeEventListener("touchstart", start);
+      el.removeEventListener("touchmove", move);
+      el.removeEventListener("touchend", end);
+      el.removeEventListener("touchcancel", end);
+    };
+  }, [row, close]);
+
   if (!row) return null;
   const price = row.priceCents;
   const list = activeTiers(tiers);
@@ -82,9 +143,9 @@ export function QuickAddHost({ tiers = [] }: { tiers?: DiscountTier[] }) {
 
   return (
     <div className="edge-qa" data-quick-add-dialog>
-      <div className="edge-qa__overlay" onClick={close} aria-hidden="true" />
+      <div ref={overlay} className="edge-qa__overlay" onClick={close} aria-hidden="true" />
       <div ref={panel} className="edge-qa__panel" role="dialog" aria-modal="true" aria-labelledby="edge-qa-title">
-        <span className="edge-qa__handle" aria-hidden="true" />
+        <button type="button" className="edge-qa__handle" onClick={close} aria-label="Close" data-qa-handle><span aria-hidden="true" /></button>
         <div className={`edge-qa__hero${row.photo ? "" : ` field-${row.tone}`}`}>
           {row.photo ? <Image src={row.photo} alt="" fill sizes="(min-width:640px) 520px, 100vw" /> : <span className="edge-qa__word" aria-hidden="true">{row.word}</span>}
           <span className="edge-qa__reg edge-qa__reg--tl" aria-hidden="true" />

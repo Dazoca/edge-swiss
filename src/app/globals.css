@@ -728,7 +728,10 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-qa { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-end; justify-content: center; }
 .edge-qa__overlay { position: absolute; inset: 0; background: rgba(10,10,10,.6); animation: edge-qa-fade 180ms ease-out; }
 .edge-qa__panel { position: relative; width: 100%; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; background: #f2f1ed; color: #0a0a0a; padding: 0 16px; border-top: 1px solid #0a0a0a; animation: edge-qa-up 260ms cubic-bezier(.2,.8,.2,1); }
-.edge-qa__handle { display: block; width: 44px; height: 4px; background: #0a0a0a; opacity: .3; margin: 8px auto 8px; }
+.edge-qa__handle { display: flex; align-items: center; justify-content: center; width: 100%; height: 44px; margin: 0; background: none; border: 0; cursor: grab; touch-action: none; }
+.edge-qa__handle span { display: block; width: 44px; height: 4px; background: #0a0a0a; opacity: .3; }
+.edge-qa__handle:focus-visible span { opacity: 1; }
+.edge-qa__panel { will-change: transform; }
 .edge-qa__hero { position: relative; margin: 0 -16px; height: 168px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #2340e6; }
 .edge-qa__hero img { object-fit: cover; }
 .edge-qa__hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,.35), transparent 45%); pointer-events: none; }
