@@ -60,7 +60,8 @@ function Pills({ label, options, value, onChange }: { label: string; options: { 
           type="button"
           aria-pressed={value === o.id}
           onClick={() => onChange(o.id)}
-          className={"meta min-h-[44px] whitespace-nowrap rounded-full border border-ink px-3.5 transition-colors md:px-4 " + (value === o.id ? "bg-ink text-paper" : "hover:bg-paper-sunk")}
+          data-chip={o.id}
+          className={"edge-chip cat-" + o.id + " meta min-h-[44px] whitespace-nowrap rounded-full border border-ink px-3.5 transition-colors md:px-4 " + (value === o.id ? "bg-ink text-paper" : "hover:bg-paper-sunk")}
         >
           {o.label}
         </button>

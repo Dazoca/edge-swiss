@@ -11,7 +11,7 @@ export function TrustBar() {
   const s = TRUST_STATS;
 
   return (
-    <div className="page border-t border-rule bg-paper-sunk py-5">
+    <div className="page edge-trustbar field-ink py-7">
       <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
 
         {/* Competitions completed */}

@@ -47,7 +47,7 @@ export default async function Home() {
     <div className="min-h-screen" data-catalogue={source}>
       <Masthead current="/" />
       {/* {01} Hero */}
-      <HeroCrosshair className="page flex flex-col gap-8 pb-16 pt-8" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
+      <HeroCrosshair className="page edge-herobold field-cobalt flex flex-col gap-8 pb-16 pt-8" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
         <div className="meta flex flex-wrap gap-x-6 gap-y-2 text-ink-muted">
           <span>{live.number}</span>
           <span className="edge-live">Live</span>
@@ -58,20 +58,20 @@ export default async function Home() {
           <Lines
             as="h1"
             className="h-hero"
-            lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-cobalt" }]}
+            lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-lime" }]}
           />
         </div>
 
         <div className="flex flex-wrap items-stretch gap-x-6 gap-y-12">
           <div className="flex min-w-0 flex-[5_1_360px] flex-col justify-between gap-8">
             <p className="lead max-w-[44ch]">{HOME.heroLead}</p>
-            <div className="flex flex-col gap-3" data-xh={`Closes ${closes} SAST`}>
-              <MetaLabel>{`— ${live.number} · all ${rows.length} prizes close in`}</MetaLabel>
+            <div className="edge-plate field-ink flex flex-col gap-3" data-xh={`Closes ${closes} SAST`}>
+              <MetaLabel className="text-ink">{`— ${live.number} · all ${rows.length} prizes close in`}</MetaLabel>
               <Countdown to={live.closesAt} variant="rule" />
             </div>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4 self-start" data-xh={`From ${rand(minPrice)} a ticket · one pick`}>
               <Button href="#prizes" variant="ink">{`Choose your prize · from ${rand(minPrice)} a ticket →`}</Button>
-              <Link href="/prizes" className="border-b border-current py-[10px] font-medium transition-colors hover:text-cobalt">
+              <Link href="/prizes" className="border-b-2 border-current py-[10px] font-medium transition-colors hover:text-lime">
                 See all {rows.length} prizes ↗
               </Link>
             </div>
@@ -82,6 +82,7 @@ export default async function Home() {
               <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" />
               <i aria-hidden="true" />
               <i aria-hidden="true" />
+              <span className="edge-sticker edge-sticker--lime edge-sticker--hero" aria-hidden="true">Skill, not luck</span>
               <span className="meta absolute right-4 top-4 bg-[#f7f3ea] px-3 py-2 text-[#0b0f1f]">
                 Prize or cash alternative
               </span>
@@ -94,6 +95,7 @@ export default async function Home() {
         </div>
       </HeroCrosshair>
 
+      <div className="edge-tickwrap field-ink">
       <Ticker
         tone="line"
         items={[
@@ -105,6 +107,7 @@ export default async function Home() {
           "Overseen by an independent attorney",
         ]}
       />
+      </div>
 
       {/* Recent winners (mock data until real results are published) */}
       <WinnersStrip winners={PAST_WINNERS} />

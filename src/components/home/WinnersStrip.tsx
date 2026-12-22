@@ -12,7 +12,7 @@ export function WinnersStrip({ winners }: { winners: PastWinner[] }) {
   const list = winners.slice(0, 6);
   if (list.length === 0) return null;
   return (
-    <section className="page field-lilac" aria-label="Recent winners">
+    <section className="page field-limeblock" aria-label="Recent winners">
       <div className="py-12 lg:py-16">
         <div className="flex items-baseline justify-between border-b border-rule pb-2">
           <MetaLabel className="text-ink">{"Recent winners"}</MetaLabel>
@@ -21,7 +21,7 @@ export function WinnersStrip({ winners }: { winners: PastWinner[] }) {
         <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
           {list.map((w) => (
             <li key={w.id}>
-              <Link href={`/winners#${w.id}`} className="group flex h-full flex-col gap-3 border border-rule p-3 transition-colors hover:border-ink">
+              <Link href={`/winners#${w.id}`} className="group flex h-full flex-col gap-3 edge-wcard p-3">
                 <div className="relative aspect-square w-full overflow-hidden bg-ink/[0.04]">
                   {w.photo ? (
                     <Image src={w.photo} alt={w.name} fill sizes="(min-width:1024px) 16vw, 45vw" className="object-cover" />

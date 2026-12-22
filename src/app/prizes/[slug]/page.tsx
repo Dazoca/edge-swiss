@@ -101,6 +101,7 @@ export default async function PrizePage({
                 <div className="group relative" data-sr>
                   <PrizeField
                     tone={field.tone}
+                    cat={prize.category}
                     word={field.word}
                     src={photos[0]}
                     left={`${competition.number} · ${prize.brand}`}

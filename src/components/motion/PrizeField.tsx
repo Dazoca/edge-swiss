@@ -12,6 +12,7 @@ export type FieldTone = "cobalt" | "lilac" | "ink" | "lime" | "signal";
  */
 export function PrizeField({
   tone,
+  cat,
   word,
   left,
   right,
@@ -22,6 +23,7 @@ export function PrizeField({
   imageHeight = 2133,
 }: {
   tone: FieldTone;
+  cat?: string;
   word: string;
   left?: string;
   right?: string;
@@ -98,7 +100,7 @@ export function PrizeField({
       ref={root}
       role="img"
       aria-label={alt}
-      className={`edge-field field-${tone}${src ? " has-photo" : ""}`}
+      className={`edge-field field-${tone}${src ? " has-photo" : cat ? ` cat-${cat} cat-tile` : ""}`}
       style={{ aspectRatio: ratio }}
     >
       {src ? (

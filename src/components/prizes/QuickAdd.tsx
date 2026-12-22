@@ -146,7 +146,7 @@ export function QuickAddHost({ tiers = [] }: { tiers?: DiscountTier[] }) {
       <div ref={overlay} className="edge-qa__overlay" onClick={close} aria-hidden="true" />
       <div ref={panel} className="edge-qa__panel" role="dialog" aria-modal="true" aria-labelledby="edge-qa-title">
         <button type="button" className="edge-qa__handle" onClick={close} aria-label="Close" data-qa-handle><span aria-hidden="true" /></button>
-        <div className={`edge-qa__hero${row.photo ? "" : ` field-${row.tone}`}`}>
+        <div className={`edge-qa__hero${row.photo ? "" : ` field-${row.tone} cat-${row.category} cat-tile`}`}>
           {row.photo ? <Image src={row.photo} alt="" fill sizes="(min-width:640px) 520px, 100vw" /> : <span className="edge-qa__word" aria-hidden="true">{row.word}</span>}
           <span className="edge-qa__reg edge-qa__reg--tl" aria-hidden="true" />
           <span className="edge-qa__reg edge-qa__reg--br" aria-hidden="true" />
