@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
     const dropped = ((before?.photos as string[]) ?? []).filter((u) => !(v.row.photos as string[]).includes(u));
     await removeWinnerFiles(db, dropped);
     await audit(db, req, before ? "winner.update" : "winner.create", "winner", after.id, before, after);
-    for (const p of ["/", "/results", `/results/${comp.slug}`]) revalidatePath(p);
+    for (const p of ["/", "/winners", `/winners/${comp.slug}`]) revalidatePath(p);
     return NextResponse.json({ ok: true });
   } catch (err) {
     return NextResponse.json({ error: String(err instanceof Error ? err.message : err) }, { status: 500 });

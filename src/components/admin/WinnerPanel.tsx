@@ -114,7 +114,7 @@ export function WinnerPanel({ view }: { view: WinnerView }) {
           <span className="font-mono text-[11px] text-ink-muted">{dirty ? "Save changes before publishing." : `Needs: ${blockers.join(", ")}`}</span>
         ) : null}
         {msg ? <span className={`font-mono text-[11px] ${msg.ok ? "text-ink" : "text-signal"}`}>{msg.text}</span> : null}
-        {published ? <a className="font-mono text-[11px] underline" href={`/results/${view.slug}`} target="_blank">View public page ↗</a> : null}
+        {published ? <a className="font-mono text-[11px] underline" href={`/winners/${view.slug}`} target="_blank">View public page ↗</a> : null}
       </div>
     </section>
   );

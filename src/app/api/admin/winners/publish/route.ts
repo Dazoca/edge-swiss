@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: e2?.message ?? "Competition changed state; try again" }, { status: 409 });
     }
     await audit(db, req, "result.publish", "result", result.id, { competition: comp, result }, { competition: c2, result: r2, winner: w });
-    for (const p of ["/", "/results", `/results/${comp.slug}`]) revalidatePath(p);
+    for (const p of ["/", "/winners", `/winners/${comp.slug}`]) revalidatePath(p);
     return NextResponse.json({ ok: true, publishedAt: now });
   } catch (err) {
     return NextResponse.json({ error: String(err instanceof Error ? err.message : err) }, { status: 500 });

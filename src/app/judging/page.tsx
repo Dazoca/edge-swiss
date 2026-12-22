@@ -186,7 +186,7 @@ export default function JudgingPage() {
                 <span className="font-mono">d</span> wins.
               </p>
               <div className="mt-8">
-                <Button href="/results" variant="ghost">
+                <Button href="/winners" variant="ghost">
                   View latest result →
                 </Button>
               </div>

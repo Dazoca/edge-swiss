@@ -10,7 +10,7 @@ const COLS = [
       { label: "Prizes", href: "/prizes" },
       { label: "How it works", href: "/how-it-works" },
       { label: "Judging", href: "/judging" },
-      { label: "Results", href: "/results" },
+      { label: "Winners", href: "/winners" },
     ],
   },
   {

@@ -40,7 +40,7 @@ export const FIXTURE_RESULT: PublicResult = {
   ...RECENT_RESULT,
   source: "fixture",
   slug: null,
-  href: "/results",
+  href: "/winners",
   number: RECENT_RESULT.competition.split(" · ")[0],
   prizeName: RECENT_RESULT.competition.split(" · ")[1],
   ticket: RECENT_RESULT.winner.replace("Ticket ", ""),
@@ -93,7 +93,7 @@ async function loadPublished(slug?: string): Promise<PublicResult[]> {
     out.push({
       source: "database",
       slug: c.slug,
-      href: `/results/${c.slug}`,
+      href: `/winners/${c.slug}`,
       number: c.number,
       prizeName,
       competition: `${c.number} · ${prizeName}`,

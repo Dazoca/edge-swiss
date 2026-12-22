@@ -8,7 +8,7 @@ const NAV = [
   { index: "{01}", label: "Prizes", href: "/prizes" },
   { index: "{02}", label: "How it works", href: "/how-it-works" },
   { index: "{03}", label: "Judging", href: "/judging" },
-  { index: "{04}", label: "Results", href: "/results" },
+  { index: "{04}", label: "Winners", href: "/winners" },
 ];
 
 export async function Masthead({ current }: { current?: string }) {

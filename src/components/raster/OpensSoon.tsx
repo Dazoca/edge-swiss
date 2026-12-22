@@ -15,7 +15,7 @@ export function OpensSoon() {
           where the ball is. The closest pick in the whole competition wins the prize it was played for.
         </p>
         <div className="flex flex-wrap gap-x-8 gap-y-3 text-[15px]">
-          <Link href="/results" className="border-b border-current py-1 font-medium hover:text-cobalt">Past results ↗</Link>
+          <Link href="/winners" className="border-b border-current py-1 font-medium hover:text-cobalt">Past winners ↗</Link>
           <Link href="/how-it-works" className="border-b border-current py-1 font-medium hover:text-cobalt">How it works ↗</Link>
         </div>
       </div>

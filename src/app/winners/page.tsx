@@ -4,12 +4,15 @@ import { Footer } from "@/components/raster/Footer";
 import Link from "next/link";
 import { ResultDetail } from "@/components/results/ResultDetail";
 import { latestResult, publishedResults } from "@/lib/data/results";
+import { WinnersCarousel } from "@/components/home/WinnersCarousel";
+import { PAST_WINNERS } from "@/lib/mock/past-winners";
+import { playRows } from "@/lib/data/rows";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Results — Edge Swiss",
-  description: "The latest result and every past result. Winning distance, judging evidence and the full ranking for each prize.",
+  title: "Winners — Edge Swiss",
+  description: "Past winners, the latest result and every past result. Winning distance, judging evidence and the full ranking for each prize.",
 };
 
 // Fixture archive, shown only until the first real result is published.
@@ -22,15 +25,18 @@ const PAST_RESULTS = [
   { number: "N°036", prize: "Maldives — Velaa Island",  winner: "Ticket N°000912", distancePx: 6.3,  players: 44,  published: "2026-06-30" },
 ];
 
-export default async function ResultsPage() {
-  const [r, published] = await Promise.all([latestResult(), publishedResults()]);
+export default async function WinnersPage() {
+  const [r, published, rows] = await Promise.all([latestResult(), publishedResults(), playRows()]);
   const archive = published.length
     ? published.map((p) => ({ number: p.number, prize: p.prizeName, winner: p.story ? `${p.winner} · ${p.story.displayName}` : p.winner, distancePx: p.distancePx, players: p.players, published: p.published, href: p.href }))
     : PAST_RESULTS.map((p) => ({ ...p, href: null as string | null }));
 
   return (
     <div className="min-h-screen">
-      <Masthead current="/results" />
+      <Masthead current="/winners" />
+
+      {/* Past winners (mock data until real results are published) */}
+      <WinnersCarousel winners={PAST_WINNERS.map((w) => ({ ...w, prizeImage: w.prizeImage ?? rows.find((row) => row.prizeSlug === w.prizeSlug && row.photo)?.photo }))} />
 
       <ResultDetail r={r} />
 
@@ -38,7 +44,7 @@ export default async function ResultsPage() {
       <section className="page border-b border-rule">
         <div className="grid-12 py-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"{06} All results"}</MetaLabel>
+            <MetaLabel className="text-ink">{"{06} All winners"}</MetaLabel>
             <MetaLabel>{archive.length} published</MetaLabel>
           </div>
 

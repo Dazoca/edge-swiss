@@ -31,6 +31,18 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
     return () => mq.removeEventListener("change", on);
   }, []);
 
+  // Deep link: /winners#<winner-id> focuses that winner.
+  useEffect(() => {
+    const pick = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const i = winners.findIndex((x) => x.id === id);
+      if (i >= 0) { setIndex(i); setUserPaused(true); document.getElementById("past-winners")?.scrollIntoView({ block: "start" }); }
+    };
+    pick();
+    window.addEventListener("hashchange", pick);
+    return () => window.removeEventListener("hashchange", pick);
+  }, [winners]);
+
   const go = useCallback((i: number) => setIndex(((i % n) + n) % n), [n]);
   const playing = !hover && !userPaused && !reduced && n > 1;
 
@@ -47,7 +59,8 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
 
   return (
     <section
-      className="page edge-wf border-b border-rule"
+      id="past-winners"
+      className="page edge-wf scroll-mt-20 border-b border-rule"
       aria-roledescription="carousel"
       aria-label={label}
       onMouseEnter={() => setHover(true)}

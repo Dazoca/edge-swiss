@@ -15,7 +15,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // Checkout happens inside the game.
-    return [{ source: "/checkout", destination: "/play", permanent: false }];
+    return [
+      { source: "/checkout", destination: "/play", permanent: false },
+      // "Results" was renamed to "Winners"; keep old links working.
+      { source: "/results", destination: "/winners", permanent: true },
+      { source: "/results/:slug", destination: "/winners/:slug", permanent: true },
+    ];
   },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];

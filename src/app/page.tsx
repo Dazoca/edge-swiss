@@ -14,7 +14,7 @@ import { HeroVideo } from "@/components/home/HeroVideo";
 import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { HeroCrosshair } from "@/components/home/HeroCrosshair";
-import { WinnersCarousel } from "@/components/home/WinnersCarousel";
+import { WinnersStrip } from "@/components/home/WinnersStrip";
 import { PAST_WINNERS } from "@/lib/mock/past-winners";
 import { playRows } from "@/lib/data/rows";
 import { catalogue } from "@/lib/data";
@@ -105,8 +105,8 @@ export default async function Home() {
         ]}
       />
 
-      {/* Past winners (mock data until real results are published) */}
-      <WinnersCarousel winners={PAST_WINNERS.map((w) => ({ ...w, prizeImage: w.prizeImage ?? rows.find((r) => r.prizeSlug === w.prizeSlug && r.photo)?.photo }))} />
+      {/* Recent winners (mock data until real results are published) */}
+      <WinnersStrip winners={PAST_WINNERS} />
 
       {/* {02} Prize list */}
       <section className="page" id="prizes">

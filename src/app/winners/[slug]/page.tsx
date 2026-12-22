@@ -23,9 +23,9 @@ export default async function ResultBySlugPage({ params }: { params: Promise<{ s
   if (!r) notFound();
   return (
     <div className="min-h-screen">
-      <Masthead current="/results" />
+      <Masthead current="/winners" />
       <ResultDetail r={r} />
-      <section className="page pb-16"><Button href="/results" variant="ghost">← All results</Button></section>
+      <section className="page pb-16"><Button href="/winners" variant="ghost">← All winners</Button></section>
       <Footer />
     </div>
   );
