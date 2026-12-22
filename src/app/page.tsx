@@ -50,7 +50,7 @@ export default async function Home() {
       <HeroCrosshair className="page flex flex-col gap-8 pb-16 pt-8" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
         <div className="meta flex flex-wrap gap-x-6 gap-y-2 text-ink-muted">
           <span>{live.number}</span>
-          <span className="text-ink"><span className="edge-blink">●</span> Live</span>
+          <span className="edge-live">Live</span>
           <span>Closes {closes} SAST</span>
           <span className="ml-auto hidden md:inline">Move the cursor. Find the centre.</span>
         </div>

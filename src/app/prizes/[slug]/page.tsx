@@ -53,8 +53,8 @@ export default async function PrizePage({
             <div className="grid-12 pt-6 pb-10">
               <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
                 <MetaLabel className="text-ink">{competition.number}</MetaLabel>
-                <MetaLabel className={live ? "text-signal-ink" : undefined}>
-                  {live ? "● Live now" : "Opens soon"}
+                <MetaLabel className={live ? "edge-live" : undefined}>
+                  {live ? "Live now" : "Opens soon"}
                 </MetaLabel>
               </div>
 
@@ -125,12 +125,12 @@ export default async function PrizePage({
           ) : null}
 
           {live ? (
-            <section className="page field-ink">
+            <section className="page field-heat">
               <div className="flex flex-wrap items-end justify-between gap-6 py-8">
                 <div>
                   <MetaLabel>{`${competition.number} · the whole competition closes in`}</MetaLabel>
                   <div className="mt-3">
-                    <Countdown to={competition.closesAt} size="lg" tone="lime" />
+                    <Countdown to={competition.closesAt} size="lg" />
                   </div>
                 </div>
                 {competition.ticketsSold > 0 ? <MetaLabel className="text-ink">{competition.ticketsSold.toLocaleString("en-US")} tickets sold</MetaLabel> : null}

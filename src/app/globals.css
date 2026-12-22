@@ -43,6 +43,8 @@
   --color-cobalt: var(--cobalt);
   --color-on-cobalt: var(--on-cobalt);
   --color-lilac: var(--lilac);
+  --color-heat: var(--heat);
+  --color-on-heat: var(--on-heat);
   --font-display: var(--font-display);
   --font-sans: var(--font-text);
   --font-mono: var(--font-mono);
@@ -238,7 +240,9 @@ a:hover .edge-img img {
 .field-lilac, .field-lime, .field-signal { --paper:#c9b8ff; --paper-raised:#d6c9ff; --paper-sunk:#b9a6f5; --ink:#0a0a0a; --ink-muted:#3b3552; --ink-faint:rgba(10,10,10,.55); --rule:rgba(10,10,10,.28); --rule-faint:rgba(10,10,10,.12); --signal-ink:#1d33d6; --action-ink:#1d33d6; --mark:#0a0a0a; }
 .edge-pc--feature .field-lilac { --paper:#2f4bff; --paper-sunk:#2540e6; --ink:#f2f1ed; --ink-muted:#e4e7ff; --rule:rgba(242,241,237,.35); --mark:#f2f1ed; }
 .field-cobalt .rs-ticker__item::after { background:#f2f1ed; }
-.field-ink, .field-cobalt, .field-lilac, .field-lime, .field-signal {
+/* Heat: orange = live / urgency only (countdown bands, ticker). Ink type on it, 5.3:1. */
+.field-heat { --paper:#e8442a; --paper-raised:#ef5a41; --paper-sunk:#d63a21; --ink:#0a0a0a; --ink-muted:#2a0f08; --ink-faint:rgba(10,10,10,.6); --rule:rgba(10,10,10,.3); --rule-faint:rgba(10,10,10,.12); --mark:#0a0a0a; }
+.field-ink, .field-cobalt, .field-lilac, .field-lime, .field-signal, .field-heat {
   background: var(--paper);
   color: var(--ink);
 }
@@ -437,10 +441,15 @@ html.js .edge-hero-fig[data-sr][data-in="true"] .edge-hero-fig__word { transform
 .edge-blink { animation: edge-blink 1.2s steps(2) infinite; }
 @keyframes edge-blink { 50% { opacity: 0.2; } }
 
-.rs-ticker--line { background: var(--action); color: #ffffff; border-color: var(--action); }
+.rs-ticker--line { background: var(--heat); color: var(--on-heat); border-color: var(--heat); }
 .rs-ticker--line .rs-ticker__track { gap: 24px; padding: 28px 0; animation-duration: 60s; }
 .rs-ticker--line .rs-ticker__item { font: 600 18px/24px var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; gap: 24px; }
-.rs-ticker--line .rs-ticker__item::after { width: 9px; height: 9px; background: #c9b8ff; }
+.rs-ticker--line .rs-ticker__item::after { width: 9px; height: 9px; background: var(--on-heat); }
+/* Heat: live / urgency markers. Orange fill, ink type. */
+.edge-live { display: inline-flex; align-items: center; gap: 6px; background: var(--heat); color: var(--on-heat); padding: 2px 8px; }
+.edge-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--on-heat); animation: edge-blink 1.2s steps(2) infinite; }
+@media (prefers-reduced-motion: reduce) { .edge-live::before { animation: none; } }
+.edge-heat-rule { border-top-color: var(--heat) !important; border-top-width: 4px !important; }
 
 .edge-ph { background:
   linear-gradient(to top right, transparent calc(50% - .5px), var(--rule) calc(50% - .5px), var(--rule) calc(50% + .5px), transparent calc(50% + .5px)),
@@ -579,8 +588,8 @@ html.js .edge-pitch[data-in="true"] .edge-pitch__late { opacity: 1; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html.edge-cur, html.edge-cur * { cursor: none !important; }
   .edge-cursor { display: block; position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 2147483647; pointer-events: none; will-change: transform; }
-  .edge-cursor i { position: absolute; left: -4px; top: -4px; width: 9px; height: 9px; background: var(--action); box-shadow: 0 0 0 1px #f2f1ed; transition: left 140ms var(--ease), top 140ms var(--ease), width 140ms var(--ease), height 140ms var(--ease), opacity 100ms linear; }
-  .edge-cursor i::after { content: "↗"; position: absolute; left: 6px; bottom: 2px; color: var(--action); font: 500 22px/1 var(--font-sans, Inter, sans-serif); opacity: 0; transition: opacity 100ms linear; }
+  .edge-cursor i { position: absolute; left: -4px; top: -4px; width: 9px; height: 9px; background: var(--heat); box-shadow: 0 0 0 1px #0a0a0a; transition: left 140ms var(--ease), top 140ms var(--ease), width 140ms var(--ease), height 140ms var(--ease), opacity 100ms linear; }
+  .edge-cursor i::after { content: "↗"; position: absolute; left: 6px; bottom: 2px; color: var(--heat); -webkit-text-stroke: 0.5px #0a0a0a; font: 500 22px/1 var(--font-sans, Inter, sans-serif); opacity: 0; transition: opacity 100ms linear; }
   .edge-cursor[data-mode="off"] i { opacity: 0; }
   .edge-cursor[data-mode="link"] i { left: -2px; top: -2px; width: 5px; height: 5px; }
   .edge-cursor[data-mode="link"] i::after { opacity: 1; }
@@ -675,7 +684,7 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-pc:hover .edge-pc__img img { transform: scale(1.04); }
 .edge-pc__word { font-family: var(--font-poster); line-height: 0.82; text-transform: uppercase; white-space: nowrap; color: var(--mark); }
 .edge-pc__tag { position: absolute; left: 8px; top: 8px; background: #f2f1ed; color: #0a0a0a; padding: 2px 6px; font-size: 10px; }
-.edge-pc__tag.is-live { color: #0a0a0a; }
+.edge-pc__tag.is-live { background: var(--heat); color: var(--on-heat); }
 .edge-pc__body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 10px 12px 12px; }
 .edge-pc__name { font-family: var(--font-display); font-weight: 500; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
 @media (max-width: 767.98px) { .edge-pc__body .meta { font-size: 10px; } }
@@ -746,8 +755,8 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-qa__reg--tl { left: 10px; bottom: 10px; } .edge-qa__reg--br { right: 10px; bottom: 10px; }
 .edge-qa__chips { position: absolute; left: 12px; top: 12px; z-index: 1; display: flex; gap: 6px; flex-wrap: wrap; }
 .edge-qa__live, .edge-qa__cd { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; font-size: 10px; }
-.edge-qa__live { background: #f2f1ed; color: #0a0a0a; }
-.edge-qa__live i { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: edge-qa-blink 1.2s infinite; }
+.edge-qa__live { background: var(--heat); color: var(--on-heat); }
+.edge-qa__live i { width: 6px; height: 6px; border-radius: 50%; background: var(--on-heat); animation: edge-qa-blink 1.2s infinite; }
 .edge-qa__cd { background: #0a0a0a; color: #f2f1ed; }
 .edge-qa__x { position: absolute; right: 8px; top: 8px; z-index: 2; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: #f2f1ed; color: #0a0a0a; }
 .edge-qa__x:hover { background: #0a0a0a; color: #f2f1ed; }
