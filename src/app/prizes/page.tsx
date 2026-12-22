@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { Masthead } from "@/components/raster/Masthead";
 import { Footer } from "@/components/raster/Footer";
 import { PrizeGrid } from "@/components/raster/PrizeGrid";
@@ -18,7 +19,7 @@ export default async function PrizesPage() {
   return (
     <div className="min-h-screen">
       <Masthead current="/prizes" />
-      {period && rows.length > 0 ? <PrizeGrid rows={rows} period={{ number: period.number, closesAt: period.closesAt }} /> : <OpensSoon />}
+      {period && rows.length > 0 ? <Suspense><PrizeGrid rows={rows} period={{ number: period.number, closesAt: period.closesAt }} /></Suspense> : <OpensSoon />}
       <section className="page border-t border-rule py-12">
         <p className="max-w-[62ch] text-[13px] leading-[18px] text-ink-muted">
           {PRIZES.contractNote} See{" "}

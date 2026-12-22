@@ -1,35 +1,65 @@
 "use client";
 
 import { Countdown } from "./Countdown";
-import { useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { MetaLabel } from "./MetaLabel";
 import { Lines } from "@/components/motion/Lines";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { PRIZES } from "@/lib/copy";
 import type { PlayRow } from "@/lib/data/rows";
 
-const BANDS = [
-  { id: "all", label: "All", test: () => true },
-  { id: "a", label: "Under R10", test: (c: number) => c < 1000 },
-  { id: "b", label: "R10–R15", test: (c: number) => c >= 1000 && c < 2000 },
-  { id: "c", label: "R20+", test: (c: number) => c >= 2000 },
-] as const;
-
-const TYPES: Record<string, string> = {
-  all: "All", car: "Cars", gold: "Gold", tech: "Tech", travel: "Travel", watch: "Watches", art: "Art", cash: "Cash", luxury: "Luxury",
+const TYPE_LABEL: Record<string, string> = {
+  car: "Cars", gold: "Gold", tech: "Tech", travel: "Travel", watch: "Watches", art: "Art", cash: "Cash", luxury: "Luxury",
 };
+const TYPE_ORDER = Object.keys(TYPE_LABEL);
+const typeLabel = (c: string) => TYPE_LABEL[c] ?? (c ? c[0].toUpperCase() + c.slice(1) : "Other");
 
-function Chips<T extends string>({ label, options, value, onChange }: { label: string; options: { id: T; label: string }[]; value: T; onChange: (v: T) => void }) {
+const SORTS = [
+  { id: "featured", label: "Featured" },
+  { id: "price-asc", label: "Ticket price: low → high" },
+  { id: "price-desc", label: "Ticket price: high → low" },
+  { id: "value-desc", label: "Prize value: high → low" },
+] as const;
+type SortId = (typeof SORTS)[number]["id"];
+
+type Band = { id: string; label: string; min: number; max: number | null };
+const rand = (c: number) => "R" + Math.round(c / 100);
+
+/** Price bands built from the live ticket prices: up to three rounded ranges, never empty. */
+function buildBands(prices: number[]): Band[] {
+  const uniq = [...new Set(prices)].sort((a, b) => a - b);
+  if (uniq.length < 2) return [];
+  const step = 1000; // R10 rounding
+  const lo = Math.floor(uniq[0] / step) * step;
+  const hi = uniq[uniq.length - 1];
+  const n = Math.min(3, uniq.length);
+  const cuts: number[] = [];
+  for (let i = 1; i < n; i++) {
+    const q = uniq[Math.floor((i * uniq.length) / n)];
+    const c = Math.max(lo + step, Math.round(q / step) * step);
+    if (!cuts.includes(c) && c <= hi) cuts.push(c);
+  }
+  const edges = [lo, ...cuts.sort((a, b) => a - b)];
+  const bands: Band[] = edges.map((min, i) => {
+    const max = i < edges.length - 1 ? edges[i + 1] : null;
+    return { id: rand(min).slice(1) + "-" + (max ? rand(max).slice(1) : "up"), min, max, label: max ? rand(min) + "–" + rand(max) : rand(min) + "+" };
+  });
+  return bands.filter((b) => prices.some((p) => p >= b.min && (b.max === null || p < b.max)));
+}
+const inBand = (b: Band, c: number) => c >= b.min && (b.max === null || c < b.max);
+
+function Pills({ label, options, value, onChange }: { label: string; options: { id: string; label: string }[]; value: string; onChange: (v: string) => void }) {
   return (
     <div role="group" aria-label={label} className="flex flex-wrap items-center gap-2">
-      <span className="meta pr-2 text-ink-muted">{label}</span>
+      <span className="meta w-full pb-1 text-ink-muted md:w-auto md:pb-0 md:pr-2">{label}</span>
       {options.map((o) => (
         <button
           key={o.id}
           type="button"
           aria-pressed={value === o.id}
           onClick={() => onChange(o.id)}
-          className={`meta min-h-[44px] rounded-full border border-ink px-5 transition-colors ${value === o.id ? "bg-ink text-paper" : "hover:bg-paper-sunk"}`}
+          className={"meta min-h-[44px] rounded-full border border-ink px-4 transition-colors " + (value === o.id ? "bg-ink text-paper" : "hover:bg-paper-sunk")}
         >
           {o.label}
         </button>
@@ -38,44 +68,213 @@ function Chips<T extends string>({ label, options, value, onChange }: { label: s
   );
 }
 
-/** Prize shop: headline, pill filters and the card grid. */
-export function PrizeGrid({ rows, period }: { rows: PlayRow[]; period?: { number: string; closesAt: string } }) {
-  const [band, setBand] = useState<string>("all");
-  const [type, setType] = useState<string>("all");
-
-  const types = ["all", ...Object.keys(TYPES).filter((t) => t !== "all" && rows.some((r) => r.category === t))];
-  const list = rows.filter(
-    (r) =>
-      BANDS.find((b) => b.id === band)!.test(r.priceCents) &&
-      (type === "all" || r.category === type),
+function SortSelect({ value, onChange, sorts, id }: { value: string; onChange: (v: string) => void; sorts: { id: string; label: string }[]; id: string }) {
+  return (
+    <label htmlFor={id} className="flex items-center gap-2">
+      <span className="meta text-ink-muted">Sort</span>
+      <select
+        id={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="meta min-h-[44px] rounded-full border border-ink bg-paper px-4 pr-8"
+      >
+        {sorts.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+      </select>
+    </label>
   );
+}
+
+/** Prize shop: headline, sticky filter bar (sheet on mobile) and the card grid. */
+export function PrizeGrid({ rows, period }: { rows: PlayRow[]; period?: { number: string; closesAt: string } }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const sp = useSearchParams();
+
+  const bands = useMemo(() => buildBands(rows.map((r) => r.priceCents)), [rows]);
+  const types = useMemo(() => {
+    const counts = new Map<string, number>();
+    rows.forEach((r) => counts.set(r.category, (counts.get(r.category) ?? 0) + 1));
+    return [...counts.entries()]
+      .sort((a, b) => (TYPE_ORDER.indexOf(a[0]) + 1 || 99) - (TYPE_ORDER.indexOf(b[0]) + 1 || 99))
+      .map(([id, n]) => ({ id, label: typeLabel(id) + " (" + n + ")" }));
+  }, [rows]);
+  const sorts = useMemo(() => SORTS.filter((s) => s.id !== "value-desc" || rows.some((r) => r.valueCents > 0)), [rows]);
+
+  const rawPrice = sp.get("price") ?? "all";
+  const rawType = sp.get("type") ?? "all";
+  const rawSort = sp.get("sort") ?? "featured";
+  const price = bands.some((b) => b.id === rawPrice) ? rawPrice : "all";
+  const type = types.some((t) => t.id === rawType) ? rawType : "all";
+  const sort = (sorts.some((s) => s.id === rawSort) ? rawSort : "featured") as SortId;
+
+  const push = useCallback(
+    (next: { price?: string; type?: string; sort?: string }) => {
+      const q = new URLSearchParams(sp.toString());
+      const set = (k: string, v: string | undefined, def: string) => {
+        if (v === undefined) return;
+        if (v === def) q.delete(k); else q.set(k, v);
+      };
+      set("price", next.price, "all");
+      set("type", next.type, "all");
+      set("sort", next.sort, "featured");
+      const s = q.toString();
+      router.push(s ? pathname + "?" + s : pathname, { scroll: false });
+    },
+    [sp, router, pathname],
+  );
+
+  const apply = (p: string, t: string, s: string) => {
+    const band = bands.find((b) => b.id === p);
+    const out = rows.filter((r) => (!band || inBand(band, r.priceCents)) && (t === "all" || r.category === t));
+    if (s === "price-asc") out.sort((a, b) => a.priceCents - b.priceCents);
+    if (s === "price-desc") out.sort((a, b) => b.priceCents - a.priceCents);
+    if (s === "value-desc") out.sort((a, b) => b.valueCents - a.valueCents);
+    return out;
+  };
+  const list = apply(price, type, sort);
+  const activeCount = (price !== "all" ? 1 : 0) + (type !== "all" ? 1 : 0) + (sort !== "featured" ? 1 : 0);
+  const filtersActive = activeCount > 0;
+  const clear = () => router.push(pathname, { scroll: false });
+
+  // Sit exactly beneath the sticky masthead, whatever its height.
+  const [top, setTop] = useState(0);
+  useEffect(() => {
+    const h = document.querySelector("header");
+    if (!h) return;
+    const ro = new ResizeObserver(() => setTop(h.getBoundingClientRect().height));
+    ro.observe(h);
+    return () => ro.disconnect();
+  }, []);
+
+  // Mobile sheet: draft state, applied on "Show N prizes".
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState({ price, type, sort: sort as string });
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const openSheet = () => { setDraft({ price, type, sort }); setOpen(true); };
+  const closeSheet = useCallback(() => { setOpen(false); triggerRef.current?.focus(); }, []);
+  useEffect(() => {
+    if (!open) return;
+    const el = sheetRef.current;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const focusables = () => [...(el?.querySelectorAll<HTMLElement>("button, select, [href], [tabindex]:not([tabindex='-1'])") ?? [])];
+    focusables()[0]?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { e.preventDefault(); closeSheet(); }
+      if (e.key === "Tab") {
+        const f = focusables();
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+  }, [open, closeSheet]);
+  const draftCount = apply(draft.price, draft.type, draft.sort).length;
+
+  const priceOpts = [{ id: "all", label: "All" }, ...bands.map((b) => ({ id: b.id, label: b.label }))];
+  const typeOpts = [{ id: "all", label: "All (" + rows.length + ")" }, ...types];
+  const countLabel = list.length + (list.length === 1 ? " prize" : " prizes");
   const p2 = (n: number) => String(n).padStart(2, "0");
 
   return (
     <>
-      <section className="page flex flex-col gap-8 pb-8 pt-12">
+      <section className="page flex flex-col gap-8 pb-6 pt-12">
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-2">
           <MetaLabel>{"{01} Prize shop"}</MetaLabel>
           <MetaLabel>{p2(list.length)} of {p2(rows.length)} prizes</MetaLabel>
         </div>
         <Lines as="h1" className="h-shop" lines={[{ text: PRIZES.title }, { text: PRIZES.turn, className: "text-cobalt" }]} />
-        <div className="flex flex-wrap gap-x-12 gap-y-4 border-t-2 border-ink pt-4">
-          <Chips label="Ticket price" options={BANDS.map((b) => ({ id: b.id as string, label: b.label }))} value={band} onChange={setBand} />
-          <Chips label="Prize type" options={types.map((t) => ({ id: t, label: TYPES[t] }))} value={type} onChange={setType} />
-        </div>
         {period ? (
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-t border-rule pt-4">
-            <MetaLabel>{`— ${period.number} · one competition, ${rows.length} prizes · closes in`}</MetaLabel>
+            <MetaLabel>{"— " + period.number + " · one competition, " + rows.length + " prizes · closes in"}</MetaLabel>
             <Countdown to={period.closesAt} variant="rule" />
           </div>
         ) : null}
       </section>
 
-      <section className="page pb-24">
+      <div data-filterbar className="page sticky z-10 border-b border-rule border-t-2 border-t-ink bg-paper" style={{ top }}>
+        {/* Desktop */}
+        <div className="hidden flex-col gap-3 py-3 md:flex">
+          <div className="flex flex-wrap items-center gap-x-10 gap-y-3">
+            {bands.length ? <Pills label="Ticket price" options={priceOpts} value={price} onChange={(v) => push({ price: v })} /> : null}
+            <Pills label="Prize type" options={typeOpts} value={type} onChange={(v) => push({ type: v })} />
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-3">
+            <p className="meta" aria-live="polite">{countLabel}</p>
+            <div className="flex items-center gap-4">
+              {filtersActive ? <button type="button" onClick={clear} className="meta min-h-[44px] px-2 underline hover:text-signal-ink">Clear</button> : null}
+              <SortSelect id="sort-desktop" value={sort} onChange={(v) => push({ sort: v })} sorts={sorts} />
+            </div>
+          </div>
+        </div>
+        {/* Mobile */}
+        <div className="flex items-center justify-between gap-3 py-2 md:hidden">
+          <p className="meta" aria-live="polite">{countLabel}</p>
+          <div className="flex items-center gap-2">
+            {filtersActive ? <button type="button" onClick={clear} className="meta min-h-[44px] px-2 underline">Clear</button> : null}
+            <button
+              ref={triggerRef}
+              type="button"
+              onClick={openSheet}
+              aria-haspopup="dialog"
+              aria-expanded={open}
+              aria-controls="prize-filter-sheet"
+              className={"meta min-h-[44px] rounded-full border border-ink px-4 " + (filtersActive ? "bg-ink text-paper" : "")}
+            >
+              Filter &amp; sort{filtersActive ? " (" + activeCount + ")" : ""}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {open ? (
+        <div className="fixed inset-0 z-50 md:hidden">
+          <div className="absolute inset-0 bg-ink/40" onClick={closeSheet} aria-hidden="true" />
+          <div
+            ref={sheetRef}
+            id="prize-filter-sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="prize-filter-title"
+            className="absolute inset-x-0 bottom-0 flex max-h-[85vh] flex-col border-t-2 border-ink bg-paper"
+          >
+            <div className="flex items-center justify-between border-b border-rule px-5 py-3">
+              <h2 id="prize-filter-title" className="meta">Filter &amp; sort</h2>
+              <button type="button" onClick={closeSheet} aria-label="Close filters" className="meta min-h-[44px] min-w-[44px]">✕</button>
+            </div>
+            <div className="flex flex-col gap-6 overflow-y-auto px-5 py-5">
+              {bands.length ? <Pills label="Ticket price" options={priceOpts} value={draft.price} onChange={(v) => setDraft({ ...draft, price: v })} /> : null}
+              <Pills label="Prize type" options={typeOpts} value={draft.type} onChange={(v) => setDraft({ ...draft, type: v })} />
+              <div className="border-t border-rule pt-4">
+                <SortSelect id="sort-mobile" value={draft.sort} onChange={(v) => setDraft({ ...draft, sort: v })} sorts={sorts} />
+              </div>
+            </div>
+            <div className="flex items-center gap-3 border-t-2 border-ink px-5 py-3">
+              <button type="button" onClick={() => setDraft({ price: "all", type: "all", sort: "featured" })} className="meta min-h-[44px] px-2 underline">Reset</button>
+              <button
+                type="button"
+                onClick={() => { push(draft); closeSheet(); }}
+                className="meta min-h-[48px] flex-1 rounded-full bg-ink text-paper"
+              >
+                Show {draftCount} {draftCount === 1 ? "prize" : "prizes"}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      <section className="page pb-24 pt-8">
         {list.length === 0 ? (
-          <p className="py-16 font-display text-[44px] font-medium leading-none tracking-[-0.03em]">
-            No prizes match. <span className="text-ink-faint">Clear a filter.</span>
-          </p>
+          <div className="flex flex-col items-start gap-6 py-16">
+            <p className="font-display text-[44px] font-medium leading-none tracking-[-0.03em]">
+              No prizes match. <span className="text-ink-faint">Try fewer filters.</span>
+            </p>
+            <button type="button" onClick={clear} className="meta min-h-[44px] rounded-full border border-ink px-5 hover:bg-paper-sunk">Clear filters</button>
+          </div>
         ) : (
           <div className="edge-pgrid">
             {list.map((r) => <PrizeCard key={r.slug} row={r} />)}
