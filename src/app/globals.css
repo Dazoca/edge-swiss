@@ -639,3 +639,16 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-lb-in-r { animation: edge-lb-r 260ms var(--ease, ease-out) both; }
 .edge-lb-in-l { animation: edge-lb-l 260ms var(--ease, ease-out) both; }
 @media (prefers-reduced-motion: reduce) { .edge-lb-in-r, .edge-lb-in-l { animation: none; } }
+
+/* Winners featured carousel */
+.edge-wf__slide { animation: edge-wf-in 600ms cubic-bezier(.2,.7,.2,1) both; }
+.edge-wf__slide .edge-wf__img { animation: edge-wf-zoom 7s ease-out both; }
+.edge-wf__slide .edge-wf__word { animation: edge-wf-up 700ms 120ms cubic-bezier(.2,.7,.2,1) both; }
+.edge-wf__bar { width: 0; animation: edge-wf-bar linear forwards; }
+@keyframes edge-wf-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes edge-wf-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes edge-wf-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes edge-wf-bar { to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .edge-wf__slide, .edge-wf__slide .edge-wf__img, .edge-wf__slide .edge-wf__word { animation: none; }
+}

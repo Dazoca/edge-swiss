@@ -7,7 +7,6 @@ import { Ticker } from "@/components/raster/Ticker";
 import { Footer } from "@/components/raster/Footer";
 import { OpensSoon } from "@/components/raster/OpensSoon";
 import { TrustBar } from "@/components/raster/TrustBar";
-import { WinnerStrip } from "@/components/raster/WinnerStrip";
 import { Lines } from "@/components/motion/Lines";
 import { Measure } from "@/components/graphics/Measure";
 import { Pitch } from "@/components/graphics/Pitch";
@@ -256,8 +255,6 @@ export default async function Home() {
           </div>
         </div>
       </section>
-
-      <WinnerStrip />
 
       <Footer />
     </div>
