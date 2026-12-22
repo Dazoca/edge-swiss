@@ -22,8 +22,8 @@ export const HOME = {
   heroLead:
     "Cars, gold, watches, travel, tech and cash. Choose a prize, study the match photo and mark where the centre of the ball was. The closest pick wins it.",
   prizeListLabel: "The prize list",
-  prizeListTitle: "Every prize",
-  prizeListTurn: "on the board",
+  prizeListTitle: "Prizes",
+  prizeListTurn: "on offer",
   howLabel: "How it works",
   howTitle: "Four steps",
   howTurn: "to a prize",

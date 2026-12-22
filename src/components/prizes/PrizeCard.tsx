@@ -2,10 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { rand } from "@/lib/utils";
 import type { PlayRow } from "@/lib/data/rows";
+import { QuickAddButton } from "./QuickAddButton";
 
 const closesFmt = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", timeZone: "Africa/Johannesburg" });
 
-/** Photo-led prize card. Body links to the prize page; a sibling CTA jumps to the ticket picker (#play). */
+/** Photo-led prize card. Body links to the prize page; below it "Add ticket" opens the quick-add popup and "View prize" opens the prize page. */
 export function PrizeCard({ row }: { row: PlayRow; ratio?: string }) {
   const href = `/prizes/${row.prizeSlug}`;
   const size = Math.min(22, 90 / Math.max(3, row.word.length));
@@ -34,9 +35,10 @@ export function PrizeCard({ row }: { row: PlayRow; ratio?: string }) {
           </div>
         </div>
       </Link>
-      <Link href={row.live ? href + "#play" : href} className="edge-pc__cta meta" aria-label={(row.live ? "Add ticket: " : "View ") + row.prizeName}>
-        {row.live ? "Add ticket →" : "View prize →"}
-      </Link>
+      <div className={`edge-pc__btns${row.live ? "" : " is-single"}`}>
+        {row.live ? <QuickAddButton row={row} /> : null}
+        <Link href={href} className="edge-pc__view meta" aria-label={"View prize: " + row.prizeName}>View prize</Link>
+      </div>
     </article>
   );
 }

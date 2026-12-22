@@ -16,7 +16,8 @@ import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { HeroCrosshair } from "@/components/home/HeroCrosshair";
 import { WinnersStrip } from "@/components/home/WinnersStrip";
 import { PAST_WINNERS } from "@/lib/mock/past-winners";
-import { playRows } from "@/lib/data/rows";
+import { playRows, discountTiers } from "@/lib/data/rows";
+import { QuickAddHost } from "@/components/prizes/QuickAdd";
 import { catalogue } from "@/lib/data";
 import { HOW_STEPS, HOME } from "@/lib/copy";
 import { rand, randShort, num } from "@/lib/utils";
@@ -24,7 +25,7 @@ import { latestResult } from "@/lib/data/results";
 
 export default async function Home() {
   const RECENT_RESULT = await latestResult();
-  const rows = await playRows();
+  const [rows, tiers] = await Promise.all([playRows(), discountTiers()]);
   const { source, period: live } = await catalogue();
   if (!live || rows.length === 0) {
     return (
@@ -113,7 +114,10 @@ export default async function Home() {
         <div className="grid-12 py-16 lg:py-24">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{`${HOME.prizeListLabel}`}</MetaLabel>
-            <MetaLabel>{rows.length} prizes · {liveCount} live</MetaLabel>
+            <span className="flex items-center gap-4">
+              <MetaLabel className="hidden sm:inline">{rows.length} prizes · {liveCount} live</MetaLabel>
+              <Link href="/prizes" className="edge-seeall edge-seeall--sm" data-see-all-top>{`See all ${rows.length} →`}</Link>
+            </span>
           </div>
 
           <Lines
@@ -125,10 +129,11 @@ export default async function Home() {
             {featured.map((r) => <PrizeCard key={r.slug} row={r} />)}
           </div>
 
-          <div className="col-span-4 mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-rule pt-6 md:col-span-6 lg:col-span-12">
+          <div className="col-span-4 mt-10 flex flex-col items-center gap-3 md:col-span-6 lg:col-span-12">
+            <Link href="/prizes" className="edge-seeall" data-see-all>{`See all ${rows.length} prizes →`}</Link>
             <MetaLabel>Showing {featured.length} of {rows.length} prizes</MetaLabel>
-            <Button href="/prizes" variant="ink">{`See all ${rows.length} prizes →`}</Button>
           </div>
+          <QuickAddHost tiers={tiers} />
         </div>
       </section>
 

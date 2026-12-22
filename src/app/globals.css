@@ -717,3 +717,40 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-prose li + li { margin-top: 6px; }
 .edge-prose a { text-decoration: underline; text-underline-offset: 2px; color: var(--ink, #0a0a0a); }
 .edge-prose details summary::-webkit-details-marker { display: none; }
+
+/* Prize card buttons + quick-add popup */
+.edge-pc__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 12px 12px; }
+.edge-pc__btns.is-single { grid-template-columns: 1fr; }
+.edge-pc__btns .edge-pc__cta { margin: 0; border: 1px solid #e8442a; cursor: pointer; font-size: inherit; }
+.edge-pc__view { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--ink); color: var(--ink); font-weight: 600; transition: background-color 150ms, color 150ms; }
+.edge-pc__view:hover { background: var(--ink); color: var(--paper); }
+@media (min-width: 768px) { .edge-pc__btns { margin: 0 14px 14px; } .edge-pc__btns .edge-pc__cta, .edge-pc__view { min-height: 48px; font-size: 13px; } }
+.edge-qa { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-end; justify-content: center; }
+.edge-qa__overlay { position: absolute; inset: 0; background: rgba(10,10,10,.55); animation: edge-qa-fade 180ms ease-out; }
+.edge-qa__panel { position: relative; width: 100%; max-height: 92dvh; overflow-y: auto; background: var(--paper); color: var(--ink); padding: 20px 16px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--ink); animation: edge-qa-up 220ms cubic-bezier(.2,.8,.2,1); }
+@media (min-width: 640px) { .edge-qa { align-items: center; padding: 24px; } .edge-qa__panel { max-width: 480px; border: 1px solid var(--ink); padding: 24px; animation-name: edge-qa-pop; } }
+.edge-qa__x { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.edge-qa__x:hover { background: var(--paper-sunk, #e8e7e2); }
+.edge-qa__thumb { position: relative; flex: none; width: 72px; height: 54px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--paper-sunk, #e8e7e2); }
+.edge-qa__thumb img { object-fit: cover; }
+.edge-qa__thumb span { font-family: var(--font-poster); text-transform: uppercase; color: var(--mark); font-size: 16px; line-height: .9; }
+.edge-qa__opt { position: relative; min-height: 44px; padding: 12px; text-align: left; border: 1px solid var(--rule); background: var(--paper); transition: border-color 150ms, background-color 150ms; }
+.edge-qa__opt:hover { border-color: var(--ink); }
+.edge-qa__opt.is-on { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.edge-qa__best { position: absolute; right: 6px; top: 6px; background: #d4f04c; color: #0a0a0a; padding: 1px 5px; font-size: 9px; }
+.edge-qa__step { width: 44px; height: 44px; font-size: 20px; }
+.edge-qa__step:disabled { opacity: .35; }
+.edge-qa__cta, .edge-qa__ghost { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.edge-qa__cta { background: #e8442a; color: #fff; border: 1px solid #e8442a; }
+.edge-qa__cta:hover { background: #0a0a0a; border-color: #0a0a0a; }
+.edge-qa__ghost { border: 1px solid var(--ink); }
+.edge-qa__ghost:hover { background: var(--ink); color: var(--paper); }
+.edge-qa input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+@keyframes edge-qa-fade { from { opacity: 0; } }
+@keyframes edge-qa-up { from { transform: translateY(100%); } }
+@keyframes edge-qa-pop { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .edge-qa__overlay, .edge-qa__panel { animation: none; } }
+.edge-seeall { display: flex; width: 100%; min-height: 52px; align-items: center; justify-content: center; gap: 8px; background: #0a0a0a; color: #f2f1ed; border: 1px solid #0a0a0a; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; transition: background-color 150ms; }
+.edge-seeall:hover { background: #e8442a; border-color: #e8442a; color: #fff; }
+@media (min-width: 640px) { .edge-seeall { width: auto; padding: 0 40px; } }
+.edge-seeall--sm { min-height: 44px; width: auto; padding: 0 16px; font-size: 12px; background: transparent; color: var(--ink); border-color: var(--ink); }
