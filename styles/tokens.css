@@ -11,14 +11,19 @@
   --rule: #c7c6c1; /* Hairlines between rows and columns. Decorative structure, carries no meaning on its own. */
   --scrim: rgba(10,10,10,0.55); /* Darkening layer under text placed on a photograph. Text on scrim is on-frame. */
   --rule-strong: var(--ink); /* The one bold rule: masthead base, table head, section start. */
-  --signal: #e8442a; /* Vermilion. The single accent: big numerals, one word in a headline, ticker bands, the active marker. Small text in signal uses signal-ink. */
-  --signal-ink: #c2321a; /* Signal at text sizes below 24px, links on hover, focus rings, errors. 4.6:1 on paper. */
-  --on-signal: #0a0a0a; /* Text on a signal fill. Ink, not white: white fails contrast at small sizes. */
+  --action: #2f4bff; /* Blue. The only action colour: if it is blue, it is clickable. White on it 5.9:1. */
+  --action-ink: #2f4bff; /* Blue at text sizes / links on paper (5.0:1 on #edece8, 5.9:1 on white). */
+  --on-action: #ffffff;
+  --action-on-dark: #7a8cff; /* Blue for text/links on ink (6.2:1 on #0a0a0a). */
+  --win: #d4f04c; /* Lime. Only "you win / you save". As a fill with ink text, or on ink. Never as text on paper. */
+  --signal: var(--action); /* Vermilion. The single accent: big numerals, one word in a headline, ticker bands, the active marker. Small text in signal uses signal-ink. */
+  --signal-ink: var(--action-ink); /* Signal at text sizes below 24px, links on hover, focus rings, errors. 4.6:1 on paper. */
+  --on-signal: var(--on-action); /* Text on a signal fill. Ink, not white: white fails contrast at small sizes. */
   --ok: #2e6b4c; /* Confirmation only (saved, sent, verified). Never decorative. */
-  --lime: #d4f04c; /* Acid Signal · acid lime. On ink, frame or photos only (15:1 on ink); as a fill on paper never carries meaning alone. Micro-graphic nodes, up-markers and data highlights on dark. */
-  --cobalt: #2f4bff; /* Acid Signal · cobalt. The partner to vermilion: data series, nodes and markers on paper, full-bleed campaign fields. Usable as text on paper (5:1). */
+  --lime: var(--win); /* Acid Signal · acid lime. On ink, frame or photos only (15:1 on ink); as a fill on paper never carries meaning alone. Micro-graphic nodes, up-markers and data highlights on dark. */
+  --cobalt: var(--action); /* Acid Signal · cobalt. The partner to vermilion: data series, nodes and markers on paper, full-bleed campaign fields. Usable as text on paper (5:1). */
   --on-cobalt: #f2f1ed; /* Text on a cobalt fill. */
-  --lilac: #c9b8ff; /* Acid Signal · lilac. Soft relief: campaign fields, secondary data series, quiet backgrounds. Text on lilac is ink. */
+  --lilac: #0a0a0a; /* retired: decorative lilac now ink */ /* Acid Signal · lilac. Soft relief: campaign fields, secondary data series, quiet backgrounds. Text on lilac is ink. */
   --rule-faint: #e2e1dc; /* Background grid lines behind diagrams and data panels. Barely visible by design. */
 }
 [data-theme="graphite"] {
@@ -33,8 +38,8 @@
   --rule: #333333;
   --scrim: rgba(0,0,0,0.6);
   --rule-strong: var(--ink);
-  --signal: #ff5a3c;
-  --signal-ink: #ff5a3c;
+  --signal: #7a8cff;
+  --signal-ink: #7a8cff;
   --on-signal: #0a0a0a;
   --ok: #5fb386;
   --lime: #d4f04c;

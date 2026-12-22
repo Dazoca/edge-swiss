@@ -30,7 +30,7 @@ export default async function EntriesPage() {
           <Lines
             as="h1"
             className="h-xl col-span-4 mt-8 md:col-span-6 lg:col-span-9"
-            lines={[{ text: "Where your" }, { text: "tickets stand.", className: "text-signal" }]}
+            lines={[{ text: "Where your" }, { text: "tickets stand.", className: "text-ink-faint" }]}
           />
         </div>
       </section>

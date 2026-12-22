@@ -121,7 +121,7 @@ export function SpotTheBall({
       picks.forEach((p, i) => {
         const s = toScreen(p);
         const isSel = p.id === selected;
-        ctx.strokeStyle = isSel ? "#e8442a" : "#d4f04c";
+        ctx.strokeStyle = isSel ? "#2f4bff" : "#d4f04c";
         ctx.lineWidth = isSel ? 2 : 1;
         ctx.beginPath();
         ctx.moveTo(s.x - 10, s.y);

@@ -76,7 +76,7 @@ export default async function PrizePage({
                   </div>
                   <div>
                     <MetaLabel>Cash alternative</MetaLabel>
-                    <p className="tabular mt-1 font-display text-[28px] font-medium leading-none tracking-[-0.03em] text-cobalt">
+                    <p className="tabular mt-1 font-display text-[28px] font-medium leading-none tracking-[-0.03em] text-ink">
                       {randShort(prize.cashAlternativeCents)}
                     </p>
                   </div>

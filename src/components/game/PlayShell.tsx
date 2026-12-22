@@ -28,7 +28,7 @@ export async function PlayShell({ focus, stage }: { focus?: string; stage?: "pla
 
       <main className="page pt-6 pb-16">
         <MetaLabel className="text-ink">{`${PLAY.label}`}</MetaLabel>
-        <Lines as="h1" className="h-l mt-3 mb-8" lines={[{ text: "Where was" }, { text: "the ball?", className: "text-signal" }]} />
+        <Lines as="h1" className="h-l mt-3 mb-8" lines={[{ text: "Where was" }, { text: "the ball?", className: "text-ink-faint" }]} />
         <PlaySession rows={await playRows()} tiers={await discountTiers()} focus={focus} initialStage={stage} />
         <p className="mt-10 max-w-[62ch] text-[13px] leading-[18px] text-ink-muted">{PLAY.note}</p>
       </main>

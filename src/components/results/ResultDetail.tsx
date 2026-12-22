@@ -21,12 +21,12 @@ export function ResultDetail({ r }: { r: PublicResult }) {
             <Lines
               as="h1"
               className="h-xl"
-              lines={[{ text: `${r.winner} won.` }, { text: "Closest to the ball.", className: "text-cobalt" }]}
+              lines={[{ text: `${r.winner} won.` }, { text: "Closest to the ball.", className: "text-ink-faint" }]}
             />
           </div>
           <div className="flex min-w-0 flex-[4_1_280px] flex-col gap-2 border-t-2 border-ink pt-3">
             <MetaLabel>— Winning distance</MetaLabel>
-            <span className="tabular font-display text-[clamp(72px,8vw,120px)] font-semibold leading-[0.85] tracking-[-0.06em] text-signal">
+            <span className="tabular font-display text-[clamp(72px,8vw,120px)] font-semibold leading-[0.85] tracking-[-0.06em] text-ink">
               <CountUp value={r.distancePx} decimals={1} delay={500} duration={1600} /> <span className="text-[44px] tracking-[-0.03em]">px</span>
             </span>
             <span className="text-[13px] leading-[18px] text-ink-muted">
@@ -122,7 +122,7 @@ export function ResultDetail({ r }: { r: PublicResult }) {
           <div className="flex flex-wrap gap-x-6 gap-y-4 border-t-2 border-ink pb-8 pt-4">
             <MetaLabel className="flex-[1_1_160px]">{"The panel"}</MetaLabel>
             <h2 className="flex-[3_1_480px] font-display text-[44px] font-medium leading-none tracking-[-0.03em]" data-sr>
-              Five judges. <span className="text-cobalt">One position.</span>
+              Five judges. <span className="text-ink-faint">One position.</span>
             </h2>
           </div>
           <div className="flex flex-wrap gap-6">

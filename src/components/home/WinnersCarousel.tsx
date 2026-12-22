@@ -79,7 +79,7 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
         </div>
 
         <div className="mt-6 flex items-end justify-between gap-6">
-          <h2 className="h-l max-w-[18ch]">Closest pick. <span className="text-cobalt">Real prize.</span></h2>
+          <h2 className="h-l max-w-[18ch]">Closest pick. <span className="text-ink-faint">Real prize.</span></h2>
           <div className="hidden shrink-0 gap-2 md:flex">
             <button type="button" className={arrow} onClick={() => setUserPaused((p) => !p)} aria-label={userPaused ? "Play winners" : "Pause winners"} aria-pressed={userPaused}>
               {userPaused ? "▶" : "❚❚"}
@@ -111,7 +111,7 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={w.prizeImage} alt={w.prize} className="edge-wf__img absolute inset-0 h-full w-full object-cover" />
               ) : (
-                <div className="field-cobalt absolute inset-0 bg-paper" aria-hidden="true">
+                <div className="field-ink absolute inset-0 bg-paper" aria-hidden="true">
                   <span className="absolute -bottom-[0.18em] -left-[0.04em] whitespace-nowrap font-display text-[clamp(120px,22vw,360px)] font-semibold leading-none tracking-[-0.07em] text-ink-faint">{w.prizeWord}</span>
                 </div>
               )}
@@ -135,7 +135,7 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
 
               <div>
                 <MetaLabel>Won with a pick</MetaLabel>
-                <p className="tabular mt-2 font-display text-[clamp(72px,9vw,132px)] font-semibold leading-[0.82] tracking-[-0.07em] text-cobalt">
+                <p className="tabular mt-2 font-display text-[clamp(72px,9vw,132px)] font-semibold leading-[0.82] tracking-[-0.07em] text-ink">
                   {w.distancePx.toFixed(1)}<span className="ml-2 text-[0.3em] tracking-[-0.02em] text-ink-muted">px</span>
                 </p>
                 <p className="meta mt-3 text-ink-muted">from the judged ball</p>
@@ -181,7 +181,7 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
                     <span className="field-cobalt absolute inset-0 flex items-end bg-paper p-2 font-display text-[22px] font-semibold leading-none tracking-[-0.04em] text-ink">{x.prizeWord}</span>
                   )}
                 </span>
-                <span className="meta mt-2 flex justify-between gap-2 text-ink-muted"><span>{x.competition}</span><span className="text-cobalt">{x.distancePx.toFixed(1)} px</span></span>
+                <span className="meta mt-2 flex justify-between gap-2 text-ink-muted"><span>{x.competition}</span><span className="text-ink">{x.distancePx.toFixed(1)} px</span></span>
                 <span className="mt-1 block truncate text-[15px] font-medium text-ink">{x.name}</span>
               </button>
             </li>

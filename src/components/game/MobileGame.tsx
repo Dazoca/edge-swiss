@@ -339,7 +339,7 @@ export function MobileGame(p: Props) {
               <button type="button" onClick={() => setEditing(null)} className={btn + " flex-1 rounded border border-white/30 text-[14px]"}>Cancel</button>
             </div>
           ) : null}
-          <button type="button" onClick={mainAction} disabled={mainDisabled} data-main className="min-h-[52px] w-full rounded bg-lime px-3 font-display text-[17px] font-semibold text-black disabled:opacity-40">
+          <button type="button" onClick={mainAction} disabled={mainDisabled} data-main className="min-h-[52px] w-full rounded bg-[#2f4bff] px-3 font-display text-[17px] font-semibold text-white disabled:opacity-40">
             {mainLabel}
           </button>
           <p className="mt-1.5 text-center text-[11px] leading-[14px] text-white/60">18+ · SA residents · <Link href="/responsible-play" className="underline">Play responsibly</Link></p>

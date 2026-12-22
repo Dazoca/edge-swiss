@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
 const TONES: Record<string, [string, string]> = {
-  cobalt: ["#2f4bff", "#f2f1ed"],
-  lilac: ["#c9b8ff", "#0a0a0a"],
-  lime: ["#d4f04c", "#0a0a0a"],
-  signal: ["#e8442a", "#0a0a0a"],
-  ink: ["#0a0a0a", "#d4f04c"],
+  cobalt: ["#0a0a0a", "#f2f1ed"],
+  lilac: ["#0a0a0a", "#f2f1ed"],
+  lime: ["#0a0a0a", "#f2f1ed"],
+  signal: ["#2f4bff", "#ffffff"],
+  ink: ["#0a0a0a", "#f2f1ed"],
 };
 const EASE = "cubic-bezier(0.7, 0, 0.2, 1)";
 

@@ -58,11 +58,11 @@ export function BuyBar({
           <div className="col-span-2 flex items-center justify-end gap-4 md:col-span-8">
             <p className="edge-legal-line hidden whitespace-nowrap !text-on-frame opacity-75 md:block">18+ · SA residents · <Link href="/responsible-play" tabIndex={show ? 0 : -1}>Play responsibly</Link></p>
             {inBasket > 0 ? (
-              <Link href="/cart" className="inline-flex h-11 items-center gap-2 border border-lime bg-lime px-4 label text-[11px] text-on-signal transition-colors hover:bg-on-frame" tabIndex={show ? 0 : -1}>
+              <Link href="/cart" className="inline-flex h-11 items-center gap-2 border border-signal bg-signal px-4 label text-[11px] text-on-signal transition-colors hover:bg-[#1f36d6]" tabIndex={show ? 0 : -1}>
                 <span className="whitespace-nowrap">View basket · {inBasket} →</span>
               </Link>
             ) : (
-              <button type="button" onClick={() => basket.add(slug, 1)} className="inline-flex h-11 items-center gap-2 border border-lime bg-lime px-4 label text-[11px] text-on-signal transition-colors hover:bg-on-frame" tabIndex={show ? 0 : -1}>
+              <button type="button" onClick={() => basket.add(slug, 1)} className="inline-flex h-11 items-center gap-2 border border-signal bg-signal px-4 label text-[11px] text-on-signal transition-colors hover:bg-[#1f36d6]" tabIndex={show ? 0 : -1}>
                 <span className="whitespace-nowrap">Add to basket<span className="hidden sm:inline"> · {rand(priceCents)} a ticket</span> →</span>
               </button>
             )}

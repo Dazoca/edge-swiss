@@ -12,7 +12,7 @@ const variants: Record<Variant, string> = {
   ink: "border-ink bg-ink text-paper [--wipe:var(--signal)] hover:border-signal hover:text-on-signal",
   signal: "border-signal bg-signal text-on-signal [--wipe:var(--ink)] hover:border-ink hover:text-paper",
   ghost: "border-ink bg-transparent text-ink [--wipe:var(--ink)] hover:text-paper",
-  lime: "border-lime bg-lime text-[#0a0a0a] [--wipe:#f2f1ed] hover:border-[#f2f1ed]",
+  lime: "border-signal bg-signal text-on-signal [--wipe:var(--ink)] hover:border-ink hover:text-paper",
 };
 
 const sizes: Record<Size, string> = {

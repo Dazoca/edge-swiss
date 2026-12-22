@@ -20,7 +20,7 @@ export default function AccountPage() {
           <Lines
             as="h1"
             className="h-xl col-span-4 mt-8 md:col-span-6 lg:col-span-9"
-            lines={[{ text: AUTH.accountTitle }, { text: AUTH.accountTurn, className: "text-cobalt" }]}
+            lines={[{ text: AUTH.accountTitle }, { text: AUTH.accountTurn, className: "text-ink-faint" }]}
           />
         </div>
         <div className="pb-20">

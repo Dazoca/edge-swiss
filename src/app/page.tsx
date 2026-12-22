@@ -50,7 +50,7 @@ export default async function Home() {
       <HeroCrosshair className="page flex flex-col gap-8 pb-16 pt-8" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
         <div className="meta flex flex-wrap gap-x-6 gap-y-2 text-ink-muted">
           <span>{live.number}</span>
-          <span className="text-cobalt"><span className="edge-blink">●</span> Live</span>
+          <span className="text-ink"><span className="edge-blink">●</span> Live</span>
           <span>Closes {closes} SAST</span>
           <span className="ml-auto hidden md:inline">Move the cursor. Find the centre.</span>
         </div>
@@ -58,7 +58,7 @@ export default async function Home() {
           <Lines
             as="h1"
             className="h-hero"
-            lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-cobalt" }]}
+            lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-ink-faint" }]}
           />
         </div>
 
@@ -82,7 +82,7 @@ export default async function Home() {
               <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" />
               <i aria-hidden="true" />
               <i aria-hidden="true" />
-              <span className="meta absolute right-4 top-4 bg-lime px-3 py-2 text-[#0a0a0a]">
+              <span className="meta absolute right-4 top-4 bg-[#f2f1ed] px-3 py-2 text-[#0a0a0a]">
                 Prize or cash alternative
               </span>
             </Link>
@@ -147,7 +147,7 @@ export default async function Home() {
       </div>
 
       {/* {03} How it works */}
-      <section className="page field-lilac relative overflow-hidden">
+      <section className="page relative overflow-hidden">
         <Pitch className="pointer-events-none absolute -right-[40%] top-1/2 w-[170%] -translate-y-1/2 text-[color:var(--rule)] md:-right-[8%] md:w-[72%]" />
         <div className="grid-12 relative py-16 lg:py-24">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
@@ -231,7 +231,7 @@ export default async function Home() {
               ))}
             </dl>
             <div className="mt-8" data-sr>
-              <Button href={RECENT_RESULT.href} variant="lime">
+              <Button href={RECENT_RESULT.href} variant="signal">
                 View the result →
               </Button>
             </div>
@@ -240,7 +240,7 @@ export default async function Home() {
       </section>
 
       {/* {05} Closing call */}
-      <section className="page field-cobalt">
+      <section className="page field-ink">
         <div className="grid-12 items-end gap-y-10 py-16 lg:py-28">
           <div className="col-span-4 md:col-span-6 lg:col-span-8">
             <MetaLabel className="text-ink">{`${liveCount} prizes live now`}</MetaLabel>
@@ -254,7 +254,7 @@ export default async function Home() {
               {HOME.closeLead}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Button href="/prizes" variant="lime">See the prizes →</Button>
+              <Button href="/prizes" variant="signal">See the prizes →</Button>
               <TextLink href="/join">Join free →</TextLink>
             </div>
           </div>

@@ -28,7 +28,7 @@ const FIELDS: Record<string, { tone: FieldTone; word: string }> = {
 
 export function prizeField(slug: string, override?: { fieldWord?: string; fieldTone?: FieldTone }): { tone: FieldTone; word: string } {
   const base = FIELDS[slug] ?? { tone: "cobalt" as FieldTone, word: "EDGE" };
-  return { tone: override?.fieldTone ?? base.tone, word: override?.fieldWord || base.word };
+  return { tone: "ink" as FieldTone, word: override?.fieldWord || base.word };
 }
 
 /** Uploaded (storage-hosted) photos only; seeded /prizes/*.jpg placeholders keep the flat colour field. */

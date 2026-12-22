@@ -79,7 +79,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
         <div className="min-w-0 flex-[6_1_360px]">
           <h2 className="h-l">
             {PLAY.gateTitle}
-            <span className="text-cobalt"> {PLAY.gateTurn}</span>
+            <span className="text-ink-faint"> {PLAY.gateTurn}</span>
           </h2>
           <p className="mt-6 max-w-[48ch] text-[17px] leading-[26px] text-ink-muted">{PLAY.gateLead}</p>
           <div className="mt-8 flex flex-wrap items-center gap-6">
@@ -292,19 +292,19 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
               </div>
               <p className="mt-3 text-[13px] leading-[18px] text-ink-muted">
                 {PLAY.payHint}{" "}
-                <a href="/cart" className="underline underline-offset-4 hover:text-lime">Edit basket</a>
+                <a href="/cart" className="underline underline-offset-4 hover:text-signal-ink">Edit basket</a>
               </p>
             </>
           ) : (
             <>
               <div className="flex items-baseline justify-between border-b border-rule pb-2">
                 <MetaLabel className="text-ink">Checkout</MetaLabel>
-                <button type="button" className="meta text-ink-muted underline underline-offset-4 hover:text-lime" onClick={() => { setStage("place"); setNotice(false); setPayError(null); setIdem(newKey()); }}>
+                <button type="button" className="meta text-ink-muted underline underline-offset-4 hover:text-signal-ink" onClick={() => { setStage("place"); setNotice(false); setPayError(null); setIdem(newKey()); }}>
                   ← Adjust picks
                 </button>
               </div>
               <p className="mt-4 font-display text-[28px] font-medium leading-[1.05] tracking-[-0.02em]">
-                {CHECKOUT.title} <span className="text-lime">{CHECKOUT.turn}</span>
+                {CHECKOUT.title} <span className="text-ink-faint">{CHECKOUT.turn}</span>
               </p>
 
               <ul className="mt-5 border-t border-rule">
@@ -333,7 +333,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
                     role="radio"
                     aria-checked={method === i}
                     onClick={() => setMethod(i)}
-                    className={`edge-press border px-2 py-3 font-mono text-[10px] uppercase tracking-[0.04em] transition-colors ${method === i ? "border-lime bg-lime text-[#0a0a0a]" : "border-rule hover:border-ink"}`}
+                    className={`edge-press border px-2 py-3 font-mono text-[10px] uppercase tracking-[0.04em] transition-colors ${method === i ? "border-signal bg-signal text-on-signal" : "border-rule hover:border-ink"}`}
                   >
                     {m}
                   </button>
@@ -341,7 +341,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
               </div>
 
               <label className="mt-5 flex items-start gap-3 text-[13px] leading-[18px]">
-                <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#d4f04c]" />
+                <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#2f4bff]" />
                 <span>{CHECKOUT.confirm}</span>
               </label>
 

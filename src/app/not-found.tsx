@@ -14,7 +14,7 @@ export default function NotFound() {
       <section className="page flex flex-wrap items-end gap-x-6 gap-y-12 pb-24 pt-12">
         <div className="flex min-w-0 flex-[6_1_420px] flex-col gap-8">
           <MetaLabel>404 · Page not found</MetaLabel>
-          <Lines as="h1" className="h-xl" lines={[{ text: "The ball" }, { text: "is not here.", className: "text-cobalt" }]} />
+          <Lines as="h1" className="h-xl" lines={[{ text: "The ball" }, { text: "is not here.", className: "text-ink-faint" }]} />
           <p className="lead max-w-[40ch]">We looked across the whole frame. This page does not exist, or it has moved.</p>
           <div className="flex flex-wrap items-center gap-6">
             <Button href="/prizes" variant="signal">See the prizes →</Button>

@@ -8,7 +8,7 @@ export function OpensSoon() {
       <div className="flex min-h-[60vh] flex-col justify-center gap-6 py-24">
         <MetaLabel>{"— Between competitions"}</MetaLabel>
         <h1 className="font-display text-[clamp(44px,8vw,112px)] font-medium leading-[0.92] tracking-[-0.04em]">
-          Next competition <span className="text-cobalt">opens soon.</span>
+          Next competition <span className="text-ink-faint">opens soon.</span>
         </h1>
         <p className="max-w-[52ch] text-[17px] leading-[26px] text-ink-muted">
           One competition, many prizes. When the next one opens you choose the prize you want, buy tickets for it and mark

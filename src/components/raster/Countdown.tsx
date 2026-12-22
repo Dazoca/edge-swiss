@@ -58,7 +58,7 @@ export function Countdown({
       <div role="timer" className="flex border-b border-rule border-t-2 border-t-ink">
         {cells.map((cell, i) => (
           <div key={cell.label} className={`flex flex-1 flex-col gap-1 py-3 ${i ? "border-l border-rule pl-4" : ""}`}>
-            <span className={`font-display text-[clamp(44px,5.4vw,72px)] font-semibold leading-[0.94] tabular-nums tracking-[-0.04em] ${i === 3 ? (lastHour ? "text-signal" : "text-cobalt") : ""}`}>
+            <span className={`font-display text-[clamp(44px,5.4vw,72px)] font-semibold leading-[0.94] tabular-nums tracking-[-0.04em] ${i === 3 ? "" : ""}`}>
               {now === null ? "—" : <Digits n={cell.value} />}
             </span>
             <span className="meta text-ink-muted">{cell.label.replace("Minutes", "Min").replace("Seconds", "Sec")}</span>
@@ -82,7 +82,7 @@ export function Countdown({
           <p
             className={`font-display font-semibold leading-none tabular-nums tracking-[-0.04em] ${
               size === "lg" ? "text-[44px] md:text-[72px]" : "text-[28px]"
-            } ${lastHour && i === 3 ? "text-signal" : tone === "lime" ? "text-lime" : "text-ink"}`}
+            } ${tone === "lime" ? "text-on-frame" : "text-ink"}`}
           >
             {now === null ? "—" : <Digits n={cell.value} />}
           </p>

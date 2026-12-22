@@ -39,7 +39,7 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
           <>
           <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-7">
             <h1 className="h-xl">
-              {CART.emptyTitle} <span className="text-signal">{CART.emptyTurn}</span>
+              {CART.emptyTitle} <span className="text-ink-faint">{CART.emptyTurn}</span>
             </h1>
             <p className="mt-8 max-w-[44ch] text-[17px] leading-[26px] text-ink-muted">{CART.emptyLead}</p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
@@ -55,7 +55,7 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
           <>
             <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-7">
               <h1 className="h-xl">
-                {CART.title} <span className="text-signal">{CART.turn}</span>
+                {CART.title} <span className="text-ink-faint">{CART.turn}</span>
               </h1>
 
               <ul className="mt-10 border-t-2 border-ink">
@@ -65,7 +65,7 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
                     <li key={r.slug} className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-rule py-5 md:grid-cols-[96px_minmax(0,1fr)_auto] md:items-center">
                       <Link
                         href={`/prizes/${r.prizeSlug}`}
-                        className={`field-${r.tone} relative flex aspect-[4/5] items-end overflow-hidden p-2`}
+                        className={`field-ink relative flex aspect-[4/5] items-end overflow-hidden p-2`}
                         data-wipe={r.tone}
                         data-wipe-word={r.word}
                         aria-label={r.prizeName}
