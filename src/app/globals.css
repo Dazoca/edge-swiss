@@ -671,3 +671,16 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-pc__body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 10px 12px 12px; }
 .edge-pc__name { font-family: var(--font-display); font-weight: 500; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
 @media (max-width: 767.98px) { .edge-pc__body .meta { font-size: 10px; } }
+
+/* Prize card v3: link body + sibling CTA; one full-width column on mobile */
+.edge-pc__link { display: flex; flex: 1; flex-direction: column; min-width: 0; color: inherit; }
+.edge-pc__foot { display: flex; justify-content: space-between; gap: 12px; }
+.edge-pc__cta { display: flex; align-items: center; justify-content: center; min-height: 44px; margin: 0 12px 12px; background: #e8442a; color: #fff; font-weight: 600; transition: background-color 150ms; }
+.edge-pc__cta:hover { background: #0a0a0a; }
+@media (max-width: 767.98px) {
+  .edge-pgrid, .edge-pgrid5 { grid-template-columns: minmax(0,1fr) !important; gap: 16px !important; }
+  .edge-pc__body { padding: 12px 14px 12px; }
+  .edge-pc__body .meta { font-size: 11px; }
+  .edge-pc__name { font-size: 20px; }
+  .edge-pc__cta { min-height: 48px; margin: 0 14px 14px; font-size: 13px; }
+}

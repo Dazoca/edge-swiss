@@ -41,7 +41,7 @@ export default async function PrizePage({
     <div className="min-h-screen">
       <Masthead current="/prizes" />
       {live ? (
-        <BuyBar slug={competition.slug} priceCents={competition.ticketPriceCents} closesAt={competition.closesAt} />
+        <div id="play" className="scroll-mt-24"><BuyBar slug={competition.slug} priceCents={competition.ticketPriceCents} closesAt={competition.closesAt} /></div>
       ) : null}
 
       <div>
