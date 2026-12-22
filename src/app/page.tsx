@@ -123,7 +123,7 @@ export default async function Home() {
           />
 
           <div className="edge-pgrid5 col-span-4 mt-12 md:col-span-6 lg:col-span-12">
-            {featured.map((r, i) => <PrizeCard key={r.slug} row={r} ratio={i < 2 ? "16 / 10" : "1 / 1"} />)}
+            {featured.map((r, i) => <PrizeCard key={r.slug} row={r} ratio={featured.length < 5 ? "4 / 3" : i < 2 ? "16 / 10" : "1 / 1"} />)}
           </div>
 
           <div className="col-span-4 mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-rule pt-6 md:col-span-6 lg:col-span-12">
