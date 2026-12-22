@@ -47,7 +47,7 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
 
   return (
     <section
-      className="page field-ink edge-wf"
+      className="page edge-wf border-b border-rule"
       aria-roledescription="carousel"
       aria-label={label}
       onMouseEnter={() => setHover(true)}
@@ -66,7 +66,7 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
         </div>
 
         <div className="mt-6 flex items-end justify-between gap-6">
-          <h2 className="h-l max-w-[18ch]">Closest pick. <span className="text-lime">Real prize.</span></h2>
+          <h2 className="h-l max-w-[18ch]">Closest pick. <span className="text-cobalt">Real prize.</span></h2>
           <div className="hidden shrink-0 gap-2 md:flex">
             <button type="button" className={arrow} onClick={() => setUserPaused((p) => !p)} aria-label={userPaused ? "Play winners" : "Pause winners"} aria-pressed={userPaused}>
               {userPaused ? "▶" : "❚❚"}
@@ -122,7 +122,7 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
 
               <div>
                 <MetaLabel>Won with a pick</MetaLabel>
-                <p className="tabular mt-2 font-display text-[clamp(72px,9vw,132px)] font-semibold leading-[0.82] tracking-[-0.07em] text-lime">
+                <p className="tabular mt-2 font-display text-[clamp(72px,9vw,132px)] font-semibold leading-[0.82] tracking-[-0.07em] text-cobalt">
                   {w.distancePx.toFixed(1)}<span className="ml-2 text-[0.3em] tracking-[-0.02em] text-ink-muted">px</span>
                 </p>
                 <p className="meta mt-3 text-ink-muted">from the judged ball</p>
@@ -140,7 +140,7 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
         {/* Progress + mobile controls */}
         <div className="mt-4 flex items-center gap-3">
           <div className="relative h-[3px] flex-1 bg-rule" aria-hidden="true">
-            <span key={`${index}-${playing}`} className={`absolute inset-y-0 left-0 bg-lime ${playing ? "edge-wf__bar" : ""}`} style={playing ? { animationDuration: `${DELAY}ms` } : { width: `${((index + 1) / n) * 100}%` }} />
+            <span key={`${index}-${playing}`} className={`absolute inset-y-0 left-0 bg-cobalt ${playing ? "edge-wf__bar" : ""}`} style={playing ? { animationDuration: `${DELAY}ms` } : { width: `${((index + 1) / n) * 100}%` }} />
           </div>
           <div className="flex gap-2 md:hidden">
             <button type="button" className={arrow} onClick={() => setUserPaused((p) => !p)} aria-label={userPaused ? "Play winners" : "Pause winners"} aria-pressed={userPaused}>{userPaused ? "▶" : "❚❚"}</button>
@@ -158,7 +158,7 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
                 onClick={() => go(i)}
                 aria-current={i === index ? "true" : undefined}
                 aria-label={`${x.name}, ${x.prize}`}
-                className={`group block w-full border-t-2 pt-3 text-left transition-colors ${i === index ? "border-lime" : "border-rule hover:border-ink"}`}
+                className={`group block w-full border-t-2 pt-3 text-left transition-colors ${i === index ? "border-cobalt" : "border-rule hover:border-ink"}`}
               >
                 <span className={`relative block aspect-[4/3] overflow-hidden bg-paper-sunk transition-opacity ${i === index ? "opacity-100" : "opacity-50 group-hover:opacity-90"}`}>
                   {x.prizeImage ? (
@@ -168,7 +168,7 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
                     <span className="field-cobalt absolute inset-0 flex items-end bg-paper p-2 font-display text-[22px] font-semibold leading-none tracking-[-0.04em] text-ink">{x.prizeWord}</span>
                   )}
                 </span>
-                <span className="meta mt-2 flex justify-between gap-2 text-ink-muted"><span>{x.competition}</span><span className="text-lime">{x.distancePx.toFixed(1)} px</span></span>
+                <span className="meta mt-2 flex justify-between gap-2 text-ink-muted"><span>{x.competition}</span><span className="text-cobalt">{x.distancePx.toFixed(1)} px</span></span>
                 <span className="mt-1 block truncate text-[15px] font-medium text-ink">{x.name}</span>
               </button>
             </li>
