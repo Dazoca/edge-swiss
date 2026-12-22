@@ -16,8 +16,8 @@ export async function Masthead({ current }: { current?: string }) {
   return (
     <header data-masthead className="page sticky top-0 z-20 border-b-2 border-ink bg-paper">
       <HeaderHeight />
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-0 pt-2 md:py-4">
-        <Link href="/" className="flex items-center gap-3" aria-label="Edge Swiss home">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 sm:gap-x-6 gap-y-0 pt-2 md:py-4">
+        <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-3" aria-label="Edge Swiss home">
           <Logo className="h-6 w-6 shrink-0 sm:h-7 sm:w-7 text-ink" />
           <span className="whitespace-nowrap font-display text-[22px] font-semibold leading-none tracking-[-0.05em] sm:text-[28px]">
             Edge Swiss
@@ -44,7 +44,7 @@ export async function Masthead({ current }: { current?: string }) {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
           <AccountLink active={current === "/join" || current === "/account"} />
           <BasketLink prices={await priceMap()} />
         </div>

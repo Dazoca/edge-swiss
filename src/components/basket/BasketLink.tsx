@@ -18,8 +18,8 @@ export function BasketLink({ prices = {}, className = "" }: { prices?: Record<st
         n > 0 ? "border-[#0a0a0a] bg-lime text-[#0a0a0a]" : "border-ink text-ink"
       } ${className}`}
     >
-      <span><span className="hidden sm:inline">Basket · </span><span className="sm:hidden" aria-hidden>Bag </span><span className="edge-roll"><span key={n}>{String(n).padStart(2, "0")}</span></span></span>
-      <span className="edge-roll inline-block"><span key={total}>{rand(total)}</span></span>
+      <span><span className="hidden sm:inline">Basket · </span><span className="edge-roll"><span key={n}>{String(n).padStart(2, "0")}</span></span></span>
+      <span className="sm:hidden" aria-hidden>·</span><span className="edge-roll inline-block"><span key={total}>{rand(total)}</span></span>
       <span className="hidden sm:inline">→</span>
     </Link>
   );

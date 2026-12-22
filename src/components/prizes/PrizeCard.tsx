@@ -9,7 +9,7 @@ export function PrizeCard({ row }: { row: PlayRow; ratio?: string }) {
   const href = `/prizes/${row.prizeSlug}`;
   const size = Math.min(22, 90 / Math.max(3, row.word.length));
   return (
-    <article className="edge-pc group" data-sr>
+    <article className="edge-pc group">
       <Link href={href} aria-label={`View ${row.prizeName}`} className="edge-pc__link">
         <div className={`edge-pc__img${row.photo ? "" : ` field-${row.tone}`}`}>
           {row.photo ? (
