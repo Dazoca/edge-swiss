@@ -143,7 +143,7 @@ export function MobileGame(p: Props) {
   };
 
   const onDown = (e: React.PointerEvent) => {
-    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    try { (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId); } catch { /* not an active pointer */ }
     pz.current?.down(e.pointerId, local(e));
   };
   const onMove = (e: React.PointerEvent) => { if (pz.current) { pz.current.move(e.pointerId, local(e)); schedule(); } };
@@ -161,7 +161,7 @@ export function MobileGame(p: Props) {
   // nudge pad: 1 master px per tap, hold to repeat
   const hold = useRef<{ t?: ReturnType<typeof setTimeout>; i?: ReturnType<typeof setInterval> }>({});
   const stopHold = () => { clearTimeout(hold.current.t); clearInterval(hold.current.i); hold.current = {}; };
-  const nudge = (dx: number, dy: number) => { pz.current?.nudge(dx, dy); schedule(); };
+  const nudge = (dx: number, dy: number) => { pz.current?.nudge(dx, dy); apply(); };
   const startHold = (dx: number, dy: number) => {
     stopHold();
     nudge(dx, dy);
@@ -363,7 +363,7 @@ export function MobileGame(p: Props) {
             {Array.from({ length: cap }, (_, i) => {
               const pk = picks[i];
               return pk ? (
-                <button key={pk.id} type="button" role="listitem" onClick={() => focusPick(pk.id)} aria-label={"Pick " + (i + 1) + " at X " + pk.x + ", Y " + pk.y + ". Move or delete."} className={"flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full font-mono text-[14px] font-bold " + (pk.id === editing ? "bg-white text-black" : "bg-lime text-black")}>{i + 1}</button>
+                <span key={pk.id} role="listitem" className="shrink-0"><button type="button" onClick={() => focusPick(pk.id)} aria-label={"Pick " + (i + 1) + " at X " + pk.x + ", Y " + pk.y + ". Move or delete."} className={"flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full font-mono text-[14px] font-bold " + (pk.id === editing ? "bg-white text-black" : "bg-lime text-black")}>{i + 1}</button></span>
               ) : (
                 <span key={"e" + i} role="listitem" aria-label={"Pick " + (i + 1) + " not placed"} className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border-2 border-dashed border-white/40 font-mono text-[14px] text-white/50">{i + 1}</span>
               );
