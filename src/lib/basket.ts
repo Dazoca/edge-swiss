@@ -84,6 +84,11 @@ export const basket = {
     delete picks[slug];
     commit({ items, picks });
   },
+  /** Empty the basket (after a paid order). */
+  clear() {
+    load();
+    commit(EMPTY);
+  },
   /** Store the picks for one prize; each pick is stamped with that prize. */
   setPicks(slug: string, picks: Pick[], prizeId?: string) {
     load();

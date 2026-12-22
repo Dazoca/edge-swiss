@@ -8,20 +8,28 @@ import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Countdown } from "@/components/raster/Countdown";
 import { AddToBasket } from "@/components/basket/AddToBasket";
 import { SpotTheBall } from "./SpotTheBall";
-import { basket, useBasket, useHydrated } from "@/lib/basket";
+import { basket, basketTickets, useBasket, useHydrated } from "@/lib/basket";
+import { memberFetch } from "@/lib/api-client";
+
+function newKey() {
+  return typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `k${Date.now()}${Math.random().toString(36).slice(2)}`;
+}
 import { useMember } from "@/lib/member";
 import { rand } from "@/lib/utils";
 import { CHECKOUT, CTA, PLAY } from "@/lib/copy";
 import type { PlayRow } from "@/lib/data/rows";
 
 /** The game for everything in the basket: place one pick per ticket, then pay here. */
-export function PlaySession({ rows, focus }: { rows: PlayRow[]; focus?: string }) {
+export function PlaySession({ rows, focus, initialStage }: { rows: PlayRow[]; focus?: string; initialStage?: "place" | "pay" }) {
   const b = useBasket();
   const ready = useHydrated();
   const { member, ready: memberReady } = useMember();
   const [active, setActive] = useState<string | null>(focus ?? null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [stage, setStage] = useState<"place" | "pay">("place");
+  const [stage, setStage] = useState<"place" | "pay">(initialStage ?? "place");
+  const [busy, setBusy] = useState(false);
+  const [payError, setPayError] = useState<string | null>(null);
+  const [idem, setIdem] = useState(() => newKey());
   const [method, setMethod] = useState(0);
   const [agree, setAgree] = useState(false);
   const [notice, setNotice] = useState(false);
@@ -87,6 +95,23 @@ export function PlaySession({ rows, focus }: { rows: PlayRow[]; focus?: string }
   const left = tickets - placed;
   const total = lines.reduce((a, r) => a + qty(r.slug) * r.priceCents, 0);
   const nextOpen = lines.find((r) => r.slug !== cur.slug && picksOf(r.slug).length < qty(r.slug));
+
+  const pay = async () => {
+    setBusy(true);
+    setPayError(null);
+    try {
+      const ids = Object.fromEntries(rows.map((r) => [r.slug, r.prizeId]));
+      const picks = basketTickets(b).map((t) => ({ prizeId: t.prizeId ?? ids[t.prizeSlug], x: t.x, y: t.y }));
+      const r = await memberFetch<{ redirectUrl: string }>("/api/checkout", { method: "POST", body: { tickets: picks, idempotencyKey: idem } });
+      window.location.href = r.redirectUrl;
+    } catch (e) {
+      const status = (e as { status?: number }).status;
+      if (status === 503) setNotice(true);
+      else setPayError(e instanceof Error ? e.message : "Could not start payment");
+      setIdem(newKey());
+      setBusy(false);
+    }
+  };
 
   const go = (slug: string) => {
     setActive(slug);
@@ -221,7 +246,7 @@ export function PlaySession({ rows, focus }: { rows: PlayRow[]; focus?: string }
             <>
               <div className="flex items-baseline justify-between border-b border-rule pb-2">
                 <MetaLabel className="text-ink">Checkout</MetaLabel>
-                <button type="button" className="meta text-ink-muted underline underline-offset-4 hover:text-lime" onClick={() => { setStage("place"); setNotice(false); }}>
+                <button type="button" className="meta text-ink-muted underline underline-offset-4 hover:text-lime" onClick={() => { setStage("place"); setNotice(false); setPayError(null); setIdem(newKey()); }}>
                   ← Adjust picks
                 </button>
               </div>
@@ -267,13 +292,13 @@ export function PlaySession({ rows, focus }: { rows: PlayRow[]; focus?: string }
               </label>
 
               <div className="mt-5">
-                <Button variant="signal" block disabled={!agree} onClick={() => setNotice(true)}>
-                  {agree ? `${CTA.checkout.replace(" →", "")} · ${rand(total)} →` : "Tick the box to pay"}
+                <Button variant="signal" block disabled={!agree || busy || left > 0} onClick={pay}>
+                  {busy ? "Starting payment…" : left > 0 ? `Place ${left} more ${left === 1 ? "pick" : "picks"} first` : agree ? `${CTA.checkout.replace(" →", "")} · ${rand(total)} →` : "Tick the box to pay"}
                 </Button>
               </div>
-              {notice ? (
+              {notice || payError ? (
                 <p className="mt-4 border border-lime p-3 text-[13px] leading-[18px]" role="status">
-                  {CHECKOUT.notConnected}
+                  {payError ?? CHECKOUT.notConnected}
                 </p>
               ) : (
                 <p className="mt-3 text-[13px] leading-[18px] text-ink-muted">{CHECKOUT.note}</p>

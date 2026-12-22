@@ -5,19 +5,12 @@ import { Button } from "@/components/raster/Button";
 import { Countdown } from "@/components/raster/Countdown";
 import { Footer } from "@/components/raster/Footer";
 import { Lines } from "@/components/motion/Lines";
-import { Ticket } from "@/components/graphics/Ticket";
+import { MyTickets } from "@/components/checkout/MyTickets";
 import { activePeriod } from "@/lib/data";
 import { FIXTURE_PERIOD } from "@/lib/data/store";
-import { num } from "@/lib/utils";
 import { ENTRIES } from "@/lib/copy";
 
 export const metadata = { title: "My entries — Edge Swiss" };
-
-// Sample tickets — replace with the member's ledger rows when live
-const TICKETS = [
-  { number: "N°000418", x: 2296, y: 1063 },
-  { number: "N°000419", x: 1840, y: 1201 },
-];
 
 export default async function EntriesPage() {
   const c = (await activePeriod()) ?? FIXTURE_PERIOD;
@@ -61,21 +54,7 @@ export default async function EntriesPage() {
 
       <section className="page border-b border-rule">
         <div className="grid-12 py-16">
-          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"{02} Locked tickets"}</MetaLabel>
-            <MetaLabel>{TICKETS.length} tickets</MetaLabel>
-          </div>
-
-          {TICKETS.map((t) => (
-            <div key={t.number} className="col-span-4 mt-8 md:col-span-3 lg:col-span-6" data-sr>
-              <Ticket
-                meta={`Ticket ${t.number} · ${prizeName}`}
-                value={`X ${num(t.x)} / Y ${num(t.y)}`}
-                sideLabel="Locked"
-                sideValue="Paid"
-              />
-            </div>
-          ))}
+          <MyTickets />
 
           <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-6">
             <Button href="/prizes" variant="signal">
