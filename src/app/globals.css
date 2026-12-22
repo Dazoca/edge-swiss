@@ -576,7 +576,7 @@ html.js .edge-pitch[data-in="true"] .edge-pitch__late { opacity: 1; }
 .edge-cursor { display: none; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html.edge-cur, html.edge-cur * { cursor: none !important; }
-  .edge-cursor { display: block; position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 110; pointer-events: none; mix-blend-mode: difference; will-change: transform; }
+  .edge-cursor { display: block; position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 2147483647; pointer-events: none; mix-blend-mode: difference; will-change: transform; }
   .edge-cursor i { position: absolute; left: -4px; top: -4px; width: 9px; height: 9px; background: #fff; transition: left 140ms var(--ease), top 140ms var(--ease), width 140ms var(--ease), height 140ms var(--ease), opacity 100ms linear; }
   .edge-cursor i::after { content: "↗"; position: absolute; left: 6px; bottom: 2px; color: #fff; font: 500 22px/1 var(--font-sans, Inter, sans-serif); opacity: 0; transition: opacity 100ms linear; }
   .edge-cursor[data-mode="off"] i { opacity: 0; }
