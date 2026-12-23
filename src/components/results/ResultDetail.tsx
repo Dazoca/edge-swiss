@@ -145,7 +145,7 @@ export function ResultDetail({ r }: { r: PublicResult }) {
             </h2>
             <p className="max-w-[48ch] text-ink-muted">Ticket numbers and distances only. No names appear in the ranking.</p>
             <div>
-              <Button href="/judging" variant="ghost">How judging works →</Button>
+              <Button href="/how-it-works#judging" variant="ghost">How judging works →</Button>
             </div>
           </div>
           <div className="min-w-0 flex-[2_1_480px] overflow-x-auto">

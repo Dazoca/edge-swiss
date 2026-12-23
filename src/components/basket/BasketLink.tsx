@@ -16,7 +16,7 @@ export function BasketLink({ prices = {}, tiers = [], className = "", compact }:
       href="/cart"
       data-basket-target
       aria-label={`Basket ${rand(total)}, ${n} ${n === 1 ? "ticket" : "tickets"}`}
-      className={`edge-press tabular inline-flex items-center whitespace-nowrap ${n > 0 ? "border-ink bg-ink text-paper" : "border-ink text-ink"} ${className}`}
+      className={`edge-press tabular inline-flex items-center whitespace-nowrap rounded-full ${n > 0 ? "border-ink bg-ink text-paper" : "border-ink text-ink"} ${className}`}
     >
       <span className="edge-roll inline-block"><span key={total}>{rand(total)}</span></span>
     </Link>

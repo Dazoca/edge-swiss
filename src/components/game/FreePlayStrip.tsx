@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 
-/** Home / how-it-works entry point to the free modes. Minimal, no spend prompts. */
+/** How-it-works entry point to the free practice mode. Minimal, no spend prompts. */
 export function FreePlayStrip({ className = "" }: { className?: string }) {
   return (
     <section className={`page border-b border-rule py-10 md:py-14 ${className}`} data-free-play>
@@ -9,11 +9,10 @@ export function FreePlayStrip({ className = "" }: { className?: string }) {
         <div className="md:col-span-7">
           <MetaLabel className="text-ink">Free to play · No purchase needed</MetaLabel>
           <h2 className="mt-3 font-display text-[clamp(28px,3.4vw,40px)] font-normal leading-[1.04] tracking-[-0.02em]">Warm up your eye.</h2>
-          <p className="mt-3 max-w-[56ch] text-[16px] text-ink-muted">Practise on judged photos with an instant result, or take the daily challenge: one photo a day, a leaderboard and a streak. Both build your level. 18+.</p>
+          <p className="mt-3 max-w-[56ch] text-[16px] text-ink-muted">Practise on judged photos with an instant result. One pick, one distance, no prizes and nothing to pay. 18+.</p>
         </div>
         <div className="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
-          <Link href="/daily" className="edge-seeall" data-home-daily>Daily challenge →</Link>
-          <Link href="/practice" className="edge-seeall edge-seeall--sm" style={{ minHeight: 52 }} data-home-practice>Practice</Link>
+          <Link href="/practice" className="edge-seeall edge-seeall--sm" style={{ minHeight: 52 }} data-home-practice>Practice →</Link>
         </div>
       </div>
     </section>

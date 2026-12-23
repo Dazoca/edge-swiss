@@ -1,23 +1,17 @@
-import { FreePlayStrip } from "@/components/game/FreePlayStrip";
 import { ClosingBand } from "@/components/home/ClosingBand";
 import Link from "next/link";
 import { Masthead } from "@/components/raster/Masthead";
-import { Button, TextLink } from "@/components/raster/Button";
+import { Button } from "@/components/raster/Button";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Countdown } from "@/components/raster/Countdown";
-import { Ticker } from "@/components/raster/Ticker";
 import { Footer } from "@/components/raster/Footer";
 import { OpensSoon } from "@/components/raster/OpensSoon";
-import { TrustBar } from "@/components/raster/TrustBar";
 import { Lines } from "@/components/motion/Lines";
 import { Measure } from "@/components/graphics/Measure";
-import { Pitch } from "@/components/graphics/Pitch";
 import { HeroVideo } from "@/components/home/HeroVideo";
 import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { HeroCrosshair } from "@/components/home/HeroCrosshair";
-import { WinnersStrip } from "@/components/home/WinnersStrip";
-import { PAST_WINNERS } from "@/lib/mock/past-winners";
 import { playRows, discountTiers } from "@/lib/data/rows";
 import { QuickAddHost } from "@/components/prizes/QuickAdd";
 import { catalogue } from "@/lib/data";
@@ -90,44 +84,20 @@ export default async function Home() {
       </section>
 
       <section className="page">
-        <div className="grid-12 edge-sec items-start gap-y-6">
-          <p className="lead col-span-4 max-w-[44ch] md:col-span-6 lg:col-span-5">{HOME.heroLead}</p>
-          <div className="col-span-4 flex flex-wrap items-center gap-x-8 gap-y-4 md:col-span-6 lg:col-span-6 lg:col-start-7 lg:justify-end">
-            <Link href="/prizes" className="border-b border-current py-[10px] font-medium transition-opacity hover:opacity-70">
-              See all {rows.length} prizes ↗
-            </Link>
-            <Link href="#how" className="border-b border-current py-[10px] font-medium transition-opacity hover:opacity-70">
-              How it works ↓
-            </Link>
+        <div className="grid-12 edge-sec">
+          <p className="lead col-span-4 max-w-[46ch] md:col-span-6 lg:col-span-6">{HOME.heroLead}</p>
+          <div className="col-span-4 md:col-span-6 lg:col-span-6 lg:justify-self-end lg:self-center">
+            <Link href="/prizes" className="edge-seeall" data-see-all-top>{`See all ${rows.length} prizes →`}</Link>
           </div>
         </div>
       </section>
 
-
-      <Ticker
-        tone="line"
-        items={[
-          `${liveCount} prizes live`,
-          `From ${rand(minPrice).replace(".00", "")} a ticket`,
-          "Cars · Gold · Tech · Travel",
-          "Five expert judges",
-          "Watches · Art · Cash · Luxury",
-          "Overseen by an independent attorney",
-        ]}
-      />
-
-      {/* Recent winners (mock data until real results are published) */}
-      <WinnersStrip winners={PAST_WINNERS} />
-
       {/* {02} Prize list */}
       <section className="page" id="prizes">
         <div className="grid-12 edge-sec">
-          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
+          <div className="col-span-4 edge-eyebrow md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{`${HOME.prizeListLabel}`}</MetaLabel>
-            <span className="flex items-center gap-4">
-              <MetaLabel className="hidden sm:inline">{rows.length} prizes · {liveCount} live</MetaLabel>
-              <Link href="/prizes" className="edge-seeall edge-seeall--sm" data-see-all-top>{`See all ${rows.length} →`}</Link>
-            </span>
+            <MetaLabel>{liveCount} live</MetaLabel>
           </div>
 
           <Lines
@@ -136,30 +106,23 @@ export default async function Home() {
           />
 
           <div className="edge-pgrid col-span-4 mt-12 md:col-span-6 lg:col-span-12" data-bento>
-            {featured.map((r) => <PrizeCard key={r.slug} row={r} />)}
+            {featured.slice(0, 4).map((r) => <PrizeCard key={r.slug} row={r} />)}
           </div>
 
-          <div className="col-span-4 mt-10 flex flex-col items-center gap-3 md:col-span-6 lg:col-span-12">
+          <div className="col-span-4 mt-10 flex flex-col items-center md:col-span-6 lg:col-span-12">
             <Link href="/prizes" className="edge-seeall" data-see-all>{`See all ${rows.length} prizes →`}</Link>
-            <MetaLabel>Showing {featured.length} of {rows.length} prizes</MetaLabel>
           </div>
           <QuickAddHost tiers={tiers} />
         </div>
       </section>
 
-      <TrustBar />
-
-      <FreePlayStrip />
-
       <ClosingBand liveCount={liveCount} />
 
       {/* {03} How it works */}
-      <section id="how" className="page field-lilac field-tint relative overflow-hidden">
-        <Pitch className="pointer-events-none absolute -right-[40%] top-1/2 w-[170%] -translate-y-1/2 text-[color:var(--rule)] md:-right-[8%] md:w-[72%]" />
-        <div className="grid-12 edge-sec relative">
+      <section id="how" className="page field-lilac field-tint">
+        <div className="grid-12 edge-sec">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{`${HOME.howLabel}`}</MetaLabel>
-            <MetaLabel>4 steps</MetaLabel>
           </div>
 
           <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-5">
@@ -170,7 +133,7 @@ export default async function Home() {
               />
               <div className="mt-8" data-sr>
                 <Button href="/how-it-works" variant="ink">
-                  Read the full rules →
+                  How it works →
                 </Button>
               </div>
             </div>
@@ -241,28 +204,6 @@ export default async function Home() {
               <Button href={RECENT_RESULT.href} variant="signal">
                 View the result →
               </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* {05} Closing call */}
-      <section className="page field-cobalt">
-        <div className="grid-12 edge-sec items-end gap-y-10">
-          <div className="col-span-4 md:col-span-6 lg:col-span-8">
-            <MetaLabel className="text-ink">{`${liveCount} prizes live now`}</MetaLabel>
-            <Lines
-              className="h-hero mt-6"
-              lines={[{ text: HOME.closeTitle }, { text: HOME.closeTurn, faint: true }]}
-            />
-          </div>
-          <div className="col-span-4 md:col-span-6 lg:col-span-4" data-sr>
-            <p className="lead max-w-[36ch] text-ink-muted">
-              {HOME.closeLead}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Button href="/prizes" variant="signal">See the prizes →</Button>
-              <TextLink href="/join">Join free →</TextLink>
             </div>
           </div>
         </div>

@@ -1159,3 +1159,47 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-mast[data-over="true"] { background: transparent; border-bottom-color: transparent; }
 .edge-mast[data-over="false"] { position: sticky; top: 0; }
 
+/* ================= v5: every button is a pill ================= */
+/* One shape for every action on the site. Radius is 9999px (a full pill) and it applies to
+   <button>, button-styled links and the bespoke action classes, so nothing is left square. */
+:root { --edge-pill: 9999px; }
+
+.edge-btn,
+.edge-film__cta,
+.edge-seeall,
+.edge-mast__pill,
+.edge-bundle__tier,
+.edge-pc__cta,
+.edge-pc__view,
+.edge-qa__opt,
+.edge-qa__step,
+.edge-qa__x,
+.edge-qa__cta {
+  border-radius: var(--edge-pill);
+}
+
+/* Bare <button> and button-styled anchors outside the design system: keep the pill. */
+button:not([role="tab"]):not([role="switch"]) { border-radius: var(--edge-pill); }
+a.edge-press, a[data-pill] { border-radius: var(--edge-pill); }
+
+/* Focus rings follow the pill outline. */
+.edge-btn:focus-visible,
+.edge-film__cta:focus-visible,
+.edge-seeall:focus-visible,
+.edge-mast__pill:focus-visible,
+.edge-bundle__tier:focus-visible,
+.edge-pc__cta:focus-visible,
+.edge-pc__view:focus-visible,
+.edge-qa__opt:focus-visible,
+.edge-qa__step:focus-visible,
+.edge-qa__x:focus-visible,
+.edge-qa__cta:focus-visible {
+  border-radius: var(--edge-pill);
+}
+
+/* The pill has no hard lower edge: a 1px border carries the shape instead of a shadow. */
+.edge-btn, .edge-film__cta, .edge-seeall, .edge-bundle__tier { box-shadow: none; }
+
+/* Pills are already handled by Tailwind's rounded-full on selects and filter buttons. */
+
+

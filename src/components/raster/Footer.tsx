@@ -12,7 +12,6 @@ const COLS = [
     links: [
       { label: "Prizes", href: "/prizes" },
       { label: "How it works", href: "/how-it-works" },
-      { label: "Judging", href: "/judging" },
       { label: "Winners", href: "/winners" },
       { label: "Help", href: "/help" },
       { label: "Responsible play", href: "/responsible-play" },
@@ -31,11 +30,9 @@ const COLS = [
   {
     title: "Legal",
     links: [
-      { label: "Privacy", href: "/legal/privacy" },
-      { label: "Rules", href: "/terms" },
-      { label: "Terms", href: "/terms" },
-      { label: "Cookies", href: "/legal/cookies" },
-      { label: "PAIA", href: "/legal/paia" },
+      { label: "Terms and rules", href: "/terms" },
+      { label: "Responsible play", href: "/responsible-play" },
+      { label: "Help", href: "/help" },
     ],
   },
 ];
@@ -62,7 +59,7 @@ export function Footer() {
             <p className="meta text-ink-muted">{col.title}</p>
             <ul className="mt-4 space-y-0 md:space-y-2">
               {col.links.map((l) => (
-                <li key={l.href}>
+                <li key={l.label}>
                   <Link
                     href={l.href}
                     className="edge-link edge-tap text-[13px] leading-[18px]"

@@ -232,7 +232,7 @@ export default async function PrizePage({
                     distance to that mark wins.
                   </p>
                   <div className="mt-4">
-                    <Link href="/judging" className="edge-link text-[13px] font-medium uppercase tracking-[0.06em]">
+                    <Link href="/how-it-works#judging" className="edge-link text-[13px] font-medium uppercase tracking-[0.06em]">
                       Read the judging process →
                     </Link>
                   </div>

@@ -185,20 +185,16 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
 
   const priceOpts = [{ id: "all", label: "All" }, ...bands.map((b) => ({ id: b.id, label: b.label }))];
   const typeOpts = [{ id: "all", label: "All (" + rows.length + ")" }, ...types];
-  const countLabel = list.length + (list.length === 1 ? " prize" : " prizes");
   const p2 = (n: number) => String(n).padStart(2, "0");
 
   return (
     <>
       <section className="page flex flex-col gap-8 pb-6 pt-12">
-        <div className="flex flex-wrap justify-between gap-x-6 gap-y-2">
-          <MetaLabel>{"Prize shop"}</MetaLabel>
-          <MetaLabel>{p2(list.length)} of {p2(rows.length)} prizes</MetaLabel>
-        </div>
+        <MetaLabel>{"Prize shop"}</MetaLabel>
         <Lines as="h1" className="h-shop" lines={[{ text: PRIZES.title }, { text: PRIZES.turn, faint: true }]} />
         {period ? (
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-t border-rule pt-4">
-            <MetaLabel>{"— " + period.number + " · one competition, " + rows.length + " prizes · closes in"}</MetaLabel>
+            <MetaLabel>{period.number + " · closes in"}</MetaLabel>
             <Countdown to={period.closesAt} variant="rule" />
           </div>
         ) : null}
@@ -212,7 +208,6 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
             <Pills label="Prize type" options={typeOpts} value={type} onChange={(v) => push({ type: v })} />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-3">
-            <p className="meta" aria-live="polite">{countLabel}</p>
             <div className="flex items-center gap-4">
               {filtersActive ? <button type="button" onClick={clear} className="meta min-h-[44px] px-2 underline hover:text-signal-ink">Clear</button> : null}
               <SortSelect id="sort-desktop" value={sort} onChange={(v) => push({ sort: v })} sorts={sorts} />
@@ -221,7 +216,6 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
         </div>
         {/* Mobile */}
         <div className="flex items-center justify-between gap-3 py-2 md:hidden">
-          <p className="meta" aria-live="polite">{countLabel}</p>
           <div className="flex items-center gap-2">
             {filtersActive ? <button type="button" onClick={clear} className="meta min-h-[44px] px-2 underline">Clear</button> : null}
             <button

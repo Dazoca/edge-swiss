@@ -65,7 +65,7 @@ export function LevelUpWatcher({ g, uid }: { g: MyGame | null; uid: string | nul
   );
 }
 
-/** Account tiles: level + daily streak, with the free practice/daily entry points. */
+/** Account tiles: level + streak, with the free practice entry point. */
 export function GameTiles({ g, className = "" }: { g: MyGame | null; className?: string }) {
   return (
     <Tile title="Skill & daily" icon="target" tone="lilac" className={className}>
@@ -82,8 +82,7 @@ export function GameTiles({ g, className = "" }: { g: MyGame | null; className?:
         </div>
       </div>
       <div className="mt-5 flex flex-wrap gap-2">
-        <Link href="/daily" className="inline-flex min-h-[44px] items-center bg-signal px-4 font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-white hover:opacity-90">Daily challenge →</Link>
-        <Link href="/practice" className="inline-flex min-h-[44px] items-center border border-ink px-4 font-mono text-[12px] font-semibold uppercase tracking-[0.06em] hover:bg-ink hover:text-paper">Practice</Link>
+        <Link href="/practice" className="inline-flex min-h-[44px] items-center rounded-full bg-signal px-5 font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-white hover:opacity-90">Practice →</Link>
       </div>
       <p className="mt-4 text-[12px] text-ink-muted">Free to play. No purchase needed. 18+ only.</p>
     </Tile>

@@ -80,7 +80,7 @@ export function PracticeGame() {
           <ResultReveal key={round} data={reveal} />
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <button type="button" onClick={next} data-next className="inline-flex min-h-[48px] items-center bg-signal px-6 font-mono text-[13px] font-semibold uppercase tracking-[0.06em] text-white hover:opacity-90">Try another →</button>
-            <Link href="/daily" className="inline-flex min-h-[48px] items-center border border-current px-6 font-mono text-[13px] font-semibold uppercase tracking-[0.06em]">Daily challenge</Link>
+            <Link href="/prizes" className="inline-flex min-h-[48px] items-center rounded-full border border-current px-6 font-mono text-[13px] font-semibold uppercase tracking-[0.06em]">See the prizes</Link>
           </div>
         </div>
       ) : (
