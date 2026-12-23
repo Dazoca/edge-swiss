@@ -16,7 +16,7 @@ import { CART } from "@/lib/copy";
 import type { PlayRow } from "@/lib/data/rows";
 import { priceOrder, type DiscountTier } from "@/lib/discount";
 import { DiscountRows } from "./Discount";
-import { PointsRow } from "./PointsToggle";
+import { PointsRow, usePointsRedemption } from "./PointsToggle";
 
 export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: DiscountTier[] }) {
   const b = useBasket();
@@ -27,6 +27,8 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
   const tickets = lines.reduce((a, r) => a + b.items[r.slug], 0);
   const priced = priceOrder(tiers, tickets, lines.reduce((a, r) => a + b.items[r.slug] * r.priceCents, 0));
   const total = priced.totalCents;
+  const points = usePointsRedemption(total);
+  const payable = member ? points.r.totalCents : total;
 
   return (
     <section className="page border-b border-rule">
@@ -104,7 +106,7 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
               <Ticket
                 className="mt-3"
                 meta={`Admit ${tickets} ${tickets === 1 ? "pick" : "picks"} · ${lines.length} ${lines.length === 1 ? "prize" : "prizes"}`}
-                value={<span key={total} className="edge-tick inline-block">{rand(total)}</span>}
+                value={<span key={payable} className="edge-tick inline-block">{rand(payable)}</span>}
                 sideLabel="Tickets"
                 sideValue={String(tickets)}
                 punch={{ total: tickets, done: lines.reduce((n, r) => n + Math.min(b.items[r.slug], (b.picks[r.slug] ?? []).length), 0) }}
