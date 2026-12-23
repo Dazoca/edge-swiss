@@ -3,6 +3,7 @@ import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Footer } from "@/components/raster/Footer";
 import { Lines } from "@/components/motion/Lines";
 import { AccountPanel } from "@/components/auth/AccountPanel";
+import { NotificationSettings } from "@/components/notify/NotificationSettings";
 import { AUTH } from "@/lib/copy";
 
 export const metadata = { title: "Account · Edge Swiss", robots: { index: false, follow: false } };
@@ -25,6 +26,7 @@ export default function AccountPage() {
         </div>
         <div className="pb-20">
           <AccountPanel />
+          <div className="px-4"><NotificationSettings /></div>
         </div>
       </section>
       <Footer />

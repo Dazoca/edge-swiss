@@ -9,6 +9,7 @@ import type { Pt } from "@/lib/stb/coords";
 import { ResultReveal, type RevealData } from "@/components/results/ResultReveal";
 import { PickBoard } from "./PickBoard";
 import { gameImageUrl } from "./GameBits";
+import { engaged } from "@/lib/push/client";
 
 type Today = {
   day: string; competition_id: string; number: string; title: string | null; image: string; w: number; h: number; played: boolean;
@@ -51,6 +52,7 @@ export function DailyGame() {
     if (error || !data) { setErr(error?.message?.includes("Already") ? "You've already played today. Come back tomorrow." : "Couldn't save that pick. Please try again."); return; }
     const r = data as { x: number; y: number; jx: number; jy: number; distance: number; accuracy: number; points: number };
     setFresh(true);
+    engaged("daily");
     setReveal(toReveal(today, { x: r.x, y: r.y }, r));
     setTick((t) => t + 1);
     loadBoard();

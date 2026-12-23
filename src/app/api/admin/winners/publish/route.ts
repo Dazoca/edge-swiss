@@ -1,5 +1,6 @@
 import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
+import { notifyResults, pushConfigured } from "@/lib/push/server";
 import { revalidatePath } from "next/cache";
 import { supabaseService } from "@/lib/supabase-server";
 import { audit, loadCompetition, loadResult } from "@/lib/admin/judging";
@@ -34,7 +35,11 @@ export async function POST(req: NextRequest) {
     }
     await audit(db, req, "result.publish", "result", result.id, { competition: comp, result }, { competition: c2, result: r2, winner: w });
     for (const p of ["/", "/winners", `/winners/${comp.slug}`]) revalidatePath(p);
-    return NextResponse.json({ ok: true, publishedAt: now });
+    // Notify players of this round (results are exempt from the daily cap; deduped per round + player)
+    let push: unknown = null;
+    try { if (pushConfigured()) push = await notifyResults(db, { id: comp.id, slug: comp.slug, number: comp.number, title: comp.title }); }
+    catch (pe) { push = { error: pe instanceof Error ? pe.message : String(pe) }; }
+    return NextResponse.json({ ok: true, publishedAt: now, push });
   } catch (err) {
     return NextResponse.json({ error: String(err instanceof Error ? err.message : err) }, { status: 500 });
   }

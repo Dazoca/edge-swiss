@@ -9,6 +9,7 @@ import { PLAY } from "@/lib/copy";
 import { rand } from "@/lib/utils";
 import { fitScale, initialMobileTransform, toScreen, variantWidth, type Pt, type Size } from "@/lib/stb/coords";
 import { PanZoom } from "@/lib/stb/panzoom";
+import { engaged } from "@/lib/push/client";
 
 /** Next image optimiser URL for a width variant; the full master is the original file. */
 export function variantSrc(src: string, w: 1280 | 2560 | "full"): string {
@@ -189,6 +190,7 @@ export function MobileGame(p: Props) {
     p.onPicks([...picks, pick]);
     navigator.vibrate?.(10);
     setJustLocked(pick.id);
+    engaged("pick");
     setLive("Pick " + n + " locked at X " + c.x + ", Y " + c.y);
     setToast(PLAY.mobileLocked(n));
     setTimeout(() => setToast(null), 2600);

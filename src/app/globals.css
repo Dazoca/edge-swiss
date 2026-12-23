@@ -849,3 +849,5 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-pc--feature .edge-pc__btns { margin: 0 18px 18px; gap: 10px; }
 .edge-pc--feature .edge-pc__btns .edge-pc__cta, .edge-pc--feature .edge-pc__view { min-height: 52px; font-size: 14px; }
 .edge-pc--feature .edge-pc__tag { left: 12px; top: 12px; font-size: 11px; padding: 3px 8px; }
+
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

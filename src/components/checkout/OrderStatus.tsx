@@ -8,6 +8,7 @@ import { basket } from "@/lib/basket";
 import { useMember } from "@/lib/member";
 import { memberFetch, prizeLabel } from "@/lib/api-client";
 import { num, rand } from "@/lib/utils";
+import { engaged } from "@/lib/push/client";
 
 type P = { brand?: string; model?: string; slug?: string } | null;
 type Data = {
@@ -31,7 +32,7 @@ export function OrderStatus({ id }: { id: string }) {
         const r = await memberFetch<Data>(`/api/orders/${id}`);
         if (!live) return;
         setD(r);
-        if (r.order.status === "paid") basket.clear();
+        if (r.order.status === "paid") basket.clear(); if (r.order.status === "paid") engaged("order");
         if (r.order.status === "pending" && tries++ < 20) setTimeout(tick, 1500);
       } catch (e) {
         if (live) setErr(e instanceof Error ? e.message : "Could not load order");

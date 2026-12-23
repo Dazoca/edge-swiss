@@ -5,6 +5,7 @@ import { Button } from "@/components/raster/Button";
 import type { Pick } from "@/lib/basket";
 import { tick } from "@/lib/sound";
 import { coverTransform, pickAt } from "@/lib/stb/coords";
+import { engaged } from "@/lib/push/client";
 
 /** Legacy fixture size, used when a competition has no game_images row yet. */
 const FALLBACK_W = 3200;
@@ -205,6 +206,7 @@ export function SpotTheBall({
     if (typeof navigator !== "undefined") navigator.vibrate?.(10);
     const id = `p${Date.now()}`;
     onPicks([...picks, { id, ...pending }]);
+    engaged("pick");
     onSelect(id);
     setPending(null);
   };

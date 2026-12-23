@@ -1,3 +1,4 @@
+import { AdminPushTest } from "@/components/admin/AdminPushTest";
 import { AdminWho } from "@/components/admin/AdminWho";
 import Link from "next/link";
 import { catalogue } from "@/lib/data";
@@ -86,6 +87,7 @@ export default async function AdminPage() {
             <div className="mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink group-hover:text-paper">Open rewards →</div>
           </Link>
         </div>
+        <AdminPushTest />
       </main>
     </div>
   );
