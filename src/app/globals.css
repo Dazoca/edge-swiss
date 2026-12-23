@@ -44,6 +44,7 @@
   --color-on-cobalt: var(--on-cobalt);
   --color-lilac: var(--lilac);
   --color-heat: var(--heat);
+  --color-amber: var(--amber);
   --color-on-heat: var(--on-heat);
   --font-display: var(--font-display);
   --font-sans: var(--font-text);
@@ -919,7 +920,8 @@ h1, h2, h3 { text-wrap: balance; }
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
   background-size: 140px 140px;
 }
-.grain > * { position: relative; z-index: 1; }
+.grain > * { z-index: 1; }
+.grain > *:not([class*="absolute"]) { position: relative; }
 .field-ink.grain::before, .grain-dark::before { opacity: 0.07; }
 
 /* ---------- Surfaces: transparent, hairline rules, no boxes ---------- */
@@ -1564,3 +1566,183 @@ p { margin-block: 0; }
 
 /* Hero second line: a lighter blue that still clears 3:1 on ivory (large display type). */
 .text-ink-tint { color: #5f6a86; }
+
+/* ================= Premium pass III — composed hero, real buttons, one accent ================= */
+:root {
+  /* ONE accent: warm amber-gold. Used only for: live dot, bulk-save stamp, countdown accent, pearl highlight. */
+  --amber: #c8963e;
+  --amber-ink: #8a5c14;
+  /* Button geometry */
+  --btn-h: 48px;
+  --btn-radius: 4px;
+}
+
+/* ---------- Hero frame: the featured prize in a hairline frame ---------- */
+.edge-hero-frame { background: var(--ivory); overflow: hidden; }
+.edge-hero-frame__img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.edge-hero-frame__word {
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 3 / 2; width: 100%;
+  font-family: var(--font-serif); font-weight: 400;
+  font-size: clamp(40px, 7vw, 96px); line-height: 1; color: var(--blue-ink);
+}
+@media (hover: hover) { .edge-hero-frame__img { transition: transform 600ms var(--ease-quiet); } .edge-hero-frame:hover .edge-hero-frame__img { transform: scale(1.02); } }
+
+/* ---------- Real buttons: deep blue ink, 4px radius, uppercase grotesk, white text, darker lower edge ---------- */
+.edge-btn, .edge-pc__cta, .edge-seeall, .edge-qa__cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--btn-h) !important;
+  padding: 0 22px !important;
+  background: var(--blue-ink) !important;
+  color: var(--ivory) !important;
+  border: 1px solid var(--blue-ink) !important;
+  border-radius: var(--btn-radius) !important;
+  font-family: var(--font-text) !important;
+  font-size: 12px !important; font-weight: 500 !important;
+  letter-spacing: 0.06em !important; text-transform: uppercase;
+  box-shadow: 0 2px 0 0 #16264b !important;
+  transition: background-color 200ms var(--ease-quiet), transform 120ms var(--ease-quiet), box-shadow 200ms var(--ease-quiet) !important;
+}
+.edge-btn:hover, .edge-pc__cta:hover, .edge-seeall:hover, .edge-qa__cta:hover {
+  background: #16264b !important; border-color: #16264b !important; color: var(--ivory) !important;
+  transform: translateY(-1px) !important; padding-left: 22px !important; opacity: 1 !important;
+  box-shadow: 0 3px 0 0 #0e1932 !important;
+}
+.edge-btn:active, .edge-pc__cta:active, .edge-seeall:active { transform: translateY(1px) !important; box-shadow: 0 1px 0 0 #16264b !important; }
+.edge-btn:focus-visible, .edge-pc__cta:focus-visible, .edge-seeall:focus-visible, .edge-qa__cta:focus-visible {
+  outline: 2px solid var(--amber-ink); outline-offset: 2px;
+}
+/* secondary actions stay dotted text links (no fill) */
+.edge-btn--quiet, .edge-pc__view, .edge-seeall--sm {
+  background: transparent !important; color: var(--blue-ink) !important;
+  border: 0 !important; border-bottom: 1px solid var(--hairline) !important;
+  box-shadow: none !important; padding: 10px 0 8px !important; min-height: 44px !important;
+}
+.edge-btn--quiet:hover, .edge-pc__view:hover, .edge-seeall--sm:hover {
+  background: transparent !important; color: var(--blue-ink) !important;
+  border-bottom-color: var(--blue-ink) !important; padding-left: 0 !important; opacity: .78 !important;
+  transform: none !important; box-shadow: none !important;
+}
+/* the dot on text actions only */
+.edge-pc__cta::after, .edge-btn::after, .edge-seeall::after { content: none !important; }
+.edge-pc__view::after { display: none !important; }
+
+/* Header: Basket is a small blue button, Join a quieter blue outline */
+[data-masthead] [data-basket-target] {
+  background: var(--blue-ink) !important; color: var(--ivory) !important;
+  border: 1px solid var(--blue-ink) !important; border-radius: var(--btn-radius) !important;
+  box-shadow: 0 2px 0 0 #16264b !important;
+  padding: 0 12px !important; min-height: 40px !important; font-size: 13px !important;
+  letter-spacing: 0.05em !important; text-transform: uppercase;
+}
+[data-masthead] [data-basket-target] .edge-roll, [data-masthead] [data-basket-target] .tabular { color: var(--ivory) !important; }
+[data-masthead] [data-basket-target]:hover { opacity: 1 !important; background: #16264b !important; }
+[data-masthead] [data-account-link] { border: 1px solid var(--hairline) !important; border-radius: var(--btn-radius) !important; padding: 0 12px !important; min-height: 40px !important; color: var(--blue-ink) !important; font-size: 13px !important; }
+[data-masthead] [data-account-link]:hover { border-color: var(--blue-ink) !important; opacity: 1 !important; }
+[data-masthead] [data-account-link] span[aria-hidden] { display: none; }
+
+/* ---------- ONE accent: live dot + countdown accent ---------- */
+.edge-live::before { background: var(--amber) !important; }
+[role="timer"] { position: relative; }
+[role="timer"]::before {
+  content: ""; position: absolute; left: 0; top: -1px; width: 56px; height: 2px; background: var(--amber);
+}
+.edge-live { color: var(--blue-ink) !important; }
+
+/* Bulk-save stamp / "you save" markers take the accent */
+.edge-pc__tag.is-live, [data-save-stamp], .edge-save { background: var(--amber) !important; color: #1a1207 !important; }
+[data-save-stamp], .edge-save { border-radius: 2px; padding: 2px 8px; font: 500 11px/16px var(--font-text); letter-spacing: .06em; text-transform: uppercase; }
+
+/* ---------- Winners doorway veil: let the photograph read through ---------- */
+.edge-door__veil { opacity: 0.30 !important; }
+.edge-door__diff { opacity: 0.0 !important; }
+.edge-door__label { color: #fff; font-size: 11px; letter-spacing: .05em; text-shadow: 0 1px 4px rgba(10,16,32,.55); }
+/* no-photo doorway: an elegant typographic plate, never a grey slab */
+.edge-door__plate {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: var(--ivory); border: 1px solid var(--hairline); color: var(--blue-ink);
+  font-family: var(--font-serif); font-size: clamp(28px, 5vw, 48px);
+}
+
+/* ---------- Prize grid: no-photo tiles are hairline typographic plates ---------- */
+.edge-pc__img.field-lilac, .edge-pc__img.field-lime, .edge-pc__img.field-signal,
+.edge-pc__img.field-cobalt, .edge-pc__img.field-heat, .edge-pc__img.field-ink {
+  background: var(--ivory) !important;
+  border: 1px solid var(--hairline) !important;
+}
+.edge-pc__img { border: 1px solid var(--hairline) !important; }
+.edge-pc__img img { filter: saturate(1.04) contrast(1.02) sepia(0.04); }
+.edge-pc__word { font-size: 15cqw !important; }
+.edge-pc__img::before {
+  content: ""; position: absolute; left: 50%; bottom: 18%; width: 26%; height: 1px;
+  background: var(--hairline); transform: translateX(-50%);
+}
+.edge-pc__img:has(img)::before { display: none; }
+
+/* ---------- Free-play strip: ivory/serif system ---------- */
+[data-free-play] { background: var(--ivory); border-top: 1px solid var(--hairline); border-bottom: 0; }
+[data-free-play] h2 { font-family: var(--font-serif) !important; font-weight: 400 !important; font-size: clamp(32px, 3.4vw, 48px) !important; line-height: 1 !important; letter-spacing: 0 !important; }
+[data-free-play] p { font-family: var(--font-text); font-size: 15px; line-height: 1.3; color: var(--ink-muted); }
+[data-free-play] .edge-seeall.bg-signal, [data-free-play] .edge-seeall[data-home-daily] {
+  background: var(--blue-ink) !important; color: var(--ivory) !important; border: 1px solid var(--blue-ink) !important;
+  box-shadow: 0 2px 0 0 #16264b !important; border-radius: var(--btn-radius) !important;
+}
+[data-free-play] .edge-seeall[data-home-practice] { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--hairline) !important; box-shadow: none !important; color: var(--blue-ink) !important; padding: 10px 0 8px !important; }
+
+/* ---------- Four steps: tighter typography, hairline separators ---------- */
+.edge-step { border-top: 1px solid var(--hairline) !important; padding-block: 28px !important; }
+.edge-step h3 { font-family: var(--font-serif) !important; font-size: clamp(22px, 1.9vw, 30px) !important; line-height: 1.12 !important; }
+.edge-step .edge-step__n { font-family: var(--font-text) !important; font-size: 12px !important; letter-spacing: .06em !important; color: var(--ink-muted) !important; }
+.edge-step svg, .edge-step .edge-step__icon { color: var(--blue-ink) !important; }
+.edge-step svg * { stroke: var(--blue-ink) !important; }
+.edge-step svg [fill]:not([fill="none"]) { fill: var(--blue-ink) !important; }
+
+/* ---------- Dark result band: serif figure, small caps labels, one text action ---------- */
+.field-ink .edge-btn, .field-ink .edge-btn:hover { background: transparent !important; border: 0 !important; border-bottom: 1px solid #fffcf8 !important; box-shadow: none !important; color: #fffcf8 !important; padding: 10px 0 8px !important; border-radius: 0 !important; }
+.field-ink .edge-btn:hover { opacity: .8 !important; }
+
+/* ---------- Closing call: deep blue full-bleed colour moment, ivory serif ---------- */
+.edge-close { background: var(--blue-ink); color: var(--ivory); }
+.edge-close .h-xl, .edge-close h2 { color: var(--ivory) !important; font-family: var(--font-serif) !important; font-weight: 400 !important; font-size: clamp(36px, 4.2vw, 56px) !important; line-height: 1 !important; }
+.edge-close .lead { color: var(--ivory) !important; font-family: var(--font-serif) !important; font-size: 24px !important; line-height: 1.1 !important; max-width: 312px !important; }
+.edge-close .meta { color: #c3cbdd !important; }
+.edge-close .text-ink-faint { color: var(--ivory) !important; opacity: .55 !important; }
+.edge-close .edge-btn { background: var(--ivory) !important; color: var(--blue-ink) !important; border-color: var(--ivory) !important; box-shadow: 0 2px 0 0 #cbd2df !important; }
+.edge-close .edge-btn:hover { background: #fff !important; color: var(--blue-ink) !important; }
+.edge-close .edge-link, .edge-close a.text-link, .edge-close .edge-pc__view { color: var(--ivory) !important; }
+
+/* ---------- Footer wordmark: fits 390, no banner ---------- */
+.edge-wordmark span { font-size: clamp(56px, 15.5vw, 200px) !important; line-height: 0.86 !important; }
+.edge-pearl { box-shadow: 0 24px 48px -28px rgba(30, 48, 94, .35), inset 0 -8px 16px rgba(30, 48, 94, .06), inset 14px 10px 28px rgba(200, 150, 62, .28) !important; }
+/* Doorway plate: sits above the veil so the ivory + serif initials read cleanly. */
+.edge-door > .edge-door__plate { z-index: 2; background: var(--ivory) !important; border: 1px solid var(--hairline); }
+.edge-door__plate { display: flex; align-items: center; justify-content: center; }
+.edge-door:has(.edge-door__plate) .edge-door__veil, .edge-door:has(.edge-door__plate) .edge-door__diff { display: none; }
+.edge-door:has(.edge-door__plate) .edge-door__label { color: var(--blue-ink); text-shadow: none; z-index: 3; }
+
+/* Plate: prize word sets in serif; the winner's name is the small caps label beneath. */
+.edge-door__plate { font-size: clamp(30px, 4.6vw, 56px) !important; padding-bottom: 22px; font-family: var(--font-serif) !important; }
+.edge-door__label { bottom: 14px !important; top: auto !important; transform: translateX(-50%) !important; }
+
+/* Plate word: fit inside the square, never overflow. */
+.edge-door__plate {
+  font-size: clamp(18px, 2.4vw, 30px) !important;
+  padding: 0 12px 26px !important;
+  text-align: center; line-height: 1.05; font-weight: 400;
+  white-space: normal; word-break: normal; overflow-wrap: anywhere;
+}
+
+/* Wordmark: fit the viewport at every width, never a banner. */
+.edge-wordmark { overflow: hidden; padding-bottom: 8px; }
+.edge-wordmark span { font-size: clamp(52px, 13.2vw, 150px) !important; line-height: 0.84 !important; letter-spacing: -0.01em !important; }
+@media (max-width: 480px) { .edge-wordmark span { font-size: clamp(46px, 15vw, 64px) !important; } }
+
+/* ONE accent everywhere a save/win marker appears: amber (never lime, never green). */
+:root { --win: #c8963e; }
+.edge-qa__best { background: var(--blue-ink) !important; color: var(--ivory) !important; transform: none !important; letter-spacing: .05em; }
+.edge-qa__stamp { background: var(--amber) !important; color: #1a1207 !important; border-color: var(--amber) !important; transform: none !important; letter-spacing: .05em; }
+.edge-qa__fill { background: var(--amber) !important; }
+.edge-qa__save b, .edge-qa__tick.is-hit em { background: var(--amber) !important; color: #1a1207 !important; }
+/* Green confirmations stay green only where they mean "done" — never as a save marker. */
+[data-discount-line] .text-ok { color: var(--blue-ink) !important; }
+

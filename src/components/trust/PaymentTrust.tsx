@@ -1,4 +1,3 @@
-import Link from "next/link";
 
 /** Simple text wordmarks (not the licensed logos). */
 function Visa() {
@@ -44,11 +43,6 @@ export function PaymentTrust({ className = "" }: { className?: string }) {
           Secure payment · 256-bit encrypted
         </span>
       </div>
-      <p>
-        Refunded in full if the competition has closed or tickets have sold out by the time your payment lands.
-        Once your picks are locked, tickets are non-refundable unless the competition is cancelled.{" "}
-        <Link href="/terms">Terms</Link>
-      </p>
     </div>
   );
 }

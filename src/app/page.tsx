@@ -1,18 +1,15 @@
 import { FreePlayStrip } from "@/components/game/FreePlayStrip";
 import Link from "next/link";
+import Image from "next/image";
 import { Masthead } from "@/components/raster/Masthead";
-import { Button, TextLink } from "@/components/raster/Button";
+import { Button } from "@/components/raster/Button";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Countdown } from "@/components/raster/Countdown";
-import { Ticker } from "@/components/raster/Ticker";
 import { Footer } from "@/components/raster/Footer";
 import { OpensSoon } from "@/components/raster/OpensSoon";
 import { TrustBar } from "@/components/raster/TrustBar";
 import { Lines } from "@/components/motion/Lines";
 import { Measure } from "@/components/graphics/Measure";
-import { Pitch } from "@/components/graphics/Pitch";
-import { HeroVideo } from "@/components/home/HeroVideo";
-import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { HeroCrosshair } from "@/components/home/HeroCrosshair";
 import { WinnersStrip } from "@/components/home/WinnersStrip";
@@ -62,75 +59,54 @@ export default async function Home() {
       <JsonLd data={graph(organizationLd(), websiteLd())} />
       <Masthead current="/" />
       <main>
-      {/* {01} Hero — full-bleed media stage first; one serif promise on a ribbon line under it. */}
+      {/* {01} Hero — headline, one button, countdown digits, the featured prize. Nothing else. */}
       <HeroCrosshair className="page relative" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
-        <div className="grid-12 items-end gap-y-10 pt-10 md:pt-14">
+        <div className="grid-12 gap-y-8 pt-8 md:pt-12 lg:gap-x-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{live.number}</MetaLabel>
             <MetaLabel className="flex items-center gap-6">
               <span className="edge-live">Live</span>
-              <span className="hidden sm:inline">Closes {closes} SAST</span>
             </MetaLabel>
           </div>
 
-          <figure className="col-span-4 m-0 md:col-span-6 lg:col-span-12">
-            <Link href="/prizes" className="edge-hero-fig edge-hero-fig--video edge-reg relative block w-full" data-sr data-wipe="lilac" data-wipe-word="Prizes" aria-label={`Film of the prizes. See all ${rows.length} prizes`}>
-              <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" />
-              <i aria-hidden="true" />
-              <i aria-hidden="true" />
-            </Link>
-            <figcaption className="meta flex justify-between gap-4 border-b border-rule py-3 text-ink-muted">
-              <span>Cars · Gold · Watches · Travel · Tech · Cash</span>
-              <span>{rows.length} prizes · {liveCount} live</span>
-            </figcaption>
-          </figure>
-
-          <div className="col-span-4 md:col-span-6 lg:col-span-7">
+          <div className="col-span-4 md:col-span-6 lg:col-span-6 lg:self-end">
             <Lines
               as="h1"
               className="h-hero"
               lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-ink-tint" }]}
             />
-          </div>
-
-          <div className="col-span-4 flex flex-col gap-8 md:col-span-6 lg:col-span-4 lg:col-start-9">
-            <p className="lead max-w-[30ch]">{HOME.heroLead}</p>
-            <div className="flex flex-col gap-3" data-xh={`Closes ${closes} SAST`}>
-              <MetaLabel>{`— ${live.number} · all ${rows.length} prizes close in`}</MetaLabel>
+            <div className="mt-8">
               <Countdown to={live.closesAt} variant="rule" />
             </div>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-2 self-start">
-              <Button href="#prizes" variant="ink">{`Choose your prize · from ${rand(minPrice)} →`}</Button>
-              <TextLink href="/prizes">See all {rows.length} prizes →</TextLink>
+            <div className="mt-8">
+              <Button href="#prizes" variant="ink">{`Play from ${rand(minPrice)} →`}</Button>
             </div>
+          </div>
+
+          <div className="col-span-4 md:col-span-6 lg:col-span-6">
+            {rows[0] ? (
+              <Link href={`/prizes/${rows[0].prizeSlug}`} className="edge-hero-frame block border border-rule" aria-label={`${rows[0].prizeName} — see the prize`}>
+                {rows[0].photo ? (
+                  <Image src={rows[0].photo} alt={rows[0].prizeName} width={1600} height={1067} priority sizes="(min-width: 1024px) 46vw, 92vw" className="edge-hero-frame__img block h-auto w-full" />
+                ) : (
+                  <span className="edge-hero-frame__word" aria-hidden="true">{rows[0].word}</span>
+                )}
+              </Link>
+            ) : null}
           </div>
         </div>
       </HeroCrosshair>
 
-      <Ticker
-        tone="line"
-        items={[
-          `${liveCount} prizes live`,
-          `From ${rand(minPrice).replace(".00", "")} a ticket`,
-          "Cars · Gold · Tech · Travel",
-          "Five expert judges",
-          "Watches · Art · Cash · Luxury",
-          "Overseen by an independent attorney",
-        ]}
-      />
 
       {/* Recent winners (mock data until real results are published) */}
-      <WinnersStrip winners={PAST_WINNERS} />
+      <WinnersStrip winners={PAST_WINNERS} photos={Object.fromEntries(rows.filter((r) => r.photo).map((r) => [r.prizeSlug, r.photo as string]))} />
 
       {/* {02} Prize list */}
       <section className="page premium-air" id="prizes">
         <div className="grid-12">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{`${HOME.prizeListLabel}`}</MetaLabel>
-            <span className="flex items-center gap-4">
-              <MetaLabel className="hidden sm:inline">{rows.length} prizes · {liveCount} live</MetaLabel>
-              <Link href="/prizes" className="edge-seeall edge-seeall--sm" data-see-all-top>{`See all ${rows.length} →`}</Link>
-            </span>
+            <Link href="/prizes" className="edge-seeall edge-seeall--sm" data-see-all-top>{`See all ${rows.length} →`}</Link>
           </div>
 
           <Lines
@@ -143,8 +119,7 @@ export default async function Home() {
           </div>
 
           <div className="col-span-4 mt-10 flex flex-col items-center gap-3 md:col-span-6 lg:col-span-12">
-            <Link href="/prizes" className="edge-seeall" data-see-all>{`See all ${rows.length} prizes →`}</Link>
-            <MetaLabel>Showing {featured.length} of {rows.length} prizes</MetaLabel>
+            <Link href="/prizes" className="edge-seeall" data-see-all>{`See all ${rows.length} →`}</Link>
           </div>
           <QuickAddHost tiers={tiers} />
         </div>
@@ -154,16 +129,9 @@ export default async function Home() {
 
       <FreePlayStrip />
 
-      {/* Poster band */}
-      <div className="edge-band" aria-hidden="true">
-        <span data-drift="-0.32">
-          Closest pick wins <b>·</b> Skill, not luck <b>·</b> Closest pick wins <b>·</b> Skill, not luck
-        </span>
-      </div>
 
       {/* {03} How it works */}
       <section className="page grain relative overflow-hidden">
-        <Pitch className="pointer-events-none absolute -right-[40%] top-1/2 w-[170%] -translate-y-1/2 text-[color:var(--rule-faint)] md:-right-[8%] md:w-[72%]" />
         <div className="grid-12 premium-air relative">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{`${HOME.howLabel}`}</MetaLabel>
@@ -178,7 +146,7 @@ export default async function Home() {
               />
               <div className="mt-8" data-sr>
                 <Button href="/how-it-works" variant="ink">
-                  Read the full rules →
+                  Rules →
                 </Button>
               </div>
             </div>
@@ -195,9 +163,7 @@ export default async function Home() {
                   {s.n}
                 </span>
                 <div>
-                  <StepIcon name={(["browse", "ticket", "pick", "win"] as StepIconName[])[i]} className="mb-3" />
                   <h3 className="edge-reg-hed">{s.title}</h3>
-                  <p className="mt-3 text-[15px] leading-[1.3] text-ink-muted">{s.body}</p>
                 </div>
               </li>
             ))}
@@ -252,28 +218,21 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* {05} Closing call */}
-      <section className="page">
-        <div className="grid-12 items-end gap-y-10 border-t border-rule pt-16 pb-20 lg:pt-24 lg:pb-28">
+      {/* {05} Closing call — the one full-bleed colour moment: deep blue, ivory serif. */}
+      <section className="edge-close page">
+        <div className="grid-12 items-end gap-y-10 pt-20 pb-24 lg:pt-28 lg:pb-32">
           <div className="col-span-4 md:col-span-6 lg:col-span-8">
             <MetaLabel className="text-ink">{`${liveCount} prizes live now`}</MetaLabel>
             <Lines
               className="h-xl mt-8"
-              lines={[{ text: HOME.closeTitle }, { text: HOME.closeTurn, faint: true }]}
+              lines={[{ text: HOME.closeTitle }, { text: HOME.closeTurn, className: "text-ink-faint" }]}
             />
           </div>
-          <div className="col-span-4 md:col-span-6 lg:col-span-4" data-sr>
-            <p className="lead max-w-[36ch] text-ink-muted">
-              {HOME.closeLead}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-2">
-              <Button href="/prizes" variant="signal">See the prizes →</Button>
-              <TextLink href="/join">Join free →</TextLink>
-            </div>
+          <div className="col-span-4 md:col-span-6 lg:col-span-4 lg:justify-self-end" data-sr>
+            <Button href="/prizes" variant="signal">See prizes →</Button>
           </div>
         </div>
       </section>
-
       </main>
       <Footer />
     </div>

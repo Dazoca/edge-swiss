@@ -4,9 +4,7 @@ import { rand } from "@/lib/utils";
 import type { PlayRow } from "@/lib/data/rows";
 import { QuickAddButton } from "./QuickAddButton";
 
-const closesFmt = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", timeZone: "Africa/Johannesburg" });
-
-/** Photo-led prize card. Body links to the prize page; below it "Add ticket" opens the quick-add popup and "View prize" opens the prize page. */
+/** Photo-led prize card: the prize, its value, the ticket price and one action. */
 export function PrizeCard({ row, variant }: { row: PlayRow; ratio?: string; variant?: "feature" | "small" }) {
   const feature = variant === "feature";
   const href = `/prizes/${row.prizeSlug}`;
@@ -22,21 +20,15 @@ export function PrizeCard({ row, variant }: { row: PlayRow; ratio?: string; vari
           )}
         </div>
         <div className="edge-pc__body">
-          <div className="meta flex justify-between gap-3 text-ink-muted">
-            <span>{row.number}</span>
-            <span className="truncate">{row.kind}</span>
-          </div>
           <h3 className="edge-pc__name">{row.prizeName}</h3>
-          {feature && row.valueCents > 0 ? <p className="edge-pc__worth">Worth {rand(row.valueCents).replace(".00", "")}</p> : null}
-          <div className="edge-pc__foot meta tabular mt-auto border-t border-rule pt-2">
+          {row.valueCents > 0 ? <p className="edge-pc__worth">{rand(row.valueCents).replace(".00", "")}</p> : null}
+          <div className="edge-pc__foot meta tabular mt-auto">
             <span className="whitespace-nowrap text-ink">from {rand(row.priceCents)}</span>
-            <span className="whitespace-nowrap text-ink-muted">closes {closesFmt.format(new Date(row.closesAt))}</span>
           </div>
         </div>
       </Link>
       <div className={`edge-pc__btns${row.live ? "" : " is-single"}`}>
-        {row.live ? <QuickAddButton row={row} /> : null}
-        <Link href={href} className="edge-pc__view meta" aria-label={"View prize: " + row.prizeName}>View prize</Link>
+        {row.live ? <QuickAddButton row={row} /> : <Link href={href} className="edge-pc__cta meta" aria-label={"View prize: " + row.prizeName}>View prize</Link>}
       </div>
     </article>
   );

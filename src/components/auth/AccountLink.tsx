@@ -17,7 +17,7 @@ export function AccountLink({ active }: { active?: boolean }) {
       className="edge-press meta inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 whitespace-nowrap px-1 py-[10px] uppercase transition-opacity duration-300 hover:opacity-70"
         >
       <span aria-hidden className={`inline-block h-[7px] w-[7px] rounded-full ${member ? "bg-cobalt" : "border border-current"}`} />
-      <span className="sr-only sm:not-sr-only">{member ? "Account" : "Join"}</span>
+      <span className="">{member ? "Account" : "Join"}</span>
       {pts ? <span className="tabular font-mono text-[11px] normal-case tracking-normal opacity-70" data-points-badge title={`${pts} points`}>{pts >= 10000 ? `${Math.floor(pts / 1000)}k` : pts.toLocaleString("en-ZA").replace(/\u00a0/g, ",")} pts</span> : null}
     </Link>
   );

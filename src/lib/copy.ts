@@ -37,22 +37,22 @@ export const HOW_STEPS = [
   {
     n: "01",
     title: "Browse the prizes",
-    body: "One competition is open at a time, with many prizes in it: cars, gold, tech, travel, watches, art, cash and luxury. Choose the prize you want to play for.",
+    body: "Choose a prize and the price you pay.",
   },
   {
     n: "02",
     title: "Add tickets to your basket",
-    body: "Each ticket is bought for one prize, at that prize's price, and is one pick on the competition's match photo. Mix prizes in one basket. Bulk discounts count every ticket in the basket: 3+ tickets 5% off, 5+ 10%, 10+ 15%.",
+    body: "One ticket is one pick. 3+ saves 5%.",
   },
   {
     n: "03",
     title: "Place your picks",
-    body: "The ball is gone from the photo. Study it. Mark where its centre sat. Drag any pick to adjust it until you pay, inside the game.",
+    body: "Mark where the ball sat. Drag to adjust.",
   },
   {
     n: "04",
     title: "Closest pick wins",
-    body: "Five experts mark the ball independently. The single closest pick in the whole competition wins, and it wins the prize that ticket was bought for.",
+    body: "Closest pick wins the prize.",
   },
 ] as const;
 
