@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "../../styles/game.css";
 import { ScrollFX } from "@/components/motion/ScrollFX";
 import { Cursor } from "@/components/motion/Cursor";
 import { Wipe } from "@/components/motion/Wipe";
