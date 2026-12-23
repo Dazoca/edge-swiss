@@ -25,11 +25,6 @@ const nextConfig: NextConfig = {
       { source: "/legal/terms", destination: "/terms", permanent: true },
       { source: "/rules", destination: "/terms", permanent: true },
       { source: "/results/:slug", destination: "/winners/:slug", permanent: true },
-      // v5: retired routes. Judging now lives inside /how-it-works; practice absorbed the daily
-      // challenge; /design was a test page.
-      { source: "/judging", destination: "/how-it-works", permanent: true },
-      { source: "/daily", destination: "/practice", permanent: true },
-      { source: "/design", destination: "/", permanent: true },
     ];
   },
   async headers() {

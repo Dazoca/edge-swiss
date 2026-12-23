@@ -145,7 +145,7 @@ export function ResultDetail({ r }: { r: PublicResult }) {
             </h2>
             <p className="max-w-[48ch] text-ink-muted">Ticket numbers and distances only. No names appear in the ranking.</p>
             <div>
-              <Button href="/how-it-works#judging" variant="ghost">How judging works →</Button>
+              <Button href="/judging" variant="ghost">How judging works →</Button>
             </div>
           </div>
           <div className="min-w-0 flex-[2_1_480px] overflow-x-auto">
@@ -159,7 +159,7 @@ export function ResultDetail({ r }: { r: PublicResult }) {
               </thead>
               <tbody>
                 {r.ranking.map((row, i) => {
-                  const win = i === 0 ? "bg-ink text-paper" : "";
+                  const win = i === 0 ? "bg-lime text-[#0a0a0a]" : "";
                   return (
                     <tr key={row.ticket}>
                       <th scope="row" className={`meta border-b border-rule py-[14px] pl-3 text-left ${win}`}>{String(i + 1).padStart(2, "0")}</th>

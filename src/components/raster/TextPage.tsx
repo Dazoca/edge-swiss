@@ -7,11 +7,11 @@ export function TextPage({ label, title, lead, current, children }: { label: str
   return (
     <div className="min-h-screen">
       <Masthead current={current} />
-      <main className="page pb-24">
-        <div className="edge-eyebrow pt-6"><MetaLabel className="text-ink">{label}</MetaLabel></div>
+      <main className="page pb-20">
+        <div className="border-b border-rule pt-6 pb-2"><MetaLabel className="text-ink">{label}</MetaLabel></div>
         <h1 className="h-xl mt-8 max-w-[18ch]">{title}</h1>
-        {lead ? <p className="mt-6 max-w-[58ch] text-[17px] leading-[27px] text-ink-muted">{lead}</p> : null}
-        <div className="edge-prose mt-14 max-w-[68ch]">{children}</div>
+        {lead ? <p className="mt-6 max-w-[60ch] text-[17px] leading-[26px] text-ink-muted">{lead}</p> : null}
+        <div className="edge-prose mt-12 max-w-[68ch]">{children}</div>
       </main>
       <Footer />
     </div>
@@ -21,10 +21,10 @@ export function TextPage({ label, title, lead, current, children }: { label: str
 export function Q({ q, children }: { q: string; children: React.ReactNode }) {
   return (
     <details className="group border-b border-rule py-1">
-      <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-[22px] font-normal leading-[1.2] tracking-[-0.01em]">
+      <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 py-3 text-[17px] font-medium leading-6">
         {q}<span aria-hidden className="text-ink-muted transition-transform group-open:rotate-45">+</span>
       </summary>
-      <div className="pb-6 text-[16px] leading-[26px] text-ink-muted">{children}</div>
+      <div className="pb-5 text-[15px] leading-[24px] text-ink-muted">{children}</div>
     </details>
   );
 }

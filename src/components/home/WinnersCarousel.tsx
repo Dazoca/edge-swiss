@@ -79,7 +79,7 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
         </div>
 
         <div className="mt-6 flex items-end justify-between gap-6">
-          <h2 className="h-l max-w-[18ch]">Closest pick. <span className="text-ink-faint">Real prize.</span></h2>
+          <h2 className="h-l max-w-[18ch]">Closest pick. <span className="text-cobalt">Real prize.</span></h2>
           <div className="hidden shrink-0 gap-2 md:flex">
             <button type="button" className={arrow} onClick={() => setUserPaused((p) => !p)} aria-label={userPaused ? "Play winners" : "Pause winners"} aria-pressed={userPaused}>
               {userPaused ? "▶" : "❚❚"}
@@ -116,7 +116,7 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
                 </div>
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" aria-hidden="true" />
-              <span className="meta absolute left-4 top-4 bg-paper px-3 py-2 text-ink">Won · {w.competition}</span>
+              <span className="meta absolute left-4 top-4 bg-lime px-3 py-2 text-[#0a0a0a]">Won · {w.competition}</span>
               <figcaption className="absolute inset-x-0 bottom-0 p-5 lg:p-8">
                 <p className="meta text-[#f2f1ed]/70">The prize</p>
                 <p className="edge-wf__word mt-2 font-display text-[clamp(52px,9vw,140px)] font-semibold leading-[0.86] tracking-[-0.06em] text-[#f2f1ed]">
@@ -153,7 +153,7 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
         {/* Progress + mobile controls */}
         <div className="mt-4 flex items-center gap-3">
           <div className="relative h-[3px] flex-1 bg-rule" aria-hidden="true">
-            <span key={`${index}-${playing}`} className={`absolute inset-y-0 left-0 bg-ink ${playing ? "edge-wf__bar" : ""}`} style={playing ? { animationDuration: `${DELAY}ms` } : { width: `${((index + 1) / n) * 100}%` }} />
+            <span key={`${index}-${playing}`} className={`absolute inset-y-0 left-0 bg-cobalt ${playing ? "edge-wf__bar" : ""}`} style={playing ? { animationDuration: `${DELAY}ms` } : { width: `${((index + 1) / n) * 100}%` }} />
           </div>
           <div className="flex gap-2 md:hidden">
             <button type="button" className={arrow} onClick={() => setUserPaused((p) => !p)} aria-label={userPaused ? "Play winners" : "Pause winners"} aria-pressed={userPaused}>{userPaused ? "▶" : "❚❚"}</button>
@@ -171,7 +171,7 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
                 onClick={() => go(i)}
                 aria-current={i === index ? "true" : undefined}
                 aria-label={`${x.name}, ${x.prize}`}
-                className={`group block w-full border-t-2 pt-3 text-left transition-colors ${i === index ? "border-ink" : "border-rule hover:border-ink"}`}
+                className={`group block w-full border-t-2 pt-3 text-left transition-colors ${i === index ? "border-cobalt" : "border-rule hover:border-ink"}`}
               >
                 <span className={`relative block aspect-[4/3] overflow-hidden bg-paper-sunk transition-opacity ${i === index ? "opacity-100" : "opacity-50 group-hover:opacity-90"}`}>
                   {x.prizeImage ? (

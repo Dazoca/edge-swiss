@@ -14,7 +14,7 @@ export function AccountLink({ active }: { active?: boolean }) {
       href={member ? "/account" : "/join"}
       data-account-link
       aria-current={active ? "page" : undefined}
-      className={`edge-press min-h-[44px] inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-ink px-[13px] py-[9px] text-[12px] sm:py-[13px] sm:text-[13px] font-medium uppercase leading-4 tracking-[0.06em] transition-colors hover:bg-ink hover:text-paper sm:px-5 ${
+      className={`edge-press min-h-[44px] inline-flex items-center gap-2 whitespace-nowrap border border-ink px-[13px] py-[9px] text-[12px] sm:py-[13px] sm:text-[13px] font-medium uppercase leading-4 tracking-[0.06em] transition-colors hover:bg-ink hover:text-paper sm:px-5 ${
         active ? "bg-ink text-paper" : "text-ink"
       }`}
     >

@@ -32,7 +32,7 @@ export default function HelpPage() {
       </Q>
       <h2>Judging and winners</h2>
       <Q q="How is the winner decided?">
-        Five independent football experts each mark where the ball was. The official position is the average of their five marks. The pick closest to it wins the prize its ticket was bought for. An independent attorney checks the process. <Link href="/how-it-works#judging">Judging</Link>
+        Five independent football experts each mark where the ball was. The official position is the average of their five marks. The pick closest to it wins the prize its ticket was bought for. An independent attorney checks the process. <Link href="/judging">Judging</Link>
       </Q>
       <Q q="How do I know if I won?">
         We email winners and publish the full ranking on the <Link href="/winners">winners page</Link>. Before a prize is handed over we verify the winner&rsquo;s South African ID and phone number.

@@ -131,13 +131,13 @@ export default async function PrizePage({
                 <div className="mt-8 flex items-end gap-8 border-t border-rule pt-5">
                   <div>
                     <MetaLabel>Prize value</MetaLabel>
-                    <p className="tabular mt-1 font-display text-[44px] font-normal leading-none tracking-[-0.02em]" data-count={prize.rrpCents / 100} data-prefix="R">
+                    <p className="tabular mt-1 font-display text-[44px] font-semibold leading-none tracking-[-0.04em]" data-count={prize.rrpCents / 100} data-prefix="R">
                       {randShort(prize.rrpCents)}
                     </p>
                   </div>
                   <div>
                     <MetaLabel>Cash alternative</MetaLabel>
-                    <p className="tabular mt-1 font-display text-[28px] font-normal leading-none tracking-[-0.01em] text-ink">
+                    <p className="tabular mt-1 font-display text-[28px] font-medium leading-none tracking-[-0.03em] text-ink">
                       {randShort(prize.cashAlternativeCents)}
                     </p>
                   </div>
@@ -186,8 +186,8 @@ export default async function PrizePage({
           ) : null}
 
           {live ? (
-            <section className="page">
-              <div className="edge-countdown-band flex flex-wrap items-end justify-between gap-6 py-8">
+            <section className="page field-heat">
+              <div className="flex flex-wrap items-end justify-between gap-6 py-8">
                 <div>
                   <MetaLabel>{`${competition.number} · the whole competition closes in`}</MetaLabel>
                   <div className="mt-3">
@@ -232,7 +232,7 @@ export default async function PrizePage({
                     distance to that mark wins.
                   </p>
                   <div className="mt-4">
-                    <Link href="/how-it-works#judging" className="edge-link text-[13px] font-medium uppercase tracking-[0.06em]">
+                    <Link href="/judging" className="edge-link text-[13px] font-medium uppercase tracking-[0.06em]">
                       Read the judging process →
                     </Link>
                   </div>
