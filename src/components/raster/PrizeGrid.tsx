@@ -7,6 +7,7 @@ import { PlayResponsibly } from "@/components/trust/PlayResponsibly";
 import { MetaLabel } from "./MetaLabel";
 import { Lines } from "@/components/motion/Lines";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
+import { ManaCard } from "@/components/mana/ManaCard";
 import { PRIZES } from "@/lib/copy";
 import type { PlayRow } from "@/lib/data/rows";
 
@@ -86,7 +87,7 @@ function SortSelect({ value, onChange, sorts, id, block }: { value: string; onCh
 }
 
 /** Prize shop: headline, sticky filter bar (sheet on mobile) and the card grid. */
-type GridProps = { rows: PlayRow[]; period?: { number: string; closesAt: string } };
+type GridProps = { rows: PlayRow[]; period?: { number: string; closesAt: string }; mana?: boolean };
 
 /** Live grid: reads filters from the URL (client only, so it sits inside <Suspense>). */
 export function PrizeGrid(props: GridProps) {
@@ -103,7 +104,7 @@ export function PrizeGridStatic(props: GridProps) {
   return <PrizeGridView {...props} sp={EMPTY_SP} />;
 }
 
-function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchParams, "get" | "toString"> }) {
+function PrizeGridView({ rows, period, sp, mana }: GridProps & { sp: Pick<URLSearchParams, "get" | "toString"> }) {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -190,12 +191,12 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
 
   return (
     <>
-      <section className="page flex flex-col gap-8 pb-6 pt-12">
+      <section className={mana ? "man-wrap flex flex-col gap-8 pb-6 pt-10" : "page flex flex-col gap-8 pb-6 pt-12"}>
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-2">
           <MetaLabel>{"Prize shop"}</MetaLabel>
           <MetaLabel>{p2(list.length)} of {p2(rows.length)} prizes</MetaLabel>
         </div>
-        <Lines as="h1" className="h-shop" lines={[{ text: PRIZES.title }, { text: PRIZES.turn, className: "text-cobalt" }]} />
+        {mana ? <h1 className="man-display">Prizes</h1> : <Lines as="h1" className="h-shop" lines={[{ text: PRIZES.title }, { text: PRIZES.turn, className: "text-cobalt" }]} />}
         {period ? (
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-t border-rule pt-4">
             <MetaLabel>{"— " + period.number + " · one competition, " + rows.length + " prizes · closes in"}</MetaLabel>
@@ -204,7 +205,7 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
         ) : null}
       </section>
 
-      <div data-filterbar className="page sticky z-[19] border-b border-rule border-t-2 border-t-ink bg-paper [transform:translateZ(0)]" style={{ top: "calc(var(--hdr-h, 64px) - 2px)" }}>
+      <div data-filterbar data-mana={mana ? "true" : undefined} className={mana ? "man-wrap sticky z-[19] border-b border-rule border-t-2 border-t-ink bg-paper [transform:translateZ(0)]" : "page sticky z-[19] border-b border-rule border-t-2 border-t-ink bg-paper [transform:translateZ(0)]"} style={{ top: "calc(var(--hdr-h, 64px) - 2px)" }}>
         {/* Desktop */}
         <div className="hidden flex-col gap-3 py-3 md:flex">
           <div className="flex flex-wrap items-center gap-x-10 gap-y-3">
@@ -275,7 +276,7 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
         </div>
       ) : null}
 
-      <section className="page pb-24 pt-8">
+      <section className={mana ? "man-wrap pb-24 pt-8" : "page pb-24 pt-8"}>
         {list.length === 0 ? (
           <div className="flex flex-col items-start gap-6 py-16">
             <p className="font-display text-[44px] font-medium leading-none tracking-[-0.03em]">
@@ -284,8 +285,8 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
             <button type="button" onClick={clear} className="meta min-h-[44px] rounded-full border border-ink px-5 hover:bg-paper-sunk">Clear filters</button>
           </div>
         ) : (
-          <div className="edge-pgrid">
-            {list.map((r) => <PrizeCard key={r.slug} row={r} />)}
+          <div className={mana ? "man-grid" : "edge-pgrid"}>
+            {list.map((r) => (mana ? <ManaCard key={r.slug} row={r} /> : <PrizeCard key={r.slug} row={r} />))}
           </div>
         )}
         {list.length ? <PlayResponsibly className="mt-6" /> : null}

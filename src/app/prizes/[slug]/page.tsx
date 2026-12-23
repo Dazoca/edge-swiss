@@ -1,18 +1,16 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Masthead } from "@/components/raster/Masthead";
-import { MetaLabel } from "@/components/raster/MetaLabel";
-import { SpecTable } from "@/components/raster/SpecTable";
-import { Button, TextLink } from "@/components/raster/Button";
-import { PrizeField } from "@/components/motion/PrizeField";
-import { Lines } from "@/components/motion/Lines";
+import Image from "next/image";
+import { ManaMasthead } from "@/components/mana/ManaMasthead";
+import { ManaFooter } from "@/components/mana/ManaFooter";
+import { ManaFlower } from "@/components/mana/ManaArt";
 import { AddToBasket } from "@/components/basket/AddToBasket";
+import { PrizeField } from "@/components/motion/PrizeField";
 import { BuyBar } from "@/components/raster/BuyBar";
 import { Countdown } from "@/components/raster/Countdown";
 import { PhotoViewerProvider, PhotoGallery, ViewPhotosButton } from "@/components/prizes/PhotoViewer";
 import { prizeField, uploadedImages } from "@/lib/brand";
 import { BundlePicker } from "@/components/raster/BundlePicker";
-import { Footer } from "@/components/raster/Footer";
 import { listOffers, getPrize, getOffer } from "@/lib/data";
 import { discountTiers } from "@/lib/data/rows";
 import { rand, randShort } from "@/lib/utils";
@@ -75,7 +73,7 @@ function prizeLd(prize: Awaited<ReturnType<typeof getPrize>>, offer: Awaited<Ret
       { name: "Home", path: "/" },
       { name: "Prizes", path: "/prizes" },
       { name: `${prize.brand} ${prize.model}`, path: `/prizes/${prize.slug}` },
-    ])
+    ]),
   );
 }
 
@@ -83,11 +81,7 @@ export async function generateStaticParams() {
   return (await listOffers()).map((c) => ({ slug: c.prizeSlug }));
 }
 
-export default async function PrizePage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function PrizePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const prize = await getPrize(slug);
   if (!prize) notFound();
@@ -98,68 +92,34 @@ export default async function PrizePage({
   const field = prizeField(prize.slug, prize);
   const photos = uploadedImages(prize.images);
   const closes = new Date(competition.closesAt);
+  const closeLabel = closes.toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" });
 
   return (
     <PhotoViewerProvider photos={photos} label={competition.number} alt={`${prize.brand} ${prize.model}`}>
-    <div className="min-h-screen">
-      {(() => { const ld = prizeLd(prize, competition); return ld ? <JsonLd data={ld} /> : null; })()}
-      <Masthead current="/prizes" />
-      {live ? (
-        <div id="play" className="scroll-mt-24"><BuyBar slug={competition.slug} priceCents={competition.ticketPriceCents} closesAt={competition.closesAt} /></div>
-      ) : null}
+      <div className="man">
+        {(() => { const ld = prizeLd(prize, competition); return ld ? <JsonLd data={ld} /> : null; })()}
+        <ManaMasthead current="/prizes" />
 
-      <div>
+        {live ? (
+          <div id="play" className="scroll-mt-24">
+            <BuyBar slug={competition.slug} priceCents={competition.ticketPriceCents} closesAt={competition.closesAt} />
+          </div>
+        ) : null}
+
         <main className="min-w-0">
-          <section className="page border-b border-rule">
-            <div className="grid-12 pt-6 pb-10">
-              <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-                <MetaLabel className="text-ink">{competition.number}</MetaLabel>
-                <MetaLabel className={live ? "edge-live" : undefined}>
-                  {live ? "Live now" : "Opens soon"}
-                </MetaLabel>
-              </div>
+          <section className="man-wrap" style={{ paddingBlock: "clamp(32px, 4vw, 64px)" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 26px", alignItems: "center" }} className="man-caps">
+              <span>{competition.number}</span>
+              <span className={live ? "man-live" : undefined}>
+                {live ? (<><i aria-hidden="true" /> Live now</>) : "Opens soon"}
+              </span>
+              <span>Closes {closeLabel}</span>
+            </div>
 
-              <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-6">
-                <Lines
-                  as="h1"
-                  className="h-xl"
-                  lines={[{ text: prize.model }, { text: prize.brand, faint: true }]}
-                />
-
-                <p className="lead mt-6 max-w-[48ch] text-ink-muted">{prize.description}</p>
-
-                <div className="mt-8 flex items-end gap-8 border-t border-rule pt-5">
-                  <div>
-                    <MetaLabel>Prize value</MetaLabel>
-                    <p className="tabular mt-1 font-display text-[44px] font-semibold leading-none tracking-[-0.04em]" data-count={prize.rrpCents / 100} data-prefix="R">
-                      {randShort(prize.rrpCents)}
-                    </p>
-                  </div>
-                  <div>
-                    <MetaLabel>Cash alternative</MetaLabel>
-                    <p className="tabular mt-1 font-display text-[28px] font-medium leading-none tracking-[-0.03em] text-ink">
-                      {randShort(prize.cashAlternativeCents)}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-8 flex flex-wrap items-center gap-6">
-                  {live ? (
-                    <AddToBasket slug={competition.slug}>
-                      <TextLink href="/how-it-works">How it works →</TextLink>
-                    </AddToBasket>
-                  ) : (
-                    <>
-                      <Button disabled>Opens soon</Button>
-                      <TextLink href="/how-it-works">How it works →</TextLink>
-                    </>
-                  )}
-                </div>
-                {live ? <PlayResponsibly className="mt-3" /> : null}
-              </div>
-
-              <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-6 lg:mt-8">
-                <div className="group relative" data-sr>
+            <div className="man-pair" style={{ marginTop: 24, alignItems: "start" }}>
+              {/* Left: the live photo / pick surface */}
+              <div>
+                <div style={{ position: "relative" }}>
                   <PrizeField
                     tone={field.tone}
                     word={field.word}
@@ -171,80 +131,118 @@ export default async function PrizePage({
                     imageHeight={competition.imageHeight}
                   />
                   <ViewPhotosButton />
+                  <ManaFlower className="man-flower" size={72} style={{ left: -22, top: -22 }} />
                 </div>
+              </div>
+
+              {/* Right: paired content */}
+              <div>
+                <h1 className="man-section" style={{ textWrap: "balance" }}>
+                  {prize.model} <span className="man-muted">{prize.brand}</span>
+                </h1>
+                <p className="man-body" style={{ marginTop: 16, maxWidth: "44ch" }}>
+                  {prize.description}
+                </p>
+
+                <div className="man-pair" style={{ gridTemplateColumns: "1fr 1fr", gap: 16, marginTop: 26 }}>
+                  <div className="man-fact" style={{ borderBottom: "1px solid var(--m-ink)", display: "block" }}>
+                    <b className="man-caps" style={{ opacity: 0.65 }}>Prize value</b>
+                    <p className="man-tile-title" style={{ marginTop: 6 }}>{randShort(prize.rrpCents)}</p>
+                  </div>
+                  <div className="man-fact" style={{ display: "block" }}>
+                    <b className="man-caps" style={{ opacity: 0.65 }}>Cash alternative</b>
+                    <p className="man-tile-title" style={{ marginTop: 6 }}>{randShort(prize.cashAlternativeCents)}</p>
+                  </div>
+                </div>
+
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 18, marginTop: 28 }}>
+                  {live ? (
+                    <AddToBasket slug={competition.slug} />
+                  ) : (
+                    <button type="button" className="man-pill man-pill--paper" disabled>Opens soon</button>
+                  )}
+                  <Link href="/how-it-works" className="man-utility">How it works →</Link>
+                </div>
+                {live ? <PlayResponsibly className="mt-3" /> : null}
               </div>
             </div>
           </section>
 
           {photos.length > 0 ? (
-            <section className="page border-b border-rule">
-              <div className="py-10">
-                <p className="meta text-ink">Photos</p>
+            <section className="man-wrap" style={{ borderTop: "1px solid var(--m-ink)", paddingBlock: 32 }}>
+              <p className="man-caps m-0">Photos</p>
+              <div style={{ marginTop: 16 }}>
                 <PhotoGallery photos={photos} alt={`${prize.brand} ${prize.model}`} />
               </div>
             </section>
           ) : null}
 
           {live ? (
-            <section className="page field-heat">
-              <div className="flex flex-wrap items-end justify-between gap-6 py-8">
+            <section className="man-wrap" style={{ borderTop: "1px solid var(--m-ink)", paddingBlock: 32 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "end", justifyContent: "space-between", gap: 24 }}>
                 <div>
-                  <MetaLabel>{`${competition.number} · the whole competition closes in`}</MetaLabel>
-                  <div className="mt-3">
+                  <p className="man-caps m-0">{competition.number} · the whole competition closes in</p>
+                  <div style={{ marginTop: 14 }}>
                     <Countdown to={competition.closesAt} size="lg" />
                   </div>
                 </div>
-                {competition.ticketsSold > 0 ? <MetaLabel className="text-ink">{competition.ticketsSold.toLocaleString("en-US")} tickets sold</MetaLabel> : null}
+                {competition.ticketsSold > 0 ? (
+                  <p className="man-caps m-0">{competition.ticketsSold.toLocaleString("en-US")} tickets sold</p>
+                ) : null}
               </div>
             </section>
           ) : null}
 
-          <section className="page border-b border-rule">
-            <div className="grid-12 py-12">
-              <div className="col-span-4 md:col-span-6 lg:col-span-5">
-                <p className="meta text-ink">Tickets</p>
-                <div className="mt-4">
-                  <BundlePicker tiers={await discountTiers()} priceCents={competition.ticketPriceCents} slug={live ? competition.slug : undefined} number={competition.number} />
+          <section className="man-wrap" style={{ borderTop: "1px solid var(--m-ink)", paddingBlock: 36 }}>
+            <div className="man-pair">
+              <div>
+                <p className="man-caps m-0">Tickets</p>
+                <div style={{ marginTop: 16 }}>
+                  <BundlePicker
+                    tiers={await discountTiers()}
+                    priceCents={competition.ticketPriceCents}
+                    slug={live ? competition.slug : undefined}
+                    number={competition.number}
+                  />
                 </div>
                 {live ? <PlayResponsibly className="mt-3" /> : null}
                 <PaymentTrust className="mt-4" />
               </div>
 
-              <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-5 lg:col-start-8 lg:mt-0">
-                <p className="meta text-ink">The details</p>
-                <div className="mt-4">
-                  <SpecTable
-                    rows={[
-                      { label: "Ticket price", value: rand(competition.ticketPriceCents) },
-                      { label: "Prize value", value: randShort(prize.rrpCents) },
-                      { label: "Cash alternative", value: randShort(prize.cashAlternativeCents) },
-                      { label: "Category", value: prize.bodyType },
-                      { label: "Closes", value: closes.toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" }) },
-                    ]}
-                  />
-                </div>
+              <div>
+                <p className="man-caps m-0">The details</p>
+                <dl style={{ marginTop: 16, marginBottom: 0 }}>
+                  {[
+                    ["Ticket price", rand(competition.ticketPriceCents)],
+                    ["Prize value", randShort(prize.rrpCents)],
+                    ["Cash alternative", randShort(prize.cashAlternativeCents)],
+                    ["Category", prize.bodyType],
+                    ["Closes", closeLabel],
+                  ].map(([k, v]) => (
+                    <div className="man-fact" key={k as string}>
+                      <dt>{k}</dt>
+                      <dd className="m-0" style={{ textAlign: "right" }}>{v}</dd>
+                    </div>
+                  ))}
+                </dl>
 
-                <div className="mt-8 border-t border-rule pt-4">
-                  <p className="meta text-ink-muted">How it is judged</p>
-                  <p className="mt-2 max-w-[56ch] text-[15px] leading-6 text-ink-muted">
-                    Five football experts independently mark where the ball sat. An independent
-                    attorney signs off the consensus. The pick with the shortest straight-line
-                    distance to that mark wins.
+                <div style={{ marginTop: 26 }}>
+                  <p className="man-caps m-0" style={{ opacity: 0.65 }}>How it is judged</p>
+                  <p className="man-small" style={{ marginTop: 10, maxWidth: "52ch" }}>
+                    Five football experts independently mark where the ball sat. An independent attorney signs off the consensus.
+                    The pick with the shortest straight-line distance to that mark wins.
                   </p>
-                  <div className="mt-4">
-                    <Link href="/judging" className="edge-link text-[13px] font-medium uppercase tracking-[0.06em]">
-                      Read the judging process →
-                    </Link>
+                  <div style={{ marginTop: 14 }}>
+                    <Link href="/judging" className="man-utility">Read the judging process →</Link>
                   </div>
                 </div>
               </div>
             </div>
           </section>
 
-          <Footer />
+          <ManaFooter />
         </main>
       </div>
-    </div>
     </PhotoViewerProvider>
   );
 }

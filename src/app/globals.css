@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../../styles/tokens.css";
+@import "../../styles/mana.css";
 
 /* Edge Swiss web ground: white-leaning paper.
    Raster's paper (#edece8) is tuned for print. On screen it reads as a warm

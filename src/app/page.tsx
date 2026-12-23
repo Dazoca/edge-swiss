@@ -1,39 +1,36 @@
-import { FreePlayStrip } from "@/components/game/FreePlayStrip";
 import Link from "next/link";
-import { Masthead } from "@/components/raster/Masthead";
-import { Button, TextLink } from "@/components/raster/Button";
-import { MetaLabel } from "@/components/raster/MetaLabel";
+import Image from "next/image";
+import { ManaMasthead } from "@/components/mana/ManaMasthead";
+import { ManaFooter } from "@/components/mana/ManaFooter";
+import { ManaStageArt, ManaFlower, ManaMascot } from "@/components/mana/ManaArt";
+import { ManaArcText } from "@/components/mana/ManaArcText";
+import { ManaBenefit } from "@/components/mana/ManaBenefit";
+import { ManaGameControl } from "@/components/mana/ManaGameControl";
+import { QuickAddButton } from "@/components/prizes/QuickAddButton";
 import { Countdown } from "@/components/raster/Countdown";
-import { Ticker } from "@/components/raster/Ticker";
-import { Footer } from "@/components/raster/Footer";
-import { OpensSoon } from "@/components/raster/OpensSoon";
-import { TrustBar } from "@/components/raster/TrustBar";
-import { Lines } from "@/components/motion/Lines";
-import { Measure } from "@/components/graphics/Measure";
-import { Pitch } from "@/components/graphics/Pitch";
-import { HeroVideo } from "@/components/home/HeroVideo";
-import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
-import { PrizeCard } from "@/components/prizes/PrizeCard";
-import { HeroCrosshair } from "@/components/home/HeroCrosshair";
-import { WinnersStrip } from "@/components/home/WinnersStrip";
-import { PAST_WINNERS } from "@/lib/mock/past-winners";
-import { playRows, discountTiers } from "@/lib/data/rows";
 import { QuickAddHost } from "@/components/prizes/QuickAdd";
-import { catalogue } from "@/lib/data";
-import { HOW_STEPS, HOME } from "@/lib/copy";
-import { rand, randShort, num } from "@/lib/utils";
-import { latestResult } from "@/lib/data/results";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { graph, organizationLd, websiteLd, DEFAULT_DESCRIPTION } from "@/lib/seo";
+import { playRows, discountTiers } from "@/lib/data/rows";
+import { catalogue } from "@/lib/data";
+import { latestResult } from "@/lib/data/results";
+import { rand, randShort } from "@/lib/utils";
 import type { Metadata } from "next";
 
 const HOME_TITLE = "Spot the Ball prize competitions in South Africa";
 export const metadata: Metadata = {
-  // The layout title template does not apply to the same segment, so the suffix is explicit here.
   title: `${HOME_TITLE} · Edge Swiss`,
   description: DEFAULT_DESCRIPTION,
   alternates: { canonical: "/" },
-  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: `${HOME_TITLE} · Edge Swiss`, description: DEFAULT_DESCRIPTION, url: "/", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],
+    title: `${HOME_TITLE} · Edge Swiss`,
+    description: DEFAULT_DESCRIPTION,
+    url: "/",
+    siteName: "Edge Swiss",
+    locale: "en_ZA",
+    type: "website",
+  },
   twitter: { card: "summary_large_image", title: `${HOME_TITLE} · Edge Swiss`, description: DEFAULT_DESCRIPTION },
 };
 
@@ -41,244 +38,229 @@ export default async function Home() {
   const RECENT_RESULT = await latestResult();
   const [rows, tiers] = await Promise.all([playRows(), discountTiers()]);
   const { source, period: live } = await catalogue();
+
   if (!live || rows.length === 0) {
     return (
-      <div className="min-h-screen" data-catalogue={source}>
-        <Masthead current="/" />
-        <OpensSoon />
-        <Footer />
+      <div className="man" data-catalogue={source}>
+        <ManaMasthead current="/" />
+        <section className="man-stage" style={{ paddingBlock: 96 }}>
+          <ManaStageArt />
+          <div className="man-wrap man-stage__inner" style={{ paddingBottom: 96 }}>
+            <p className="man-caps">Between competitions</p>
+            <h1 className="man-section">Next competition opens soon</h1>
+            <p className="man-body" style={{ maxWidth: "46ch" }}>
+              One competition, many prizes. When the next opens you choose a prize, buy tickets and mark where the ball was.
+              The closest pick wins.
+            </p>
+            <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 24 }}>
+              <Link href="/winners" className="man-pill man-pill--green">Past winners →</Link>
+              <Link href="/how-it-works" className="man-pill man-pill--paper">How it works →</Link>
+            </div>
+          </div>
+        </section>
+        <ManaFooter />
       </div>
     );
   }
-  const closes = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Africa/Johannesburg" })
+
+  const closes = new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "Africa/Johannesburg",
+  })
     .format(new Date(live.closesAt))
     .replace(",", " ·");
 
   const liveCount = rows.filter((r) => r.live).length;
   const minPrice = Math.min(...rows.map((r) => r.priceCents));
-  const featured = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)].slice(0, 5);
+  const featured = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)].slice(0, 3);
+  const heroPrize = featured[0];
+  const heroPhoto = heroPrize?.photo;
+  const diptychPairs = [featured[1], featured[2]]
+    .filter((r): r is NonNullable<typeof r> => Boolean(r && r.photo))
+    .map((r) => ({ src: r.photo as string, name: r.prizeName }));
+
   return (
-    <div className="min-h-screen" data-catalogue={source}>
+    <div className="man" data-catalogue={source}>
       <JsonLd data={graph(organizationLd(), websiteLd())} />
-      <Masthead current="/" />
-      {/* {01} Hero */}
-      <HeroCrosshair className="page flex flex-col gap-8 pb-16 pt-8" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
-        <div className="meta flex flex-wrap gap-x-6 gap-y-2 text-ink-muted">
-          <span>{live.number}</span>
-          <span className="edge-live">Live</span>
-          <span>Closes {closes} SAST</span>
-          <span className="ml-auto hidden md:inline">Move the cursor. Find the centre.</span>
-        </div>
-        <div data-xh={`${live.number} · Spot the Ball`}>
-          <Lines
-            as="h1"
-            className="h-hero"
-            lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-cobalt" }]}
-          />
-        </div>
+      <ManaMasthead current="/" />
 
-        <div className="flex flex-wrap items-stretch gap-x-6 gap-y-12">
-          <div className="flex min-w-0 flex-[5_1_360px] flex-col justify-between gap-8">
-            <p className="lead max-w-[44ch]">{HOME.heroLead}</p>
-            <div className="flex flex-col gap-3" data-xh={`Closes ${closes} SAST`}>
-              <MetaLabel>{`— ${live.number} · all ${rows.length} prizes close in`}</MetaLabel>
-              <Countdown to={live.closesAt} variant="rule" />
+      {/* 1 — Green illustrated opening */}
+      <section className="man-stage" aria-labelledby="man-hero-title">
+        <ManaStageArt />
+        <div className="man-wrap man-stage__inner">
+          <div className="man-stage__meta">
+            <span className="man-live"><i aria-hidden="true" /> Live</span>
+            <span>{live.number}</span>
+            <span>Closes {closes} SAST</span>
+            <span className="man-muted">{liveCount} prizes live</span>
+          </div>
+
+          <h1 id="man-hero-title" className="man-section" style={{ marginTop: 18, maxWidth: "18ch" }}>
+            Spot the ball. <br />Wear the win.
+          </h1>
+
+          {heroPrize ? (
+            <div className="man-stage__prize">
+              {heroPhoto ? (
+                <Image
+                  src={heroPhoto}
+                  alt={`${heroPrize.prizeName} prize`}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 760px, 86vw"
+                  style={{ objectFit: "cover" }}
+                />
+              ) : null}
+              <span className="man-stage__prize-tag">{heroPrize.prizeName} · worth {randShort(heroPrize.valueCents)}</span>
             </div>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 self-start" data-xh={`From ${rand(minPrice)} a ticket · one pick`}>
-              <Button href="#prizes" variant="ink">{`Choose your prize · from ${rand(minPrice)} a ticket →`}</Button>
-              <Link href="/prizes" className="border-b border-current py-[10px] font-medium transition-colors hover:text-cobalt">
-                See all {rows.length} prizes ↗
-              </Link>
-            </div>
+          ) : null}
+
+          <div className="man-stage__actions">
+            <Link href="/prizes" className="man-circle" aria-label="See prizes">←</Link>
+            <Link href="/prizes" className="man-pill man-pill--green">Add a ticket</Link>
+            <Link href="/prizes" className="man-pill man-pill--paper">See prizes</Link>
+            <Link href="/practice" className="man-circle" aria-label="Practice for free">→</Link>
           </div>
 
-          <figure className="m-0 min-w-0 flex-[7_1_420px]" data-xh={`${rows.length} prizes · ${liveCount} live`}>
-            <Link href="/prizes" className="edge-hero-fig edge-hero-fig--video edge-reg field-ink" data-sr data-wipe="lilac" data-wipe-word="Prizes" aria-label={`Film of the prizes. See all ${rows.length} prizes`}>
-              <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" />
-              <i aria-hidden="true" />
-              <i aria-hidden="true" />
-              <span className="meta absolute right-4 top-4 bg-[#f2f1ed] px-3 py-2 text-[#0a0a0a]">
-                Prize or cash alternative
-              </span>
-            </Link>
-            <figcaption className="meta flex justify-between gap-4 border-b border-rule py-3 text-ink-muted">
-              <span>Cars · Gold · Watches · Travel · Tech · Cash</span>
-              <span>{rows.length} prizes · {liveCount} live</span>
-            </figcaption>
-          </figure>
-        </div>
-      </HeroCrosshair>
-
-      <Ticker
-        tone="line"
-        items={[
-          `${liveCount} prizes live`,
-          `From ${rand(minPrice).replace(".00", "")} a ticket`,
-          "Cars · Gold · Tech · Travel",
-          "Five expert judges",
-          "Watches · Art · Cash · Luxury",
-          "Overseen by an independent attorney",
-        ]}
-      />
-
-      {/* Recent winners (mock data until real results are published) */}
-      <WinnersStrip winners={PAST_WINNERS} />
-
-      {/* {02} Prize list */}
-      <section className="page" id="prizes">
-        <div className="grid-12 py-16 lg:py-24">
-          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{`${HOME.prizeListLabel}`}</MetaLabel>
-            <span className="flex items-center gap-4">
-              <MetaLabel className="hidden sm:inline">{rows.length} prizes · {liveCount} live</MetaLabel>
-              <Link href="/prizes" className="edge-seeall edge-seeall--sm" data-see-all-top>{`See all ${rows.length} →`}</Link>
-            </span>
+          <div className="man-stage__count">
+            <span className="man-caps">— all {rows.length} prizes close in</span>
+            <Countdown to={live.closesAt} variant="rule" />
           </div>
-
-          <Lines
-            className="h-xl col-span-4 mt-8 md:col-span-6 lg:col-span-9"
-            lines={[{ text: HOME.prizeListTitle }, { text: HOME.prizeListTurn, faint: true }]}
-          />
-
-          <div className="edge-bento col-span-4 mt-12 md:col-span-6 lg:col-span-12" data-bento>
-            {featured.map((r, i) => <PrizeCard key={r.slug} row={r} variant={i === 0 ? "feature" : "small"} />)}
-          </div>
-
-          <div className="col-span-4 mt-10 flex flex-col items-center gap-3 md:col-span-6 lg:col-span-12">
-            <Link href="/prizes" className="edge-seeall" data-see-all>{`See all ${rows.length} prizes →`}</Link>
-            <MetaLabel>Showing {featured.length} of {rows.length} prizes</MetaLabel>
-          </div>
-          <QuickAddHost tiers={tiers} />
         </div>
       </section>
 
-      <TrustBar />
-
-      <FreePlayStrip />
-
-      {/* Poster band */}
-      <div className="edge-band" aria-hidden="true">
-        <span data-drift="-0.32">
-          Closest pick wins <b>·</b> Skill, not luck <b>·</b> Closest pick wins <b>·</b> Skill, not luck
-        </span>
-      </div>
-
-      {/* {03} How it works */}
-      <section className="page field-lilac relative overflow-hidden">
-        <Pitch className="pointer-events-none absolute -right-[40%] top-1/2 w-[170%] -translate-y-1/2 text-[color:var(--rule)] md:-right-[8%] md:w-[72%]" />
-        <div className="grid-12 relative py-16 lg:py-24">
-          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{`${HOME.howLabel}`}</MetaLabel>
-            <MetaLabel>4 steps</MetaLabel>
-          </div>
-
-          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-5">
-            <div className="lg:sticky lg:top-32">
-              <Lines
-                className="h-xl"
-                lines={[{ text: HOME.howTitle }, { text: HOME.howTurn, faint: true }]}
-              />
-              <div className="mt-8" data-sr>
-                <Button href="/how-it-works" variant="ink">
-                  Read the full rules →
-                </Button>
-              </div>
-            </div>
-          </div>
-
-          <ol className="col-span-4 mt-10 md:col-span-6 lg:col-span-6 lg:col-start-7 lg:mt-8">
-            {HOW_STEPS.map((s, i) => (
-              <li
-                key={s.n}
-                className="edge-step grid grid-cols-[auto_1fr] items-start gap-x-6 border-t border-rule py-8 lg:py-12"
-                data-sr
-              >
-                <span className="edge-step__n tabular font-display text-[clamp(64px,9vw,128px)] font-semibold leading-[0.82] tracking-[-0.06em]">
-                  {s.n}
-                </span>
-                <div className="pt-1">
-                  <StepIcon name={(["browse", "ticket", "pick", "win"] as StepIconName[])[i]} className="mb-4" />
-                  <h3 className="font-display text-[clamp(24px,2.6vw,36px)] font-medium leading-none tracking-[-0.03em]">
-                    {s.title}
-                  </h3>
-                  <p className="mt-3 max-w-[40ch] text-[16px] leading-6 text-ink-muted">{s.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+      {/* 2 — Conversational question + benefit cards */}
+      <section className="man-wrap man-question" aria-labelledby="man-question-title">
+        <h2 id="man-question-title" className="man-section">
+          You look. You pick. <br />The closest eye wins.
+        </h2>
+        <div className="man-benefits">
+          <ManaBenefit kind="accuracy" title="Accuracy" body="Mark where the ball was. The shortest straight-line pick wins the prize." />
+          <ManaBenefit kind="prizes" title="Prizes" body="Cars, gold, watches, travel, tech and cash. One competition, many prizes." />
+          <ManaBenefit kind="skill" title="Skill" body="Five judges set the mark. No draw, no random number — the closest pick takes it." />
+          <ManaBenefit kind="practice" title="Free practice" body="Warm up on practice photos and the daily challenge. No purchase needed." />
         </div>
       </section>
 
-      {/* {04} Last result */}
-      <section className="page field-ink">
-        <div className="grid-12 py-16 lg:py-24">
-          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{`${HOME.resultLabel}`}</MetaLabel>
-            <MetaLabel>Published {RECENT_RESULT.published}</MetaLabel>
-          </div>
+      {/* 3 — Full-bleed diptych photo interlude */}
+      {diptychPairs.length > 0 ? (
+        <section className="man-diptych" aria-label="This week's prizes">
+          {diptychPairs.map((p, i) => (
+            <div className="man-diptych__cell" key={p.src + i}>
+              <Image src={p.src} alt={p.name} fill sizes="(min-width: 768px) 50vw, 100vw" />
+              <span className="man-diptych__cap">{p.name}</span>
+            </div>
+          ))}
+        </section>
+      ) : null}
 
-          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-7">
-            <MetaLabel>Winning distance</MetaLabel>
-            <p className="tabular mt-3 font-display text-[clamp(96px,22vw,340px)] font-semibold leading-[0.8] tracking-[-0.07em] text-lime">
-              <span data-count={RECENT_RESULT.distancePx} data-decimals="1">
-                {RECENT_RESULT.distancePx}
-              </span>
-              <span className="ml-2 text-[0.28em] tracking-[-0.03em] text-ink-muted">px</span>
-            </p>
-            <Measure distance={`${RECENT_RESULT.distancePx} px`} accent="lime" className="mt-10 max-w-[560px]" />
-          </div>
+      {/* 4 — Monumental chapter word + browse strip */}
+      <section className="man-wrap man-browse" aria-labelledby="man-prizes-title">
+        <div className="man-browse__head">
+          <h2 id="man-prizes-title" className="man-display">Prizes</h2>
+          <Link href="/prizes" className="man-utility">See all prizes →</Link>
+        </div>
 
-          <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-4 lg:col-start-9 lg:mt-8 lg:self-end">
-            <h2 className="font-display text-[clamp(28px,3vw,44px)] font-medium leading-none tracking-[-0.03em]" data-sr>
-              {RECENT_RESULT.winner}
-            </h2>
-            <p className="meta mt-3 text-ink-muted">{RECENT_RESULT.competition}</p>
-            <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-rule pt-4" data-sr>
-              {[
-                ["Tickets judged", RECENT_RESULT.ticketsJudged],
-                ["Players", RECENT_RESULT.players],
-                ["Judges", RECENT_RESULT.judges],
-              ].map(([label, value]) => (
-                <div key={label as string}>
-                  <dt><MetaLabel>{label}</MetaLabel></dt>
-                  <dd className="tabular mt-2 font-display text-[28px] font-medium leading-none tracking-[-0.03em]" data-count={value}>
-                    {num(value as number)}
-                  </dd>
+        <div className="man-strip">
+          {featured.map((row, i) => {
+            const tones = ["green", "yellow", "blue", "pink"] as const;
+            const tone = tones[i % tones.length];
+            return (
+              <article key={row.slug} className={"man-tile man-tile--" + tone}>
+                <div className="man-tile__bg" />
+                <div className="man-tile__body">
+                  <div className="man-tile__top">
+                    <span>{row.number}</span>
+                    <span>from {rand(row.priceCents)}</span>
+                  </div>
+                  {row.photo ? (
+                    <div className="man-tile__photo">
+                      <Image src={row.photo} alt={row.prizeName} fill sizes="(min-width: 768px) 33vw, 100vw" className="man-tile__img" />
+                    </div>
+                  ) : null}
+                  <div className="man-tile__foot-wrap">
+                    <h3 className="man-tile__title">{row.prizeName}</h3>
+                    <p className="man-tile__foot">
+                      <span>worth {randShort(row.valueCents)}</span>
+                      <span>{row.live ? "● Live" : "Opens soon"}</span>
+                    </p>
+                  </div>
                 </div>
+                <Link href={"/prizes/" + row.prizeSlug} className="man-tile__whole" aria-label={"View " + row.prizeName} />
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="man-tile-actions">
+          {featured.map((row) => (
+            <div className="man-tile-action" key={"act-" + row.slug}>
+              {row.live ? <QuickAddButton row={row} /> : null}
+            </div>
+          ))}
+        </div>
+
+      </section>
+
+      {/* 5 — Yellow social scene */}
+      <section className="man-social" aria-labelledby="man-social-title">
+        <ManaFlower className="man-flower" size={120} />
+        <div className="man-wrap man-social__inner">
+          <div className="man-collage">
+            {featured
+              .filter((row) => Boolean(row.photo))
+              .map((row) => (
+                <figure key={row.slug}>
+                  <Image src={row.photo as string} alt={row.prizeName} fill sizes="(min-width: 900px) 24vw, 45vw" />
+                </figure>
               ))}
-            </dl>
-            <div className="mt-8" data-sr>
-              <Button href={RECENT_RESULT.href} variant="signal">
-                View the result →
-              </Button>
-            </div>
+            <figure>
+              <Image src="/video/hero-poster.jpg" alt="Spot the Ball match photo" fill sizes="(min-width: 900px) 24vw, 45vw" />
+            </figure>
           </div>
-        </div>
-      </section>
-
-      {/* {05} Closing call */}
-      <section className="page field-cobalt">
-        <div className="grid-12 items-end gap-y-10 py-16 lg:py-28">
-          <div className="col-span-4 md:col-span-6 lg:col-span-8">
-            <MetaLabel className="text-ink">{`${liveCount} prizes live now`}</MetaLabel>
-            <Lines
-              className="h-hero mt-6"
-              lines={[{ text: HOME.closeTitle }, { text: HOME.closeTurn, faint: true }]}
-            />
-          </div>
-          <div className="col-span-4 md:col-span-6 lg:col-span-4" data-sr>
-            <p className="lead max-w-[36ch] text-ink-muted">
-              {HOME.closeLead}
+          <div style={{ position: "relative" }}>
+            <ManaArcText className="man-arc" text="Closest pick wins" />
+            <ManaFlower className="man-flower" size={96} style={{ right: "-4%", top: "-14%" }} />
+            <h2 id="man-social-title" className="man-social__heading">
+              The closest pick <br />takes it all.
+            </h2>
+            <p className="man-body" style={{ maxWidth: "34ch", marginTop: 18 }}>
+              Real winners, real prizes. Read how the last competition landed, then take your own shot.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Button href="/prizes" variant="signal">See the prizes →</Button>
-              <TextLink href="/join">Join free →</TextLink>
+            <div className="man-social__row">
+              <Link href="/winners" className="man-social__disk" aria-label="See the winners">↗</Link>
+              <Link href="/winners" className="man-utility">See winners</Link>
             </div>
           </div>
         </div>
       </section>
 
-      <Footer />
+      {/* 6 — Illustrated playground closing */}
+      <section className="man-wrap man-playground" aria-labelledby="man-play-title">
+        <div className="man-playground__inner">
+          <div>
+            <h2 id="man-play-title" className="man-section">Come and play.</h2>
+            <p className="man-body" style={{ maxWidth: "36ch", marginTop: 16 }}>
+              No purchase needed to practise. Warm your eye, then go for the prize.
+            </p>
+            <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 22 }}>
+              <Link href="/prizes" className="man-pill man-pill--red">Play for a prize</Link>
+              <Link href="/practice" className="man-utility">Free practice</Link>
+            </div>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 20 }}>
+            <ManaMascot className="" />
+            <ManaGameControl />
+          </div>
+        </div>
+      </section>
+
+      <ManaFooter />
+      <QuickAddHost tiers={tiers} />
     </div>
   );
 }
