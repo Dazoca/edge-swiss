@@ -627,3 +627,11 @@ body:has(.man) .edge-ruler { display: none !important; }
 .man-arc { margin-bottom: 12px; }
 .man-arc svg text { text-transform: uppercase; }
 @media (max-width: 767.98px) { .man-arc { margin-bottom: 4px; } }
+
+/* Stage prize card fallback when there is no photo: a big typographic word on cream */
+.man-stage__prize-word {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: var(--m-canvas); border: 1px solid var(--m-ink); border-radius: 18px;
+  font-size: clamp(2.4rem, 7vw, 96px); font-weight: 400; line-height: 0.85; text-transform: uppercase;
+  text-align: center; padding: 20px;
+}

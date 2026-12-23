@@ -114,7 +114,9 @@ export default async function Home() {
                   sizes="(min-width: 1024px) 760px, 86vw"
                   style={{ objectFit: "cover" }}
                 />
-              ) : null}
+              ) : (
+                <span className="man-stage__prize-word" aria-hidden="true">{heroPrize.word}</span>
+              )}
               <span className="man-stage__prize-tag">{heroPrize.prizeName} · worth {randShort(heroPrize.valueCents)}</span>
             </div>
           ) : null}
