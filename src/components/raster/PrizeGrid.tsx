@@ -60,7 +60,7 @@ function Pills({ label, options, value, onChange }: { label: string; options: { 
           type="button"
           aria-pressed={value === o.id}
           onClick={() => onChange(o.id)}
-          className={"meta min-h-[44px] whitespace-nowrap rounded-full border border-ink px-3.5 transition-colors md:px-4 " + (value === o.id ? "bg-ink text-paper" : "hover:bg-paper-sunk")}
+          className={"meta min-h-[44px] whitespace-nowrap px-1 py-2 transition-opacity md:px-2 " + (value === o.id ? "opacity-100" : "opacity-60 hover:opacity-100")}
         >
           {o.label}
         </button>
@@ -77,7 +77,7 @@ function SortSelect({ value, onChange, sorts, id, block }: { value: string; onCh
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={"meta h-11 min-h-[44px] rounded-full border border-ink bg-paper px-4 pr-8 " + (block ? "w-full" : "")}
+        className={"meta h-11 min-h-[44px] border-b border-rule bg-transparent px-1 pr-8 " + (block ? "w-full" : "")}
       >
         {sorts.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
       </select>
@@ -204,7 +204,7 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
         ) : null}
       </section>
 
-      <div data-filterbar className="page sticky z-[19] border-b border-rule border-t-2 border-t-ink bg-paper [transform:translateZ(0)]" style={{ top: "calc(var(--hdr-h, 64px) - 2px)" }}>
+      <div data-filterbar className="page sticky z-[19] border-b border-rule border-t border-rule bg-paper [transform:translateZ(0)]" style={{ top: "calc(var(--hdr-h, 46px) - 1px)" }}>
         {/* Desktop */}
         <div className="hidden flex-col gap-3 py-3 md:flex">
           <div className="flex flex-wrap items-center gap-x-10 gap-y-3">
@@ -231,7 +231,7 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
               aria-haspopup="dialog"
               aria-expanded={open}
               aria-controls="prize-filter-sheet"
-              className={"meta min-h-[44px] rounded-full border border-ink px-4 " + (filtersActive ? "bg-ink text-paper" : "")}
+              className={"meta min-h-[44px] border-b border-ink px-1 transition-opacity " + (filtersActive ? "opacity-100" : "opacity-70")}
             >
               Filter &amp; sort{filtersActive ? " (" + activeCount + ")" : ""}
             </button>
@@ -248,7 +248,7 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
             role="dialog"
             aria-modal="true"
             aria-labelledby="prize-filter-title"
-            className="absolute inset-x-0 bottom-0 flex max-h-[85vh] flex-col border-t-2 border-ink bg-paper"
+            className="absolute inset-x-0 bottom-0 flex max-h-[85vh] flex-col border-t border-rule bg-paper"
           >
             <div className="flex items-center justify-between border-b border-rule px-5 py-3">
               <h2 id="prize-filter-title" className="meta">Filter &amp; sort</h2>
@@ -261,12 +261,12 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
                 <SortSelect id="sort-mobile" value={draft.sort} onChange={(v) => setDraft({ ...draft, sort: v })} sorts={sorts} block />
               </div>
             </div>
-            <div className="flex items-center gap-3 border-t-2 border-ink px-5 py-3">
+            <div className="flex items-center gap-3 border-t border-rule px-5 py-3">
               <button type="button" onClick={() => setDraft({ price: "all", type: "all", sort: "featured" })} className="meta min-h-[44px] px-2 underline">Reset</button>
               <button
                 type="button"
                 onClick={() => { push(draft); closeSheet(); }}
-                className="meta min-h-[48px] flex-1 rounded-full bg-ink text-paper"
+                className="meta min-h-[48px] flex-1 border-b border-ink text-ink"
               >
                 Show {draftCount} {draftCount === 1 ? "prize" : "prizes"}
               </button>
@@ -278,10 +278,10 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
       <section className="page pb-24 pt-8">
         {list.length === 0 ? (
           <div className="flex flex-col items-start gap-6 py-16">
-            <p className="font-display text-[44px] font-medium leading-none tracking-[-0.03em]">
+            <p className="font-display text-[44px] leading-none">
               No prizes match. <span className="text-ink-faint">Try fewer filters.</span>
             </p>
-            <button type="button" onClick={clear} className="meta min-h-[44px] rounded-full border border-ink px-5 hover:bg-paper-sunk">Clear filters</button>
+            <button type="button" onClick={clear} className="meta min-h-[44px] border-b border-ink px-1 hover:opacity-70">Clear filters</button>
           </div>
         ) : (
           <div className="edge-pgrid">

@@ -998,3 +998,566 @@ h1, h2, h3 { text-wrap: balance; }
   .edge-pc, .edge-pc__img img, .edge-btn, .edge-seeall { transition: none !important; }
   .edge-pc:hover, .edge-btn:hover, .edge-seeall:hover { transform: none; }
 }
+
+/* ================= Premium pass II — Odyssée-led luxury layer ================= */
+/* Primary brief: ivory canvas, deep blue ink as the only accent, hairlines, Instrument
+   Serif for statements, Inter grotesk for labels/nav/body, zero corner radius, actions
+   are words. Applied to the light ("paper") ground; the game screens keep their fields. */
+
+:root {
+  /* Odyssée palette */
+  --ivory: #fffcf8;
+  --blue-ink: #1e305e;
+  --hairline: #d2d3d9;
+  --ebony: #28292a;
+
+  /* Re-point the base tokens at the guide: every component on the light ground follows. */
+  --paper: var(--ivory);
+  --paper-raised: #fbf8f3;
+  --paper-sunk: #f3efe8;
+  --ink: var(--blue-ink);
+  --ink-muted: #4a5670;
+  --ink-faint: #5d6577;
+  --rule: var(--hairline);
+  --rule-faint: #e7e7ea;
+  --rule-strong: var(--blue-ink);
+  --action: var(--blue-ink);
+  --signal: var(--blue-ink);
+  --signal-ink: var(--blue-ink);
+  --cobalt: var(--blue-ink);
+  --on-signal: #fffcf8;
+  --on-action: #fffcf8;
+  --action-ink: var(--blue-ink);
+  --mark: var(--blue-ink);
+
+  --ease-quiet: cubic-bezier(0.4, 0, 0.2, 1);
+  --label-tracking: 0.03em;
+}
+
+html, body { background: var(--ivory); color: var(--blue-ink); }
+::selection { background: var(--blue-ink); color: var(--ivory); }
+
+/* ---------- Typography: serif for statements, grotesk for labels/nav/body ---------- */
+/* Instrument Serif: weight 400, normal tracking, 48/1 display, 32/1.05 lead, 18/1.1 items */
+.h-hero, .h-shop {
+  font-family: var(--font-serif) !important;
+  font-weight: 400 !important;
+  font-size: clamp(40px, 5.2vw, 76px) !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+}
+.h-xl, .h-l {
+  font-family: var(--font-serif) !important;
+  font-weight: 400 !important;
+  font-size: clamp(32px, 3.4vw, 48px) !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+}
+.lead {
+  font-family: var(--font-serif) !important;
+  font-weight: 400 !important;
+  font-size: clamp(24px, 2.4vw, 32px) !important;
+  line-height: 1.05 !important;
+  letter-spacing: 0 !important;
+}
+.edge-pc__name, .edge-pc__worth, .edge-qa__title {
+  font-family: var(--font-serif) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.1 !important;
+}
+.font-display { font-family: var(--font-serif); letter-spacing: 0 !important; }
+.edge-step h3, .edge-reg-hed {
+  font-family: var(--font-serif) !important;
+  font-weight: 400 !important;
+  font-size: 18px !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0 !important;
+}
+h1, h2, h3 { text-wrap: balance; letter-spacing: 0 !important; }
+
+/* Statements may open with a one-column indent; body copy is 15/1.3 grotesk */
+p, li, dd, dt, figcaption {
+  font-family: var(--font-text);
+  font-size: 15px;
+  line-height: 1.3;
+  max-width: 62ch;
+}
+/* Display numerals set in a paragraph keep their own size and serif face. */
+p.font-display, p.tabular.font-display { font-family: var(--font-serif); line-height: 1; max-width: none;
+  font-size: var(--premium-h2, 48px); }
+/* Tailwind size classes on the display paragraph win over that default. */
+p.font-display.text-\[44px\] { font-size: 44px; }
+p.font-display.text-\[28px\] { font-size: 28px; }
+p.font-display.text-\[22px\] { font-size: 22px; }
+p { margin-block: 0; }
+.edge-pc p, .edge-footer p, .edge-qa p, figure p, aside p, li p, dd p, .edge-step p { max-width: none; }
+.edge-step p { font-size: 15px; line-height: 1.3; }
+
+/* Labels and nav: uppercase grotesk, 12/0.03 and 14/0.028, never bold */
+.meta, .label {
+  font-family: var(--font-text) !important;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400 !important;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+[data-masthead] .meta { font-size: 14px; line-height: 20px; letter-spacing: 0.028em; }
+.edge-footer__trust, .edge-footer__trust-row { letter-spacing: var(--label-tracking); }
+
+/* Section separation: 120px, footer top padding 160px */
+.premium-air { padding-block: clamp(72px, 8vw, 120px); }
+
+/* Narrow support copy: max 312px */
+.edge-pc__worth, .edge-pc__foot { max-width: 312px; }
+
+/* ---------- Surfaces: ivory, hairlines, zero radius, no coloured fills ---------- */
+.field-lilac, .field-lime, .field-signal, .field-cobalt {
+  --paper: var(--ivory);
+  --paper-raised: #fbf8f3;
+  --paper-sunk: #f3efe8;
+  --ink: var(--blue-ink);
+  --ink-muted: #4a5670;
+  --ink-faint: #5d6577;
+  --rule: var(--hairline);
+  --rule-faint: #e7e7ea;
+  --mark: var(--blue-ink);
+  --signal-ink: var(--blue-ink);
+  --action-ink: var(--blue-ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+/* Heat: retired as a fill. Hairline only. */
+.field-heat {
+  --paper: var(--ivory);
+  --ink: var(--blue-ink);
+  --ink-muted: #4a5670;
+  --rule: var(--hairline);
+  --mark: var(--blue-ink);
+  background: var(--ivory);
+  color: var(--blue-ink);
+  border-block: 1px solid var(--hairline);
+}
+
+/* Zero corner radius on every media and control surface */
+.edge-pc__img, .edge-hero-fig, .edge-field, .edge-qa__hero, .edge-btn, .edge-pc__cta,
+.edge-pc__view, .edge-seeall, .edge-seeall--sm, .edge-press, .edge-trust__card {
+  border-radius: 0 !important;
+}
+.edge-pc__img img, .edge-hero-fig img, .edge-hero-fig video { border-radius: 0; }
+.edge-pc__img { border: 1px solid var(--hairline) !important; background: var(--paper-sunk); }
+.edge-pc:hover .edge-pc__img { border-color: var(--blue-ink) !important; }
+
+/* ---------- Prize card: a refined typographic item, never a lilac block ---------- */
+.edge-pc { box-shadow: none; background: transparent !important; border: 0 !important; transition: transform 300ms var(--ease-quiet), box-shadow 300ms var(--ease-quiet); }
+@media (hover: hover) { .edge-pc:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(30, 48, 94, 0.06); } }
+.edge-pc__img.field-lilac, .edge-pc__img.field-lime, .edge-pc__img.field-signal,
+.edge-pc__img.field-cobalt, .edge-pc__img.field-heat, .edge-pc__img.field-ink,
+.edge-pc--feature .edge-pc__img.field-lilac, .edge-pc--feature .edge-pc__img.field-cobalt,
+.edge-pc--feature .edge-pc__img.field-heat, .edge-pc--feature .edge-pc__img.field-signal,
+.edge-pc--feature .edge-pc__img.field-lime, .edge-pc--feature .edge-pc__img.field-ink {
+  background: var(--ivory) !important;
+  color: var(--blue-ink) !important;
+  border: 1px solid var(--hairline) !important;
+}
+/* the word: serif, quiet, padded; a hairline rule under it, no lilac slab */
+.edge-pc__word {
+  position: relative;
+  font-family: var(--font-serif) !important;
+  font-weight: 400 !important;
+  font-size: 18cqw !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  color: var(--blue-ink) !important;
+  text-transform: none;
+}
+.edge-pc__img::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 20%;
+  width: 28%;
+  height: 1px;
+  background: var(--hairline);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.edge-pc__img:has(img)::before { display: none; }
+/* no filled ribbon, no orange flag: the live state is a quiet small-caps word */
+.edge-pc__tag, .edge-pc__tag.is-live { display: none !important; }
+
+.edge-pc__body { padding: 16px 0 0 !important; gap: 8px !important; }
+.edge-pc__name { font-size: clamp(17px, 1.35vw, 22px) !important; }
+.edge-pc__worth { font-size: 15px !important; font-weight: 400 !important; color: var(--ink-muted); }
+.edge-pc__foot { border-top: 1px solid var(--hairline) !important; padding-top: 8px !important; }
+.edge-pc__btns { padding-top: 8px; gap: 8px !important; }
+
+/* ---------- Actions are words, not capsules ---------- */
+/* Text action: 12px uppercase grotesk, a small leading dot, a padding transition.
+   Real controls (add to basket, checkout, quick-add) stay usable as minimal text
+   actions with a hairline underline; nothing is a filled pill. */
+.edge-pc__cta, .edge-pc__view, .edge-btn, .edge-seeall, .edge-seeall--sm {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--blue-ink) !important;
+  color: var(--blue-ink) !important;
+  font-family: var(--font-text) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 10px 0 8px !important;
+  min-height: 44px;
+  transition: padding 300ms var(--ease-quiet), opacity 300ms var(--ease-quiet), border-color 300ms var(--ease-quiet) !important;
+}
+.edge-pc__cta::before, .edge-btn::before { display: none !important; }
+.edge-pc__cta:hover, .edge-btn:hover, .edge-seeall:hover, .edge-seeall--sm:hover {
+  transform: none !important;
+  background: transparent !important;
+  color: var(--blue-ink) !important;
+  padding-left: 12px !important;
+  opacity: 0.78;
+}
+.edge-pc__view:hover { padding-left: 0 !important; }
+/* text actions lead with a small dot */
+.edge-pc__cta::after, .edge-btn::after, .edge-seeall::after {
+  content: "·";
+  display: inline-block;
+  margin-left: 6px;
+  transition: transform 300ms var(--ease-quiet);
+}
+.edge-pc__view::after { display: none; }
+.edge-btn--quiet, .edge-pc__view { border-bottom-color: var(--hairline) !important; }
+.edge-pc__view:hover { border-bottom-color: var(--blue-ink) !important; }
+
+/* ---------- Header: 46px sticky, ivory, blue ink, plain uppercase links ---------- */
+[data-masthead] {
+  min-height: 46px;
+  border-bottom: 1px solid var(--hairline) !important;
+  background: var(--ivory) !important;
+  backdrop-filter: none;
+}
+[data-masthead] .font-display { font-family: var(--font-serif) !important; }
+[data-masthead] .border-b { border-color: transparent !important; }
+[data-masthead] [aria-current="page"] { border-bottom: 1px solid var(--blue-ink) !important; }
+[data-masthead] a { color: var(--blue-ink); }
+[data-masthead] a:hover { color: var(--blue-ink); opacity: 0.7; }
+[data-masthead] nav ul { gap: 1.5rem; }
+@media (min-width: 1024px) { [data-masthead] nav ul { gap: 3.75rem; } }
+
+/* ---------- Filter pills: word actions, no fills ---------- */
+[data-filterbar] {
+  background: var(--ivory) !important;
+  border-bottom: 1px solid var(--hairline) !important;
+  border-top: 1px solid var(--hairline) !important;
+  backdrop-filter: none;
+}
+[data-filterbar] button[aria-pressed],
+[data-filterbar] button[aria-expanded],
+[data-filterbar] select,
+[role="dialog"] button[aria-pressed] {
+  border-radius: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--hairline) !important;
+  background: transparent !important;
+  color: var(--blue-ink) !important;
+  font-family: var(--font-text) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: border-color 300ms var(--ease-quiet), opacity 300ms var(--ease-quiet), padding 300ms var(--ease-quiet);
+}
+[data-filterbar] button[aria-pressed="false"],
+[role="dialog"] button[aria-pressed="false"] { opacity: 0.62; }
+[data-filterbar] button[aria-pressed="true"],
+[role="dialog"] button[aria-pressed="true"] {
+  opacity: 1;
+  border-bottom-color: var(--blue-ink) !important;
+  padding-left: 8px !important;
+}
+[data-filterbar] button:hover, [role="dialog"] button:hover { opacity: 1; border-bottom-color: var(--blue-ink) !important; }
+[data-filterbar] .rounded-full, [role="dialog"] .rounded-full { border-radius: 0 !important; }
+[role="dialog"] .bg-ink { background: transparent !important; color: var(--blue-ink) !important; }
+
+/* ---------- Live / urgency: one quiet indicator, small caps, no ribbon ---------- */
+.edge-live {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: transparent !important;
+  color: var(--blue-ink) !important;
+  padding: 0 !important;
+  font-family: var(--font-text) !important;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.edge-live::before {
+  content: "";
+  flex: none;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--blue-ink);
+  animation: edge-blink 1.6s steps(2) infinite;
+}
+@media (prefers-reduced-motion: reduce) { .edge-live::before { animation: none; } }
+
+/* The sticky buy bar: ivory, hairline, text action not an orange slab */
+.edge-sticky > div {
+  background: var(--ivory) !important;
+  color: var(--blue-ink) !important;
+  border-bottom: 1px solid var(--hairline);
+}
+.edge-sticky .edge-legal-line { color: var(--ink-muted) !important; }
+.edge-sticky a[href="/cart"], .edge-sticky button {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--blue-ink) !important;
+  border-radius: 0 !important;
+  color: var(--blue-ink) !important;
+  font-family: var(--font-text) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: padding 300ms var(--ease-quiet), opacity 300ms var(--ease-quiet);
+}
+.edge-sticky a[href="/cart"]:hover, .edge-sticky button:hover { padding-left: 10px !important; opacity: 0.78; }
+
+/* Countdown rule: hairline top, serif numerals, no 4px orange bar */
+.edge-heat-rule { border-top-color: var(--hairline) !important; border-top-width: 1px !important; }
+[role="timer"] { border-top: 1px solid var(--blue-ink) !important; border-bottom: 1px solid var(--hairline) !important; }
+[role="timer"] > div { border-left-color: var(--hairline) !important; }
+[role="timer"] .tabular-nums { font-family: var(--font-serif) !important; font-weight: 400 !important; letter-spacing: 0 !important; line-height: 1 !important; }
+
+/* Ticker strip: ivory, hairline, blue ink (no orange field) */
+.rs-ticker--line {
+  background: var(--ivory) !important;
+  color: var(--blue-ink) !important;
+  border-color: var(--hairline) !important;
+  border-block: 1px solid var(--hairline);
+}
+.rs-ticker--line .rs-ticker__track { gap: 24px; padding: 20px 0; }
+.rs-ticker--line .rs-ticker__item {
+  font: 400 12px/16px var(--font-text) !important;
+  letter-spacing: 0.03em !important;
+  text-transform: uppercase;
+  gap: 24px;
+}
+.rs-ticker--line .rs-ticker__item::after { width: 4px !important; height: 4px !important; background: var(--blue-ink) !important; }
+.field-cobalt .rs-ticker__item::after, .field-lilac .rs-ticker__item::after { background: var(--blue-ink) !important; }
+
+/* ---------- Hero: media stage, single serif promise, no headline stack ---------- */
+.text-cobalt, .h-hero .text-cobalt, .h-shop .text-cobalt { color: var(--blue-ink) !important; }
+.h-hero .text-ink-faint, .h-shop .text-ink-faint { color: var(--blue-ink) !important; opacity: 0.42; }
+.edge-hero-fig { border: 0 !important; }
+.edge-hx, .edge-xh { opacity: 0.4; }
+.edge-xh__label { background: var(--blue-ink) !important; color: var(--ivory) !important; }
+.edge-hero-fig-edge { display: none; }
+
+/* ---------- Image doorways: ink veil + ebony difference, label, fade on hover ---------- */
+.edge-door { position: relative; display: block; overflow: hidden; }
+.edge-door > img, .edge-door > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.edge-door__veil {
+  position: absolute; inset: 0;
+  background: var(--blue-ink);
+  opacity: 0.46;
+  transition: opacity 300ms var(--ease-quiet);
+  pointer-events: none;
+}
+.edge-door__diff {
+  position: absolute; inset: 0;
+  background: var(--ebony);
+  mix-blend-mode: difference;
+  opacity: 0.22;
+  transition: opacity 300ms var(--ease-quiet);
+  pointer-events: none;
+}
+.edge-door__label {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-family: var(--font-text);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 300ms var(--ease-quiet);
+}
+@media (hover: hover) {
+  .edge-door:hover .edge-door__veil, .edge-door:hover .edge-door__diff { opacity: 0; }
+  .edge-door:hover .edge-door__label { opacity: 0; }
+}
+
+/* ---------- Trust bar: small caps, quiet, monochrome marks ---------- */
+.edge-trust__card {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.edge-trust__card svg text, .edge-trust__card svg circle { fill: var(--blue-ink) !important; }
+.edge-trust__card svg circle { fill-opacity: 0.5 !important; }
+
+/* ---------- Footer: ivory, blue ink, sparse, pearl closing object ---------- */
+.edge-footer {
+  --paper: var(--ivory); --paper-raised: #fbf8f3; --paper-sunk: #f3efe8;
+  --ink: var(--blue-ink); --ink-muted: #4a5670; --ink-faint: #6f7789;
+  --rule: var(--hairline); --rule-faint: #e7e7ea;
+  background: var(--ivory) !important;
+  color: var(--blue-ink) !important;
+  border-top: 1px solid var(--hairline);
+  padding-top: 160px;
+}
+.edge-footer .meta, .edge-footer .text-ink-muted { color: var(--ink-muted); }
+.edge-footer a { color: var(--blue-ink); }
+.edge-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.edge-footer .edge-trust { border-top-color: var(--hairline); color: var(--ink-muted); }
+.edge-footer .edge-trust__card { opacity: 0.55; filter: grayscale(1); }
+.edge-footer .edge-trust a { color: var(--blue-ink); }
+.edge-wordmark span { color: var(--blue-ink) !important; font-family: var(--font-serif) !important; font-weight: 400; letter-spacing: 0 !important; }
+.edge-footer__trust { color: var(--ink-muted); }
+.edge-footer__trust-row { gap: 8px 20px; }
+
+/* Pearlescent closing object: a softly shaded pearl sphere with a long soft shadow */
+.edge-pearl-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;
+  padding: 72px 0 0;
+}
+.edge-pearl-shadow {
+  flex: 0 1 420px;
+  height: 26px;
+  align-self: flex-end;
+  margin-bottom: 44px;
+  background: radial-gradient(ellipse at right, rgba(30, 48, 94, 0.16), rgba(30, 48, 94, 0) 70%);
+  filter: blur(14px);
+  transform: translateY(10px);
+}
+.edge-pearl {
+  width: 180px; height: 180px; flex: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, #ffffff 0%, #f2f0e9 34%, #d9d7cf 62%, #b9b7ae 88%, #a8a69d 100%);
+  box-shadow: 0 24px 48px -28px rgba(30, 48, 94, 0.35), inset 0 -8px 16px rgba(30, 48, 94, 0.06);
+}
+
+/* ---------- Motion: 0.3–0.5s, no bounce ---------- */
+.edge-link::after { background: var(--blue-ink); transition: transform 300ms var(--ease-quiet); }
+.edge-wordmark { margin-top: 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-pc, .edge-pc:hover, .edge-btn, .edge-btn:hover, .edge-seeall, .edge-seeall:hover,
+  .edge-door__veil, .edge-door__diff, .edge-door__label {
+    transition: none !important; transform: none !important;
+  }
+}
+
+
+/* ---------- Quick-add sheet: ivory, hairlines, text actions ---------- */
+.edge-qa__panel { background: var(--ivory) !important; color: var(--blue-ink) !important; border-top: 1px solid var(--blue-ink) !important; }
+.edge-qa__hero { background: var(--paper-sunk) !important; border-bottom: 1px solid var(--hairline); }
+.edge-qa__hero.field-lilac, .edge-qa__hero.field-cobalt, .edge-qa__hero.field-heat, .edge-qa__hero.field-signal, .edge-qa__hero.field-lime, .edge-qa__hero.field-ink {
+  background: var(--ivory) !important; color: var(--blue-ink) !important;
+}
+.edge-qa__word { font-family: var(--font-serif) !important; font-size: 56px !important; color: var(--blue-ink) !important; text-transform: none !important; letter-spacing: 0 !important; line-height: 1 !important; }
+.edge-qa__live, .edge-qa__cd { background: transparent !important; color: var(--blue-ink) !important; padding: 0 !important; letter-spacing: 0.03em; }
+.edge-qa__live i { background: var(--blue-ink) !important; }
+.edge-qa__head { border-bottom: 1px solid var(--hairline) !important; background-image: none !important; }
+.edge-qa__opt { border: 1px solid var(--hairline) !important; background: transparent !important; color: var(--blue-ink) !important; border-radius: 0 !important; }
+.edge-qa__opt:hover { box-shadow: none !important; transform: none !important; border-color: var(--blue-ink) !important; }
+.edge-qa__opt.is-on { background: var(--blue-ink) !important; color: var(--ivory) !important; box-shadow: none !important; outline: none !important; }
+.edge-qa__check { background: var(--ivory) !important; color: var(--blue-ink) !important; }
+.edge-qa__x, .edge-qa__cta, .edge-qa__ghost { border-radius: 0 !important; }
+.edge-qa__cta, .edge-qa__cta--big { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--blue-ink) !important; color: var(--blue-ink) !important; letter-spacing: 0.03em; }
+.edge-qa__handle span { background: var(--hairline) !important; }
+
+/* ---------- Fixes from the after-shot review ---------- */
+/* The hero crosshair overlay must never show at rest; it was painting a stray rule. */
+.edge-xh { opacity: 0 !important; }
+.edge-xh[data-on="true"] { opacity: 1 !important; }
+
+/* Text actions: the dot is a leading mark, not a trailing one, and no stray after-glyph. */
+.edge-pc__cta::after, .edge-btn::after, .edge-seeall::after { content: none !important; }
+.edge-pc__cta::before, .edge-btn::before, .edge-seeall::before {
+  content: "";
+  display: inline-block;
+  width: 5px; height: 5px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+  transition: transform 300ms var(--ease-quiet), opacity 300ms var(--ease-quiet);
+}
+.edge-pc__cta:hover::before, .edge-btn:hover::before, .edge-seeall:hover::before { transform: scale(1.4); }
+.edge-pc__view::before { content: none !important; }
+
+/* Winners doorway: the label should sit on the veil, not clash with initials. */
+.edge-door__label { z-index: 3; font-size: 11px; letter-spacing: 0.03em; }
+.edge-door__veil { z-index: 1; }
+.edge-door__diff { z-index: 2; }
+.edge-door > img, .edge-door > video { z-index: 0; }
+.edge-door__label { text-shadow: 0 1px 2px rgba(18,18,17,.25); }
+
+/* Hero: the statement column and the support column must not collide on 1440. */
+.h-hero { max-width: 12ch; }
+@media (max-width: 1023.98px) { .h-hero { max-width: none; } }
+
+/* Serif numerals in the result band: keep the big number in ivory ink. */
+.field-ink .font-display, .field-ink .tabular { color: #fffcf8; }
+.field-ink .text-ink-muted { color: #9c9aa0; }
+
+/* The left-edge measuring ruler is a loud gimmick next to the quiet stage: retire it. */
+.edge-ruler { display: none !important; }
+
+/* Countdown digits never wrap (the shop countdown at 1440 was breaking "22" onto two lines). */
+[role="timer"] .tabular-nums, [role="timer"] .tabular-nums .edge-roll { white-space: nowrap; }
+[role="timer"] { flex-wrap: nowrap; }
+[role="timer"] > div { min-width: 0; }
+
+
+/* Prize page description: support copy, not a second headline. */
+.prize-lead { font-family: var(--font-text) !important; font-size: 15px !important; line-height: 1.3 !important; letter-spacing: 0; }
+
+/* ---------- Footer polish: pearl, trust row, wordmark ---------- */
+.edge-footer { padding-top: 96px; }
+@media (min-width: 768px) { .edge-footer { padding-top: 120px; } }
+.edge-pearl-stage { justify-content: flex-start; padding: 56px 0 8px; gap: 32px; }
+.edge-pearl-shadow { flex: 0 1 360px; height: 22px; margin-bottom: 52px; transform: translateY(14px) translateX(-70px); }
+.edge-pearl { width: 180px; height: 180px; }
+.edge-wordmark { margin-top: 32px; }
+.edge-wordmark span { font-size: clamp(64px, 17vw, 240px); line-height: 0.86; }
+
+/* Trust row: small caps, quiet, one line per rule with air */
+.edge-footer__trust { font-size: 11px; line-height: 18px; }
+.edge-footer__trust-row { gap: 10px 18px; }
+.edge-footer__trust > p { text-transform: none; letter-spacing: 0; font-size: 11px; line-height: 18px; max-width: 92ch; }
+.edge-footer .edge-legal-line, .edge-footer p { font-size: 12px; }
+
+/* The footer link groups: 12px grotesk, air between rows */
+.edge-footer ul { margin-top: 12px; }
+.edge-footer li a { font-size: 13px !important; }
+
+/* Pearl: the long shadow falls left from the sphere, as a single soft wedge. */
+.edge-pearl-stage { flex-direction: row-reverse; justify-content: flex-end; gap: 0; padding: 48px 0 16px; }
+.edge-pearl-shadow {
+  flex: 0 0 320px;
+  height: 40px;
+  margin-bottom: 60px;
+  margin-right: -18px;
+  transform: none;
+  background: radial-gradient(ellipse at right center, rgba(30, 48, 94, 0.22), rgba(30, 48, 94, 0) 68%);
+  filter: blur(16px);
+}
+.edge-pearl { width: 180px; height: 180px; }
+
+/* Footer trust copy: one quiet block, not three cramped lines */
+.edge-footer__trust > p { max-width: 78ch; margin-top: 12px; }
+.edge-footer .mt-6 { margin-top: 20px; }

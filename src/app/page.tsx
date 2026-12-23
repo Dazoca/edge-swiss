@@ -61,39 +61,19 @@ export default async function Home() {
     <div className="min-h-screen" data-catalogue={source}>
       <JsonLd data={graph(organizationLd(), websiteLd())} />
       <Masthead current="/" />
-      {/* {01} Hero */}
-      <HeroCrosshair className="page flex flex-col gap-10 pb-20 pt-10 md:gap-14 md:pb-28 md:pt-16" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
-        <div className="meta flex flex-wrap gap-x-6 gap-y-2 text-ink-muted">
-          <span>{live.number}</span>
-          <span className="edge-live">Live</span>
-          <span>Closes {closes} SAST</span>
-          <span className="ml-auto hidden md:inline">Move the cursor. Find the centre.</span>
-        </div>
-        <div data-xh={`${live.number} · Spot the Ball`}>
-          <Lines
-            as="h1"
-            className="h-hero"
-            lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-cobalt" }]}
-          />
-        </div>
-
-        <div className="flex flex-wrap items-stretch gap-x-6 gap-y-12">
-          <div className="flex min-w-0 flex-[5_1_360px] flex-col justify-between gap-8">
-            <p className="lead max-w-[44ch]">{HOME.heroLead}</p>
-            <div className="flex flex-col gap-3" data-xh={`Closes ${closes} SAST`}>
-              <MetaLabel>{`— ${live.number} · all ${rows.length} prizes close in`}</MetaLabel>
-              <Countdown to={live.closesAt} variant="rule" />
-            </div>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 self-start" data-xh={`From ${rand(minPrice)} a ticket · one pick`}>
-              <Button href="#prizes" variant="ink">{`Choose your prize · from ${rand(minPrice)} a ticket →`}</Button>
-              <Link href="/prizes" className="border-b border-current py-[10px] font-medium transition-colors hover:text-cobalt">
-                See all {rows.length} prizes ↗
-              </Link>
-            </div>
+      {/* {01} Hero — full-bleed media stage first; one serif promise on a ribbon line under it. */}
+      <HeroCrosshair className="page relative" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
+        <div className="grid-12 items-end gap-y-10 pt-10 md:pt-14">
+          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
+            <MetaLabel className="text-ink">{live.number}</MetaLabel>
+            <MetaLabel className="flex items-center gap-6">
+              <span className="edge-live">Live</span>
+              <span className="hidden sm:inline">Closes {closes} SAST</span>
+            </MetaLabel>
           </div>
 
-          <figure className="m-0 min-w-0 flex-[7_1_420px]" data-xh={`${rows.length} prizes · ${liveCount} live`}>
-            <Link href="/prizes" className="edge-hero-fig edge-hero-fig--video edge-reg field-ink" data-sr data-wipe="lilac" data-wipe-word="Prizes" aria-label={`Film of the prizes. See all ${rows.length} prizes`}>
+          <figure className="col-span-4 m-0 md:col-span-6 lg:col-span-12">
+            <Link href="/prizes" className="edge-hero-fig edge-hero-fig--video edge-reg relative block w-full" data-sr data-wipe="lilac" data-wipe-word="Prizes" aria-label={`Film of the prizes. See all ${rows.length} prizes`}>
               <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" />
               <i aria-hidden="true" />
               <i aria-hidden="true" />
@@ -103,6 +83,26 @@ export default async function Home() {
               <span>{rows.length} prizes · {liveCount} live</span>
             </figcaption>
           </figure>
+
+          <div className="col-span-4 md:col-span-6 lg:col-span-7">
+            <Lines
+              as="h1"
+              className="h-hero"
+              lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-ink-faint" }]}
+            />
+          </div>
+
+          <div className="col-span-4 flex flex-col gap-8 md:col-span-6 lg:col-span-4 lg:col-start-9">
+            <p className="lead max-w-[30ch]">{HOME.heroLead}</p>
+            <div className="flex flex-col gap-3" data-xh={`Closes ${closes} SAST`}>
+              <MetaLabel>{`— ${live.number} · all ${rows.length} prizes close in`}</MetaLabel>
+              <Countdown to={live.closesAt} variant="rule" />
+            </div>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-2 self-start">
+              <Button href="#prizes" variant="ink">{`Choose your prize · from ${rand(minPrice)} →`}</Button>
+              <TextLink href="/prizes">See all {rows.length} prizes →</TextLink>
+            </div>
+          </div>
         </div>
       </HeroCrosshair>
 
@@ -187,18 +187,16 @@ export default async function Home() {
             {HOW_STEPS.map((s, i) => (
               <li
                 key={s.n}
-                className="edge-step grid grid-cols-[auto_1fr] items-start gap-x-6 border-t border-rule py-8 lg:py-12"
+                className="edge-step grid grid-cols-[55px_1fr] items-start gap-x-6 border-t border-rule py-8 lg:py-10"
                 data-sr
               >
-                <span className="edge-step__n tabular font-display text-[clamp(56px,7vw,104px)] font-medium leading-[0.86] tracking-[-0.03em]">
+                <span className="edge-step__n tabular font-display text-[18px] leading-[1.1]" style={{ letterSpacing: "0.022em" }}>
                   {s.n}
                 </span>
-                <div className="pt-1">
-                  <StepIcon name={(["browse", "ticket", "pick", "win"] as StepIconName[])[i]} className="mb-4" />
-                  <h3 className="edge-reg-hed font-display font-medium leading-none tracking-[-0.02em]">
-                    {s.title}
-                  </h3>
-                  <p className="mt-3 max-w-[40ch] text-[16px] leading-6 text-ink-muted">{s.body}</p>
+                <div>
+                  <StepIcon name={(["browse", "ticket", "pick", "win"] as StepIconName[])[i]} className="mb-3" />
+                  <h3 className="edge-reg-hed">{s.title}</h3>
+                  <p className="mt-3 text-[15px] leading-[1.3] text-ink-muted">{s.body}</p>
                 </div>
               </li>
             ))}
@@ -216,11 +214,11 @@ export default async function Home() {
 
           <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-7">
             <MetaLabel>Winning distance</MetaLabel>
-            <p className="tabular mt-3 font-display text-[clamp(96px,22vw,340px)] font-semibold leading-[0.8] tracking-[-0.07em] text-lime">
+            <p className="tabular mt-3 font-display text-[clamp(96px,22vw,300px)] leading-[0.9] text-[#fffcf8]">
               <span data-count={RECENT_RESULT.distancePx} data-decimals="1">
                 {RECENT_RESULT.distancePx}
               </span>
-              <span className="ml-2 text-[0.28em] tracking-[-0.03em] text-ink-muted">px</span>
+              <span className="ml-2 text-[0.28em] text-ink-muted">px</span>
             </p>
             <Measure distance={`${RECENT_RESULT.distancePx} px`} accent="lime" className="mt-10 max-w-[560px]" />
           </div>
@@ -267,7 +265,7 @@ export default async function Home() {
             <p className="lead max-w-[36ch] text-ink-muted">
               {HOME.closeLead}
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-6">
+            <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-2">
               <Button href="/prizes" variant="signal">See the prizes →</Button>
               <TextLink href="/join">Join free →</TextLink>
             </div>

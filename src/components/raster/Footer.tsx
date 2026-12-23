@@ -41,12 +41,12 @@ const COLS = [
 
 export function Footer() {
   return (
-    <footer className="page edge-footer grain-dark overflow-hidden">
+    <footer className="page edge-footer overflow-hidden">
       <div className="grid-12 py-16 md:py-20">
         <div className="col-span-4 md:col-span-6 lg:col-span-3">
           <Link href="/" className="flex items-baseline gap-2" aria-label="Edge Swiss home">
             <Logo className="h-5 w-5 self-center text-ink" />
-            <span className="font-display text-[22px] font-semibold leading-none tracking-[-0.04em]">
+            <span className="font-display text-[22px] leading-none">
               Edge Swiss
             </span>
           </Link>
@@ -99,7 +99,11 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <p className="edge-wordmark" aria-hidden="true">
+      <div className="edge-pearl-stage page" aria-hidden="true">
+        <span className="edge-pearl-shadow" />
+        <span className="edge-pearl" />
+      </div>
+      <p className="edge-wordmark page" aria-hidden="true">
         <span>Edge Swiss</span>
       </p>
     </footer>

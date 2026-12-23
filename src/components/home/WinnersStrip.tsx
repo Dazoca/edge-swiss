@@ -18,22 +18,24 @@ export function WinnersStrip({ winners }: { winners: PastWinner[] }) {
           <MetaLabel className="text-ink">{"Recent winners"}</MetaLabel>
           <Link href="/winners" className="meta text-ink underline-offset-4 hover:underline">See all winners →</Link>
         </div>
-        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
+        <ul className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
           {list.map((w) => (
             <li key={w.id}>
-              <Link href={`/winners#${w.id}`} className="group flex h-full flex-col gap-4 transition-transform duration-200 ease-out hover:-translate-y-[2px]">
-                <div className="relative aspect-square w-full overflow-hidden bg-lilac">
-                  {w.photo ? (
-                    <Image src={w.photo} alt={w.name} fill sizes="(min-width:1024px) 16vw, 45vw" className="object-cover" />
-                  ) : (
-                    <span aria-hidden className="absolute inset-0 flex items-center justify-center font-display text-[32px] font-medium tracking-[-0.02em] text-ink">{initials(w.name)}</span>
-                  )}
-                </div>
-                <div className="flex flex-col gap-1">
-                  <p className="font-display text-[16px] font-medium leading-tight tracking-[-0.01em] group-hover:text-cobalt">{w.name}</p>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.04em] text-ink-muted">Won {w.prize}</p>
-                </div>
+              <Link
+                href={`/winners#${w.id}`}
+                className="edge-door group block aspect-square w-full"
+                aria-label={`${w.name} won ${w.prize}`}
+              >
+                {w.photo ? (
+                  <Image src={w.photo} alt={w.name} fill sizes="(min-width:1024px) 16vw, 45vw" className="object-cover" />
+                ) : (
+                  <span aria-hidden className="absolute inset-0 flex items-center justify-center bg-paper-sunk" />
+                )}
+                <span className="edge-door__veil" aria-hidden="true" />
+                <span className="edge-door__diff" aria-hidden="true" />
+                <span className="edge-door__label">{w.name.toUpperCase()}</span>
               </Link>
+              <p className="meta mt-3 text-ink-muted">Won {w.prize}</p>
             </li>
           ))}
         </ul>

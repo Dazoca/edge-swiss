@@ -114,9 +114,11 @@ export default async function PrizePage({
             <div className="grid-12 pt-10 pb-16 md:pt-14 md:pb-24">
               <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
                 <MetaLabel className="text-ink">{competition.number}</MetaLabel>
-                <MetaLabel className={live ? "edge-live" : undefined}>
-                  {live ? "Live now" : "Opens soon"}
-                </MetaLabel>
+                {live ? (
+                  <MetaLabel className="edge-live">Live now</MetaLabel>
+                ) : (
+                  <MetaLabel>Opens soon</MetaLabel>
+                )}
               </div>
 
               <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-6">
@@ -126,18 +128,18 @@ export default async function PrizePage({
                   lines={[{ text: prize.model }, { text: prize.brand, faint: true }]}
                 />
 
-                <p className="lead mt-6 max-w-[48ch] text-ink-muted">{prize.description}</p>
+                <p className="prize-lead mt-6 max-w-[48ch] text-ink-muted">{prize.description}</p>
 
                 <div className="mt-8 flex items-end gap-8 border-t border-rule pt-5">
                   <div>
                     <MetaLabel>Prize value</MetaLabel>
-                    <p className="tabular mt-1 font-display text-[44px] font-semibold leading-none tracking-[-0.04em]" data-count={prize.rrpCents / 100} data-prefix="R">
+                    <p className="tabular mt-1 font-display text-[44px] leading-none" data-count={prize.rrpCents / 100} data-prefix="R">
                       {randShort(prize.rrpCents)}
                     </p>
                   </div>
                   <div>
                     <MetaLabel>Cash alternative</MetaLabel>
-                    <p className="tabular mt-1 font-display text-[28px] font-medium leading-none tracking-[-0.03em] text-ink">
+                    <p className="tabular mt-1 font-display text-[28px] leading-none text-ink">
                       {randShort(prize.cashAlternativeCents)}
                     </p>
                   </div>
@@ -186,8 +188,8 @@ export default async function PrizePage({
           ) : null}
 
           {live ? (
-            <section className="page field-heat">
-              <div className="flex flex-wrap items-end justify-between gap-6 py-8">
+            <section className="page border-t border-rule">
+              <div className="flex flex-wrap items-end justify-between gap-6 py-10">
                 <div>
                   <MetaLabel>{`${competition.number} · the whole competition closes in`}</MetaLabel>
                   <div className="mt-3">
