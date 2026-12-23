@@ -240,8 +240,8 @@ export default async function Home() {
                   <Image src={row.photo} alt={row.prizeName} fill sizes="(min-width: 900px) 24vw, 45vw" />
                 ) : (
                   <span className="man-collage__word" aria-hidden="true">
-                    <b>{row.number}</b>
-                    <i>{row.kind || "Prize"}</i>
+                    <b>{row.word || row.kind || "Prize"}</b>
+                    <i>{row.prizeName}</i>
                   </span>
                 )}
               </figure>

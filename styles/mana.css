@@ -1255,15 +1255,17 @@ body:has(.man) .edge-ruler { display: none !important; }
 .man-collage__word b {
   font-family: var(--m-font-display);
   font-weight: 300;
-  font-size: clamp(1.2rem, 2vw, 30px);
+  font-size: clamp(1.6rem, 3vw, 48px);
   line-height: 0.9;
   text-transform: uppercase;
 }
 .man-collage__word i {
   font-style: normal;
-  font-size: 13px;
+  font-size: 12px;
   text-transform: uppercase;
   opacity: 0.7;
+  max-width: 22ch;
+  line-height: 1.2;
 }
 .man-collage__f--3 .man-collage__word { background: var(--m-blue); }
 .man-collage__f--4 .man-collage__word { background: var(--m-pink); }
