@@ -9,7 +9,7 @@ import { supabase } from "@/lib/supabase";
 import { useMember } from "@/lib/member";
 import { AUTH } from "@/lib/copy";
 import { useRewards } from "@/lib/use-rewards";
-import { AccuracyTrend, BestPick, PointsPanel, ReferralPanel, StatsHero } from "@/components/account/RewardsSections";
+import { AccuracyTrend, Activity, BestPick, PlayerCard, ReferralPanel, WalletCard } from "@/components/account/RewardsSections";
 
 type Profile = { first_name: string; last_name: string; marketing_consent_at: string | null; created_at: string };
 
@@ -83,74 +83,72 @@ export function AccountPanel() {
   const since = profile?.created_at
     ? new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "Africa/Johannesburg" }).format(new Date(profile.created_at))
     : "";
+  const sinceShort = profile?.created_at
+    ? new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "Africa/Johannesburg" }).format(new Date(profile.created_at))
+    : "";
+  const holder = [profile?.first_name, profile?.last_name].filter(Boolean).join(" ");
 
   return (
     <div data-auth="in">
-      <StatsHero r={rewards} name={profile?.first_name ?? ""} />
-      {rewards ? (
-        <>
-          <PointsPanel r={rewards} />
-          <ReferralPanel r={rewards} />
-          <BestPick r={rewards} />
-          <AccuracyTrend r={rewards} />
-        </>
-      ) : null}
-      <section className="mt-12 border-t border-rule pt-6">
-        <h2 className="mb-6 flex items-baseline gap-3 font-display text-[22px] font-bold leading-tight tracking-[-0.01em]">
-          <span className="font-mono text-[11px] font-medium text-ink-faint">06</span>
-          {AUTH.accountTurn}
-        </h2>
-    <div className="grid-12">
-      <div className="col-span-4 md:col-span-6 lg:col-span-6">
-        <dl className="border-t border-ink">
-          <div className="flex items-baseline justify-between gap-6 border-b border-rule py-4">
-            <dt><MetaLabel>Email</MetaLabel></dt>
-            <dd className="break-all text-right text-[15px]" data-auth-email>{member.email}</dd>
-          </div>
-          <div className="flex items-baseline justify-between gap-6 border-b border-rule py-4">
-            <dt><MetaLabel>Member since</MetaLabel></dt>
-            <dd className="tabular text-[15px]">{since}</dd>
-          </div>
-        </dl>
-
-        <form className="mt-10 space-y-6" onSubmit={save}>
-          <div className="grid gap-6 sm:grid-cols-2">
-            <Field label="First name" id="acc-first">
-              <TextInput id="acc-first" autoComplete="given-name" value={first} onChange={(e) => setFirst(e.target.value)} />
-            </Field>
-            <Field label="Last name" id="acc-last">
-              <TextInput id="acc-last" autoComplete="family-name" value={last} onChange={(e) => setLast(e.target.value)} />
-            </Field>
-          </div>
-          <label htmlFor="acc-news" className="flex items-start gap-3 text-[15px] leading-[20px]">
-            <input id="acc-news" type="checkbox" checked={news} onChange={(e) => setNews(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-ink" />
-            <span>{AUTH.news}</span>
-          </label>
-          {note ? (
-            <p className={`text-[13px] font-medium leading-[18px] ${note.ok ? "text-ink" : "text-signal-ink"}`} role="status" data-auth-note>{note.text}</p>
-          ) : null}
-          <div className="flex flex-wrap gap-3">
-            <Button type="submit" disabled={saving}>{saving ? AUTH.saving : AUTH.save}</Button>
-          </div>
-        </form>
+      {/* Dashboard: DOM order = mobile priority (card, wallet, best pick, trend, activity, referral). */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
+        <PlayerCard r={rewards} first={profile?.first_name ?? ""} last={profile?.last_name ?? ""} since={sinceShort} className="lg:col-span-8" />
+        {rewards ? (
+          <>
+            <WalletCard r={rewards} holder={holder} className="lg:col-span-4" />
+            <BestPick r={rewards} className="lg:col-span-7" />
+            <AccuracyTrend r={rewards} className="lg:col-span-5" />
+            <Activity r={rewards} className="lg:col-span-7" />
+            <ReferralPanel r={rewards} className="lg:col-span-5" />
+          </>
+        ) : (
+          <div className="min-h-[300px] animate-pulse rounded-[18px] bg-paper-sunk motion-reduce:animate-none lg:col-span-4" aria-hidden />
+        )}
       </div>
 
-      <div className="col-span-4 mt-14 md:col-span-6 lg:col-span-5 lg:col-start-8 lg:mt-0">
-        <div className="border-t border-ink pt-4">
-          <MetaLabel>Next</MetaLabel>
-          <div className="mt-6 flex flex-col items-start gap-3">
-            <Button href="/prizes" variant="signal">{AUTH.toPrizes}</Button>
-            <Button href="/account/entries" variant="ghost">{AUTH.toEntries}</Button>
-          </div>
-          <p className="mt-8 max-w-[46ch] text-[13px] leading-[18px] text-ink-muted">{AUTH.idNote}</p>
+      <section className="mt-16 border-t border-rule pt-6" aria-labelledby="acc-settings">
+        <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
+          <h2 id="acc-settings" className="font-display text-[22px] font-bold leading-tight tracking-[-0.01em]">Settings</h2>
+          <Button href="/account/entries" variant="ghost" size="md">{AUTH.toEntries}</Button>
         </div>
-      </div>
-    </div>
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <dl className="border-t border-rule">
+              <div className="flex items-baseline justify-between gap-6 border-b border-rule py-3">
+                <dt><MetaLabel>Email</MetaLabel></dt>
+                <dd className="break-all text-right text-[15px]" data-auth-email>{member.email}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-6 border-b border-rule py-3">
+                <dt><MetaLabel>Member since</MetaLabel></dt>
+                <dd className="tabular text-[15px]">{since}</dd>
+              </div>
+            </dl>
+            <p className="mt-6 max-w-[46ch] text-[13px] leading-[18px] text-ink-muted">{AUTH.idNote}</p>
+          </div>
+          <form className="space-y-6 lg:col-span-6 lg:col-start-7" onSubmit={save}>
+            <div className="grid gap-6 sm:grid-cols-2">
+              <Field label="First name" id="acc-first">
+                <TextInput id="acc-first" autoComplete="given-name" value={first} onChange={(e) => setFirst(e.target.value)} />
+              </Field>
+              <Field label="Last name" id="acc-last">
+                <TextInput id="acc-last" autoComplete="family-name" value={last} onChange={(e) => setLast(e.target.value)} />
+              </Field>
+            </div>
+            <label htmlFor="acc-news" className="flex min-h-[44px] items-start gap-3 text-[15px] leading-[20px]">
+              <input id="acc-news" type="checkbox" checked={news} onChange={(e) => setNews(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-ink" />
+              <span>{AUTH.news}</span>
+            </label>
+            {note ? (
+              <p className={`text-[13px] font-medium leading-[18px] ${note.ok ? "text-ink" : "text-signal-ink"}`} role="status" data-auth-note>{note.text}</p>
+            ) : null}
+            <Button type="submit" variant="ink" disabled={saving}>{saving ? AUTH.saving : AUTH.save}</Button>
+          </form>
+        </div>
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-6">
+          <MetaLabel>Signed in as {member.email}</MetaLabel>
+          <Button variant="ghost" onClick={signOut}>{AUTH.signOut}</Button>
+        </div>
       </section>
-      <div className="mt-12 flex items-center justify-between gap-4 border-t border-rule pt-6">
-        <MetaLabel>Signed in as {member.email}</MetaLabel>
-        <Button variant="ghost" size="sm" onClick={signOut}>{AUTH.signOut}</Button>
-      </div>
     </div>
   );
 }
