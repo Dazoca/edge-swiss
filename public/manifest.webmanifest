@@ -1,6 +1,6 @@
 {
-  "name": "Edge Swiss",
-  "short_name": "Edge",
+  "name": "Edge Swiss \u2014 Spot the Ball prize competitions",
+  "short_name": "Edge Swiss",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#111111",
@@ -15,6 +15,14 @@
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ]
+  ],
+  "description": "Spot the ball and win cars, gold, watches, travel, tech and cash. Skill competitions for adults in South Africa.",
+  "lang": "en-ZA"
 }

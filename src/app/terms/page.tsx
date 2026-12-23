@@ -3,8 +3,11 @@ import { TextPage } from "@/components/raster/TextPage";
 import { ContactBlock } from "@/components/raster/ContactBlock";
 
 export const metadata = {
-  title: "Rules · Edge Swiss",
-  description: "The competition rules: who can enter, how tickets, picks, judging, payment and refunds work.",
+  title: "Rules",
+  description: "The Edge Swiss competition rules in plain language: who may enter, how tickets and picks work, how we judge, payment, refunds and prize claims.",
+  alternates: { canonical: "/terms" },
+  openGraph: { title: "Rules · Edge Swiss", description: "Who may enter, how tickets and picks work, how we judge, payment, refunds and prize claims.", url: "/terms", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function TermsPage() {

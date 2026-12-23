@@ -14,8 +14,12 @@ async function status(token: string | undefined): Promise<200 | 401 | 404> {
   return r?.ok && (await r.json()) === true ? 200 : 404;
 }
 
-export async function middleware(req: NextRequest) {
+const PREVIEW = (process.env.VERCEL_ENV ?? "production") !== "production";
+
+async function handle(req: NextRequest) {
   const path = req.nextUrl.pathname;
+  // Only admin routes need the session check; every other path passes straight through.
+  if (!path.startsWith("/admin") && !path.startsWith("/api/admin")) return NextResponse.next();
   if (path === "/admin/login") {
     const res = NextResponse.next();
     res.headers.set("X-Robots-Tag", "noindex, nofollow");
@@ -40,4 +44,11 @@ export async function middleware(req: NextRequest) {
   return NextResponse.rewrite(new URL("/__not-found", req.url), { status: 404 });
 }
 
-export const config = { matcher: ["/admin", "/admin/:path*", "/api/admin/:path*"] };
+export async function middleware(req: NextRequest) {
+  const res = await handle(req);
+  // Preview and branch deployments must never be indexed, whatever the page metadata says.
+  if (PREVIEW) res.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return res;
+}
+
+export const config = { matcher: ["/admin", "/admin/:path*", "/api/admin/:path*", "/((?!_next/static|_next/image|favicon.ico).*)"] };

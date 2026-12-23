@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "../../styles/game.css";
 import { ScrollFX } from "@/components/motion/ScrollFX";
@@ -6,13 +6,41 @@ import { Cursor } from "@/components/motion/Cursor";
 import { Wipe } from "@/components/motion/Wipe";
 import { RefCapture } from "@/components/auth/RefCapture";
 import { Notifiers } from "@/components/notify/Notifiers";
+import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, IS_INDEXABLE_ENV } from "@/lib/seo";
+
+const gsc = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Edge Swiss · Spot the Ball prize competitions in South Africa",
+    template: `%s · ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
   manifest: "/manifest.webmanifest",
-  title: "Edge Swiss · Spot the Ball prize competitions",
-  description:
-    "South African skill-based prize competitions. Cars, gold, watches, travel, tech and cash. Add tickets to your basket, place your picks, and the closest pick wins.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Edge Swiss · Spot the Ball prize competitions",
+    description: DEFAULT_DESCRIPTION,
+    url: "/",
+    siteName: SITE_NAME,
+    locale: "en_ZA",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Edge Swiss · Spot the Ball prize competitions",
+    description: DEFAULT_DESCRIPTION,
+    creator: "@edgeswiss",
+  },
+  robots: IS_INDEXABLE_ENV
+    ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }
+    : { index: false, follow: false },
+  verification: gsc ? { google: gsc } : undefined,
 };
+
+export const viewport: Viewport = { themeColor: "#111111", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({
   children,

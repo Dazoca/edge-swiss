@@ -6,7 +6,7 @@ import { AccountPanel } from "@/components/auth/AccountPanel";
 import { NotificationSettings } from "@/components/notify/NotificationSettings";
 import { AUTH } from "@/lib/copy";
 
-export const metadata = { title: "Account · Edge Swiss", robots: { index: false, follow: false } };
+export const metadata = { title: "Account", robots: { index: false, follow: false } };
 
 export default function AccountPage() {
   return (

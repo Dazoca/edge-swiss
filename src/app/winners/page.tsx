@@ -12,8 +12,11 @@ import { playRows } from "@/lib/data/rows";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Winners · Edge Swiss",
-  description: "Past winners, the latest result and every past result. Winning distance, judging evidence and the full ranking for each prize.",
+  title: "Winners",
+  description: "Meet every Edge Swiss winner. See the winning pick, the judges position, the distance in pixels and the full ranking for each past prize.",
+  alternates: { canonical: "/winners" },
+  openGraph: { title: "Winners · Edge Swiss", description: "Meet every Edge Swiss winner. See the winning pick, the judges position, the distance in pixels and the full ranking for each past prize.", url: "/winners", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 // Fixture archive, shown only until the first real result is published.

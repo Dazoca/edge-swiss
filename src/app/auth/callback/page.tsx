@@ -3,7 +3,7 @@ import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Footer } from "@/components/raster/Footer";
 import { Callback } from "@/components/auth/Callback";
 
-export const metadata = { title: "Signing in · Edge Swiss", robots: { index: false } };
+export const metadata = { title: "Signing in", robots: { index: false } };
 
 export default function AuthCallbackPage() {
   return (

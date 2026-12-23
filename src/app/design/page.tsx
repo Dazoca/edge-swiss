@@ -1,4 +1,6 @@
 import { Masthead } from "@/components/raster/Masthead";
+
+export const metadata = { title: "Design system", robots: { index: false, follow: false } };
 import { Button, TextLink, ArrowButton } from "@/components/raster/Button";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { SpecTable } from "@/components/raster/SpecTable";

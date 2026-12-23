@@ -3,8 +3,11 @@ import { TextPage } from "@/components/raster/TextPage";
 import { SUPPORT_EMAIL, HELPLINE } from "@/lib/site-config";
 
 export const metadata = {
-  title: "Responsible play · Edge Swiss",
-  description: "Edge Swiss is for adults in South Africa. Set limits, take breaks, and get help if spending becomes a concern.",
+  title: "Responsible play",
+  description: "Edge Swiss is for adults aged 18 and over in South Africa. Set spending limits, take breaks, self-exclude, or call the free 0800 006 008 helpline.",
+  alternates: { canonical: "/responsible-play" },
+  openGraph: { title: "Responsible play · Edge Swiss", description: "Edge Swiss is for adults aged 18 and over in South Africa. Set limits, take breaks and get help.", url: "/responsible-play", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function ResponsiblePlayPage() {

@@ -11,9 +11,12 @@ import { Pitch } from "@/components/graphics/Pitch";
 import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 
 export const metadata = {
-  title: "How it works · Edge Swiss",
+  title: "How it works",
   description:
-    "Six steps from prize to result. Cars, gold, watches, travel, tech and cash. Skill-based competitions, judged by an independent panel.",
+    "Six steps from prize to result: pick a prize, spot the ball, place your pick and let the panel decide. Skill competitions for South Africa.",
+  alternates: { canonical: "/how-it-works" },
+  openGraph: { title: "How it works · Edge Swiss", description: "Pick a prize, spot the ball, place your pick and let the panel decide. Skill competitions for South Africa.", url: "/how-it-works", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 const STEPS = [

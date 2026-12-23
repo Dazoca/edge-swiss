@@ -13,11 +13,72 @@ import { PhotoViewerProvider, PhotoGallery, ViewPhotosButton } from "@/component
 import { prizeField, uploadedImages } from "@/lib/brand";
 import { BundlePicker } from "@/components/raster/BundlePicker";
 import { Footer } from "@/components/raster/Footer";
-import { listOffers, getPrize } from "@/lib/data";
+import { listOffers, getPrize, getOffer } from "@/lib/data";
 import { discountTiers } from "@/lib/data/rows";
 import { rand, randShort } from "@/lib/utils";
 import { PlayResponsibly } from "@/components/trust/PlayResponsibly";
 import { PaymentTrust } from "@/components/trust/PaymentTrust";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { absoluteUrl, breadcrumbLd, graph, SITE_NAME, SITE_URL, zar } from "@/lib/seo";
+import type { Metadata } from "next";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const [prize, offer] = await Promise.all([getPrize(slug), getOffer(slug)]);
+  if (!prize) return { title: "Prize not found", robots: { index: false } };
+  const from = offer ? ` Tickets from R${Math.round(offer.ticketPriceCents / 100)}.` : "";
+  const title = `Win a ${prize.brand} ${prize.model} — spot the ball`;
+  const description = `Win this ${prize.brand} ${prize.model}, worth ${randShort(prize.rrpCents)}. Spot the ball and place the closest pick to win. South African skill competition.${from}`.slice(0, 160);
+  const photo = (prize.images ?? []).find((u) => u.startsWith("http") || u.startsWith("/"));
+  return {
+    title,
+    description,
+    alternates: { canonical: `/prizes/${slug}` },
+    openGraph: {
+      title: `${title} · Edge Swiss`,
+      description,
+      url: `/prizes/${slug}`,
+      siteName: SITE_NAME,
+      locale: "en_ZA",
+      type: "website",
+      images: photo ? [{ url: absoluteUrl(photo), alt: `${prize.brand} ${prize.model}` }] : undefined,
+    },
+    twitter: { card: "summary_large_image", title: `${title} · Edge Swiss`, description },
+  };
+}
+
+function prizeLd(prize: Awaited<ReturnType<typeof getPrize>>, offer: Awaited<ReturnType<typeof getOffer>>) {
+  if (!prize || !offer) return null;
+  const url = `${SITE_URL}/prizes/${prize.slug}`;
+  const live = offer.status === "live";
+  const photo = (prize.images ?? []).find((u) => u.startsWith("http") || u.startsWith("/"));
+  return graph(
+    {
+      "@type": "Product",
+      name: `${prize.brand} ${prize.model}`,
+      description: prize.description,
+      sku: prize.slug,
+      brand: { "@type": "Brand", name: prize.brand },
+      image: photo ? absoluteUrl(photo) : undefined,
+      offers: {
+        "@type": "Offer",
+        url,
+        price: zar(offer.ticketPriceCents),
+        priceCurrency: "ZAR",
+        availability: live ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
+        validThrough: offer.closesAt,
+        seller: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+        itemOffered: { "@type": "Product", name: `${prize.brand} ${prize.model}` },
+        priceSpecification: { "@type": "UnitPriceSpecification", price: zar(offer.ticketPriceCents), priceCurrency: "ZAR", unitText: "entry ticket (one pick)" },
+      },
+    },
+    breadcrumbLd([
+      { name: "Home", path: "/" },
+      { name: "Prizes", path: "/prizes" },
+      { name: `${prize.brand} ${prize.model}`, path: `/prizes/${prize.slug}` },
+    ])
+  );
+}
 
 export async function generateStaticParams() {
   return (await listOffers()).map((c) => ({ slug: c.prizeSlug }));
@@ -42,6 +103,7 @@ export default async function PrizePage({
   return (
     <PhotoViewerProvider photos={photos} label={competition.number} alt={`${prize.brand} ${prize.model}`}>
     <div className="min-h-screen">
+      {(() => { const ld = prizeLd(prize, competition); return ld ? <JsonLd data={ld} /> : null; })()}
       <Masthead current="/prizes" />
       {live ? (
         <div id="play" className="scroll-mt-24"><BuyBar slug={competition.slug} priceCents={competition.ticketPriceCents} closesAt={competition.closesAt} /></div>

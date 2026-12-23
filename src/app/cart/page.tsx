@@ -3,7 +3,7 @@ import { Footer } from "@/components/raster/Footer";
 import { BasketView } from "@/components/basket/BasketView";
 import { discountTiers, playRows } from "@/lib/data/rows";
 
-export const metadata = { title: "Basket · Edge Swiss", robots: { index: false, follow: false } };
+export const metadata = { title: "Basket", robots: { index: false, follow: false } };
 
 export default async function BasketPage() {
   return (

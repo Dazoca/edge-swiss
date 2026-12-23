@@ -3,7 +3,13 @@ import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Footer } from "@/components/raster/Footer";
 import { PracticeGame } from "@/components/game/PracticeGame";
 
-export const metadata = { title: "Practice · Edge Swiss", description: "Sharpen your eye on judged photos. One pick, an instant result: distance and accuracy. No prizes, no points, nothing to pay." };
+export const metadata = {
+  title: "Practice",
+  description: "Practise spot the ball for free. One judged photo, one pick, an instant distance and accuracy score. No prizes, no points, nothing to pay.",
+  alternates: { canonical: "/practice" },
+  openGraph: { title: "Practice · Edge Swiss", description: "Practise spot the ball for free. One judged photo, one pick, an instant distance score.", url: "/practice", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  twitter: { card: "summary_large_image" },
+};
 
 export default function Page() {
   return (

@@ -2,15 +2,24 @@ import Link from "next/link";
 import { TextPage, Q } from "@/components/raster/TextPage";
 import { ContactBlock } from "@/components/raster/ContactBlock";
 import { SUPPORT_EMAIL } from "@/lib/site-config";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqLd, graph } from "@/lib/seo";
+import { FAQ } from "@/lib/faq";
+
+
 
 export const metadata = {
-  title: "Help · Edge Swiss",
-  description: "How Edge Swiss works: playing, judging, payment, refunds, picks, winners and age rules. Plus how to reach us.",
+  title: "Help",
+  description: "Answers on playing spot the ball, tickets, payment, refunds, winners and age rules at Edge Swiss. Still stuck? Email the team, we reply in two days.",
+  alternates: { canonical: "/help" },
+  openGraph: { title: "Help · Edge Swiss", description: "Answers on playing spot the ball, tickets, payment, refunds, winners and age rules.", url: "/help", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function HelpPage() {
   return (
     <TextPage current="/help" label="Help" title="Questions, answered." lead={<>Short answers to what people ask most. Still stuck? Email <a href={`mailto:${SUPPORT_EMAIL}`} className="underline">{SUPPORT_EMAIL}</a>.</>}>
+      <JsonLd data={graph(faqLd(FAQ))} />
       <h2>Playing</h2>
       <Q q="How do I play?">
         Pick a prize and add tickets to your basket. Each ticket is one pick. In the game you see a match photo with the ball taken out, and you place a mark where you think the centre of the ball was. Once every pick is placed, you pay. <Link href="/how-it-works">How it works</Link>

@@ -10,9 +10,12 @@ import { Footer } from "@/components/raster/Footer";
 import { JUDGING } from "@/lib/copy";
 
 export const metadata = {
-  title: "Judging · Edge Swiss",
+  title: "Judging",
   description:
-    "One competition, one match photo, one judging. Five independent football experts mark the ball. The closest pick across every prize wins the prize it was bought for. An attorney signs off.",
+    "Five independent football experts mark where the ball was. The closest pick wins the prize. See how Edge Swiss judging works, with an attorney signing off.",
+  alternates: { canonical: "/judging" },
+  openGraph: { title: "Judging · Edge Swiss", description: "Five independent football experts mark where the ball was. The closest pick wins the prize.", url: "/judging", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 const STAGES = [

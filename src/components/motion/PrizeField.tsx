@@ -103,7 +103,7 @@ export function PrizeField({
     >
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" className="edge-photo" />
+        <img src={src} alt={alt} className="edge-photo" />
       ) : null}
       <span className="edge-field__word" style={{ fontSize: `${src ? Math.min(size, 18) : size}cqw` }} aria-hidden="true">
         {word}

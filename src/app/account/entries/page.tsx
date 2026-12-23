@@ -10,7 +10,7 @@ import { activePeriod } from "@/lib/data";
 import { FIXTURE_PERIOD } from "@/lib/data/store";
 import { ENTRIES } from "@/lib/copy";
 
-export const metadata = { title: "My entries · Edge Swiss", robots: { index: false, follow: false } };
+export const metadata = { title: "My entries", robots: { index: false, follow: false } };
 
 export default async function EntriesPage() {
   const c = (await activePeriod()) ?? FIXTURE_PERIOD;

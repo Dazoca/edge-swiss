@@ -176,7 +176,7 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
                 <span className={`relative block aspect-[4/3] overflow-hidden bg-paper-sunk transition-opacity ${i === index ? "opacity-100" : "opacity-50 group-hover:opacity-90"}`}>
                   {x.prizeImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={x.prizeImage} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                    <img src={x.prizeImage} alt={`${x.prize} prize`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                   ) : (
                     <span className="field-lilac absolute inset-0 flex items-end bg-paper p-2 font-display text-[22px] font-semibold leading-none tracking-[-0.04em] text-ink">{x.prizeWord}</span>
                   )}

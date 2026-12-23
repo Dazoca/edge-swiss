@@ -23,6 +23,19 @@ import { catalogue } from "@/lib/data";
 import { HOW_STEPS, HOME } from "@/lib/copy";
 import { rand, randShort, num } from "@/lib/utils";
 import { latestResult } from "@/lib/data/results";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { graph, organizationLd, websiteLd, DEFAULT_DESCRIPTION } from "@/lib/seo";
+import type { Metadata } from "next";
+
+const HOME_TITLE = "Spot the Ball prize competitions in South Africa";
+export const metadata: Metadata = {
+  // The layout title template does not apply to the same segment, so the suffix is explicit here.
+  title: `${HOME_TITLE} · Edge Swiss`,
+  description: DEFAULT_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: { title: `${HOME_TITLE} · Edge Swiss`, description: DEFAULT_DESCRIPTION, url: "/", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  twitter: { card: "summary_large_image", title: `${HOME_TITLE} · Edge Swiss`, description: DEFAULT_DESCRIPTION },
+};
 
 export default async function Home() {
   const RECENT_RESULT = await latestResult();
@@ -46,6 +59,7 @@ export default async function Home() {
   const featured = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)].slice(0, 5);
   return (
     <div className="min-h-screen" data-catalogue={source}>
+      <JsonLd data={graph(organizationLd(), websiteLd())} />
       <Masthead current="/" />
       {/* {01} Hero */}
       <HeroCrosshair className="page flex flex-col gap-8 pb-16 pt-8" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>

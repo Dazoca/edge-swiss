@@ -3,7 +3,13 @@ import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Footer } from "@/components/raster/Footer";
 import { DailyGame } from "@/components/game/DailyGame";
 
-export const metadata = { title: "Daily challenge · Edge Swiss", description: "One free photo a day, the same for everyone. One pick, scored instantly, with a daily leaderboard and streak." };
+export const metadata = {
+  title: "Daily challenge",
+  description: "One free spot the ball photo a day, the same for everyone in South Africa. One pick, scored instantly, with a daily leaderboard and a streak.",
+  alternates: { canonical: "/daily" },
+  openGraph: { title: "Daily challenge · Edge Swiss", description: "One free spot the ball photo a day, the same for everyone. One pick, scored instantly.", url: "/daily", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  twitter: { card: "summary_large_image" },
+};
 
 export default function Page() {
   return (

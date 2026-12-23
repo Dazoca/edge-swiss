@@ -10,9 +10,19 @@ import { QuickAddHost } from "@/components/prizes/QuickAdd";
 import { PRIZES } from "@/lib/copy";
 
 export const metadata = {
-  title: "Prize shop · Edge Swiss",
+  title: "Prize shop",
   description:
-    "Every prize in the current Edge Swiss competition. Cars, gold, tech, travel, watches, art, cash and luxury. Add tickets to your basket, then play.",
+    "Browse every prize in the current Edge Swiss spot the ball competition: cars, gold, watches, tech, travel and cash. Tickets from R10 each.",
+  alternates: { canonical: "/prizes" },
+  openGraph: {
+    title: "Prize shop · Edge Swiss",
+    description: "Cars, gold, watches, tech, travel and cash. Every prize in the current spot the ball competition.",
+    url: "/prizes",
+    siteName: "Edge Swiss",
+    locale: "en_ZA",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default async function PrizesPage() {

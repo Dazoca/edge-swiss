@@ -9,11 +9,23 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const r = await publishedResult((await params).slug);
-  if (!r) return { title: "Result not found · Edge Swiss", robots: { index: false } };
+  if (!r) return { title: "Result not found", robots: { index: false } };
+  const title = `${r.number} ${r.prizeName} winner`;
+  const description = `${r.story?.displayName ?? r.winner} won the ${r.prizeName}, ${r.distancePx} px from the judges position. See the winning pick, the panel and the full ranking.`;
   return {
-    title: `${r.number} ${r.prizeName} result · Edge Swiss`,
-    description: `${r.winner} won the ${r.prizeName}, ${r.distancePx} px from the judges' position.`,
-    openGraph: r.story?.photos[0] ? { images: [r.story.photos[0]] } : undefined,
+    title,
+    description,
+    alternates: r.slug ? { canonical: `/winners/${r.slug}` } : undefined,
+    openGraph: {
+      title: `${title} · Edge Swiss`,
+      description,
+      url: r.slug ? `/winners/${r.slug}` : undefined,
+      siteName: "Edge Swiss",
+      locale: "en_ZA",
+      type: "article",
+      images: r.story?.photos[0] ? [{ url: r.story.photos[0], alt: `${r.story.displayName} with the ${r.prizeName}` }] : undefined,
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 

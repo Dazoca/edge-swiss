@@ -7,7 +7,7 @@ import { Footer } from "@/components/raster/Footer";
 import { Lines } from "@/components/motion/Lines";
 import { JOIN } from "@/lib/copy";
 
-export const metadata = { title: "Join free · Edge Swiss", robots: { index: false, follow: false } };
+export const metadata = { title: "Join free", robots: { index: false, follow: false } };
 
 const POINTS = [
   { n: "01", title: "Free to join", body: "No purchase, no ticket, no payment of any kind." },
