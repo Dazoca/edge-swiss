@@ -20,9 +20,6 @@ export function PrizeCard({ row, variant }: { row: PlayRow; ratio?: string; vari
           ) : (
             <span className="edge-pc__word" style={{ fontSize: `${size}cqw` }}>{row.word}</span>
           )}
-          <span className={`edge-pc__tag meta${row.live ? " is-live" : ""}`}>
-            {row.live ? <>● Live</> : "Opens soon"}
-          </span>
         </div>
         <div className="edge-pc__body">
           <div className="meta flex justify-between gap-3 text-ink-muted">

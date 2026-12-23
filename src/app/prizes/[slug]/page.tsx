@@ -111,7 +111,7 @@ export default async function PrizePage({
       <div>
         <main className="min-w-0">
           <section className="page border-b border-rule">
-            <div className="grid-12 pt-6 pb-10">
+            <div className="grid-12 pt-10 pb-16 md:pt-14 md:pb-24">
               <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
                 <MetaLabel className="text-ink">{competition.number}</MetaLabel>
                 <MetaLabel className={live ? "edge-live" : undefined}>
@@ -178,7 +178,7 @@ export default async function PrizePage({
 
           {photos.length > 0 ? (
             <section className="page border-b border-rule">
-              <div className="py-10">
+              <div className="py-16 md:py-20">
                 <p className="meta text-ink">Photos</p>
                 <PhotoGallery photos={photos} alt={`${prize.brand} ${prize.model}`} />
               </div>
@@ -200,7 +200,7 @@ export default async function PrizePage({
           ) : null}
 
           <section className="page border-b border-rule">
-            <div className="grid-12 py-12">
+            <div className="grid-12 py-16 md:py-20">
               <div className="col-span-4 md:col-span-6 lg:col-span-5">
                 <p className="meta text-ink">Tickets</p>
                 <div className="mt-4">

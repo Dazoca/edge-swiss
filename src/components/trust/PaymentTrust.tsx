@@ -22,6 +22,16 @@ function Mastercard() {
   );
 }
 
+/** Card marks only — reused by the footer trust row. */
+export function PaymentMarks() {
+  return (
+    <>
+      <Visa />
+      <Mastercard />
+    </>
+  );
+}
+
 /** Payment trust block: card marks, encryption note, refund rule (matches orders.refund_due). */
 export function PaymentTrust({ className = "" }: { className?: string }) {
   return (

@@ -62,7 +62,7 @@ export default async function Home() {
       <JsonLd data={graph(organizationLd(), websiteLd())} />
       <Masthead current="/" />
       {/* {01} Hero */}
-      <HeroCrosshair className="page flex flex-col gap-8 pb-16 pt-8" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
+      <HeroCrosshair className="page flex flex-col gap-10 pb-20 pt-10 md:gap-14 md:pb-28 md:pt-16" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
         <div className="meta flex flex-wrap gap-x-6 gap-y-2 text-ink-muted">
           <span>{live.number}</span>
           <span className="edge-live">Live</span>
@@ -97,9 +97,6 @@ export default async function Home() {
               <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" />
               <i aria-hidden="true" />
               <i aria-hidden="true" />
-              <span className="meta absolute right-4 top-4 bg-[#f2f1ed] px-3 py-2 text-[#0a0a0a]">
-                Prize or cash alternative
-              </span>
             </Link>
             <figcaption className="meta flex justify-between gap-4 border-b border-rule py-3 text-ink-muted">
               <span>Cars · Gold · Watches · Travel · Tech · Cash</span>
@@ -125,8 +122,8 @@ export default async function Home() {
       <WinnersStrip winners={PAST_WINNERS} />
 
       {/* {02} Prize list */}
-      <section className="page" id="prizes">
-        <div className="grid-12 py-16 lg:py-24">
+      <section className="page premium-air" id="prizes">
+        <div className="grid-12">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{`${HOME.prizeListLabel}`}</MetaLabel>
             <span className="flex items-center gap-4">
@@ -164,9 +161,9 @@ export default async function Home() {
       </div>
 
       {/* {03} How it works */}
-      <section className="page field-lilac relative overflow-hidden">
-        <Pitch className="pointer-events-none absolute -right-[40%] top-1/2 w-[170%] -translate-y-1/2 text-[color:var(--rule)] md:-right-[8%] md:w-[72%]" />
-        <div className="grid-12 relative py-16 lg:py-24">
+      <section className="page grain relative overflow-hidden">
+        <Pitch className="pointer-events-none absolute -right-[40%] top-1/2 w-[170%] -translate-y-1/2 text-[color:var(--rule-faint)] md:-right-[8%] md:w-[72%]" />
+        <div className="grid-12 premium-air relative">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{`${HOME.howLabel}`}</MetaLabel>
             <MetaLabel>4 steps</MetaLabel>
@@ -193,12 +190,12 @@ export default async function Home() {
                 className="edge-step grid grid-cols-[auto_1fr] items-start gap-x-6 border-t border-rule py-8 lg:py-12"
                 data-sr
               >
-                <span className="edge-step__n tabular font-display text-[clamp(64px,9vw,128px)] font-semibold leading-[0.82] tracking-[-0.06em]">
+                <span className="edge-step__n tabular font-display text-[clamp(56px,7vw,104px)] font-medium leading-[0.86] tracking-[-0.03em]">
                   {s.n}
                 </span>
                 <div className="pt-1">
                   <StepIcon name={(["browse", "ticket", "pick", "win"] as StepIconName[])[i]} className="mb-4" />
-                  <h3 className="font-display text-[clamp(24px,2.6vw,36px)] font-medium leading-none tracking-[-0.03em]">
+                  <h3 className="edge-reg-hed font-display font-medium leading-none tracking-[-0.02em]">
                     {s.title}
                   </h3>
                   <p className="mt-3 max-w-[40ch] text-[16px] leading-6 text-ink-muted">{s.body}</p>
@@ -209,9 +206,9 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* {04} Last result */}
-      <section className="page field-ink">
-        <div className="grid-12 py-16 lg:py-24">
+      {/* {04} Last result — the one full-bleed dark feature band */}
+      <section className="page grain field-ink">
+        <div className="grid-12 premium-air">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{`${HOME.resultLabel}`}</MetaLabel>
             <MetaLabel>Published {RECENT_RESULT.published}</MetaLabel>
@@ -229,7 +226,7 @@ export default async function Home() {
           </div>
 
           <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-4 lg:col-start-9 lg:mt-8 lg:self-end">
-            <h2 className="font-display text-[clamp(28px,3vw,44px)] font-medium leading-none tracking-[-0.03em]" data-sr>
+            <h2 className="edge-reg-hed font-display font-medium leading-none tracking-[-0.03em]" data-sr>
               {RECENT_RESULT.winner}
             </h2>
             <p className="meta mt-3 text-ink-muted">{RECENT_RESULT.competition}</p>
@@ -241,7 +238,7 @@ export default async function Home() {
               ].map(([label, value]) => (
                 <div key={label as string}>
                   <dt><MetaLabel>{label}</MetaLabel></dt>
-                  <dd className="tabular mt-2 font-display text-[28px] font-medium leading-none tracking-[-0.03em]" data-count={value}>
+                  <dd className="tabular mt-2 font-display text-[22px] font-medium leading-none tracking-[-0.02em]" data-count={value}>
                     {num(value as number)}
                   </dd>
                 </div>
@@ -257,12 +254,12 @@ export default async function Home() {
       </section>
 
       {/* {05} Closing call */}
-      <section className="page field-cobalt">
-        <div className="grid-12 items-end gap-y-10 py-16 lg:py-28">
+      <section className="page">
+        <div className="grid-12 items-end gap-y-10 border-t border-rule pt-16 pb-20 lg:pt-24 lg:pb-28">
           <div className="col-span-4 md:col-span-6 lg:col-span-8">
             <MetaLabel className="text-ink">{`${liveCount} prizes live now`}</MetaLabel>
             <Lines
-              className="h-hero mt-6"
+              className="h-xl mt-8"
               lines={[{ text: HOME.closeTitle }, { text: HOME.closeTurn, faint: true }]}
             />
           </div>

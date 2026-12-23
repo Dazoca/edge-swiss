@@ -32,7 +32,7 @@ export default async function PrizesPage() {
       <Masthead current="/prizes" />
       {period && rows.length > 0 ? <Suspense fallback={<PrizeGridStatic rows={rows} period={{ number: period.number, closesAt: period.closesAt }} />}><PrizeGrid rows={rows} period={{ number: period.number, closesAt: period.closesAt }} /></Suspense> : <OpensSoon />}
       <QuickAddHost tiers={tiers} />
-      <section className="page border-t border-rule py-12">
+      <section className="page border-t border-rule py-16 md:py-20">
         <p className="max-w-[62ch] text-[13px] leading-[18px] text-ink-muted">
           {PRIZES.contractNote} See{" "}
           <Link href="/judging" className="underline hover:text-signal-ink">judging</Link>{" "}
