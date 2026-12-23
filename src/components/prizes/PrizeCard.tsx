@@ -20,9 +20,6 @@ export function PrizeCard({ row, variant }: { row: PlayRow; ratio?: string; vari
           ) : (
             <span className="edge-pc__word" style={{ fontSize: `${size}cqw` }}>{row.word}</span>
           )}
-          <span className={`edge-pc__tag meta${row.live ? " is-live" : ""}`}>
-            {row.live ? <>● Live</> : "Opens soon"}
-          </span>
         </div>
         <div className="edge-pc__body">
           <div className="meta flex justify-between gap-3 text-ink-muted">
@@ -32,7 +29,10 @@ export function PrizeCard({ row, variant }: { row: PlayRow; ratio?: string; vari
           <h3 className="edge-pc__name">{row.prizeName}</h3>
           {feature && row.valueCents > 0 ? <p className="edge-pc__worth">Worth {rand(row.valueCents).replace(".00", "")}</p> : null}
           <div className="edge-pc__foot meta tabular mt-auto border-t border-rule pt-2">
-            <span className="whitespace-nowrap text-ink">from {rand(row.priceCents)}</span>
+            <span className="flex items-center gap-2 whitespace-nowrap text-ink">
+              {row.live ? <span className="edge-pc__live">Live</span> : null}
+              <span>from {rand(row.priceCents)}</span>
+            </span>
             <span className="whitespace-nowrap text-ink-muted">closes {closesFmt.format(new Date(row.closesAt))}</span>
           </div>
         </div>

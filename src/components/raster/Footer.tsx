@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SoundToggle } from "@/components/motion/SoundToggle";
 import { Logo } from "./Logo";
+import { PaymentMarks } from "@/components/trust/PaymentTrust";
 import { FOOTER } from "@/lib/copy";
 import { SUPPORT_EMAIL, COMPANY_NAME, COMPANY_REG, ADDRESS } from "@/lib/site-config";
 
@@ -40,8 +41,8 @@ const COLS = [
 
 export function Footer() {
   return (
-    <footer className="page field-ink overflow-hidden">
-      <div className="grid-12 py-12">
+    <footer className="page edge-footer overflow-hidden">
+      <div className="grid-12 py-16 md:py-20">
         <div className="col-span-4 md:col-span-6 lg:col-span-3">
           <Link href="/" className="flex items-baseline gap-2" aria-label="Edge Swiss home">
             <Logo className="h-5 w-5 self-center text-ink" />
@@ -72,15 +73,27 @@ export function Footer() {
           </div>
         ))}
 
-        <div className="col-span-4 mt-10 border-t border-rule pt-4 md:col-span-6 lg:col-span-12">
+        <div className="col-span-4 mt-12 border-t border-rule pt-6 md:col-span-6 lg:col-span-12">
+          <div className="edge-footer__trust">
+            <div className="edge-footer__trust-row">
+              <PaymentMarks />
+              <span>Secure payment · 256-bit encrypted</span>
+              <span>18+ · SA residents</span>
+            </div>
+            <p className="mt-3 max-w-[86ch] normal-case tracking-normal">
+              Refunded in full if the competition has closed or tickets have sold out by the time your payment lands.
+              Once your picks are locked, tickets are non-refundable unless the competition is cancelled.{" "}
+              <Link href="/terms" className="underline">Terms</Link>
+            </p>
+          </div>
           <p className="max-w-[62ch] text-[13px] leading-[18px] text-ink-muted">
             {FOOTER.legal}
           </p>
           <p className="mt-2 text-[13px] leading-[18px] text-ink-muted">
-            Help: <a href={`mailto:${SUPPORT_EMAIL}`} className="underline">{SUPPORT_EMAIL}</a> · {COMPANY_NAME} · {COMPANY_REG} · {ADDRESS} · 18+ ·{" "}
+            Help: <a href={`mailto:${SUPPORT_EMAIL}`} className="underline">{SUPPORT_EMAIL}</a> · {COMPANY_NAME} · {COMPANY_REG} · {ADDRESS} ·{" "}
             <Link href="/responsible-play" className="underline">Play responsibly</Link>
           </p>
-          <div className="mt-1 flex flex-wrap items-center justify-between gap-x-6">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6">
             <p className="meta text-ink-muted">©2026 Edge Swiss</p>
             <SoundToggle />
           </div>
