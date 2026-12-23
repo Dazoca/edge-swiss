@@ -202,6 +202,7 @@ export function SpotTheBall({
       });
     }
     tick("lock");
+    if (typeof navigator !== "undefined") navigator.vibrate?.(10);
     const id = `p${Date.now()}`;
     onPicks([...picks, { id, ...pending }]);
     onSelect(id);
@@ -272,6 +273,7 @@ export function SpotTheBall({
       ) : null}
       {pulse ? (
         <span key={pulse.k} className="edge-pulse" aria-hidden="true" style={{ left: pulse.sx, top: pulse.sy }}>
+          <span className="eg-pinring eg-pinring--abs" />
           <i />
           <i />
           <b style={pulse.sx > size - 150 ? { left: "auto", right: 12 } : undefined}>{pulse.text}</b>

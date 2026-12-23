@@ -288,7 +288,8 @@ export function MobileGame(p: Props) {
             className="pointer-events-none absolute left-0 top-0"
             aria-hidden="true"
           >
-            <span className={"absolute -left-[13px] -top-[13px] flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 font-mono text-[12px] font-bold " + (pk.id === editing ? "border-white bg-white text-black" : "border-black bg-lime text-black") + (pk.id === justLocked ? " motion-safe:animate-[stbpop_.45s_ease-out]" : "")}>{i + 1}</span>
+            <span className={"absolute -left-[13px] -top-[13px] flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 font-mono text-[12px] font-bold " + (pk.id === editing ? "border-white bg-white text-black" : "border-black bg-lime text-black") + (pk.id === justLocked ? " eg-pindrop" : "")}>{i + 1}</span>
+            {pk.id === justLocked ? <span className="eg-pinring" aria-hidden="true" /> : null}
           </div>
         ))}
 

@@ -4,8 +4,6 @@ import { rand } from "@/lib/utils";
 import type { PlayRow } from "@/lib/data/rows";
 import { QuickAddButton } from "./QuickAddButton";
 
-const closesFmt = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", timeZone: "Africa/Johannesburg" });
-
 /** Photo-led prize card. Body links to the prize page; below it "Add ticket" opens the quick-add popup and "View prize" opens the prize page. */
 export function PrizeCard({ row, variant }: { row: PlayRow; ratio?: string; variant?: "feature" | "small" }) {
   const feature = variant === "feature";
@@ -20,26 +18,18 @@ export function PrizeCard({ row, variant }: { row: PlayRow; ratio?: string; vari
           ) : (
             <span className="edge-pc__word" style={{ fontSize: `${size}cqw` }}>{row.word}</span>
           )}
-          <span className={`edge-pc__tag meta${row.live ? " is-live" : ""}`}>
-            {row.live ? <>● Live</> : "Opens soon"}
-          </span>
+          {row.live ? null : <span className="edge-pc__tag meta">Opens soon</span>}
         </div>
         <div className="edge-pc__body">
-          <div className="meta flex justify-between gap-3 text-ink-muted">
-            <span>{row.number}</span>
-            <span className="truncate">{row.kind}</span>
-          </div>
           <h3 className="edge-pc__name">{row.prizeName}</h3>
-          {feature && row.valueCents > 0 ? <p className="edge-pc__worth">Worth {rand(row.valueCents).replace(".00", "")}</p> : null}
-          <div className="edge-pc__foot meta tabular mt-auto border-t border-rule pt-2">
-            <span className="whitespace-nowrap text-ink">from {rand(row.priceCents)}</span>
-            <span className="whitespace-nowrap text-ink-muted">closes {closesFmt.format(new Date(row.closesAt))}</span>
-          </div>
+          <p className="edge-pc__price tabular">
+            {row.valueCents > 0 ? <span className="text-ink-muted">Worth {rand(row.valueCents).replace(".00", "")}</span> : null}
+            <span className="text-ink">from <strong>{rand(row.priceCents)}</strong></span>
+          </p>
         </div>
       </Link>
-      <div className={`edge-pc__btns${row.live ? "" : " is-single"}`}>
-        {row.live ? <QuickAddButton row={row} /> : null}
-        <Link href={href} className="edge-pc__view meta" aria-label={"View prize: " + row.prizeName}>View prize</Link>
+      <div className="edge-pc__btns is-single">
+        {row.live ? <QuickAddButton row={row} /> : <Link href={href} className="edge-pc__view meta" aria-label={"View prize: " + row.prizeName}>View prize</Link>}
       </div>
     </article>
   );
