@@ -36,7 +36,7 @@ export function buildGame(raw: MyGameRaw, rewards: MyRewards | null): MyGame {
 }
 
 /** Level + daily stats for the signed-in player. `rewards` supplies judged rounds + streak. */
-export function useGame(rewards: MyRewards | null, enabled = true): MyGame | null {
+export function useGame(rewards: MyRewards | null, enabled = true, refresh = 0): MyGame | null {
   const [raw, setRaw] = useState<MyGameRaw | null>(null);
   useEffect(() => {
     if (!enabled) return;
@@ -45,6 +45,6 @@ export function useGame(rewards: MyRewards | null, enabled = true): MyGame | nul
     let live = true;
     sb.rpc("my_game").then(({ data }) => { if (live && data) setRaw(data as MyGameRaw); });
     return () => { live = false; };
-  }, [enabled]);
+  }, [enabled, refresh]);
   return raw ? buildGame(raw, rewards) : null;
 }

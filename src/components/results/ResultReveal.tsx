@@ -46,7 +46,7 @@ export function ResultReveal({ data, autoPlay = true, className = "" }: { data: 
 
   const { w: W, h: H, pick, centre } = data;
   const d = data.distance;
-  const win = Math.min(H, W, Math.max(320, d * 6));
+  const win = Math.min(H, W, Math.max(900, d * 6));
   const cx = Math.min(W - win / 2, Math.max(win / 2, (pick.x + centre.x) / 2));
   const cy = Math.min(H - win / 2, Math.max(win / 2, (pick.y + centre.y) / 2));
   const x0 = cx - win / 2, y0 = cy - win / 2;

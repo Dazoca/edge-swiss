@@ -76,7 +76,7 @@ export function PracticeGame() {
         </p>
       </div>
       {reveal ? (
-        <div className="field-ink p-4 md:p-8">
+        <div className="field-ink max-w-[1040px] p-4 md:p-8">
           <ResultReveal key={round} data={reveal} />
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <button type="button" onClick={next} data-next className="inline-flex min-h-[48px] items-center bg-signal px-6 font-mono text-[13px] font-semibold uppercase tracking-[0.06em] text-white hover:opacity-90">Try another →</button>

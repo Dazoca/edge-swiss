@@ -12,7 +12,7 @@ export function FreePlayStrip({ className = "" }: { className?: string }) {
           <p className="mt-3 max-w-[56ch] text-[16px] text-ink-muted">Practise on judged photos with an instant result, or take the daily challenge: one photo a day, a leaderboard and a streak. Both build your level. 18+.</p>
         </div>
         <div className="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
-          <Link href="/daily" className="edge-seeall" data-home-daily>Daily challenge →</Link>
+          <Link href="/daily" className="edge-seeall bg-signal" style={{ background: "var(--color-signal)", borderColor: "var(--color-signal)" }} data-home-daily>Daily challenge →</Link>
           <Link href="/practice" className="edge-seeall edge-seeall--sm" style={{ minHeight: 52 }} data-home-practice>Practice</Link>
         </div>
       </div>

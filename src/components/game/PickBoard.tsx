@@ -41,7 +41,7 @@ export function PickBoard({ image, m, disabled, onLock, lockLabel = "Lock pick" 
   }
 
   return (
-    <div>
+    <div className="max-w-[1040px]">
       <div ref={box} onPointerDown={place} data-board
         className={`relative w-full select-none overflow-hidden bg-ink ${disabled || locked ? "" : "cursor-crosshair"}`}
         style={{ aspectRatio: `${m.width} / ${m.height}`, touchAction: "manipulation" }}>

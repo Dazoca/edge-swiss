@@ -24,7 +24,7 @@ export function DailyGame() {
   const [fresh, setFresh] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [tick, setTick] = useState(0);
-  const game = useGame(null, !!member && tick >= 0);
+  const game = useGame(null, !!member, tick);
 
   const loadBoard = useCallback(async () => {
     const sb = supabase();
