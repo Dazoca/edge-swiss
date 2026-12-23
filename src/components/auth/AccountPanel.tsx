@@ -9,6 +9,8 @@ import { supabase } from "@/lib/supabase";
 import { useMember } from "@/lib/member";
 import { AUTH } from "@/lib/copy";
 import { useRewards } from "@/lib/use-rewards";
+import { useGame } from "@/lib/use-game";
+import { AutoReveal, GameTiles, LevelMeter, LevelUpWatcher } from "@/components/game/GameBits";
 import { AccuracyTrend, Activity, BestPick, PlayerCard, ReferralPanel, WalletCard } from "@/components/account/RewardsSections";
 
 type Profile = { first_name: string; last_name: string; marketing_consent_at: string | null; created_at: string };
@@ -23,6 +25,7 @@ export function AccountPanel() {
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
   const [saving, setSaving] = useState(false);
   const { data: rewards } = useRewards();
+  const game = useGame(rewards ?? null, !!member && !!rewards);
 
   useEffect(() => {
     if (!ready || !member) return;
@@ -92,7 +95,9 @@ export function AccountPanel() {
     <div data-auth="in">
       {/* Dashboard: DOM order = mobile priority (card, wallet, best pick, trend, activity, referral). */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
-        <PlayerCard r={rewards} first={profile?.first_name ?? ""} last={profile?.last_name ?? ""} since={sinceShort} className="lg:col-span-8" />
+        <PlayerCard r={rewards} first={profile?.first_name ?? ""} last={profile?.last_name ?? ""} since={sinceShort} className="lg:col-span-8" extra={<LevelMeter g={game} />} />
+        <LevelUpWatcher g={game} uid={member.id} />
+        <AutoReveal uid={member.id} />
         {rewards ? (
           <>
             <WalletCard r={rewards} holder={holder} className="lg:col-span-4" />
@@ -100,6 +105,7 @@ export function AccountPanel() {
             <AccuracyTrend r={rewards} className="lg:col-span-5" />
             <Activity r={rewards} className="lg:col-span-7" />
             <ReferralPanel r={rewards} className="lg:col-span-5" />
+            <GameTiles g={game} className="lg:col-span-12" />
           </>
         ) : (
           <div className="min-h-[300px] animate-pulse rounded-[18px] bg-paper-sunk motion-reduce:animate-none lg:col-span-4" aria-hidden />

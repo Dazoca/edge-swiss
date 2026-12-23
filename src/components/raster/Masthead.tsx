@@ -10,7 +10,8 @@ const NAV = [
   { index: "{02}", label: "How it works", href: "/how-it-works" },
   { index: "{03}", label: "Judging", href: "/judging" },
   { index: "{04}", label: "Winners", href: "/winners" },
-  { index: "{05}", label: "Help", href: "/help" },
+  { index: "{05}", label: "Practice", href: "/practice" },
+  { index: "{06}", label: "Help", href: "/help" },
 ];
 
 export async function Masthead({ current }: { current?: string }) {

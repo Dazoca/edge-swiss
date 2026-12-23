@@ -1,3 +1,4 @@
+import { FreePlayStrip } from "@/components/game/FreePlayStrip";
 import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { SpecTable } from "@/components/raster/SpecTable";
@@ -187,6 +188,8 @@ export default function HowItWorksPage() {
           </div>
         </div>
       </section>
+
+      <FreePlayStrip />
 
       <Footer />
     </div>

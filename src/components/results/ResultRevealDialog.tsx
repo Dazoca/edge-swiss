@@ -4,9 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { ResultReveal, type RevealData } from "./ResultReveal";
 
 /** "Replay result" button + full-screen dialog that plays the cinematic reveal. */
-export function ResultRevealDialog({ data, title = "Your result" }: { data: RevealData; title?: string }) {
+export function ResultRevealDialog({ data, title = "Your result", autoOpen = false, hideButton = false, onClosed }: { data: RevealData; title?: string; autoOpen?: boolean; hideButton?: boolean; onClosed?: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(autoOpen);
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (open) wasOpen.current = true;
+    else if (wasOpen.current) { wasOpen.current = false; onClosed?.(); }
+  }, [open, onClosed]);
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -15,7 +20,7 @@ export function ResultRevealDialog({ data, title = "Your result" }: { data: Reve
   }, [open]);
   return (
     <>
-      <button type="button" className="eg-replay-btn" data-replay onClick={() => setOpen(true)}>Replay result</button>
+      {!hideButton && <button type="button" className="eg-replay-btn" data-replay onClick={() => setOpen(true)}>Replay result</button>}
       <dialog ref={ref} className="eg-dialog field-ink" aria-label={title} onClose={() => setOpen(false)} onClick={(e) => { if (e.target === ref.current) setOpen(false); }}>
         <div className="eg-dialog__in">
           <div className="eg-dialog__head">

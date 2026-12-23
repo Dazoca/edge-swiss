@@ -21,6 +21,11 @@ export type RewardsSettings = {
   redeemMaxPercent: number;
   expiryMonths: number;
   showRank: boolean;
+  /** Game layer (free play). Daily points go through the ledger, once per SAST day, server-enforced. */
+  dailyPointsEnabled: boolean;
+  dailyPoints: number;
+  practiceXpDailyCap: number;
+  levelTiers: { name: string; minXp: number }[];
 };
 
 export const DEFAULT_REWARDS: RewardsSettings = {
@@ -44,6 +49,15 @@ export const DEFAULT_REWARDS: RewardsSettings = {
   redeemMaxPercent: 50,
   expiryMonths: 12,
   showRank: true,
+  dailyPointsEnabled: true,
+  dailyPoints: 5,
+  practiceXpDailyCap: 5,
+  levelTiers: [
+    { name: "Rookie", minXp: 0 },
+    { name: "Marksman", minXp: 150 },
+    { name: "Sharpshooter", minXp: 500 },
+    { name: "Elite", minXp: 1200 },
+  ],
 };
 
 /** rewards_settings row (snake_case, from DB or my_rewards().settings) → RewardsSettings */
@@ -62,6 +76,10 @@ export function fromDb(r: Record<string, unknown> | null | undefined): RewardsSe
     redeemMaxPercent: n("redeem_max_percent", DEFAULT_REWARDS.redeemMaxPercent),
     expiryMonths: n("expiry_months", DEFAULT_REWARDS.expiryMonths),
     showRank: r.show_rank !== false,
+    dailyPointsEnabled: r.daily_points_enabled !== false,
+    dailyPoints: n("daily_points", DEFAULT_REWARDS.dailyPoints),
+    practiceXpDailyCap: n("practice_xp_daily_cap", DEFAULT_REWARDS.practiceXpDailyCap),
+    levelTiers: Array.isArray(r.level_tiers) ? (r.level_tiers as { name: string; minXp: number }[]) : DEFAULT_REWARDS.levelTiers,
   };
 }
 
@@ -78,6 +96,10 @@ export function toDb(s: RewardsSettings) {
     redeem_max_percent: s.redeemMaxPercent,
     expiry_months: s.expiryMonths,
     show_rank: s.showRank,
+    daily_points_enabled: s.dailyPointsEnabled,
+    daily_points: s.dailyPoints,
+    practice_xp_daily_cap: s.practiceXpDailyCap,
+    level_tiers: [...s.levelTiers].sort((a, b) => a.minXp - b.minXp),
   };
 }
 
@@ -92,6 +114,9 @@ export function validateSettings(s: RewardsSettings): string | null {
   if (s.referralReferrerPoints < 0 || s.referralReferredPoints < 0) return "Referral points can't be negative.";
   if (s.accuracyTiers.some((t) => !(t.maxPx > 0) || !int(t.points) || t.points < 0)) return "Accuracy tiers need a distance > 0 and whole points.";
   if (s.streakTiers.some((t) => !int(t.minStreak) || t.minStreak < 1 || !int(t.points) || t.points < 0)) return "Streak tiers need a streak ≥ 1 and whole points.";
+  if (!int(s.dailyPoints) || s.dailyPoints < 0 || s.dailyPoints > 100) return "Daily points must be 0–100.";
+  if (!int(s.practiceXpDailyCap) || s.practiceXpDailyCap < 0 || s.practiceXpDailyCap > 50) return "Practice XP cap must be 0–50 a day.";
+  if (s.levelTiers.some((t, i) => !t.name?.trim() || !int(t.minXp) || t.minXp < 0 || (i > 0 && t.minXp <= s.levelTiers[i - 1].minXp))) return "Level thresholds must be whole numbers, rising from Rookie.";
   return null;
 }
 
@@ -179,7 +204,7 @@ export function referralAllowed(p: {
 }
 
 export type LedgerReason =
-  | "play" | "accuracy" | "referral_referrer" | "referral_referred" | "streak" | "redeem" | "redeem_reversal" | "refund_reversal" | "admin_adjust" | "expiry";
+  | "play" | "accuracy" | "referral_referrer" | "referral_referred" | "streak" | "redeem" | "redeem_reversal" | "refund_reversal" | "admin_adjust" | "expiry" | "daily";
 export type LedgerRow = { delta: number; reason: LedgerReason; orderId?: string; ticketId?: string; expiresAt?: number | null };
 
 /** Unique keys mirroring the DB partial unique indexes. null = no constraint. */
@@ -241,4 +266,5 @@ export const REASON_LABEL: Record<LedgerReason, string> = {
   refund_reversal: "Refund adjustment",
   admin_adjust: "Adjustment",
   expiry: "Expired",
+  daily: "Daily challenge",
 };

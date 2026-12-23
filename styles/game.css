@@ -54,3 +54,11 @@
   .eg-pinring, .eg-spark { display: none; }
   .eg-reveal *, .eg-reveal__stats > div { transition: none !important; }
 }
+
+/* ── Levels (cosmetic only) ───────────────────────────────────────────────── */
+.eg-level-chip { display: inline-flex; align-items: center; padding: 3px 9px; background: var(--color-lime, #c6f432); color: #0a0a0a; font-family: var(--font-mono, ui-monospace); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.eg-level-chip--trim { box-shadow: 0 0 0 1.5px #0a0a0a, 0 0 0 3px #c6f432; }
+.eg-level-fill { transition: width 1100ms cubic-bezier(.2,.8,.2,1); }
+.eg-toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 110; display: flex; align-items: center; gap: 12px; padding: 14px 18px; box-shadow: 4px 4px 0 #c6f432; animation: eg-toast-in 420ms cubic-bezier(.2,.9,.3,1.3) both; }
+@keyframes eg-toast-in { from { opacity: 0; transform: translate(-50%, 24px) scale(.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .eg-toast, .eg-level-fill { animation: none; transition: none; } }

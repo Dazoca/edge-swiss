@@ -54,6 +54,7 @@ const REASON_ICON: Record<LedgerReason, IconName> = {
   refund_reversal: "return",
   admin_adjust: "plus",
   expiry: "minus",
+  daily: "target",
 };
 
 /* ── Tile shell ────────────────────────────────────────────────────────────────────────────────── */
@@ -103,7 +104,7 @@ function Ring({ value }: { value: number | null }) {
   );
 }
 
-export function PlayerCard({ r, first, last, since, className = "" }: { r: MyRewards | null; first: string; last: string; since: string; className?: string }) {
+export function PlayerCard({ r, first, last, since, className = "", extra }: { r: MyRewards | null; first: string; last: string; since: string; className?: string; extra?: ReactNode }) {
   const acc = r ? overallAccuracy(r) : null;
   const played = r?.stats.rounds_played ?? 0;
   const fresh = !r?.stats.total_picks;
@@ -155,6 +156,7 @@ export function PlayerCard({ r, first, last, since, className = "" }: { r: MyRew
             </div>
           ))}
         </dl>
+        {extra}
       </div>
       {showRank && r?.rank && (
         <div className="absolute -top-3 right-5 z-10 rotate-[7deg] border-2 border-[#0a0a0a] bg-lime px-3 py-2 text-center text-[#0a0a0a] shadow-[3px_3px_0_#0a0a0a] md:right-8">

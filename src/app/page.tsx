@@ -1,3 +1,4 @@
+import { FreePlayStrip } from "@/components/game/FreePlayStrip";
 import Link from "next/link";
 import { Masthead } from "@/components/raster/Masthead";
 import { Button, TextLink } from "@/components/raster/Button";
@@ -138,6 +139,8 @@ export default async function Home() {
       </section>
 
       <TrustBar />
+
+      <FreePlayStrip />
 
       {/* Poster band */}
       <div className="edge-band" aria-hidden="true">

@@ -1,3 +1,4 @@
+import { AutoRevealMember } from "@/components/game/GameBits";
 import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Footer } from "@/components/raster/Footer";
@@ -34,6 +35,7 @@ export default async function WinnersPage() {
   return (
     <div className="min-h-screen">
       <Masthead current="/winners" />
+      <AutoRevealMember />
 
       {/* Past winners (mock data until real results are published) */}
       <WinnersCarousel winners={PAST_WINNERS.map((w) => ({ ...w, prizeImage: w.prizeImage ?? rows.find((row) => row.prizeSlug === w.prizeSlug && row.photo)?.photo }))} />

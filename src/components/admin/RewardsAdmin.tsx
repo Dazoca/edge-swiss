@@ -73,6 +73,16 @@ export function RewardsAdmin({ initial, initialEmail }: { initial: RewardsSettin
           <Toggle label='Show "Top X% this round" on /account' on={s.showRank} onChange={(v) => set("showRank", v)} hint="Rank by best pick in the member's latest judged round." />
         </div>
 
+        <h3 className="mt-8 mb-3 font-mono text-[12px] uppercase tracking-[0.06em]">Free play · levels &amp; daily</h3>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Toggle label="Daily challenge points" on={s.dailyPointsEnabled} onChange={(v) => set("dailyPointsEnabled", v)} hint="Ledger source 'daily', once per day per account." />
+          <Num label="Daily points" value={s.dailyPoints} onChange={(n) => set("dailyPoints", n)} hint="0–100. Default 5." />
+          <Num label="Practice XP picks / day" value={s.practiceXpDailyCap} onChange={(n) => set("practiceXpDailyCap", n)} hint="XP only, never points." />
+          {s.levelTiers.slice(1).map((t, i) => (
+            <Num key={t.name} label={`${t.name} from (XP)`} value={t.minXp} onChange={(n) => set("levelTiers", s.levelTiers.map((x, k) => (k === i + 1 ? { ...x, minXp: n } : x)))} hint="Levels are cosmetic. Skill + taking part only." />
+          ))}
+        </div>
+
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           <Num label="Point value (cents)" value={s.pointValueCents} onChange={(n) => set("pointValueCents", n)} hint={`1 pt = R${(s.pointValueCents / 100).toFixed(2)} · ${Math.round(100 / s.pointValueCents)} pts = R1`} />
           <Num label="Play: cents spent per point" value={s.playCentsPerPoint} onChange={(n) => set("playCentsPerPoint", n)} hint={`1 pt per R${(s.playCentsPerPoint / 100).toFixed(2)} paid ≈ ${((s.pointValueCents / s.playCentsPerPoint) * 100).toFixed(1)}% back`} />
