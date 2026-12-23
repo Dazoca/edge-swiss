@@ -13,12 +13,23 @@ export function HeroVideo({ src, poster }: { src: string; poster: string }) {
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) v.play().catch(() => {});
       else v.pause();
-    }, { threshold: 0.2 });
+    }, { threshold: 0.15 });
     io.observe(v);
     return () => io.disconnect();
   }, []);
 
   return (
-    <video ref={ref} className="edge-hero-fig__video" src={src} poster={poster} muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1} />
+    <video
+      ref={ref}
+      className="edge-hero-film__video"
+      src={src}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-hidden="true"
+      tabIndex={-1}
+    />
   );
 }

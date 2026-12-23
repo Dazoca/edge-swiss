@@ -1763,3 +1763,113 @@ p { margin-block: 0; }
 @media (hover: hover) { .edge-hero-frame--film video { transition: transform 600ms var(--ease-quiet); } .edge-hero-frame--film:hover video { transform: scale(1.02); } }
 @media (prefers-reduced-motion: reduce) { .edge-hero-frame--film video { transition: none !important; transform: none !important; } }
 
+
+/* ================= Premium IV: full-bleed film hero ================= */
+/* Home hero is a full-bleed video stage: the film fills the viewport, one scrim, serif headline
+   bottom-left, countdown digits, one button. The sticky masthead floats transparent over the film
+   and becomes the ivory bar once the hero has scrolled out of view. */
+
+.edge-hero-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 92svh;
+  width: 100%;
+  overflow: hidden;
+  background: #0b0f1a;
+  isolation: isolate;
+}
+@media (min-width: 1024px) { .edge-hero-stage { min-height: 100svh; } }
+
+.edge-hero-film { position: absolute; inset: 0; z-index: 0; }
+.edge-hero-film__video,
+.edge-hero-film > video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  display: block; border: 0;
+}
+/* One scrim: a top wash under the masthead and a floor at the bottom where the type sits. */
+.edge-hero-film::after {
+  content: "";
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(10,14,30,.55) 0%, rgba(10,14,30,0) 22%),
+    linear-gradient(180deg, rgba(10,14,30,0) 38%, rgba(10,14,30,.62) 100%);
+  pointer-events: none;
+}
+
+.edge-hero-copy {
+  position: relative; z-index: 2;
+  margin-top: auto;
+  display: flex; flex-direction: column;
+  gap: 28px;
+  padding-bottom: clamp(28px, 6svh, 72px);
+}
+.edge-hero-copy .h-hero {
+  color: var(--ivory) !important;
+  max-width: 14ch;
+  text-shadow: 0 2px 24px rgba(6, 10, 24, .35);
+}
+.edge-hero-copy .h-hero .ln > span { color: var(--ivory); }
+.edge-hero-copy .h-hero .ln:last-child > span { color: #dfe4f2; }
+
+/* Countdown on film: ivory digits, hairlines, amber live rule as the one accent. */
+.edge-hero-copy [role="timer"] {
+  color: var(--ivory);
+  border-top: 2px solid var(--amber) !important;
+  border-bottom: 1px solid rgba(255,252,248,.28) !important;
+}
+.edge-hero-copy [role="timer"] .font-display { color: var(--ivory) !important; }
+.edge-hero-copy [role="timer"] .meta { color: rgba(255,252,248,.82) !important; }
+.edge-hero-copy [role="timer"] > div + div { border-left-color: rgba(255,252,248,.22) !important; }
+.edge-hero-copy [role="timer"]::before { display: none; }
+
+/* Hero action: the one primary blue fill, 48px, radius 4px. */
+.edge-hero-copy .edge-btn,
+.edge-hero-copy a.edge-btn {
+  min-height: 48px !important; height: 48px !important;
+  border-radius: 4px !important;
+  padding: 0 24px !important;
+  background: var(--blue-ink) !important; border: 1px solid var(--blue-ink) !important; color: var(--ivory) !important;
+  box-shadow: 0 2px 0 0 #16264b !important;
+  font-size: 12px !important; letter-spacing: .06em !important;
+}
+.edge-hero-copy .edge-btn:hover { background: #16264b !important; border-color: #16264b !important; color: var(--ivory) !important; }
+.edge-hero-copy .edge-btn:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
+
+/* Masthead over the film: transparent, ivory links, until the hero leaves the viewport. */
+html[data-hero-page="true"] [data-masthead] { position: fixed; top: 0; left: 0; right: 0; }
+html[data-hero-page="true"][data-hero-off="false"] [data-masthead] {
+  background: linear-gradient(180deg, rgba(10,14,30,.42) 0%, rgba(10,14,30,0) 100%) !important;
+  border-bottom-color: transparent !important;
+  backdrop-filter: none !important;
+  transition: background-color 400ms var(--ease-quiet), border-color 400ms var(--ease-quiet);
+}
+html[data-hero-page="true"][data-hero-off="false"] [data-masthead] a,
+html[data-hero-page="true"][data-hero-off="false"] [data-masthead] .meta { color: var(--ivory) !important; }
+html[data-hero-page="true"][data-hero-off="false"] [data-masthead] svg,
+html[data-hero-page="true"][data-hero-off="false"] [data-masthead] svg * {
+  color: var(--ivory) !important; stroke: var(--ivory) !important; fill: none !important;
+}
+html[data-hero-page="true"][data-hero-off="false"] [data-masthead] [aria-current="page"] { border-bottom-color: var(--ivory) !important; }
+html[data-hero-page="true"][data-hero-off="false"] [data-masthead] a:focus-visible {
+  outline: 2px solid var(--ivory); outline-offset: 4px; border-radius: 2px;
+}
+html[data-hero-page="true"][data-hero-off="false"] [data-masthead] [data-basket-target] {
+  background: var(--ivory) !important; color: var(--blue-ink) !important; border-color: var(--ivory) !important;
+  box-shadow: none !important;
+}
+html[data-hero-page="true"][data-hero-off="false"] [data-masthead] [data-basket-target] .edge-roll,
+html[data-hero-page="true"][data-hero-off="false"] [data-masthead] [data-basket-target] .tabular { color: var(--blue-ink) !important; }
+html[data-hero-page="true"][data-hero-off="false"] [data-masthead] [data-account-link] {
+  border-color: rgba(255,252,248,.55) !important; color: var(--ivory) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-hero-page="true"][data-hero-off="false"] [data-masthead] { transition: none !important; }
+}
+
+/* Tidy: no stray progress rule, no bullet dots over the film. */
+html[data-hero-page="true"] .edge-progress { display: none !important; }
+html[data-hero-page="true"][data-hero-off="false"] [data-masthead] [data-basket-target] > span[aria-hidden],
+html[data-hero-page="true"][data-hero-off="false"] [data-masthead] [data-account-link] > span[aria-hidden] { display: none; }
