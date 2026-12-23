@@ -60,54 +60,48 @@ export default async function Home() {
   return (
     <div className="min-h-screen" data-catalogue={source}>
       <JsonLd data={graph(organizationLd(), websiteLd())} />
-      <Masthead current="/" />
-      {/* {01} Hero */}
-      <HeroCrosshair className="page flex flex-col gap-8 pb-16 pt-8" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
-        <div className="meta flex flex-wrap gap-x-6 gap-y-2 text-ink-muted">
-          <span>{live.number}</span>
-          <span className="edge-live">Live</span>
-          <span>Closes {closes} SAST</span>
-          <span className="ml-auto hidden md:inline">Move the cursor. Find the centre.</span>
-        </div>
-        <div data-xh={`${live.number} · Spot the Ball`}>
-          <Lines
-            as="h1"
-            className="h-hero"
-            lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-cobalt" }]}
-          />
-        </div>
-
-        <div className="flex flex-wrap items-stretch gap-x-6 gap-y-12">
-          <div className="flex min-w-0 flex-[5_1_360px] flex-col justify-between gap-8">
-            <p className="lead max-w-[44ch]">{HOME.heroLead}</p>
-            <div className="flex flex-col gap-3" data-xh={`Closes ${closes} SAST`}>
-              <MetaLabel>{`— ${live.number} · all ${rows.length} prizes close in`}</MetaLabel>
-              <Countdown to={live.closesAt} variant="rule" />
+      <Masthead current="/" over />
+      {/* Film hero: the original design's headline, countdown and one action, laid over the film */}
+      <section className="edge-film" aria-label="Current competition">
+        <div className="edge-film__frame">
+          <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" />
+          <div className="edge-film__scrim" aria-hidden="true" />
+          <div className="edge-film__body">
+            <div className="edge-film__meta meta">
+              <span>{live.number}</span>
+              <span className="edge-live">Live</span>
+              <span>Closes {closes} SAST</span>
             </div>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 self-start" data-xh={`From ${rand(minPrice)} a ticket · one pick`}>
-              <Button href="#prizes" variant="ink">{`Choose your prize · from ${rand(minPrice)} a ticket →`}</Button>
-              <Link href="/prizes" className="border-b border-current py-[10px] font-medium transition-colors hover:text-cobalt">
-                See all {rows.length} prizes ↗
-              </Link>
+            <h1 className="edge-film__head">
+              {HOME.heroTitle}
+              <br />
+              {HOME.heroTurn}
+            </h1>
+            <div>
+              <MetaLabel className="edge-film__label">{live.number} · all {rows.length} prizes close in</MetaLabel>
+              <div className="edge-film__rule">
+                <Countdown to={live.closesAt} variant="rule" />
+              </div>
             </div>
+            <Link href="#prizes" className="edge-film__cta">{`Play from ${rand(minPrice)} →`}</Link>
           </div>
-
-          <figure className="m-0 min-w-0 flex-[7_1_420px]" data-xh={`${rows.length} prizes · ${liveCount} live`}>
-            <Link href="/prizes" className="edge-hero-fig edge-hero-fig--video edge-reg field-ink" data-sr data-wipe="lilac" data-wipe-word="Prizes" aria-label={`Film of the prizes. See all ${rows.length} prizes`}>
-              <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" />
-              <i aria-hidden="true" />
-              <i aria-hidden="true" />
-              <span className="meta absolute right-4 top-4 bg-[#f2f1ed] px-3 py-2 text-[#0a0a0a]">
-                Prize or cash alternative
-              </span>
-            </Link>
-            <figcaption className="meta flex justify-between gap-4 border-b border-rule py-3 text-ink-muted">
-              <span>Cars · Gold · Watches · Travel · Tech · Cash</span>
-              <span>{rows.length} prizes · {liveCount} live</span>
-            </figcaption>
-          </figure>
         </div>
-      </HeroCrosshair>
+      </section>
+
+      <section className="page">
+        <div className="grid-12 edge-sec items-start gap-y-6">
+          <p className="lead col-span-4 max-w-[44ch] md:col-span-6 lg:col-span-5">{HOME.heroLead}</p>
+          <div className="col-span-4 flex flex-wrap items-center gap-x-8 gap-y-4 md:col-span-6 lg:col-span-6 lg:col-start-7 lg:justify-end">
+            <Link href="/prizes" className="border-b border-current py-[10px] font-medium transition-opacity hover:opacity-70">
+              See all {rows.length} prizes ↗
+            </Link>
+            <Link href="#how" className="border-b border-current py-[10px] font-medium transition-opacity hover:opacity-70">
+              How it works ↓
+            </Link>
+          </div>
+        </div>
+      </section>
+
 
       <Ticker
         tone="line"
@@ -126,7 +120,7 @@ export default async function Home() {
 
       {/* {02} Prize list */}
       <section className="page" id="prizes">
-        <div className="grid-12 py-16 lg:py-24">
+        <div className="grid-12 edge-sec">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{`${HOME.prizeListLabel}`}</MetaLabel>
             <span className="flex items-center gap-4">
@@ -164,9 +158,9 @@ export default async function Home() {
       </div>
 
       {/* {03} How it works */}
-      <section className="page field-lilac relative overflow-hidden">
+      <section id="how" className="page field-lilac field-tint relative overflow-hidden">
         <Pitch className="pointer-events-none absolute -right-[40%] top-1/2 w-[170%] -translate-y-1/2 text-[color:var(--rule)] md:-right-[8%] md:w-[72%]" />
-        <div className="grid-12 relative py-16 lg:py-24">
+        <div className="grid-12 edge-sec relative">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{`${HOME.howLabel}`}</MetaLabel>
             <MetaLabel>4 steps</MetaLabel>
@@ -211,7 +205,7 @@ export default async function Home() {
 
       {/* {04} Last result */}
       <section className="page field-ink">
-        <div className="grid-12 py-16 lg:py-24">
+        <div className="grid-12 edge-sec">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{`${HOME.resultLabel}`}</MetaLabel>
             <MetaLabel>Published {RECENT_RESULT.published}</MetaLabel>
@@ -258,7 +252,7 @@ export default async function Home() {
 
       {/* {05} Closing call */}
       <section className="page field-cobalt">
-        <div className="grid-12 items-end gap-y-10 py-16 lg:py-28">
+        <div className="grid-12 edge-sec items-end gap-y-10">
           <div className="col-span-4 md:col-span-6 lg:col-span-8">
             <MetaLabel className="text-ink">{`${liveCount} prizes live now`}</MetaLabel>
             <Lines

@@ -6,7 +6,7 @@ import { rand } from "@/lib/utils";
 import { priceOrder, type DiscountTier } from "@/lib/discount";
 
 /** Header basket button: ticket count and running total. Lime once it holds a ticket. */
-export function BasketLink({ prices = {}, tiers = [], className = "" }: { prices?: Record<string, number>; tiers?: DiscountTier[]; className?: string }) {
+export function BasketLink({ prices = {}, tiers = [], className = "", compact }: { prices?: Record<string, number>; tiers?: DiscountTier[]; className?: string; compact?: boolean }) {
   const b = useBasket();
   const n = ticketCount(b);
   const subtotal = Object.entries(b.items).reduce((a, [slug, q]) => a + q * (prices[slug] ?? 0), 0);
@@ -20,9 +20,7 @@ export function BasketLink({ prices = {}, tiers = [], className = "" }: { prices
         n > 0 ? "border-signal bg-signal text-on-signal" : "border-ink text-ink"
       } ${className}`}
     >
-      <span><span className="hidden sm:inline">Basket · </span><span className="edge-roll"><span key={n} className={n > 0 ? "eg-tick" : undefined}>{String(n).padStart(2, "0")}</span></span></span>
-      <span className="sm:hidden" aria-hidden>·</span><span className="edge-roll inline-block"><span key={total}>{rand(total)}</span></span>
-      <span className="hidden sm:inline">→</span>
+      <span className="edge-roll inline-block"><span key={total}>{rand(total)}</span></span>
     </Link>
   );
 }
