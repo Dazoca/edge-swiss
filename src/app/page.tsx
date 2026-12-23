@@ -2,10 +2,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { ManaMasthead } from "@/components/mana/ManaMasthead";
 import { ManaFooter } from "@/components/mana/ManaFooter";
-import { ManaStageArt, ManaFlower, ManaMascot } from "@/components/mana/ManaArt";
+import { ManaStageArt, ManaMascot, ManaClouds, ManaHorizon, ManaSkyline, ManaGrass } from "@/components/mana/ManaArt";
 import { ManaArcText } from "@/components/mana/ManaArcText";
 import { ManaBenefit } from "@/components/mana/ManaBenefit";
 import { ManaGameControl } from "@/components/mana/ManaGameControl";
+import { ManaMarquee } from "@/components/mana/ManaMarquee";
+import { ManaMotion } from "@/components/mana/ManaMotion";
 import { QuickAddButton } from "@/components/prizes/QuickAddButton";
 import { Countdown } from "@/components/raster/Countdown";
 import { QuickAddHost } from "@/components/prizes/QuickAdd";
@@ -34,6 +36,15 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: `${HOME_TITLE} · Edge Swiss`, description: DEFAULT_DESCRIPTION },
 };
 
+const CLAIMS = [
+  "Spot the ball",
+  "Pick your spot",
+  "Closest eye wins",
+  "One competition",
+  "Many prizes",
+  "Skill, not luck",
+];
+
 export default async function Home() {
   const RECENT_RESULT = await latestResult();
   const [rows, tiers] = await Promise.all([playRows(), discountTiers()]);
@@ -42,8 +53,9 @@ export default async function Home() {
   if (!live || rows.length === 0) {
     return (
       <div className="man" data-catalogue={source}>
+        <ManaMotion />
         <ManaMasthead current="/" />
-        <section className="man-stage" style={{ paddingBlock: 96 }}>
+        <section className="man-stage" data-mana-stage style={{ paddingBlock: 96 }}>
           <ManaStageArt />
           <div className="man-wrap man-stage__inner" style={{ paddingBottom: 96 }}>
             <p className="man-caps">Between competitions</p>
@@ -75,36 +87,38 @@ export default async function Home() {
     .replace(",", " ·");
 
   const liveCount = rows.filter((r) => r.live).length;
-  const minPrice = Math.min(...rows.map((r) => r.priceCents));
   const featured = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)].slice(0, 3);
   const heroPrize = featured[0];
   const heroPhoto = heroPrize?.photo;
   const diptychPairs = [featured[1], featured[2]]
     .filter((r): r is NonNullable<typeof r> => Boolean(r && r.photo))
-    .map((r) => ({ src: r.photo as string, name: r.prizeName }));
+    .map((r) => ({ src: r.photo as string, name: r.prizeName, number: r.number }));
+  // Four tiles, photo where there is one, typographic word where there is not (no empty cells).
+  const collage = [...rows.filter((r) => Boolean(r.photo)), ...rows.filter((r) => !r.photo)].slice(0, 4);
 
   return (
     <div className="man" data-catalogue={source}>
+      <ManaMotion />
       <JsonLd data={graph(organizationLd(), websiteLd())} />
       <ManaMasthead current="/" />
 
-      {/* 1 — Green illustrated opening */}
-      <section className="man-stage" aria-labelledby="man-hero-title">
+      {/* 1 — Green illustrated opening: full-bleed stage, cropped motifs, prize bottom-clipped */}
+      <section className="man-stage" data-mana-stage aria-labelledby="man-hero-title">
         <ManaStageArt />
         <div className="man-wrap man-stage__inner">
-          <div className="man-stage__meta">
+          <div className="man-stage__meta" data-mana-reveal>
             <span className="man-live"><i aria-hidden="true" /> Live</span>
             <span>{live.number}</span>
             <span>Closes {closes} SAST</span>
             <span className="man-muted">{liveCount} prizes live</span>
           </div>
 
-          <h1 id="man-hero-title" className="man-section" style={{ marginTop: 18, maxWidth: "18ch" }}>
+          <h1 id="man-hero-title" className="man-hero-title" data-mana-reveal>
             Spot the ball. <br />Wear the win.
           </h1>
 
           {heroPrize ? (
-            <div className="man-stage__prize">
+            <div className="man-stage__prize" data-mana-tilt>
               {heroPhoto ? (
                 <Image
                   src={heroPhoto}
@@ -121,7 +135,7 @@ export default async function Home() {
             </div>
           ) : null}
 
-          <div className="man-stage__actions">
+          <div className="man-stage__actions" data-mana-reveal data-mana-stagger>
             <Link href="/prizes" className="man-circle" aria-label="See prizes">←</Link>
             <Link href="/prizes" className="man-pill man-pill--green">Add a ticket</Link>
             <Link href="/prizes" className="man-pill man-pill--paper">See prizes</Link>
@@ -135,12 +149,18 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* Claims marquee: the whole promise, rolling */}
+      <ManaMarquee words={CLAIMS} tone="ink" speed={52} />
+
       {/* 2 — Conversational question + benefit cards */}
       <section className="man-wrap man-question" aria-labelledby="man-question-title">
-        <h2 id="man-question-title" className="man-section">
-          You look. You pick. <br />The closest eye wins.
-        </h2>
-        <div className="man-benefits">
+        <div className="man-question__head" data-mana-reveal>
+          <h2 id="man-question-title" className="man-section man-question__title">
+            You look. You pick. <br />The closest eye wins.
+          </h2>
+          <p className="man-small man-question__sub">(the whole of it — two moves and a steady eye)</p>
+        </div>
+        <div className="man-benefits" data-mana-reveal>
           <ManaBenefit kind="accuracy" title="Accuracy" body="Mark where the ball was. The shortest straight-line pick wins the prize." />
           <ManaBenefit kind="prizes" title="Prizes" body="Cars, gold, watches, travel, tech and cash. One competition, many prizes." />
           <ManaBenefit kind="skill" title="Skill" body="Five judges set the mark. No draw, no random number — the closest pick takes it." />
@@ -150,11 +170,11 @@ export default async function Home() {
 
       {/* 3 — Full-bleed diptych photo interlude */}
       {diptychPairs.length > 0 ? (
-        <section className="man-diptych" aria-label="This week's prizes">
+        <section className="man-diptych" aria-label="This week's prizes" data-mana-reveal>
           {diptychPairs.map((p, i) => (
-            <div className="man-diptych__cell" key={p.src + i}>
+            <div className="man-diptych__cell" key={p.src + i} data-mana-stagger>
               <Image src={p.src} alt={p.name} fill sizes="(min-width: 768px) 50vw, 100vw" />
-              <span className="man-diptych__cap">{p.name}</span>
+              <span className="man-diptych__cap">{p.number} · {p.name}</span>
             </div>
           ))}
         </section>
@@ -162,17 +182,17 @@ export default async function Home() {
 
       {/* 4 — Monumental chapter word + browse strip */}
       <section className="man-wrap man-browse" aria-labelledby="man-prizes-title">
-        <div className="man-browse__head">
+        <div className="man-browse__head" data-mana-reveal>
           <h2 id="man-prizes-title" className="man-display">Prizes</h2>
           <Link href="/prizes" className="man-utility">See all prizes →</Link>
         </div>
 
-        <div className="man-strip">
+        <div className="man-strip" data-mana-reveal>
           {featured.map((row, i) => {
             const tones = ["green", "yellow", "blue", "pink"] as const;
             const tone = tones[i % tones.length];
             return (
-              <article key={row.slug} className={"man-tile man-tile--" + tone}>
+              <article key={row.slug} className={"man-tile man-tile--" + tone} data-mana-stagger>
                 <div className="man-tile__bg" />
                 <div className="man-tile__body">
                   <div className="man-tile__top">
@@ -205,28 +225,30 @@ export default async function Home() {
             </div>
           ))}
         </div>
-
       </section>
 
-      {/* 5 — Yellow social scene */}
+      {/* 5 — Yellow social scene: staggered collage, arch sculpture, soft cream curve on top */}
       <section className="man-social" aria-labelledby="man-social-title">
-        <ManaFlower className="man-flower" size={120} />
+        <svg className="man-social__curve" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0h1440v18c-240 54-470 70-720 44C470 38 240 22 0 26z" fill="var(--m-canvas)" />
+        </svg>
         <div className="man-wrap man-social__inner">
-          <div className="man-collage">
-            {featured
-              .filter((row) => Boolean(row.photo))
-              .map((row) => (
-                <figure key={row.slug}>
-                  <Image src={row.photo as string} alt={row.prizeName} fill sizes="(min-width: 900px) 24vw, 45vw" />
-                </figure>
-              ))}
-            <figure>
-              <Image src="/video/hero-poster.jpg" alt="Spot the Ball match photo" fill sizes="(min-width: 900px) 24vw, 45vw" />
-            </figure>
+          <div className="man-collage" data-mana-reveal>
+            {collage.map((row, i) => (
+              <figure key={row.slug} className={"man-collage__f man-collage__f--" + (i + 1)} data-mana-stagger>
+                {row.photo ? (
+                  <Image src={row.photo} alt={row.prizeName} fill sizes="(min-width: 900px) 24vw, 45vw" />
+                ) : (
+                  <span className="man-collage__word" aria-hidden="true">
+                    <b>{row.number}</b>
+                    <i>{row.kind || "Prize"}</i>
+                  </span>
+                )}
+              </figure>
+            ))}
           </div>
-          <div style={{ position: "relative" }}>
-            <ManaArcText className="man-arc" text="Closest pick wins" />
-            <ManaFlower className="man-flower" size={96} style={{ right: "-4%", top: "-14%" }} />
+          <div className="man-social__copy" data-mana-reveal>
+            <ManaArcText className="man-arc--social" text="Spot the ball · Pick your spot ·" />
             <h2 id="man-social-title" className="man-social__heading">
               The closest pick <br />takes it all.
             </h2>
@@ -242,9 +264,13 @@ export default async function Home() {
       </section>
 
       {/* 6 — Illustrated playground closing */}
-      <section className="man-wrap man-playground" aria-labelledby="man-play-title">
-        <div className="man-playground__inner">
-          <div>
+      <section className="man-playground" aria-labelledby="man-play-title">
+        <div className="man-playground__sky" aria-hidden="true">
+          <ManaSkyline className="man-playground__skyline" />
+          <ManaClouds className="man-playground__clouds" />
+        </div>
+        <div className="man-wrap man-playground__inner">
+          <div className="man-playground__copy" data-mana-reveal>
             <h2 id="man-play-title" className="man-section">Come and play.</h2>
             <p className="man-body" style={{ maxWidth: "36ch", marginTop: 16 }}>
               No purchase needed to practise. Warm your eye, then go for the prize.
@@ -254,11 +280,15 @@ export default async function Home() {
               <Link href="/practice" className="man-utility">Free practice</Link>
             </div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 20 }}>
-            <ManaMascot className="" />
-            <ManaGameControl />
+          <div className="man-playground__stage">
+            <ManaMascot className="man-playground__mascot" />
+            <div className="man-playground__control">
+              <ManaGameControl />
+            </div>
           </div>
         </div>
+        <ManaGrass className="man-playground__grass" />
+        <ManaHorizon className="man-horizon" />
       </section>
 
       <ManaFooter />

@@ -3,9 +3,8 @@
 import { useRef, useState } from "react";
 
 /**
- * A tiny reaction game: press when the ball turns yellow. It is a working, keyboard-accessible,
- * no-stakes plaything that echoes the spot-the-ball skill loop (it does not touch picks, basket or
- * game state).
+ * Playground console: a small quick-eye reaction drill (press when the ball turns yellow).
+ * Keyboard accessible, haptic where available, no stakes, no picks, no basket ties.
  */
 export function ManaGameControl() {
   const [phase, setPhase] = useState<"idle" | "wait" | "go" | "done">("idle");
@@ -13,6 +12,15 @@ export function ManaGameControl() {
   const [trials, setTrials] = useState(0);
   const t0 = useRef<number | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const btn = useRef<HTMLButtonElement>(null);
+
+  const buzz = (ms: number) => {
+    try {
+      navigator.vibrate?.(ms);
+    } catch {
+      /* haptics are optional */
+    }
+  };
 
   const clear = () => {
     if (timer.current) clearTimeout(timer.current);
@@ -23,10 +31,14 @@ export function ManaGameControl() {
     clear();
     setPhase("wait");
     setMs(null);
-    timer.current = setTimeout(() => {
-      t0.current = performance.now();
-      setPhase("go");
-    }, 600 + Math.random() * 1400);
+    timer.current = setTimeout(
+      () => {
+        t0.current = performance.now();
+        setPhase("go");
+        buzz(12);
+      },
+      700 + Math.random() * 1400,
+    );
   };
 
   const hit = () => {
@@ -41,29 +53,46 @@ export function ManaGameControl() {
       return;
     }
     if (phase === "go" && t0.current != null) {
-      setMs(Math.round(performance.now() - t0.current));
+      const v = Math.round(performance.now() - t0.current);
+      setMs(v);
       setTrials((n) => n + 1);
       setPhase("done");
+      buzz(8);
     }
   };
 
+  const label =
+    phase === "idle"
+      ? "Start the drill"
+      : phase === "wait"
+        ? "Wait for yellow…"
+        : phase === "go"
+          ? "Now!"
+          : trials > 0
+            ? `Again${ms != null ? ` · ${ms} ms` : ""}`
+            : "Try again";
+
   return (
-    <div className="man-game">
-      <p className="man-caps m-0">Quick-eye drill</p>
-      <p className="man-game__flip" aria-live="polite">
-        {phase === "idle" && "⚪"}
-        {phase === "wait" && "⚪"}
-        {phase === "go" && "🟡"}
-        {phase === "done" && (ms != null ? `${ms} ms` : "Too soon")}
-      </p>
-      <button type="button" className="man-game__btn" onClick={hit}>
-        {phase === "idle" && "Start the drill"}
-        {phase === "wait" && "Wait for yellow…"}
-        {phase === "go" && "Now!"}
-        {phase === "done" && (trials > 0 ? `Again · best ${ms != null ? ms + " ms" : "—"}` : "Try again")}
+    <div className={`man-game man-game--${phase}`} data-phase={phase}>
+      <div className="man-game__head">
+        <p className="man-caps m-0">Quick-eye drill</p>
+        <p className="man-caps m-0 man-game__phase" aria-live="polite">
+          {phase === "idle" ? "Ready" : phase === "wait" ? "Hold" : phase === "go" ? "Go" : ms != null ? `${ms} ms` : "Too soon"}
+        </p>
+      </div>
+
+      <div className="man-game__stage" aria-hidden="true">
+        <span className="man-game__ball" />
+        <span className="man-game__stripe man-game__stripe--a" />
+        <span className="man-game__stripe man-game__stripe--b" />
+      </div>
+
+      <button key={phase} ref={btn} type="button" className="man-game__btn" onClick={hit} data-phase={phase}>
+        {label}
       </button>
-      <p className="man-small m-0" style={{ opacity: 0.7 }}>
-        {trials > 0 ? `${trials} ${trials === 1 ? "run" : "runs"} so far. ` : ""}Practice only — no tickets, no stakes.
+
+      <p className="man-small m-0 man-game__note">
+        {trials > 0 ? `${trials} ${trials === 1 ? "run" : "runs"}. ` : ""}Practice only — no tickets, no stakes.
       </p>
     </div>
   );

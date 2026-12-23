@@ -21,7 +21,7 @@ export function ManaFlower({ className, tone = "var(--m-pink)", size = 96, style
 /** Leaf sprig. */
 export function ManaLeaf({ className, tone = "var(--m-deep-green)" }: { className?: string; tone?: string }) {
   return (
-    <svg className={className} viewBox="0 0 80 120" aria-hidden="true">
+    <svg className={className} viewBox="0 0 80 120" width="100%" height="100%" aria-hidden="true">
       <path d="M40 118C40 80 38 40 40 4" stroke={tone} strokeWidth="3" fill="none" />
       <ellipse cx="22" cy="42" rx="18" ry="9" fill={tone} transform="rotate(-38 22 42)" />
       <ellipse cx="58" cy="60" rx="18" ry="9" fill={tone} transform="rotate(38 58 60)" />
@@ -33,7 +33,7 @@ export function ManaLeaf({ className, tone = "var(--m-deep-green)" }: { classNam
 /** Eight-point starburst. */
 export function ManaStar({ className, tone = "var(--m-yellow)" }: { className?: string; tone?: string }) {
   return (
-    <svg className={className} viewBox="0 0 100 100" aria-hidden="true">
+    <svg className={className} viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
       <path
         d="M50 0l9 30 24-22-13 29 30 6-30 9 22 24-29-13-6 30-9-30-24 22 13-29-30-6 30-9-22-24 29 13 6-30z"
         fill={tone}
@@ -44,22 +44,36 @@ export function ManaStar({ className, tone = "var(--m-yellow)" }: { className?: 
   );
 }
 
-/** Full-bleed leaf-green opening stage background: scattered flowers, leaves, starbursts. */
+/**
+ * Full-bleed leaf-green opening stage: motifs cropped at the edges (never floating mid-field).
+ * Each motif is its own positioned element so it can drift at its own speed on scroll
+ * ([data-mana-drift] — see ManaMotion). Decorative: aria-hidden, no hit area.
+ */
 export function ManaStageArt() {
   return (
-    <svg className="man-stage__art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g opacity="0.95">
-        <ManaFlowerAt x={90} y={120} size={150} tone="var(--m-pink)" />
-        <ManaFlowerAt x={1200} y={70} size={190} tone="var(--m-yellow)" />
-        <ManaFlowerAt x={1050} y={620} size={120} tone="var(--m-blue)" />
-        <ManaFlowerAt x={230} y={560} size={110} tone="var(--m-yellow)" />
-        <ManaLeafAt x={300} y={250} size={130} tone="var(--m-deep-green)" rotate={-10} />
-        <ManaLeafAt x={1140} y={380} size={120} tone="var(--m-deep-green)" rotate={14} />
-        <ManaStarAt x={60} y={360} size={70} tone="var(--m-yellow)" />
-        <ManaStarAt x={1320} y={480} size={60} tone="var(--m-white)" />
-        
-      </g>
-    </svg>
+    <div className="man-stage__art" aria-hidden="true">
+      <span className="man-motif man-motif--a" data-mana-drift="0.055">
+        <ManaFlower tone="var(--m-pink)" size={190} />
+      </span>
+      <span className="man-motif man-motif--b" data-mana-drift="-0.04">
+        <ManaFlower tone="var(--m-yellow)" size={250} />
+      </span>
+      <span className="man-motif man-motif--c" data-mana-drift="0.085">
+        <ManaFlower tone="var(--m-blue)" size={150} />
+      </span>
+      <span className="man-motif man-motif--d" data-mana-drift="-0.065">
+        <ManaLeaf tone="var(--m-deep-green)" />
+      </span>
+      <span className="man-motif man-motif--e" data-mana-drift="0.03">
+        <ManaLeaf tone="var(--m-deep-green)" />
+      </span>
+      <span className="man-motif man-motif--f" data-mana-drift="0.11">
+        <ManaStar tone="var(--m-yellow)" />
+      </span>
+      <span className="man-motif man-motif--g" data-mana-drift="-0.09">
+        <ManaStar tone="var(--m-white)" />
+      </span>
+    </div>
   );
 }
 
@@ -226,6 +240,44 @@ export function ManaEmblem({ kind }: { kind: "accuracy" | "prizes" | "skill" | "
       <path d="M40 110c0-34 20-58 47-58 26 0 46 22 46 54 0 20-14 34-34 34H54c-8 0-14-6-14-14z" fill="var(--m-white)" stroke="var(--m-ink)" strokeWidth="4" />
       <path d="M58 100l18 16 38-38" stroke="var(--m-deep-green)" strokeWidth="7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <circle cx="128" cy="54" r="14" fill="var(--m-red)" />
+    </svg>
+  );
+}
+
+/**
+ * Playground foreground: the mascot stands on a flat grass cut (so the control sits over the legs)
+ * and a halftone skyline gives the closing scene a horizon to stand on.
+ */
+export function ManaGrass({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 96c120-26 240-36 360-24s240 34 360 30 240-30 360-38 240-4 360 18v58H0z" fill="var(--m-stage)" />
+      <path
+        d="M0 96c120-26 240-36 360-24s240 34 360 30 240-30 360-38 240-4 360 18"
+        fill="none"
+        stroke="var(--m-ink)"
+        strokeWidth="1"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  );
+}
+
+/** Halftone sun-disc and a row of small stars: the playground sky. */
+export function ManaSkyline({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 1200 360" aria-hidden="true">
+      <defs>
+        <pattern id="man-sky-dots" width="12" height="12" patternUnits="userSpaceOnUse">
+          <circle cx="3" cy="3" r="2.2" fill="var(--m-navy)" />
+        </pattern>
+      </defs>
+      <circle cx="940" cy="110" r="120" fill="url(#man-sky-dots)" opacity="0.55" />
+      <circle cx="940" cy="110" r="120" fill="none" stroke="var(--m-navy)" strokeWidth="2" opacity="0.5" />
+      <g fill="var(--m-yellow)" stroke="var(--m-ink)" strokeWidth="2">
+        <path d="M160 200l6 22 18-16-9 21 22 5-22 7 16 18-21-10-5 22-7-22-18 16 9-21-22-5 22-7-16-18 21 10 5-22z" />
+        <path d="M420 96l5 17 14-12-7 16 17 4-17 5 12 14-16-8-4 17-5-17-14 12 7-16-17-4 17-5-12-14 16 8 4-17z" />
+      </g>
     </svg>
   );
 }

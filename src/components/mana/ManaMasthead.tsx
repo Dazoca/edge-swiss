@@ -4,6 +4,7 @@ import { BasketLink } from "@/components/basket/BasketLink";
 import { AccountLink } from "@/components/auth/AccountLink";
 import { HeaderHeight } from "@/components/raster/HeaderHeight";
 import { discountTiers, priceMap } from "@/lib/data/rows";
+import { ManaFontPreload } from "./ManaFontPreload";
 
 const NAV = [
   { label: "Prizes", href: "/prizes" },
@@ -22,6 +23,7 @@ export async function ManaMasthead({ current }: { current?: string }) {
   const [prices, tiers] = await Promise.all([priceMap(), discountTiers()]);
   return (
     <header data-masthead className="man-head">
+      <ManaFontPreload />
       <HeaderHeight />
       <div className="man-band" role="note">
         <p className="m-0">

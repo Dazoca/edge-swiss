@@ -12,6 +12,16 @@
   font-display: swap;
 }
 
+/* A real light grotesk for the monumental display lines (Instrument Sans has no light cut).
+   Archivo ExtraLight (weight class 250) — display voice only; body copy stays Instrument Sans 400. */
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-latin-200-normal.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
 .man {
   /* Mana palette */
   --m-canvas: #fef7e6;      /* vanilla cream — reading / closing canvas */
@@ -27,7 +37,8 @@
 
   /* Mana type */
   --m-font: "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --m-t-display: clamp(3.6rem, 22vw, 334px);
+  --m-font-display: "Archivo", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --m-t-display: clamp(7.5rem, 26vw, 334px);
   --m-t-section: clamp(2.4rem, 5.6vw, 81px);
   --m-t-tile: clamp(1.7rem, 2.8vw, 40px);
   --m-t-body: clamp(1.05rem, 1.25vw, 28.5px);
@@ -61,12 +72,17 @@
 
 /* ---------- Type: light uppercase grotesk, tracking normal (never spaced) ---------- */
 .man-display {
+  font-family: var(--m-font-display);
   font-size: var(--m-t-display);
   font-weight: 300;
   line-height: 0.84;
   letter-spacing: normal;
   text-transform: uppercase;
   margin: 0;
+}
+.man-section,
+.man-tile-title {
+  font-family: var(--m-font-display);
 }
 .man-section {
   font-size: var(--m-t-section);
@@ -79,12 +95,13 @@
 .man-tile-title {
   font-size: var(--m-t-tile);
   font-weight: 300;
+  font-weight: 300;
   line-height: 0.95;
   letter-spacing: normal;
   text-transform: uppercase;
   margin: 0;
 }
-.man-body { font-size: var(--m-t-body); line-height: 1.28; font-weight: 400; }
+.man-body { font-size: var(--m-t-body); line-height: 1.22; font-weight: 400; }
 .man-small { font-size: var(--m-t-small); line-height: 1.35; font-weight: 400; }
 .man-caps { font-size: var(--m-t-small); line-height: 1.2; font-weight: 400; text-transform: uppercase; }
 .man-action { font-size: var(--m-t-action); font-weight: 400; line-height: 1; }
@@ -634,4 +651,652 @@ body:has(.man) .edge-ruler { display: none !important; }
   background: var(--m-canvas); border: 1px solid var(--m-ink); border-radius: 18px;
   font-size: clamp(2.4rem, 7vw, 96px); font-weight: 400; line-height: 0.85; text-transform: uppercase;
   text-align: center; padding: 20px;
+}
+
+/* =====================================================================
+   MANA · SECOND PASS — motion, hero figure-ground, typographic sculpture
+   All transform/opacity. Nothing bounces. Reduced motion shows the rest state.
+   ===================================================================== */
+
+/* ---------- Scroll reveal: rise 24px + fade, 500ms, staggered 60ms ----------
+   Hidden until IntersectionObserver marks the element in; the no-JS / pre-JS state is visible
+   because the animation is applied only when [data-mana-in] is present (see below). */
+.man [data-mana-reveal] {
+  opacity: 1;
+  transform: none;
+}
+.man [data-mana-reveal][data-mana-in] {
+  animation: man-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes man-rise {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Staggered children: 60ms apart, each only runs once its parent is in. */
+.man [data-mana-reveal][data-mana-in] > [data-mana-stagger] {
+  animation: man-rise-child 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--mana-stagger, 0ms);
+}
+@keyframes man-rise-child {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* ---------- Hero: full-bleed stage with a fixed-ish height and edge-cropped motifs ---------- */
+.man-stage {
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+@media (min-width: 1024px) {
+  .man-stage { min-height: 900px; }
+}
+
+.man-hero-title {
+  font-family: var(--m-font-display);
+  font-weight: 300;
+  font-size: clamp(2.6rem, 6.4vw, 96px);
+  line-height: 0.9;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  margin: 18px 0 0;
+  max-width: 18ch;
+}
+
+.man-stage__inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding-bottom: 0;
+}
+.man-stage__meta {
+  margin-top: clamp(18px, 3vw, 42px);
+}
+
+/* Prize: large, tilted, bottom-clipped by the stage edge (overflow: hidden on the stage). */
+.man-stage__prize {
+  margin: clamp(26px, 4vw, 52px) auto 0;
+  width: min(760px, 86vw);
+  aspect-ratio: 4 / 3;
+  transform: rotate(-3.2deg);
+  will-change: transform;
+  margin-bottom: -12%;
+}
+.man-stage__prize img {
+  border-radius: 2px;
+  box-shadow: none;
+  border: 1px solid var(--m-ink);
+}
+.man-stage__prize-tag {
+  left: -12px;
+  bottom: 14%;
+  border-radius: 2px;
+  box-shadow: 0 3px 0 var(--m-navy);
+  z-index: 2;
+}
+
+/* Actions sit low-centre over the clipped prize. */
+.man-stage__actions {
+  position: relative;
+  z-index: 3;
+  margin-top: -2px;
+  padding-block: 22px 30px;
+}
+
+/* Countdown: a quiet mono-ish caption pinned bottom-left of the stage. */
+.man-stage__count {
+  margin-top: auto;
+  border-top: 1px solid color-mix(in srgb, var(--m-ink) 45%, transparent);
+  padding-block: 10px 16px;
+  font-variant-numeric: tabular-nums;
+  align-items: end;
+  justify-content: flex-start;
+  gap: 28px;
+}
+.man-stage__count [role="timer"] {
+  border: 0 !important;
+  display: inline-flex !important;
+  gap: 18px;
+  flex: 0 0 auto;
+}
+.man-stage__count [role="timer"] > div {
+  flex: 0 0 auto !important;
+  border-left: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+.man-stage__count [role="timer"] span:first-child {
+  font-family: var(--m-font) !important;
+  font-size: clamp(18px, 1.7vw, 26px) !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+  line-height: 1 !important;
+}
+.man-stage__count [role="timer"] span:last-child {
+  font-size: 11px !important;
+  text-transform: uppercase;
+  opacity: 0.66;
+}
+.man-stage__count .man-caps {
+  font-size: 13px;
+  max-width: 16ch;
+  line-height: 1.15;
+}
+
+/* ---------- Hero motifs: each its own layer, cropped at the edges ---------- */
+.man-stage__art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.man-motif {
+  position: absolute;
+  display: block;
+  will-change: transform;
+}
+.man-motif svg { display: block; }
+
+/* a: pink flower, top-left, half off the corner */
+.man-motif--a { top: -70px; left: -70px; }
+/* b: yellow flower, top-right, cropped */
+.man-motif--b { top: -110px; right: -90px; }
+/* c: blue flower, bottom-right, mostly off-canvas */
+.man-motif--c { bottom: -60px; right: -60px; }
+/* d/e: leaves cropped mid-field edges, never floating in the centre */
+.man-motif--d { top: 30%; left: -42px; width: 130px; height: 170px; transform: rotate(-14deg); }
+.man-motif--e { top: 44%; right: -34px; width: 110px; height: 150px; transform: rotate(12deg); }
+/* f/g: starbursts clipping the corners */
+.man-motif--f { bottom: 8%; left: 4%; width: 84px; height: 84px; }
+.man-motif--g { top: 26%; right: 8%; width: 64px; height: 64px; }
+
+@media (max-width: 767.98px) {
+  .man-motif--a, .man-motif--b, .man-motif--c { width: 150px; height: 150px; }
+  .man-motif--d, .man-motif--e { display: none; }
+  .man-motif--f { width: 56px; height: 56px; bottom: 4%; }
+  .man-motif--g { width: 44px; height: 44px; top: 30%; }
+}
+
+/* ---------- Marquee: seamless CSS transform loop ---------- */
+.man-marquee {
+  position: relative;
+  overflow: hidden;
+  --man-mq-fade: 40px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--man-mq-fade), #000 calc(100% - var(--man-mq-fade)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--man-mq-fade), #000 calc(100% - var(--man-mq-fade)), transparent 100%);
+  border-top: 1px solid var(--m-ink);
+  border-bottom: 1px solid var(--m-ink);
+  background: var(--m-ink);
+  color: var(--m-yellow);
+  padding-block: 14px;
+}
+.man-marquee--yellow { background: var(--m-yellow); color: var(--m-ink); }
+.man-marquee--green { background: var(--m-stage); color: var(--m-ink); }
+.man-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: man-marquee 46s linear infinite;
+  will-change: transform;
+}
+.man-marquee__pass {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding-right: 0;
+}
+.man-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--m-font-display);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.4vw, 40px);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-inline: 26px;
+}
+.man-marquee__dot {
+  font-style: normal;
+  padding-left: 26px;
+  opacity: 0.55;
+}
+@keyframes man-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+/* ---------- Benefit cards: rest rotation, straighten + lift on hover, tactile press ---------- */
+.man-benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+  align-items: start;
+  margin-top: clamp(28px, 4vw, 54px);
+}
+.man-benefit {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.man-benefit:nth-child(1) { transform: rotate(-2deg) translateY(0); }
+.man-benefit:nth-child(2) { transform: rotate(1.5deg) translateY(18px); }
+.man-benefit:nth-child(3) { transform: rotate(-1deg) translateY(6px); }
+.man-benefit:nth-child(4) { transform: rotate(2deg) translateY(24px); }
+.man-benefit:hover {
+  transform: rotate(0deg) translateY(-7px);
+  z-index: 2;
+}
+@media (min-width: 1024px) {
+  .man-benefit:nth-child(2), .man-benefit:nth-child(4) { margin-top: 26px; }
+}
+
+/* Card caps: red on every card, one navied badge for the alternating tone the brief asks for */
+.man-benefit .man-benefit__cap { background: var(--m-red); color: var(--m-ink); border-radius: 3px; }
+.man-benefit:nth-child(even) .man-benefit__cap { background: var(--m-red); }
+.man-benefit { border-radius: 4px; background: var(--m-white); }
+.man-benefit__cap { font-size: 14px; text-transform: uppercase; padding: 12px 16px; }
+.man-benefit__emblem svg { width: 173px; height: 173px; max-width: 78%; }
+.man-benefit p:last-child { font-size: var(--m-t-small); line-height: 1.3; padding-bottom: 6px; }
+
+/* Question centred, two lines, parenthetical support line */
+.man-question__head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.man-question__title { text-wrap: balance; }
+.man-question__sub { opacity: 0.68; max-width: 34ch; margin: 0; }
+
+/* ---------- Tiles: 3 zero-gap columns, 480x656, square corners, 1px ink rules ---------- */
+.man-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border: 1px solid var(--m-ink);
+  border-radius: 0;
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .man-strip { grid-template-columns: repeat(3, 1fr); }
+  .man-tile { aspect-ratio: 480 / 656; }
+}
+.man-tile { min-height: 0; }
+.man-tile__photo {
+  border-radius: 0;
+  border: 1px solid var(--m-ink);
+}
+.man-tile__img, .man-tile__photo .man-tile__img {
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.man-tile:hover .man-tile__img { transform: scale(1.03); }
+.man-tile__top, .man-tile__foot { font-size: 14px; }
+.man-tile__title { font-family: var(--m-font-display); }
+
+/* ---------- Diptych: full-bleed 720px halves, 1px rule, no overlay ---------- */
+.man-diptych {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-block: 1px solid var(--m-ink);
+}
+@media (min-width: 768px) {
+  .man-diptych:has(> :only-child) { grid-template-columns: 1fr; }
+}
+@media (min-width: 768px) {
+  .man-diptych { grid-template-columns: 1fr 1fr; }
+  .man-diptych__cell { height: 720px; aspect-ratio: auto; }
+}
+.man-diptych__cell img {
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.man-diptych__cell:hover img { transform: scale(1.03); }
+.man-diptych__cap {
+  border-radius: 2px;
+  border: 1px solid var(--m-ink);
+  background: color-mix(in srgb, var(--m-white) 90%, transparent);
+  backdrop-filter: blur(2px);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+/* ---------- Yellow social scene: shallow cream curve + staggered collage ---------- */
+.man-social { position: relative; }
+.man-social__curve {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 100%;
+  height: clamp(40px, 6vw, 90px);
+  pointer-events: none;
+  z-index: 1;
+}
+.man-collage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-areas: "a b" "c d";
+  gap: 14px;
+  align-items: start;
+  padding-block: 26px;
+}
+.man-collage__f--1 { grid-area: a; }
+.man-collage__f--2 { grid-area: b; }
+.man-collage__f--3 { grid-area: c; }
+.man-collage__f--4 { grid-area: d; }
+.man-collage figure {
+  margin: 0;
+  position: relative;
+  border: 1px solid var(--m-ink);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--m-white);
+}
+/* four different sizes: 1 tall, 2 small, 3 wide, 4 medium */
+.man-collage__f--1 { aspect-ratio: 3 / 4; transform: rotate(-4.5deg) translateY(16px); }
+.man-collage__f--2 { aspect-ratio: 1 / 1; transform: rotate(3deg) translateY(-18px); }
+.man-collage__f--3 { aspect-ratio: 4 / 3; transform: rotate(2deg) translateY(-8px); max-height: 300px; }
+.man-collage__f--4 { aspect-ratio: 3 / 2; transform: rotate(-2.5deg) translateY(6px); max-height: 300px; }
+
+.man-collage img { object-fit: cover; }
+
+/* Arch sculpture */
+.man-arc { position: relative; width: 100%; }
+.man-arc__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.man-arc__text {
+  font-family: var(--m-font-display);
+  font-size: 58px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  fill: var(--m-ink);
+  text-transform: uppercase;
+}
+.man-arc__sticker {
+  position: absolute;
+  width: clamp(48px, 6.4vw, 92px);
+  height: auto;
+  right: -3%;
+  bottom: 2%;
+  transform: rotate(8deg);
+  filter: drop-shadow(0 4px 0 var(--m-navy));
+}
+.man-arc--social { margin-bottom: 10px; }
+.man-arc--social .man-arc__text { font-size: 54px; }
+
+@media (max-width: 767.98px) {
+  .man-arc__text { font-size: 46px; }
+  .man-arc--social .man-arc__text { font-size: 46px; }
+  .man-arc__sticker { width: 44px; right: -1%; bottom: 0; }
+}
+
+/* ---------- Playground closing: big mascot, sky, grass, control over the legs ---------- */
+.man-playground {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(44px, 6vw, 84px);
+  padding-bottom: 0;
+  background: var(--m-canvas);
+}
+.man-playground__sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.man-playground__skyline {
+  position: absolute;
+  right: -4%;
+  top: 4%;
+  width: min(760px, 60vw);
+  height: auto;
+  opacity: 0.9;
+}
+.man-playground__clouds {
+  position: absolute;
+  left: -6%;
+  top: 10%;
+  width: min(520px, 46vw);
+  height: auto;
+  opacity: 0.85;
+}
+.man-playground__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .man-playground__inner {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: clamp(20px, 4vw, 64px);
+  }
+}
+.man-playground__copy { padding-bottom: clamp(28px, 5vw, 70px); padding-top: clamp(10px, 2vw, 30px); }
+.man-playground__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-height: 420px;
+  padding-bottom: clamp(90px, 12vw, 170px);
+}
+.man-playground__mascot {
+  width: min(560px, 92%);
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 1;
+  margin-bottom: -2%;
+}
+.man-playground__control {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: min(340px, 92%);
+}
+.man-playground__grass {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(90px, 12vw, 170px);
+  z-index: 1;
+  pointer-events: none;
+}
+.man-playground__inner { padding-bottom: clamp(20px, 3vw, 40px); }
+
+/* Horizon: undulating 1px line under the scene, above the legal baseline */
+.man-horizon {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: clamp(40px, 5vw, 90px);
+  margin-top: -6px;
+}
+
+/* ---------- Game control: tactile console ---------- */
+.man-game {
+  background: var(--m-yellow);
+  border: 1px solid var(--m-navy);
+  border-radius: 6px;
+  box-shadow: 0 4px 0 var(--m-navy);
+  padding: 14px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.man-game__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.man-game__phase { font-variant-numeric: tabular-nums; opacity: 0.7; }
+.man-game__stage {
+  position: relative;
+  height: 74px;
+  border: 1px solid var(--m-navy);
+  border-radius: 3px;
+  background: var(--m-canvas);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.man-game__ball {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--m-white);
+  border: 2px solid var(--m-navy);
+  position: relative;
+  z-index: 2;
+  transition: background 120ms ease, transform 120ms ease;
+}
+.man-game__ball::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1.5px solid var(--m-navy);
+  border-radius: 50%;
+}
+.man-game--go .man-game__ball { background: var(--m-yellow); transform: scale(1.28); }
+.man-game--done .man-game__ball { background: var(--m-red); }
+.man-game__stripe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--m-navy) 35%, transparent);
+}
+.man-game__stripe--a { left: 25%; }
+.man-game__stripe--b { right: 25%; }
+.man-game__btn {
+  min-height: 56px;
+  padding: 0 18px;
+  border-radius: 4px;
+  border: 1px solid var(--m-navy);
+  background: var(--m-white);
+  color: var(--m-ink);
+  font-family: var(--m-font);
+  font-size: var(--m-t-small);
+  text-transform: uppercase;
+  cursor: pointer;
+  font-weight: 400;
+  box-shadow: 0 3px 0 var(--m-navy);
+  transition: transform 90ms ease, box-shadow 90ms ease, background 120ms ease;
+}
+.man-game__btn:hover { background: var(--m-pink); }
+.man-game__btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--m-navy); }
+.man-game__btn[data-phase="go"] { background: var(--m-red); }
+.man-game__note { opacity: 0.72; font-size: 13px; line-height: 1.3; }
+@media (max-width: 899.98px) {
+  .man-playground__stage { align-items: center; }
+  .man-playground__mascot { width: min(420px, 84vw); }
+}
+
+/* ---------- Legal baseline under the rule ---------- */
+.man-legal { position: relative; z-index: 3; }
+.man-legal__small { font-size: 12.5px; line-height: 1.4; }
+
+/* ---------- Tactile pills: hard lower edge compresses 2px on press ---------- */
+.man-pill {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1), background 160ms ease;
+}
+.man-pill:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--m-ink); }
+.man-pill:focus-visible { outline: 3px solid var(--m-ink); outline-offset: 3px; }
+.man-circle {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1), background 160ms ease;
+}
+.man-circle:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--m-ink); }
+.man-circle:hover { background: var(--m-yellow); }
+.man-utility {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background 160ms ease, border-color 160ms ease;
+}
+.man-utility:hover { transform: translateY(-2px); }
+.man-utility:active { transform: translateY(0); }
+
+/* ---------- Reduced motion: rest state, no loops ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .man [data-mana-reveal],
+  .man [data-mana-reveal][data-mana-in],
+  .man [data-mana-reveal] > [data-mana-stagger] {
+    animation: none !important;
+  }
+  .man-marquee__track { animation: none; transform: none; }
+  .man-benefit, .man-pill, .man-circle, .man-utility, .man-game__btn, .man-game { transition: none; }
+  .man-stage__prize { transform: rotate(-3.2deg); }
+  .man-motif { transform: none !important; }
+  .man-tile__img, .man-diptych__cell img, .man-collage img { transition: none; }
+  .man-tile:hover .man-tile__img, .man-diptych__cell:hover img { transform: none; }
+  .man__tilt, [data-mana-tilt] { transform: none !important; }
+}
+
+/* Collage tile without a photo: the prize word set on the tile colour */
+.man-collage__word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  padding: 12px;
+  color: var(--m-ink);
+  background: var(--m-yellow);
+  font-style: normal;
+}
+.man-collage__word b {
+  font-family: var(--m-font-display);
+  font-weight: 300;
+  font-size: clamp(1.2rem, 2vw, 30px);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.man-collage__word i {
+  font-style: normal;
+  font-size: 13px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.man-collage__f--3 .man-collage__word { background: var(--m-blue); }
+.man-collage__f--4 .man-collage__word { background: var(--m-pink); }
+
+/* Playground: let the console climb onto the legs so it reads as the character's controls */
+.man-playground__control { bottom: clamp(28px, 4vw, 56px); }
+
+/* ---------- Mobile: keep the hero pill row to one clean line, caption readable ---------- */
+@media (max-width: 767.98px) {
+  .man-stage__actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+    justify-content: center;
+    padding-block: 18px 22px;
+  }
+  .man-stage__actions .man-pill {
+    height: 56px;
+    padding-inline: 18px;
+    font-size: 15px;
+  }
+  .man-stage__actions .man-circle { width: 56px; height: 56px; font-size: 22px; }
+  .man-stage__prize-tag { left: 6px; bottom: 10%; font-size: 13px; padding: 8px 12px; }
+  .man-stage__count {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-block: 12px 18px;
+  }
+  .man-stage__count [role="timer"] { gap: 14px; }
+  .man-stage__count .man-caps { max-width: none; }
+  .man-hero-title { font-size: clamp(2rem, 9.6vw, 3.2rem); max-width: none; }
+}
+@media (max-width: 400px) {
+  .man-stage__actions .man-pill { padding-inline: 14px; font-size: 14px; }
+  .man-stage__actions .man-circle { width: 52px; height: 52px; }
 }
