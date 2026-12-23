@@ -1,6 +1,5 @@
 import { FreePlayStrip } from "@/components/game/FreePlayStrip";
 import Link from "next/link";
-import Image from "next/image";
 import { Masthead } from "@/components/raster/Masthead";
 import { Button } from "@/components/raster/Button";
 import { MetaLabel } from "@/components/raster/MetaLabel";
@@ -12,6 +11,7 @@ import { Lines } from "@/components/motion/Lines";
 import { Measure } from "@/components/graphics/Measure";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { HeroCrosshair } from "@/components/home/HeroCrosshair";
+import { HeroVideo } from "@/components/home/HeroVideo";
 import { WinnersStrip } from "@/components/home/WinnersStrip";
 import { PAST_WINNERS } from "@/lib/mock/past-winners";
 import { playRows, discountTiers } from "@/lib/data/rows";
@@ -84,15 +84,9 @@ export default async function Home() {
           </div>
 
           <div className="col-span-4 md:col-span-6 lg:col-span-6">
-            {rows[0] ? (
-              <Link href={`/prizes/${rows[0].prizeSlug}`} className="edge-hero-frame block border border-rule" aria-label={`${rows[0].prizeName} — see the prize`}>
-                {rows[0].photo ? (
-                  <Image src={rows[0].photo} alt={rows[0].prizeName} width={1600} height={1067} priority sizes="(min-width: 1024px) 46vw, 92vw" className="edge-hero-frame__img block h-auto w-full" />
-                ) : (
-                  <span className="edge-hero-frame__word" aria-hidden="true">{rows[0].word}</span>
-                )}
-              </Link>
-            ) : null}
+            <Link href="/prizes" className="edge-hero-frame edge-hero-frame--film block border border-rule" aria-label="The prizes — see the film">
+              <HeroVideo src="/video/hero.mp4" poster={rows[0]?.photo ?? "/video/hero-poster.jpg"} />
+            </Link>
           </div>
         </div>
       </HeroCrosshair>

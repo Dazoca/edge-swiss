@@ -1751,3 +1751,15 @@ p { margin-block: 0; }
 @media (min-width: 1280px) { .edge-pc__cta, .edge-pc .edge-btn { padding: 0 16px !important; font-size: 12px !important; } }
 .edge-pc__btns { grid-template-columns: 1fr !important; }
 
+/* ---------- Hero film: the same hairline frame, now playing the prize film ---------- */
+.edge-hero-frame--film { position: relative; display: block; overflow: hidden; background: #0b0f1a; aspect-ratio: 3 / 2; }
+.edge-hero-frame--film video,
+.edge-hero-frame--film .edge-hero-fig__video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: block; border: 0;
+}
+/* The frame border reads as a hairline over the film, never a heavy box. */
+.edge-hero-frame--film { border: 1px solid var(--hairline); }
+@media (hover: hover) { .edge-hero-frame--film video { transition: transform 600ms var(--ease-quiet); } .edge-hero-frame--film:hover video { transform: scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { .edge-hero-frame--film video { transition: none !important; transform: none !important; } }
+
