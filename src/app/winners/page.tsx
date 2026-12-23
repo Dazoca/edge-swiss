@@ -15,7 +15,7 @@ export const metadata = {
   title: "Winners",
   description: "Meet every Edge Swiss winner. See the winning pick, the judges position, the distance in pixels and the full ranking for each past prize.",
   alternates: { canonical: "/winners" },
-  openGraph: { title: "Winners · Edge Swiss", description: "Meet every Edge Swiss winner. See the winning pick, the judges position, the distance in pixels and the full ranking for each past prize.", url: "/winners", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: "Winners · Edge Swiss", description: "Meet every Edge Swiss winner. See the winning pick, the judges position, the distance in pixels and the full ranking for each past prize.", url: "/winners", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
 

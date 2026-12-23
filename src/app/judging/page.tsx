@@ -14,7 +14,7 @@ export const metadata = {
   description:
     "Five independent football experts mark where the ball was. The closest pick wins the prize. See how Edge Swiss judging works, with an attorney signing off.",
   alternates: { canonical: "/judging" },
-  openGraph: { title: "Judging · Edge Swiss", description: "Five independent football experts mark where the ball was. The closest pick wins the prize.", url: "/judging", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: "Judging · Edge Swiss", description: "Five independent football experts mark where the ball was. The closest pick wins the prize.", url: "/judging", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
 

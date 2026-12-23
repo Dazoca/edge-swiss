@@ -27,12 +27,14 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "en_ZA",
     type: "website",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Edge Swiss · Spot the Ball prize competitions",
     description: DEFAULT_DESCRIPTION,
     creator: "@edgeswiss",
+    images: ["/opengraph-image"],
   },
   robots: IS_INDEXABLE_ENV
     ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }

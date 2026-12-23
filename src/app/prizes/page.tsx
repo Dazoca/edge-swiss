@@ -14,7 +14,7 @@ export const metadata = {
   description:
     "Browse every prize in the current Edge Swiss spot the ball competition: cars, gold, watches, tech, travel and cash. Tickets from R10 each.",
   alternates: { canonical: "/prizes" },
-  openGraph: {
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }], 
     title: "Prize shop · Edge Swiss",
     description: "Cars, gold, watches, tech, travel and cash. Every prize in the current spot the ball competition.",
     url: "/prizes",

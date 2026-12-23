@@ -7,7 +7,7 @@ export const metadata = {
   title: "Practice",
   description: "Practise spot the ball for free. One judged photo, one pick, an instant distance and accuracy score. No prizes, no points, nothing to pay.",
   alternates: { canonical: "/practice" },
-  openGraph: { title: "Practice · Edge Swiss", description: "Practise spot the ball for free. One judged photo, one pick, an instant distance score.", url: "/practice", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: "Practice · Edge Swiss", description: "Practise spot the ball for free. One judged photo, one pick, an instant distance score.", url: "/practice", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
 

@@ -7,7 +7,7 @@ export const metadata = {
   title: "Daily challenge",
   description: "One free spot the ball photo a day, the same for everyone in South Africa. One pick, scored instantly, with a daily leaderboard and a streak.",
   alternates: { canonical: "/daily" },
-  openGraph: { title: "Daily challenge · Edge Swiss", description: "One free spot the ball photo a day, the same for everyone. One pick, scored instantly.", url: "/daily", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: "Daily challenge · Edge Swiss", description: "One free spot the ball photo a day, the same for everyone. One pick, scored instantly.", url: "/daily", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
 

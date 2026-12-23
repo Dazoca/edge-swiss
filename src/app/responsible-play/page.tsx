@@ -6,7 +6,7 @@ export const metadata = {
   title: "Responsible play",
   description: "Edge Swiss is for adults aged 18 and over in South Africa. Set spending limits, take breaks, self-exclude, or call the free 0800 006 008 helpline.",
   alternates: { canonical: "/responsible-play" },
-  openGraph: { title: "Responsible play · Edge Swiss", description: "Edge Swiss is for adults aged 18 and over in South Africa. Set limits, take breaks and get help.", url: "/responsible-play", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: "Responsible play · Edge Swiss", description: "Edge Swiss is for adults aged 18 and over in South Africa. Set limits, take breaks and get help.", url: "/responsible-play", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
 

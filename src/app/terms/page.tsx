@@ -6,7 +6,7 @@ export const metadata = {
   title: "Rules",
   description: "The Edge Swiss competition rules in plain language: who may enter, how tickets and picks work, how we judge, payment, refunds and prize claims.",
   alternates: { canonical: "/terms" },
-  openGraph: { title: "Rules · Edge Swiss", description: "Who may enter, how tickets and picks work, how we judge, payment, refunds and prize claims.", url: "/terms", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: "Rules · Edge Swiss", description: "Who may enter, how tickets and picks work, how we judge, payment, refunds and prize claims.", url: "/terms", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
 

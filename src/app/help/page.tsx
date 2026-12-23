@@ -12,7 +12,7 @@ export const metadata = {
   title: "Help",
   description: "Answers on playing spot the ball, tickets, payment, refunds, winners and age rules at Edge Swiss. Still stuck? Email the team, we reply in two days.",
   alternates: { canonical: "/help" },
-  openGraph: { title: "Help · Edge Swiss", description: "Answers on playing spot the ball, tickets, payment, refunds, winners and age rules.", url: "/help", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: "Help · Edge Swiss", description: "Answers on playing spot the ball, tickets, payment, refunds, winners and age rules.", url: "/help", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
 
