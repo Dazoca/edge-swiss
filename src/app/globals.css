@@ -1746,3 +1746,8 @@ p { margin-block: 0; }
 /* Green confirmations stay green only where they mean "done" — never as a save marker. */
 [data-discount-line] .text-ok { color: var(--blue-ink) !important; }
 
+/* Prize card action: one line at every width, no wrap, tighter side padding. */
+.edge-pc__cta, .edge-pc .edge-btn { white-space: nowrap; padding: 0 12px !important; font-size: 11px !important; letter-spacing: .04em !important; }
+@media (min-width: 1280px) { .edge-pc__cta, .edge-pc .edge-btn { padding: 0 16px !important; font-size: 12px !important; } }
+.edge-pc__btns { grid-template-columns: 1fr !important; }
+
