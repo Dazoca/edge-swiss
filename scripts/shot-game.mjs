@@ -109,6 +109,7 @@ if (want("revealvideo")) {
   const p = await ctx.newPage();
   await p.goto(SITE + "/account", { waitUntil: "domcontentloaded", timeout: 90000 }); // no reveal-seen key → auto reveal opens once
   await p.waitForSelector("dialog[open]", { timeout: 30000 });
+  await p.waitForFunction(() => [...document.querySelectorAll(".eg-reveal__img")].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 120000 }).catch(() => null);
   await p.waitForTimeout(800);
   await p.screenshot({ path: "/tmp/edge-game-autoreveal.png" });
   await p.waitForTimeout(6500);
@@ -131,6 +132,8 @@ if (want("daily")) {
       await p.waitForSelector("[data-daily=played]", { timeout: 15000 });
     }
     await p.locator("[data-daily]").scrollIntoViewIfNeeded();
+    await p.waitForFunction(() => [...document.querySelectorAll(".eg-reveal__img")].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 120000 }).catch(() => null);
+    await p.locator(".eg-replay-btn, button:has-text('Replay')").first().click().catch(() => null);
     await p.waitForTimeout(4500);
     await p.screenshot({ path: `/tmp/edge-game-daily-${vn}.png`, fullPage: false });
     await ctx.close();
