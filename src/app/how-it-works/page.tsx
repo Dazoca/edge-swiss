@@ -77,7 +77,7 @@ export default function HowItWorksPage() {
             className="h-xl col-span-4 mt-8 md:col-span-6 lg:col-span-8"
             lines={[
               { text: HOW_IT_WORKS.title },
-              { text: HOW_IT_WORKS.turn, className: "text-cobalt" },
+              { text: HOW_IT_WORKS.turn, faint: true },
             ]}
           />
 
@@ -101,8 +101,8 @@ export default function HowItWorksPage() {
       />
 
       {/* ── Steps ── */}
-      <section className="page field-lilac">
-        <div className="grid-12 py-16">
+      <section className="page field-lilac field-tint">
+        <div className="grid-12 edge-sec">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{"The steps"}</MetaLabel>
             <MetaLabel>{STEPS.length} steps</MetaLabel>
@@ -112,7 +112,7 @@ export default function HowItWorksPage() {
             {STEPS.map((s, i) => (
               <li
                 key={s.n}
-                className="border-b border-rule p-8 lg:border-b-0 lg:border-r last:border-r-0"
+                className="border-b border-rule py-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0"
               >
                 {/* Step number + tag */}
                 <div className="flex items-baseline justify-between">
@@ -133,7 +133,7 @@ export default function HowItWorksPage() {
                 />
 
                 {/* Title + body */}
-                <h2 className="mt-5 font-display text-[22px] font-medium leading-[1.15] tracking-[-0.02em]">
+                <h2 className="mt-5 font-display text-[24px] font-normal leading-[1.06] tracking-[-0.01em]">
                   {s.title}
                 </h2>
                 <p className="mt-3 text-[15px] leading-6 text-ink-muted">{s.body}</p>
@@ -150,7 +150,7 @@ export default function HowItWorksPage() {
 
       {/* ── Rules table ── */}
       <section className="page border-b border-rule">
-        <div className="grid-12 py-16">
+        <div className="grid-12 edge-sec">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{"The rules in one table"}</MetaLabel>
           </div>

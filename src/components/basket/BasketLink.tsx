@@ -5,7 +5,7 @@ import { useBasket, ticketCount } from "@/lib/basket";
 import { rand } from "@/lib/utils";
 import { priceOrder, type DiscountTier } from "@/lib/discount";
 
-/** Header basket button: ticket count and running total. Lime once it holds a ticket. */
+/** Header basket pill: the running total only. Ink once it holds a ticket. */
 export function BasketLink({ prices = {}, tiers = [], className = "", compact }: { prices?: Record<string, number>; tiers?: DiscountTier[]; className?: string; compact?: boolean }) {
   const b = useBasket();
   const n = ticketCount(b);
@@ -15,10 +15,8 @@ export function BasketLink({ prices = {}, tiers = [], className = "", compact }:
     <Link
       href="/cart"
       data-basket-target
-      aria-label={`Basket, ${n} ${n === 1 ? "ticket" : "tickets"}`}
-      className={`edge-press min-h-[44px] tabular inline-flex items-center gap-2 whitespace-nowrap border px-3 py-[9px] text-[12px] sm:gap-3 sm:py-[13px] sm:text-[13px] font-medium uppercase leading-4 tracking-[0.06em] transition-colors hover:border-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white sm:px-6 ${
-        n > 0 ? "border-signal bg-signal text-on-signal" : "border-ink text-ink"
-      } ${className}`}
+      aria-label={`Basket ${rand(total)}, ${n} ${n === 1 ? "ticket" : "tickets"}`}
+      className={`edge-press tabular inline-flex items-center whitespace-nowrap ${n > 0 ? "border-ink bg-ink text-paper" : "border-ink text-ink"} ${className}`}
     >
       <span className="edge-roll inline-block"><span key={total}>{rand(total)}</span></span>
     </Link>

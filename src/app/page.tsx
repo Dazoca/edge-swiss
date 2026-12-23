@@ -1,4 +1,5 @@
 import { FreePlayStrip } from "@/components/game/FreePlayStrip";
+import { ClosingBand } from "@/components/home/ClosingBand";
 import Link from "next/link";
 import { Masthead } from "@/components/raster/Masthead";
 import { Button, TextLink } from "@/components/raster/Button";
@@ -134,8 +135,8 @@ export default async function Home() {
             lines={[{ text: HOME.prizeListTitle }, { text: HOME.prizeListTurn, faint: true }]}
           />
 
-          <div className="edge-bento col-span-4 mt-12 md:col-span-6 lg:col-span-12" data-bento>
-            {featured.map((r, i) => <PrizeCard key={r.slug} row={r} variant={i === 0 ? "feature" : "small"} />)}
+          <div className="edge-pgrid col-span-4 mt-12 md:col-span-6 lg:col-span-12" data-bento>
+            {featured.map((r) => <PrizeCard key={r.slug} row={r} />)}
           </div>
 
           <div className="col-span-4 mt-10 flex flex-col items-center gap-3 md:col-span-6 lg:col-span-12">
@@ -150,12 +151,7 @@ export default async function Home() {
 
       <FreePlayStrip />
 
-      {/* Poster band */}
-      <div className="edge-band" aria-hidden="true">
-        <span data-drift="-0.32">
-          Closest pick wins <b>·</b> Skill, not luck <b>·</b> Closest pick wins <b>·</b> Skill, not luck
-        </span>
-      </div>
+      <ClosingBand liveCount={liveCount} />
 
       {/* {03} How it works */}
       <section id="how" className="page field-lilac field-tint relative overflow-hidden">
@@ -187,12 +183,12 @@ export default async function Home() {
                 className="edge-step grid grid-cols-[auto_1fr] items-start gap-x-6 border-t border-rule py-8 lg:py-12"
                 data-sr
               >
-                <span className="edge-step__n tabular font-display text-[clamp(64px,9vw,128px)] font-semibold leading-[0.82] tracking-[-0.06em]">
+                <span className="edge-step__n tabular font-display text-[clamp(64px,9vw,128px)] font-normal leading-[0.82] tracking-[-0.04em]">
                   {s.n}
                 </span>
                 <div className="pt-1">
                   <StepIcon name={(["browse", "ticket", "pick", "win"] as StepIconName[])[i]} className="mb-4" />
-                  <h3 className="font-display text-[clamp(24px,2.6vw,36px)] font-medium leading-none tracking-[-0.03em]">
+                  <h3 className="font-display text-[clamp(24px,2.4vw,28px)] font-normal leading-[1.06] tracking-[-0.01em]">
                     {s.title}
                   </h3>
                   <p className="mt-3 max-w-[40ch] text-[16px] leading-6 text-ink-muted">{s.body}</p>
@@ -213,7 +209,7 @@ export default async function Home() {
 
           <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-7">
             <MetaLabel>Winning distance</MetaLabel>
-            <p className="tabular mt-3 font-display text-[clamp(96px,22vw,340px)] font-semibold leading-[0.8] tracking-[-0.07em] text-lime">
+            <p className="tabular mt-3 font-display text-[clamp(96px,22vw,340px)] font-normal leading-[0.8] tracking-[-0.05em] text-lime">
               <span data-count={RECENT_RESULT.distancePx} data-decimals="1">
                 {RECENT_RESULT.distancePx}
               </span>
@@ -223,7 +219,7 @@ export default async function Home() {
           </div>
 
           <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-4 lg:col-start-9 lg:mt-8 lg:self-end">
-            <h2 className="font-display text-[clamp(28px,3vw,44px)] font-medium leading-none tracking-[-0.03em]" data-sr>
+            <h2 className="font-display text-[clamp(28px,3vw,40px)] font-normal leading-[1.04] tracking-[-0.02em]" data-sr>
               {RECENT_RESULT.winner}
             </h2>
             <p className="meta mt-3 text-ink-muted">{RECENT_RESULT.competition}</p>
@@ -235,7 +231,7 @@ export default async function Home() {
               ].map(([label, value]) => (
                 <div key={label as string}>
                   <dt><MetaLabel>{label}</MetaLabel></dt>
-                  <dd className="tabular mt-2 font-display text-[28px] font-medium leading-none tracking-[-0.03em]" data-count={value}>
+                  <dd className="tabular mt-2 font-display text-[28px] font-normal leading-none tracking-[-0.01em]" data-count={value}>
                     {num(value as number)}
                   </dd>
                 </div>

@@ -40,7 +40,7 @@ export function TierLadder({ tiers, qty = 0, className = "" }: { tiers: Discount
       <MetaLabel>Bulk discount · whole basket</MetaLabel>
       <div className="mt-2 flex flex-wrap gap-2">
         {list.map((t) => (
-          <span key={t.minQty} className={`tabular border px-2 py-1 font-mono text-[11px] uppercase tracking-[0.04em] ${reached === t ? "border-ink bg-lime text-[#0a0a0a]" : "border-rule text-ink-muted"}`}>
+          <span key={t.minQty} className={`tabular border px-2 py-1 font-mono text-[11px] uppercase tracking-[0.04em] ${reached === t ? "border-ink bg-ink text-paper" : "border-rule text-ink-muted"}`}>
             {t.minQty}+ → {pct(t.percent)} off
           </span>
         ))}

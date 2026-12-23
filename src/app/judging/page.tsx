@@ -64,7 +64,7 @@ export default function JudgingPage() {
             className="h-xl col-span-4 mt-8 md:col-span-6 lg:col-span-8"
             lines={[
               { text: JUDGING.title },
-              { text: JUDGING.turn, className: "text-cobalt" },
+              { text: JUDGING.turn, faint: true },
             ]}
           />
 
@@ -78,7 +78,7 @@ export default function JudgingPage() {
 
       {/* ── Stats row ── */}
       <section className="page border-b border-rule">
-        <div className="grid-12 py-12">
+        <div className="grid-12 edge-sec">
           <div className="col-span-4 md:col-span-2 lg:col-span-3">
             <Stat label="Judges per panel" value="5" size="md" />
           </div>
@@ -108,8 +108,8 @@ export default function JudgingPage() {
       />
 
       {/* ── Process stages ── */}
-      <section className="page field-lilac">
-        <div className="grid-12 py-16">
+      <section className="page field-lilac field-tint">
+        <div className="grid-12 edge-sec">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{"The process"}</MetaLabel>
             <MetaLabel>Five stages</MetaLabel>
@@ -130,7 +130,7 @@ export default function JudgingPage() {
 
                 {/* Title */}
                 <div className="col-span-3 md:col-span-2 lg:col-span-4">
-                  <h2 className="font-display text-[24px] font-medium leading-[1.1] tracking-[-0.02em]">
+                  <h2 className="font-display text-[24px] font-normal leading-[1.06] tracking-[-0.01em]">
                     {s.title}
                   </h2>
                 </div>
@@ -154,7 +154,7 @@ export default function JudgingPage() {
 
       {/* ── Transparency table ── */}
       <section className="page border-b border-rule">
-        <div className="grid-12 py-16">
+        <div className="grid-12 edge-sec">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{"Transparency record"}</MetaLabel>
           </div>

@@ -31,6 +31,8 @@ export function MastheadClient({
   const floating = Boolean(over) && !scrolled;
 
   return (
+    <>
+    {over && !floating ? <div className="edge-mast__slot" aria-hidden="true" /> : null}
     <header data-masthead data-over={floating ? "true" : "false"} className="edge-mast">
       {children}
       <button
@@ -63,6 +65,7 @@ export function MastheadClient({
         </div>
       ) : null}
     </header>
+    </>
   );
 }
 

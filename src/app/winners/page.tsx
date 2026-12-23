@@ -47,7 +47,7 @@ export default async function WinnersPage() {
 
       {/* ── Past results archive ── */}
       <section className="page border-b border-rule">
-        <div className="grid-12 py-16">
+        <div className="grid-12 edge-sec">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{"All winners"}</MetaLabel>
             <MetaLabel>{archive.length} published</MetaLabel>
@@ -68,13 +68,13 @@ export default async function WinnersPage() {
                 className="grid grid-cols-2 gap-x-4 gap-y-1 border-b border-rule py-5 lg:grid-cols-5 lg:items-baseline lg:gap-4 lg:py-4"
               >
                 {pr.href ? <Link href={pr.href} className="meta text-ink underline underline-offset-4">{pr.number}</Link> : <MetaLabel className="text-ink">{pr.number}</MetaLabel>}
-                <p className="font-display text-[17px] font-medium leading-none tracking-[-0.01em] lg:col-start-2">
+                <p className="font-display text-[22px] font-normal leading-tight tracking-[-0.01em] lg:col-start-2">
                   {pr.prize}
                 </p>
                 <p className="col-span-2 mt-1 font-mono text-[11px] uppercase tracking-[0.04em] text-ink-muted lg:col-span-1 lg:col-start-3 lg:mt-0">
                   {pr.winner}
                 </p>
-                <p className="font-mono text-[13px] text-signal-ink lg:col-start-4">
+                <p className="font-mono text-[13px] tabular text-ink lg:col-start-4">
                   {pr.distancePx} px
                 </p>
                 <MetaLabel className="lg:col-start-5">{pr.published}</MetaLabel>

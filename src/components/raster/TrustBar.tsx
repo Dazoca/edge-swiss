@@ -11,7 +11,7 @@ export function TrustBar() {
   const s = TRUST_STATS;
 
   return (
-    <div className="page border-t border-rule bg-paper-sunk py-5">
+    <div className="page border-t border-rule py-5">
       <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
 
         {/* Competitions completed */}
@@ -47,8 +47,8 @@ export function TrustBar() {
         {/* Attorney */}
         <div className="flex items-center gap-2">
           <svg width={14} height={14} viewBox="0 0 14 14" fill="none" aria-hidden>
-            <circle cx={7} cy={7} r={6.5} stroke="var(--ok, #2e6b4c)" />
-            <path d="M4 7l2 2 4-4" stroke="var(--ok, #2e6b4c)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx={7} cy={7} r={6.5} stroke="currentColor" />
+            <path d="M4 7l2 2 4-4" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <MetaLabel>Independent attorney oversight</MetaLabel>
         </div>

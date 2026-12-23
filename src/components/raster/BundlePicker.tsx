@@ -23,7 +23,7 @@ export function BundlePicker({ priceCents, slug, number, tiers = [] }: { priceCe
   const priced = priceOrder(tiers, qty, subtotal);
 
   return (
-    <div className="edge-stub p-6">
+    <div className="pb-2">
       <div className="flex items-baseline justify-between">
         <p className="meta text-ink">Choose your tickets</p>
         <p className="meta text-ink-muted">One ticket, one pick</p>
@@ -38,16 +38,12 @@ export function BundlePicker({ priceCents, slug, number, tiers = [] }: { priceCe
               type="button"
               onClick={() => setQty(b.qty)}
               aria-pressed={active}
-              className={`edge-press border px-3 py-3 text-left transition-colors ${
-                active
-                  ? "border-ink bg-ink text-paper"
-                  : "border-rule bg-paper-raised hover:border-ink"
-              }`}
+              className="edge-bundle__tier edge-press px-3 py-3 text-left"
             >
               <span className="tabular block font-display text-[28px] font-medium leading-none tracking-[-0.02em]">
                 {b.qty}
               </span>
-              <span className={`meta mt-2 block ${active ? "text-paper/70" : "text-ink-muted"}`}>
+              <span className="meta mt-2 block text-ink-muted">
                 {b.note}
               </span>
             </button>
