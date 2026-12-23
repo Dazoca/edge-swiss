@@ -55,10 +55,10 @@ export function Countdown({
 
   if (variant === "rule") {
     return (
-      <div role="timer" className="flex border-b border-rule border-t-4 border-t-heat">
+      <div role="timer" className="flex border-b border-rule border-t whitespace-nowrap">
         {cells.map((cell, i) => (
           <div key={cell.label} className={`flex flex-1 flex-col gap-1 py-3 ${i ? "border-l border-rule pl-4" : ""}`}>
-            <span className={`font-display text-[clamp(44px,5.4vw,72px)] font-semibold leading-[0.94] tabular-nums tracking-[-0.04em] ${i === 3 ? "" : ""}`}>
+            <span className="font-display text-[clamp(36px,4.2vw,56px)] font-semibold leading-[0.94] tabular-nums tracking-[-0.04em]">
               {now === null ? "—" : <Digits n={cell.value} />}
             </span>
             <span className="meta text-ink-muted">{cell.label.replace("Minutes", "Min").replace("Seconds", "Sec")}</span>

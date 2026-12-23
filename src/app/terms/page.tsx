@@ -23,7 +23,7 @@ export default function TermsPage() {
       <p>Picks lock when your payment confirms. After that they are written to the entry ledger and cannot be changed.</p>
 
       <h2>4. Judging</h2>
-      <p>Five independent football experts each mark the ball. The official position is the mean of their marks. Every ticket is ranked by its distance to that position, and the closest pick wins the prize its ticket was bought for. An independent attorney oversees the process. Full details: <Link href="/judging">Judging</Link>.</p>
+      <p>Five independent football experts each mark the ball. The official position is the mean of their marks. Every ticket is ranked by its distance to that position, and the closest pick wins the prize its ticket was bought for. An independent attorney oversees the process. Full details: <Link href="/how-it-works#judging">Judging</Link>.</p>
 
       <h2>5. Payment and refunds</h2>
       <ul>

@@ -11,10 +11,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/prizes", priority: 0.9, changeFrequency: "daily" },
     { path: "/winners", priority: 0.8, changeFrequency: "weekly" },
     { path: "/how-it-works", priority: 0.7, changeFrequency: "monthly" },
-    { path: "/judging", priority: 0.6, changeFrequency: "monthly" },
     { path: "/help", priority: 0.6, changeFrequency: "monthly" },
     { path: "/practice", priority: 0.6, changeFrequency: "monthly" },
-    { path: "/daily", priority: 0.6, changeFrequency: "daily" },
     { path: "/terms", priority: 0.4, changeFrequency: "yearly" },
     { path: "/responsible-play", priority: 0.4, changeFrequency: "yearly" },
   ];

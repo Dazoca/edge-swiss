@@ -30,7 +30,7 @@ export function WinnersStrip({ winners }: { winners: PastWinner[] }) {
                   )}
                 </div>
                 <div className="flex flex-col gap-1">
-                  <p className="font-display text-[16px] font-medium leading-tight tracking-[-0.01em] group-hover:text-cobalt">{w.name}</p>
+                  <p className="font-display text-[18px] font-normal leading-tight tracking-[-0.01em]">{w.name}</p>
                   <p className="font-mono text-[11px] uppercase tracking-[0.04em] text-ink-muted">Won {w.prize}</p>
                 </div>
               </Link>

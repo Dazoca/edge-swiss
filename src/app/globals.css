@@ -851,3 +851,355 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-pc--feature .edge-pc__tag { left: 12px; top: 12px; font-size: 11px; padding: 3px 8px; }
 
 @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ================= v3: air, type, two colours, near-full-bleed film ================= */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Two colours only: deep blue ink on warm ivory. Every other hue is folded onto one of them. */
+:root, [data-theme="paper"] {
+  --ink: #1e305e;
+  --paper: #f6f3ec;
+  --paper-raised: #fbf9f4;
+  --paper-sunk: #ece7dc;
+  --rule: #d6cfbf;
+  --rule-faint: #e8e2d6;
+  --ink-muted: #4e5c7c;
+  --ink-faint: #566179;
+  --action: #1e305e;
+  --action-ink: #1e305e;
+  --on-action: #f6f3ec;
+  --signal: #1e305e;
+  --signal-ink: #1e305e;
+  --on-signal: #f6f3ec;
+  --on-cobalt: #f6f3ec;
+  --heat: #1e305e;
+  --on-heat: #f6f3ec;
+  --lilac: #eef1f7;
+  --ok: #1e305e;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+}
+
+/* Retired fields: lilac/heat/cobalt blocks become ivory with hairlines, or the one blue band. */
+.field-lilac, .field-lime, .field-signal, .field-heat {
+  --paper: #f6f3ec; --paper-raised: #fbf9f4; --paper-sunk: #ece7dc;
+  --ink: #1e305e; --ink-muted: #4e5c7c; --ink-faint: #566179;
+  --rule: rgba(30,48,94,.22); --rule-faint: rgba(30,48,94,.10);
+  --signal-ink: #1e305e; --action-ink: #1e305e; --mark: #1e305e;
+}
+.field-cobalt {
+  --paper: #1e305e; --paper-raised: #26396c; --paper-sunk: #18284d;
+  --ink: #f6f3ec; --ink-muted: rgba(246,243,236,.82); --ink-faint: rgba(246,243,236,.6);
+  --rule: rgba(246,243,236,.3); --rule-faint: rgba(246,243,236,.14);
+  --signal: #f6f3ec; --signal-ink: #f6f3ec; --on-signal: #1e305e;
+  --action: #f6f3ec; --on-action: #1e305e; --action-ink: #f6f3ec; --cobalt: #f6f3ec; --mark: #f6f3ec;
+}
+.field-ink {
+  --paper: #121211; --paper-raised: #1b1b1a; --paper-sunk: #242423;
+  --ink: #f6f3ec; --ink-muted: rgba(246,243,236,.82); --ink-faint: rgba(246,243,236,.55);
+  --rule: rgba(246,243,236,.24); --rule-faint: rgba(246,243,236,.1);
+  --signal: #f6f3ec; --signal-ink: #f6f3ec; --on-signal: #1e305e;
+  --action: #f6f3ec; --on-action: #1e305e; --action-ink: #f6f3ec; --mark: #f6f3ec;
+}
+
+
+/* How it works: the one resting fill. Light blue tint so the section reads without a colour block. */
+.field-lilac.field-tint {
+  --paper: #eef1f7; --paper-raised: #f6f8fc; --paper-sunk: #e2e7f1;
+}
+/* Type: exactly three headline sizes. 64/44 hero, 40 section, 24 card. */
+.h-hero, .h-mega, .h-xl { font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 6.4vw, 64px); line-height: 1; letter-spacing: -0.02em; }
+.h-l, .h-shop { font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 4vw, 40px); line-height: 1.04; letter-spacing: -0.02em; }
+.edge-pc__name, .edge-pc--feature .edge-pc__name { font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2vw, 24px); line-height: 1.1; letter-spacing: -0.01em; }
+.font-display { font-family: var(--font-display); }
+.ln { overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+
+/* Small uppercase labels: one voice for meta, nav and footer labels. */
+.meta, .label, .meta-l { text-transform: uppercase; letter-spacing: 0.08em; }
+.meta { font-family: var(--font-text); font-weight: 500; font-size: 11px; line-height: 14px; }
+.meta-l { font-family: var(--font-text); font-weight: 500; font-size: 12px; line-height: 16px; }
+
+/* Air: section rhythm and card breathing room. */
+.edge-air > section > .grid-12, .edge-air .edge-sec { padding-block: clamp(56px, 7.5vw, 112px); }
+.edge-sec { padding-block: clamp(56px, 7.5vw, 112px); }
+.edge-pc__body { padding: 16px 16px 18px; gap: 10px; }
+.edge-pc--feature .edge-pc__body { padding: 24px 24px 22px; gap: 14px; }
+.edge-pc--small .edge-pc__body { padding: 14px 14px 16px; }
+.edge-pc__link { display: flex; flex-direction: column; }
+.edge-pc__body { flex: 1; }
+
+/* Live state: a small dot and the word, beside the price. Never a chip on the photo. */
+.edge-pc__tag { display: none; }
+.edge-pc__live { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); }
+.edge-pc__live i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: edge-blink 1.2s steps(2) infinite; }
+@media (prefers-reduced-motion: reduce) { .edge-pc__live i { animation: none; } }
+
+/* Hairline surfaces: the old heavy black borders and fills soften to 1px ink rules. */
+.edge-pc { border: 1px solid var(--rule); }
+.edge-pc:hover { border-color: var(--ink); }
+.edge-pc__cta { background: var(--ink); color: var(--on-action); }
+.edge-pc__cta:hover { background: #121211; }
+.edge-pc__view { border: 1px solid var(--ink); color: var(--ink); }
+.edge-pc__view:hover { background: var(--ink); color: var(--paper); }
+.edge-seeall { background: var(--ink); color: var(--on-action); border: 1px solid var(--ink); }
+.edge-seeall:hover { background: transparent; color: var(--ink); border-color: var(--ink); }
+.edge-seeall--sm { background: transparent; color: var(--ink); border-color: var(--rule); }
+
+/* Ticker band: hairline instead of a heat fill. */
+.rs-ticker--line { background: transparent; color: var(--ink); border-color: var(--rule); }
+.rs-ticker--line .rs-ticker__item { font: 500 12px/16px var(--font-text); letter-spacing: 0.08em; text-transform: uppercase; }
+.rs-ticker--line .rs-ticker__item::after { background: var(--ink); width: 5px; height: 5px; border-radius: 50%; }
+.edge-live { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: var(--ink); padding: 0; }
+.edge-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: edge-blink 1.2s steps(2) infinite; }
+.edge-band > span b { color: var(--ink); }
+.edge-band { border-block: 1px solid var(--rule); }
+
+/* Result numeral and diagram: ink, not lime. */
+.text-lime { color: var(--ink); }
+.edge-measure { color: var(--ink); }
+.edge-step[data-in="true"] .edge-step__n { color: var(--ink); }
+.edge-hero-fig i { border-color: currentColor; }
+
+/* Buttons: one blue action, ivory text. */
+.edge-btn { font-family: var(--font-text); letter-spacing: 0.08em; }
+::selection { background: var(--ink); color: var(--paper); }
+.edge-cursor i { background: var(--ink); box-shadow: 0 0 0 1px var(--paper); }
+.edge-cursor i::after { color: var(--ink); }
+
+/* ================= Nav: one quiet bar, transparent over the film ================= */
+.edge-mast { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 1px solid var(--rule); transition: background-color 220ms var(--ease), border-color 220ms var(--ease), color 220ms var(--ease); }
+.edge-mast__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 46px; }
+.edge-mast__brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.edge-mast__word { font-family: var(--font-display); font-size: 21px; line-height: 1; letter-spacing: -0.01em; }
+.edge-mast__links { display: none; align-items: center; gap: 28px; }
+@media (min-width: 1024px) { .edge-mast__links { display: flex; } }
+.edge-mast__link { display: inline-flex; align-items: center; min-height: 44px; font: 500 12px/16px var(--font-text); text-transform: uppercase; letter-spacing: 0.08em; color: currentColor; opacity: 0.78; border-bottom: 1px solid transparent; }
+.edge-mast__link:hover, .edge-mast__link[aria-current="page"] { opacity: 1; border-bottom-color: currentColor; }
+.edge-mast__right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.edge-mast__signin { display: none; }
+@media (min-width: 640px) { .edge-mast__signin { display: inline-flex; } }
+.edge-mast__signin a { display: inline-flex; align-items: center; min-height: 44px; font: 500 12px/16px var(--font-text); text-transform: uppercase; letter-spacing: 0.08em; color: currentColor; opacity: 0.78; }
+.edge-mast__signin a:hover { opacity: 1; }
+.edge-mast__pill { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid currentColor; border-radius: 999px; font: 500 12px/1 var(--font-text); letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: currentColor; }
+.edge-mast__pill:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.edge-mast__menu { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; background: none; color: currentColor; cursor: pointer; }
+@media (min-width: 1024px) { .edge-mast__menu { display: none; } }
+.edge-mast__panel { border-top: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+.edge-mast__panel a { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--rule-faint); font: 400 20px/1.2 var(--font-display); }
+/* Over the film: transparent, ivory type. */
+.edge-mast[data-over="true"] { background: transparent; border-bottom-color: transparent; color: var(--paper); position: fixed; inset: 0 0 auto 0; }
+.edge-mast[data-over="true"] .edge-mast__panel { background: var(--ink); color: var(--paper); border-top-color: rgba(246,243,236,.24); }
+.edge-mast[data-over="true"] .edge-mast__panel a { border-bottom-color: rgba(246,243,236,.24); }
+.edge-mast[data-over="true"] .edge-mast__pill:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.edge-mast__spacer { height: 0; }
+
+
+/* ================= Near-full-bleed film hero ================= */
+.edge-film { position: relative; width: 100%; }
+@media (min-width: 768px) { .edge-film { padding: 0 20px; } }
+.edge-film__frame { position: relative; overflow: hidden; border-radius: 2px; height: 92svh; background: #121211; }
+@media (min-width: 1024px) { .edge-film__frame { height: calc(92svh - 46px); } }
+.edge-film__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.edge-film__scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(18,18,17,.55) 0%, rgba(18,18,17,0) 26%, rgba(18,18,17,0) 48%, rgba(18,18,17,.72) 100%); }
+.edge-film__body { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 24px 32px; color: var(--paper); }
+@media (min-width: 768px) { .edge-film__body { padding: 40px 48px 56px; } }
+.edge-film__meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 20px; color: var(--paper); opacity: .82; }
+.edge-film__rule { border-bottom: 1px solid rgba(246,243,236,.4); margin-top: 20px; border-top: 0 !important; }
+.edge-film__rule > div { border-left-color: rgba(246,243,236,.3) !important; }
+.edge-film__rule .meta { color: rgba(246,243,236,.8); }
+.edge-film__rule span { color: var(--paper); }
+.edge-film__cta { display: inline-flex; align-items: center; min-height: 52px; margin-top: 24px; padding: 0 28px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); font: 500 13px/1 var(--font-text); text-transform: uppercase; letter-spacing: 0.08em; }
+.edge-film__cta:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.edge-film__head { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 5.2vw, 64px); line-height: 1; letter-spacing: -0.02em; color: var(--paper); }
+@media (max-width: 767.98px) { .edge-film__body { padding: 20px; } .edge-film__head { font-size: 40px; } }
+
+
+/* The mobile menu button is a sibling of the bar, pinned to the bar's right edge. */
+.edge-mast__menu { position: absolute; right: 14px; top: 1px; z-index: 2; }
+.edge-mast__burger { display: block; width: 18px; height: 1px; background: currentColor; box-shadow: 0 6px 0 currentColor, 0 -6px 0 currentColor; }
+.edge-mast__x { font-size: 22px; line-height: 1; }
+.edge-mast__menuslot { display: none; }
+@media (max-width: 1023.98px) { .edge-mast[data-over="true"] .edge-mast__right { padding-right: 44px; } }
+
+
+/* v3 corrections: no ruler over the film, legible rules on the film, headline at 64 */
+.edge-ruler { display: none !important; }
+.edge-film__rule { border-top: 1px solid rgba(246,243,236,.4) !important; border-bottom: 1px solid rgba(246,243,236,.25) !important; }
+.edge-film__label { color: rgba(246,243,236,.8) !important; }
+.edge-film__meta span { color: var(--paper); }
+.edge-film__body .edge-film__head { margin-bottom: 24px; }
+.edge-film__track { margin-top: 24px; }
+
+
+/* The masthead is fixed while floating over the film, at every width. */
+
+
+
+
+
+/* ================= v4: the closing band, quiet type, one action ================= */
+
+/* The poster band is retired: replaced by the single deep-blue closing band. */
+.edge-band { display: none; }
+
+/* The one button on a blue band: ivory fill on deep blue. */
+.edge-seeall--band { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.edge-seeall--band:hover { background: transparent; color: var(--paper); border-color: var(--paper); }
+
+/* Prize page: the bundle picker is a hairline list, not a boxed stub. */
+.edge-bundle__tier { border: 1px solid var(--rule); background: var(--paper); color: var(--ink); transition: border-color 150ms var(--ease), background-color 150ms var(--ease), color 150ms var(--ease); }
+.edge-bundle__tier:hover { border-color: var(--ink); }
+.edge-bundle__tier[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.edge-bundle__tier[aria-pressed="true"] .meta { color: rgba(246,243,236,.72); }
+
+/* Prize page countdown: remains a quiet ruled row, no colour field. */
+.edge-countdown-band { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+
+/* Prose pages: serif section heads, one reading column. */
+.edge-prose h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.1; letter-spacing: -0.015em; margin-top: 44px; }
+.edge-prose p, .edge-prose ul { font-size: 16px; line-height: 26px; }
+.edge-prose details > div { max-width: 62ch; }
+
+/* Quiet label: the small caps that sit above a title on every page. */
+.edge-eyebrow { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
+
+
+
+/* ================= v4: prize cards — large, uniform, four across ================= */
+
+/* One shape on every surface: 1-up mobile, 2-up tablet, 4-up desktop. */
+.edge-pgrid, .edge-pgrid5 { display: grid !important; gap: 20px !important; }
+.edge-pgrid { grid-template-columns: minmax(0, 1fr) !important; }
+@media (min-width: 640px) {
+  .edge-pgrid, .edge-pgrid5 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 24px !important; }
+}
+@media (min-width: 1024px) {
+  .edge-pgrid, .edge-pgrid5 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 24px !important; }
+}
+.edge-pgrid > *, .edge-pgrid5 > * { grid-column: auto !important; }
+
+/* The card: hairline frame, tall image, generous padding below. */
+.edge-pc { display: flex; flex-direction: column; border: 1px solid var(--rule); background: var(--paper); transition: border-color 150ms var(--ease); }
+.edge-pc:hover { border-color: var(--ink); }
+.edge-pc__img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; container-type: inline-size; display: flex; align-items: center; justify-content: center; background: var(--paper-sunk, #ece7dc); }
+.edge-pc__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
+.edge-pc:hover .edge-pc__img img { transform: scale(1.03); }
+.edge-pc__body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 18px 18px 0; }
+.edge-pc__worth { font-family: var(--font-text); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
+.edge-pc__name, .edge-pc--feature .edge-pc__name { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 1.9vw, 28px); line-height: 1.06; letter-spacing: -0.01em; }
+.edge-pc__foot { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; }
+.edge-pc__actions { display: flex; flex-direction: column; gap: 10px; padding: 14px 18px 18px; }
+.edge-pc__actions .edge-pc__cta { margin: 0; }
+.edge-pc__view { display: inline-flex; align-items: center; justify-content: center; min-height: 0; padding: 2px 0; border: 0; color: var(--ink); text-transform: uppercase; letter-spacing: 0.08em; text-decoration: underline; text-underline-offset: 4px; font-size: 11px; }
+.edge-pc__view:hover { background: transparent; color: var(--ink); text-underline-offset: 7px; }
+
+@media (max-width: 639.98px) {
+  .edge-pgrid, .edge-pgrid5 { grid-template-columns: minmax(0, 1fr) !important; gap: 20px !important; }
+  .edge-pc__img { aspect-ratio: 4 / 5; }
+  .edge-pc__body { padding: 16px 16px 0; }
+  .edge-pc__actions { padding: 14px 16px 16px; }
+}
+
+
+
+/* ================= v4: nav polish — one 46px bar, no jump, quiet states ================= */
+
+/* While the masthead floats over the film it is fixed; the slot holds its space so nothing jumps when it lands. */
+.edge-mast__slot { height: 46px; }
+.edge-mast[data-over="true"] { position: fixed; top: 0; left: 0; right: 0; }
+.edge-mast__bar { min-height: 46px; height: 46px; }
+.edge-mast__brand { min-height: 44px; }
+.edge-mast__link, .edge-mast__signin a { opacity: 0.8; }
+.edge-mast__link:hover, .edge-mast__link:focus-visible, .edge-mast__link[aria-current="page"] { opacity: 1; border-bottom-color: currentColor; }
+.edge-mast__signin a:hover, .edge-mast__signin a:focus-visible { opacity: 1; }
+.edge-mast__pill { transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease); }
+.edge-mast__pill:hover, .edge-mast__pill:focus-visible { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.edge-mast[data-over="true"] .edge-mast__pill:hover, .edge-mast[data-over="true"] .edge-mast__pill:focus-visible { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.edge-mast__menu:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+
+/* Mobile menu: ivory sheet, ink type, the three links at 20px serif. */
+.edge-mast__panel { border-top: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+.edge-mast__panel nav { padding-top: 4px; padding-bottom: 12px; }
+.edge-mast__panel a { display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--rule-faint); font-family: var(--font-display); font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
+.edge-mast__panel a:last-child { border-bottom: 0; }
+.edge-mast__panel a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+.edge-mast[data-over="true"] .edge-mast__panel { background: var(--paper); color: var(--ink); border-top-color: var(--rule); }
+.edge-mast[data-over="true"] .edge-mast__panel a { border-bottom-color: var(--rule-faint); }
+
+
+
+/* Payment marks: mono line marks in ink, not coloured logos. */
+.edge-trust__card { border: 1px solid var(--rule); background: transparent; color: var(--ink); }
+.edge-trust__card svg { filter: grayscale(1); opacity: 0.85; }
+.edge-trust { color: var(--ink-muted); }
+
+
+
+/* Footer wordmark: fit the full word inside the gutter at every width. */
+.edge-wordmark span { font-size: clamp(56px, 16.4vw, 300px); }
+@media (max-width: 767.98px) {
+  .edge-wordmark span { font-size: 19.4vw; letter-spacing: -0.055em; }
+}
+/* Payment marks: ink mono wordmarks, legible on the ink band. */
+.edge-trust__card { border-color: rgba(246,243,236,.28); }
+.edge-trust__card svg { filter: none; opacity: 1; }
+.edge-trust__card svg text { fill: currentColor; }
+.edge-trust__card svg circle { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.field-ink .edge-trust__card { color: var(--paper); }
+
+
+
+/* While floating, the film runs to the top edge and the masthead sits over it.
+   When the bar turns solid, the slot holds its 46px so nothing jumps. */
+.edge-mast[data-over="true"] { background: transparent; border-bottom-color: transparent; }
+.edge-mast[data-over="false"] { position: sticky; top: 0; }
+
+/* ================= v5: every button is a pill ================= */
+/* One shape for every action on the site. Radius is 9999px (a full pill) and it applies to
+   <button>, button-styled links and the bespoke action classes, so nothing is left square. */
+:root { --edge-pill: 9999px; }
+
+.edge-btn,
+.edge-film__cta,
+.edge-seeall,
+.edge-mast__pill,
+.edge-bundle__tier,
+.edge-pc__cta,
+.edge-pc__view,
+.edge-qa__opt,
+.edge-qa__step,
+.edge-qa__x,
+.edge-qa__cta {
+  border-radius: var(--edge-pill);
+}
+
+/* Bare <button> and button-styled anchors outside the design system: keep the pill. */
+button:not([role="tab"]):not([role="switch"]) { border-radius: var(--edge-pill); }
+a.edge-press, a[data-pill] { border-radius: var(--edge-pill); }
+
+/* Focus rings follow the pill outline. */
+.edge-btn:focus-visible,
+.edge-film__cta:focus-visible,
+.edge-seeall:focus-visible,
+.edge-mast__pill:focus-visible,
+.edge-bundle__tier:focus-visible,
+.edge-pc__cta:focus-visible,
+.edge-pc__view:focus-visible,
+.edge-qa__opt:focus-visible,
+.edge-qa__step:focus-visible,
+.edge-qa__x:focus-visible,
+.edge-qa__cta:focus-visible {
+  border-radius: var(--edge-pill);
+}
+
+/* The pill has no hard lower edge: a 1px border carries the shape instead of a shadow. */
+.edge-btn, .edge-film__cta, .edge-seeall, .edge-bundle__tier { box-shadow: none; }
+
+/* Pills are already handled by Tailwind's rounded-full on selects and filter buttons. */
+
+

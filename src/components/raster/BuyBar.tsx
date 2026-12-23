@@ -47,22 +47,22 @@ export function BuyBar({
       className={`edge-sticky border-b-2 border-ink transition-transform duration-300 ${
         show ? "translate-y-0" : "-translate-y-full"
       }`}
-      style={{ position: "fixed", top: 0, left: 0, right: 0 }}
+      style={{ position: "fixed", top: "var(--hdr-h, 46px)", left: 0, right: 0 }}
       aria-hidden={!show}
     >
-      <div className="bg-heat px-5 py-3 text-on-heat md:px-12">
+      <div className="bg-ink px-5 py-3 text-paper md:px-12">
         <div className="grid-12 items-center">
-          <p className="meta col-span-2 whitespace-nowrap text-on-heat md:col-span-4">
+          <p className="meta col-span-2 whitespace-nowrap text-paper md:col-span-4">
             <span className="hidden sm:inline">{name ?? "Live now"} · </span>Closes in <span className="tabular">{time}</span>
           </p>
           <div className="col-span-2 flex items-center justify-end gap-4 md:col-span-8">
-            <p className="edge-legal-line hidden whitespace-nowrap !text-on-heat md:block">18+ · SA residents · <Link href="/responsible-play" tabIndex={show ? 0 : -1}>Play responsibly</Link></p>
+            <p className="edge-legal-line hidden whitespace-nowrap !text-paper md:block">18+ · SA residents · <Link href="/responsible-play" tabIndex={show ? 0 : -1}>Play responsibly</Link></p>
             {inBasket > 0 ? (
-              <Link href="/cart" className="inline-flex h-11 items-center gap-2 border border-signal bg-signal px-4 label text-[11px] text-on-signal transition-colors hover:bg-[#1f36d6]" tabIndex={show ? 0 : -1}>
+              <Link href="/cart" className="inline-flex h-11 items-center gap-2 border border-paper bg-paper px-4 label text-[11px] text-ink transition-colors hover:bg-ink hover:text-paper" tabIndex={show ? 0 : -1}>
                 <span className="whitespace-nowrap">View basket · {inBasket} →</span>
               </Link>
             ) : (
-              <button type="button" onClick={() => basket.add(slug, 1)} className="inline-flex h-11 items-center gap-2 border border-signal bg-signal px-4 label text-[11px] text-on-signal transition-colors hover:bg-[#1f36d6]" tabIndex={show ? 0 : -1}>
+              <button type="button" onClick={() => basket.add(slug, 1)} className="inline-flex h-11 items-center gap-2 border border-paper bg-paper px-4 label text-[11px] text-ink transition-colors hover:bg-ink hover:text-paper" tabIndex={show ? 0 : -1}>
                 <span className="whitespace-nowrap">Add to basket<span className="hidden sm:inline"> · {rand(priceCents)} a ticket</span> →</span>
               </button>
             )}

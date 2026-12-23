@@ -8,6 +8,7 @@ import { Ticker } from "@/components/raster/Ticker";
 import { Footer } from "@/components/raster/Footer";
 import { HOW_IT_WORKS } from "@/lib/copy";
 import { Pitch } from "@/components/graphics/Pitch";
+import { Measure } from "@/components/graphics/Measure";
 import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 
 export const metadata = {
@@ -58,6 +59,34 @@ const STEPS = [
   },
 ];
 
+const JUDGING_STAGES = [
+  {
+    n: "01",
+    title: "Ledger sealed.",
+    body: "The moment the competition closes, the entry ledger is sealed and its head hash is published. No ticket can be added or changed from this point.",
+  },
+  {
+    n: "02",
+    title: "Independent marks.",
+    body: "Five football experts each mark where they believe the centre of the ball sat. They work privately, without seeing any other marks or any player data.",
+  },
+  {
+    n: "03",
+    title: "Consensus agreed.",
+    body: "The official position is the mean (average) of the five marks, and those coordinates are recorded.",
+  },
+  {
+    n: "04",
+    title: "Attorney oversight.",
+    body: "An independent attorney reviews the image hashes, marks, consensus position and ranking output, then signs and uploads a validation letter.",
+  },
+  {
+    n: "05",
+    title: "Full ranking published.",
+    body: "Every ticket is measured against the consensus position in image pixels. One ranking spans every prize in the competition. The closest pick wins the prize its ticket was bought for.",
+  },
+];
+
 export default function HowItWorksPage() {
   return (
     <div className="min-h-screen">
@@ -77,7 +106,7 @@ export default function HowItWorksPage() {
             className="h-xl col-span-4 mt-8 md:col-span-6 lg:col-span-8"
             lines={[
               { text: HOW_IT_WORKS.title },
-              { text: HOW_IT_WORKS.turn, className: "text-cobalt" },
+              { text: HOW_IT_WORKS.turn, faint: true },
             ]}
           />
 
@@ -101,8 +130,8 @@ export default function HowItWorksPage() {
       />
 
       {/* ── Steps ── */}
-      <section className="page field-lilac">
-        <div className="grid-12 py-16">
+      <section className="page field-lilac field-tint">
+        <div className="grid-12 edge-sec">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{"The steps"}</MetaLabel>
             <MetaLabel>{STEPS.length} steps</MetaLabel>
@@ -112,7 +141,7 @@ export default function HowItWorksPage() {
             {STEPS.map((s, i) => (
               <li
                 key={s.n}
-                className="border-b border-rule p-8 lg:border-b-0 lg:border-r last:border-r-0"
+                className="border-b border-rule py-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0"
               >
                 {/* Step number + tag */}
                 <div className="flex items-baseline justify-between">
@@ -133,7 +162,7 @@ export default function HowItWorksPage() {
                 />
 
                 {/* Title + body */}
-                <h2 className="mt-5 font-display text-[22px] font-medium leading-[1.15] tracking-[-0.02em]">
+                <h2 className="mt-5 font-display text-[24px] font-normal leading-[1.06] tracking-[-0.01em]">
                   {s.title}
                 </h2>
                 <p className="mt-3 text-[15px] leading-6 text-ink-muted">{s.body}</p>
@@ -150,7 +179,7 @@ export default function HowItWorksPage() {
 
       {/* ── Rules table ── */}
       <section className="page border-b border-rule">
-        <div className="grid-12 py-16">
+        <div className="grid-12 edge-sec">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{"The rules in one table"}</MetaLabel>
           </div>
@@ -180,11 +209,82 @@ export default function HowItWorksPage() {
                 validation letter is published with every result.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Button href="/judging" variant="ghost">
+                <Button href="#judging" variant="ghost">
                   How judging works →
                 </Button>
                 <Button href="/prizes" variant="signal">
                   See the prizes →
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Judging (folded in from the retired /judging page) ── */}
+      <section id="judging" className="page border-b border-rule scroll-mt-24">
+        <div className="grid-12 edge-sec">
+          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
+            <MetaLabel className="text-ink">{"Judging"}</MetaLabel>
+            <MetaLabel>Five stages</MetaLabel>
+          </div>
+
+          <ol className="col-span-4 mt-10 md:col-span-6 lg:col-span-12">
+            {JUDGING_STAGES.map((s, i) => (
+              <li key={s.n} className="grid-12 border-b border-rule py-8 last:border-b-0">
+                <div className="col-span-1">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">
+                    {s.n}
+                  </span>
+                </div>
+                <div className="col-span-3 md:col-span-2 lg:col-span-4">
+                  <h2 className="font-display text-[24px] font-normal leading-[1.06] tracking-[-0.01em]">
+                    {s.title}
+                  </h2>
+                </div>
+                <div className="col-span-4 mt-3 md:col-span-3 md:mt-0 lg:col-span-5">
+                  <p className="text-[15px] leading-6 text-ink-muted">{s.body}</p>
+                </div>
+                {i < JUDGING_STAGES.length - 1 && (
+                  <div className="col-span-1 hidden lg:flex lg:items-center lg:justify-end">
+                    <span className="font-mono text-[11px] text-ink-faint">↓</span>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+
+          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-5">
+            <SpecTable
+              rows={[
+                { label: "Game image",        value: "Ball removed · public" },
+                { label: "Answer image",      value: "Private until result published" },
+                { label: "Image hashes",      value: "Recorded before window opens" },
+                { label: "Ledger",            value: "Hash-chained, append-only" },
+                { label: "Judge marks",       value: "Published after consensus" },
+                { label: "Consensus coords",  value: "Published with result" },
+                { label: "Full ranking",      value: "CSV with hash, public" },
+                { label: "Validation letter", value: "Signed PDF on result page" },
+              ]}
+            />
+          </div>
+
+          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-5 lg:col-start-8">
+            <div className="border-t-2 border-ink pt-6">
+              <MetaLabel className="text-ink">The distance formula</MetaLabel>
+              <Measure distance="d" className="mt-4" />
+              <p className="mt-4 font-mono text-[18px] leading-relaxed tracking-[-0.01em]">
+                d = √((x − j<sub>x</sub>)² + (y − j<sub>y</sub>)²)
+              </p>
+              <p className="mt-4 text-[13px] leading-[18px] text-ink-muted">
+                Where <span className="font-mono">(x, y)</span> is the player&apos;s pick and{" "}
+                <span className="font-mono">(j<sub>x</sub>, j<sub>y</sub>)</span> is the consensus
+                ball position. Measured in image pixels. The pick with the smallest{" "}
+                <span className="font-mono">d</span> wins.
+              </p>
+              <div className="mt-8">
+                <Button href="/winners" variant="ghost">
+                  View latest result →
                 </Button>
               </div>
             </div>
