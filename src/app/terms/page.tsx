@@ -32,6 +32,17 @@ export default function TermsPage() {
       <h2>6. Responsible play</h2>
       <p>Only spend what you can afford. You can ask us to set a limit or exclude you. <Link href="/responsible-play">Responsible play</Link></p>
 
+      {/* LEGAL REVIEW: Rewards section drafted 2026-12-23 — needs review before launch. */}
+      <h2 id="rewards">7. Rewards (points)</h2>
+      <p>
+        Members earn points for paid entries, for the accuracy of judged picks, for referring friends whose first paid order
+        completes, and for playing consecutive rounds. Points can only be used as a discount on future tickets, up to the
+        share of a basket shown at checkout. Points have no cash value, can&apos;t be exchanged for cash, and are
+        non-transferable. Points expire 12 months after they are earned (the oldest points are used first). Points earned on an
+        order that is refunded or reversed are removed, and points used on an order that doesn&apos;t complete are returned.
+        Points obtained by self-referral, duplicate accounts or other abuse may be removed. Edge Swiss may change or end the
+        programme at any time.
+      </p>
       <h2>Contact</h2>
       <ContactBlock />
     </TextPage>

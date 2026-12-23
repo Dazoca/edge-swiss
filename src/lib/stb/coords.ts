@@ -9,6 +9,12 @@
  * A Transform maps master pixels → CSS pixels of a viewport:  screen = image * scale + t.
  */
 export type Pt = { x: number; y: number };
+
+/** Master size used when the DB has no game image dimensions (matches seeded images). */
+export const DEFAULT_MASTER = { width: 3200, height: 2133 } as const;
+
+/** Euclidean distance in master pixels — the single definition used by judging, rewards and /account. */
+export const distance = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y);
 export type Size = { width: number; height: number };
 export type Transform = { scale: number; tx: number; ty: number };
 

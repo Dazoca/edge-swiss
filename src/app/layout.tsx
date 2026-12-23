@@ -3,6 +3,7 @@ import "./globals.css";
 import { ScrollFX } from "@/components/motion/ScrollFX";
 import { Cursor } from "@/components/motion/Cursor";
 import { Wipe } from "@/components/motion/Wipe";
+import { RefCapture } from "@/components/auth/RefCapture";
 
 export const metadata: Metadata = {
   title: "Edge Swiss · Spot the Ball prize competitions",
@@ -20,6 +21,7 @@ export default function RootLayout({
       </head>
       <body>
         <ScrollFX />
+        <RefCapture />
         {children}
         <Wipe />
         <Cursor />

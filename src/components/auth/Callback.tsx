@@ -8,6 +8,7 @@ import { supabase } from "@/lib/supabase";
 import { takeNext } from "@/lib/next";
 import { AUTH } from "@/lib/copy";
 import { isBannedError, markSuspended } from "@/lib/member";
+import { attachReferral } from "@/lib/referral";
 
 /** Finishes sign-in: an email link arrives with token_hash, Google arrives with code. */
 export function Callback() {
@@ -43,6 +44,7 @@ export function Callback() {
         const { data: row } = uid ? await sb.from("users").select("suspended_at").eq("id", uid).maybeSingle() : { data: null };
         if (row?.suspended_at) { markSuspended(); await sb.auth.signOut(); setBanned(true); return setFailed(true); }
       }
+      if (ok) await attachReferral();
       if (ok) router.replace(takeNext() ?? "/account");
       else setFailed(true);
     })();

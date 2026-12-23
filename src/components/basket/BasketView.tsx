@@ -16,6 +16,7 @@ import { CART } from "@/lib/copy";
 import type { PlayRow } from "@/lib/data/rows";
 import { priceOrder, type DiscountTier } from "@/lib/discount";
 import { DiscountRows } from "./Discount";
+import { PointsRow } from "./PointsToggle";
 
 export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: DiscountTier[] }) {
   const b = useBasket();
@@ -109,6 +110,7 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
                 punch={{ total: tickets, done: lines.reduce((n, r) => n + Math.min(b.items[r.slug], (b.picks[r.slug] ?? []).length), 0) }}
               />
               <DiscountRows priced={priced} className="mt-4" />
+              {member ? <PointsRow afterBulkCents={total} className="mt-2 border-t border-rule pt-2" showToPay /> : null}
               <div className="mt-5">
                 <Button href={needsAccount ? "/join?next=/play" : "/play"} variant="signal" block>Proceed to play →</Button>
                 <PlayResponsibly className="mt-3" />

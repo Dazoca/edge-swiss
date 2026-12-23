@@ -22,6 +22,8 @@ import { CHECKOUT, CTA, PLAY } from "@/lib/copy";
 import type { PlayRow } from "@/lib/data/rows";
 import { priceOrder, type DiscountTier } from "@/lib/discount";
 import { DiscountRows } from "@/components/basket/Discount";
+import { PointsRow, usePointsChoice } from "@/components/basket/PointsToggle";
+import { redeem } from "@/lib/rewards";
 
 /** The game for everything in the basket: place one pick per ticket, then pay here. */
 export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: PlayRow[]; tiers?: DiscountTier[]; focus?: string; initialStage?: "place" | "pay" }) {
@@ -39,6 +41,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
   const [notice, setNotice] = useState(false);
   const [gameOpen, setGameOpen] = useState(false);
   const isMobile = useIsMobile();
+  const points = usePointsChoice();
 
   if (!ready || !memberReady) return <div className="min-h-[60vh]" />;
 
@@ -100,7 +103,9 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
   const placed = lines.reduce((a, r) => a + picksOf(r.slug).length, 0);
   const left = tickets - placed;
   const priced = priceOrder(tiers, tickets, lines.reduce((a, r) => a + qty(r.slug) * r.priceCents, 0));
-  const total = priced.totalCents;
+  // Points preview; the server recomputes and holds them (checkout_create_order_v2) and rejects a mismatched total.
+  const redemption = points.on && points.data ? redeem(points.balance, priced.totalCents, points.data.settings) : null;
+  const total = priced.totalCents - (redemption?.cents ?? 0);
   const nextOpen = lines.find((r) => r.slug !== cur.slug && picksOf(r.slug).length < qty(r.slug));
 
   const pay = async () => {
@@ -109,7 +114,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
     try {
       const ids = Object.fromEntries(rows.map((r) => [r.slug, r.prizeId]));
       const picks = basketTickets(b).map((t) => ({ prizeId: t.prizeId ?? ids[t.prizeSlug], x: t.x, y: t.y }));
-      const r = await memberFetch<{ redirectUrl: string }>("/api/checkout", { method: "POST", body: { tickets: picks, idempotencyKey: idem, expectedTotalCents: total } });
+      const r = await memberFetch<{ redirectUrl: string }>("/api/checkout", { method: "POST", body: { tickets: picks, idempotencyKey: idem, expectedTotalCents: total, usePoints: !!redemption && redemption.points > 0 } });
       window.location.href = r.redirectUrl;
     } catch (e) {
       const status = (e as { status?: number }).status;
@@ -281,6 +286,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
               </div>
 
               <DiscountRows priced={priced} className="mt-6 border-t border-rule pt-3" />
+              <PointsRow afterBulkCents={priced.totalCents} className="mt-2" />
               <div className="mt-3 flex items-baseline justify-between border-t border-rule pt-4">
                 <MetaLabel>Total</MetaLabel>
                 <p className="tabular font-display text-[28px] font-semibold leading-none tracking-[-0.03em]">{rand(total)}</p>
@@ -318,6 +324,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
                   </li>
                 ))}
                 {priced.tier || priced.next ? <li className="border-b border-rule py-2"><DiscountRows priced={priced} /></li> : null}
+                {points.data?.settings.enabled ? <li className="border-b border-rule py-2"><PointsRow afterBulkCents={priced.totalCents} /></li> : null}
                 <li className="flex items-baseline justify-between py-3">
                   <MetaLabel className="text-ink">Total · {tickets} {tickets === 1 ? "pick" : "picks"}</MetaLabel>
                   <span className="tabular font-display text-[32px] font-semibold leading-none tracking-[-0.03em] text-lime">{rand(total)}</span>
