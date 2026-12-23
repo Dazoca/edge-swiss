@@ -34,8 +34,8 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
             <div style={{ fontSize: 34, marginTop: 14, color: "#2f4bff", fontWeight: 700 }}>{`${value} prize`}</div>
             <div style={{ fontSize: 26, marginTop: 10, color: "#5c5b57" }}>{from}</div>
           </div>
-          <div style={{ display: "flex", borderTop: "2px solid #0a0a0a", paddingTop: 14, fontSize: 20, letterSpacing: 2, textTransform: "uppercase" }}>
-            18+ · Skill competition · ${SITE_URL.replace(/^https?:\/\//, "")}
+          <div style={{ display: "flex", borderTop: "2px solid #0a0a0a", paddingTop: 14, fontSize: 16, letterSpacing: 1.5, textTransform: "uppercase" }}>
+            {`18+ · Skill competition · ${SITE_URL.replace(/^https?:\/\//, "")}`}
           </div>
         </div>
       </div>
