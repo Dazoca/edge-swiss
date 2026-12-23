@@ -221,3 +221,4 @@ h1.font-display { font-size: clamp(44px, 5.6vw, 88px) !important; line-height: 1
 
 [role="timer"] .font-display { display: inline-flex !important; white-space: nowrap; }
 [role="timer"] .edge-roll { display: inline-block; }
+.lux-reveal__stage { width: 100%; max-width: min(100%, 62vh); justify-self: center; }
