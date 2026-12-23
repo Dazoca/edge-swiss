@@ -1561,3 +1561,6 @@ p { margin-block: 0; }
 /* Footer trust copy: one quiet block, not three cramped lines */
 .edge-footer__trust > p { max-width: 78ch; margin-top: 12px; }
 .edge-footer .mt-6 { margin-top: 20px; }
+
+/* Hero second line: a lighter blue that still clears 3:1 on ivory (large display type). */
+.text-ink-tint { color: #5f6a86; }

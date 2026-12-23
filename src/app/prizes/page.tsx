@@ -30,6 +30,7 @@ export default async function PrizesPage() {
   return (
     <div className="min-h-screen">
       <Masthead current="/prizes" />
+      <main>
       {period && rows.length > 0 ? <Suspense fallback={<PrizeGridStatic rows={rows} period={{ number: period.number, closesAt: period.closesAt }} />}><PrizeGrid rows={rows} period={{ number: period.number, closesAt: period.closesAt }} /></Suspense> : <OpensSoon />}
       <QuickAddHost tiers={tiers} />
       <section className="page border-t border-rule py-16 md:py-20">
@@ -39,6 +40,7 @@ export default async function PrizesPage() {
           for the full process.
         </p>
       </section>
+      </main>
       <Footer />
     </div>
   );

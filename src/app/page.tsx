@@ -61,6 +61,7 @@ export default async function Home() {
     <div className="min-h-screen" data-catalogue={source}>
       <JsonLd data={graph(organizationLd(), websiteLd())} />
       <Masthead current="/" />
+      <main>
       {/* {01} Hero — full-bleed media stage first; one serif promise on a ribbon line under it. */}
       <HeroCrosshair className="page relative" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
         <div className="grid-12 items-end gap-y-10 pt-10 md:pt-14">
@@ -88,7 +89,7 @@ export default async function Home() {
             <Lines
               as="h1"
               className="h-hero"
-              lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-ink-faint" }]}
+              lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-ink-tint" }]}
             />
           </div>
 
@@ -273,6 +274,7 @@ export default async function Home() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

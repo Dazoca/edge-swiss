@@ -14,7 +14,7 @@ export function AccountLink({ active }: { active?: boolean }) {
       href={member ? "/account" : "/join"}
       data-account-link
       aria-current={active ? "page" : undefined}
-      className="edge-press meta min-h-[44px] inline-flex items-center gap-2 whitespace-nowrap border-b border-transparent py-[10px] uppercase transition-opacity duration-300 hover:opacity-70"
+      className="edge-press meta inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 whitespace-nowrap px-1 py-[10px] uppercase transition-opacity duration-300 hover:opacity-70"
         >
       <span aria-hidden className={`inline-block h-[7px] w-[7px] rounded-full ${member ? "bg-cobalt" : "border border-current"}`} />
       <span className="sr-only sm:not-sr-only">{member ? "Account" : "Join"}</span>

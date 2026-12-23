@@ -13,7 +13,7 @@ export function PrizeCard({ row, variant }: { row: PlayRow; ratio?: string; vari
   const size = Math.min(22, 90 / Math.max(3, row.word.length));
   return (
     <article className={`edge-pc group${feature ? " edge-pc--feature" : ""}${variant === "small" ? " edge-pc--small" : ""}`}>
-      <Link href={href} aria-label={`View ${row.prizeName}`} className="edge-pc__link">
+      <Link href={href} className="edge-pc__link">
         <div className={`edge-pc__img${row.photo ? "" : ` field-${row.tone}`}`}>
           {row.photo ? (
             <Image src={row.photo} alt={row.prizeName} fill sizes={feature ? "(min-width: 1024px) 48vw, 92vw" : "(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"} priority={feature} />
