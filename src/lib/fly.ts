@@ -5,6 +5,7 @@ export function flyTicket(from: Element, qty = 1) {
   if (typeof window === "undefined") return;
   tick("add");
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  burst(from);
   const target = Array.from(document.querySelectorAll<HTMLElement>("[data-basket-target]")).find((el) => el.offsetParent !== null);
   if (!target) return;
 
@@ -42,4 +43,32 @@ export function flyTicket(from: Element, qty = 1) {
   };
   anim.onfinish = done;
   anim.oncancel = done;
+}
+
+/** A small, refined particle burst (gold + lime) from the centre of `from`. Decorative; skipped for reduced motion. */
+export function burst(from: Element, n = 12) {
+  if (typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const a = from.getBoundingClientRect();
+  const cx = a.left + a.width / 2, cy = a.top + a.height / 2;
+  const colors = ["#b08d57", "#d8c08f", "#c6f432", "#b08d57"];
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement("span");
+    p.className = "lux-spark";
+    p.setAttribute("aria-hidden", "true");
+    p.style.background = colors[i % colors.length];
+    document.body.appendChild(p);
+    const ang = (i / n) * Math.PI * 2 + Math.random() * 0.4;
+    const r = 26 + Math.random() * 22;
+    const dx = Math.cos(ang) * r, dy = Math.sin(ang) * r - 6;
+    const s = 0.6 + Math.random() * 0.6;
+    const an = p.animate(
+      [
+        { transform: `translate3d(${cx}px,${cy}px,0) scale(${s})`, opacity: 0 },
+        { opacity: 1, offset: 0.15 },
+        { transform: `translate3d(${cx + dx}px,${cy + dy}px,0) scale(0.2)`, opacity: 0 },
+      ],
+      { duration: 560 + Math.random() * 160, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
+    );
+    an.onfinish = () => p.remove();
+  }
 }

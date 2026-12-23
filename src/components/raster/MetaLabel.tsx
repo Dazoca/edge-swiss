@@ -13,7 +13,7 @@ export function MetaLabel({
   return (
     <As
       className={cn(
-        "font-mono text-[11px] font-medium uppercase leading-[14px] tracking-[0.04em] text-ink-muted",
+        "text-[13px] font-normal leading-[18px] tracking-normal text-ink-muted",
         className,
       )}
     >

@@ -190,15 +190,15 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
 
   return (
     <>
-      <section className="page flex flex-col gap-8 pb-6 pt-12">
+      <section className="page flex flex-col gap-10 pb-16 pt-16 md:gap-14 md:pb-24 md:pt-28">
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-2">
           <MetaLabel>{"Prize shop"}</MetaLabel>
-          <MetaLabel>{p2(list.length)} of {p2(rows.length)} prizes</MetaLabel>
+          <MetaLabel>{list.length} of {rows.length} prizes</MetaLabel>
         </div>
-        <Lines as="h1" className="h-shop" lines={[{ text: PRIZES.title }, { text: PRIZES.turn, className: "text-cobalt" }]} />
+        <Lines as="h1" className="h-shop" lines={[{ text: PRIZES.title }, { text: PRIZES.turn, className: "text-ink-faint" }]} />
         {period ? (
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-t border-rule pt-4">
-            <MetaLabel>{"— " + period.number + " · one competition, " + rows.length + " prizes · closes in"}</MetaLabel>
+            <MetaLabel>{"One competition, " + rows.length + " prizes. Closes in"}</MetaLabel>
             <Countdown to={period.closesAt} variant="rule" />
           </div>
         ) : null}

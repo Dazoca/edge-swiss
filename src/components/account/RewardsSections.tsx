@@ -9,6 +9,8 @@ import { REASON_LABEL, accuracyPercent, fmtPoints, formatPercent, pointsValueCen
 import type { LedgerReason } from "@/lib/rewards";
 import { rand } from "@/lib/utils";
 import type { MyRewards } from "@/lib/use-rewards";
+import { CountUp } from "@/components/motion/CountUp";
+import { ResultRevealDialog } from "@/components/results/ResultRevealDialog";
 
 const fmtDate = (s: string) => new Date(s).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" });
 const fmtNum = (n: number) => new Intl.NumberFormat("en-ZA").format(n).replace(/\u00a0/g, ",");
@@ -85,17 +87,18 @@ function Ring({ value }: { value: number | null }) {
   return (
     <div className="relative aspect-square w-[124px] shrink-0 sm:w-[168px] md:w-[208px]">
       <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90" aria-hidden>
-        <circle cx="64" cy="64" r={R} fill="none" stroke="currentColor" strokeOpacity="0.16" strokeWidth="9"
+        <defs><linearGradient id="luxgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e6d3a8" /><stop offset=".5" stopColor="#b08d57" /><stop offset="1" stopColor="#e6d3a8" /></linearGradient></defs>
+        <circle cx="64" cy="64" r={R} fill="none" stroke="currentColor" strokeOpacity="0.14" strokeWidth="1"
           strokeDasharray={value == null ? "2 5" : undefined} />
-        <circle cx="64" cy="64" r={R} fill="none" stroke="var(--lime)" strokeWidth="9" strokeLinecap="butt"
+        <circle cx="64" cy="64" r={R} fill="none" stroke="url(#luxgold)" strokeWidth="3" strokeLinecap="round"
           strokeDasharray={C} strokeDashoffset={C * (1 - Math.min(100, Math.max(0, shown)) / 100)}
           className="transition-[stroke-dashoffset] duration-[1200ms] ease-[var(--ease)] motion-reduce:transition-none" />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className={`font-display text-[30px] font-bold leading-none tracking-[-0.03em] tabular sm:text-[44px] md:text-[56px] ${value == null ? "text-ink-faint" : "text-lime"}`}>
-          {value == null ? "0" : value.toFixed(1)}<span className="text-[0.45em] align-top">%</span>
+        <span className="lux-member__num tabular text-[30px] sm:text-[42px] md:text-[52px]">
+          {value == null ? "0" : <CountUp value={value} decimals={1} duration={1400} />}<span className="text-[0.45em] align-top">%</span>
         </span>
-        <span className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">Accuracy</span>
+        <span className="lux-member__print mt-2">Accuracy</span>
       </div>
     </div>
   );
@@ -116,21 +119,22 @@ export function PlayerCard({ r, first, last, since, className = "" }: { r: MyRew
   const cardNo = r?.referral.code ? r.referral.code.toUpperCase() : "EDGE";
   return (
     <section aria-label="Player card" className={`relative ${className}`}>
-      <div className="field-ink relative flex h-full flex-col overflow-hidden rounded-[22px] bg-paper p-5 text-ink md:p-7">
+      <div className="lux-member relative flex h-full flex-col overflow-hidden rounded-[22px] p-6 md:p-8">
         {/* card frame details */}
         <div className="pointer-events-none absolute inset-2 rounded-[16px] border border-paper/0" style={{ borderColor: "rgba(242,241,237,.12)" }} aria-hidden />
         <div className="relative flex items-center justify-between gap-3">
-          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">Edge Swiss · Player card</span>
-          <span className="font-mono text-[11px] tracking-[0.1em] text-ink-muted tabular">N°&nbsp;{cardNo}</span>
+          <span className="lux-member__print">Edge Swiss · Member</span>
+          <span className="lux-member__print tabular">N°&nbsp;{cardNo}</span>
         </div>
 
         <div className="relative mt-6 flex flex-1 flex-row items-center justify-between gap-4">
           <div className="min-w-0">
-            <p className="font-display text-[36px] font-bold leading-[0.9] tracking-[-0.035em] sm:text-[44px] md:text-[64px]">
+            <p className="lux-member__name">
               {first || "Player"}
-              {last && <span className="block text-ink-muted">{last}</span>}
+              {last && <span className="block">{last}</span>}
             </p>
-            {since && <p className="mt-3 font-mono text-[12px] uppercase tracking-[0.06em] text-ink-muted">Member since {since}</p>}
+            {since && <p className="lux-member__print mt-4">Member since {since}</p>}
+            {showRank && r?.rank && <p className="lux-member__rank mt-4">Top {r.rank.top_percent}% · {r.rank.round}</p>}
             {fresh ? (
               <div className="mt-6">
                 <p className="max-w-[34ch] text-[15px] leading-snug text-ink-muted">Your card fills up as you play. Pick a spot, and your accuracy lands here once the round is judged.</p>
@@ -145,21 +149,15 @@ export function PlayerCard({ r, first, last, since, className = "" }: { r: MyRew
           <Ring value={acc} />
         </div>
 
-        <dl className="relative mt-7 grid grid-cols-3 border-t pt-4" style={{ borderColor: "rgba(242,241,237,.16)" }}>
+        <dl className="lux-member__stats relative mt-8 grid grid-cols-3 pt-5">
           {stats.map((s) => (
             <div key={s.k} className="flex flex-col gap-1">
-              <dt className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted"><Icon name={s.icon} className="h-3.5 w-3.5" />{s.k}</dt>
-              <dd className="font-display text-[28px] font-bold leading-none tabular md:text-[32px]">{s.v}</dd>
+              <dt className="lux-member__print">{s.k}</dt>
+              <dd className="lux-member__num tabular"><CountUp value={Number(s.v)} /></dd>
             </div>
           ))}
         </dl>
       </div>
-      {showRank && r?.rank && (
-        <div className="absolute -top-3 right-5 z-10 rotate-[7deg] border-2 border-[#0a0a0a] bg-lime px-3 py-2 text-center text-[#0a0a0a] shadow-[3px_3px_0_#0a0a0a] md:right-8">
-          <span className="block font-display text-[22px] font-bold leading-none tracking-[-0.02em]">Top {r.rank.top_percent}%</span>
-          <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.06em]">{r.rank.round}</span>
-        </div>
-      )}
     </section>
   );
 }
@@ -182,7 +180,7 @@ export function WalletCard({ r, holder, className = "" }: { r: MyRewards; holder
   const code = (r.referral.code || "EDGE").toUpperCase().padEnd(4, "0").slice(-4);
   return (
     <section aria-label="Points wallet" className={`flex flex-col gap-4 ${className}`}>
-      <div className="field-cobalt relative flex aspect-[1.586] min-h-[210px] w-full flex-col justify-between overflow-hidden rounded-[18px] bg-paper p-5 text-ink md:p-6">
+      <div className="lux-wallet relative flex aspect-[1.586] min-h-[210px] w-full flex-col justify-between overflow-hidden rounded-[18px] p-5 md:p-6">
         <div className="flex items-start justify-between">
           <span className="font-mono text-[11px] uppercase tracking-[0.1em]">Edge points</span>
           {/* chip */}
@@ -192,8 +190,8 @@ export function WalletCard({ r, holder, className = "" }: { r: MyRewards; holder
           </svg>
         </div>
         <div>
-          <p className="font-display text-[44px] font-bold leading-none tracking-[-0.03em] tabular md:text-[52px]">{rand(value)}</p>
-          <p className="mt-1 text-[15px]">to spend · <span className="font-mono tabular">{fmtPoints(bal)}</span></p>
+          <p className="lux-h text-[48px] leading-none tabular md:text-[56px]">R<CountUp value={value / 100} decimals={2} duration={1400} /></p>
+          <p className="mt-2 text-[15px] text-ink-muted">to spend · <span className="tabular"><CountUp value={bal} duration={1400} /> pts</span></p>
         </div>
         <div className="flex items-end justify-between gap-3 font-mono text-[12px] tracking-[0.14em] text-ink-muted">
           <span className="truncate uppercase">{holder || "Member"}</span>
@@ -327,8 +325,17 @@ export function BestPick({ r, className = "" }: { r: MyRewards; className?: stri
           <div>
             <MetaLabel>From judged centre</MetaLabel>
             <p className="mt-2 font-display text-[52px] font-bold leading-none tracking-[-0.03em] tabular">{b.distance.toFixed(1)}<span className="text-[0.45em]">px</span></p>
-            <p className="mt-3 inline-block bg-lime px-2 py-1 font-mono text-[12px] font-semibold text-[#0a0a0a] tabular">{formatPercent(accuracyPercent(b.distance, r.settings.accuracyReferencePx))} accuracy</p>
+            <p className="mt-3 inline-block bg-[#eef6d0] px-2 py-1 font-mono text-[12px] font-semibold text-[#0a0a0a] tabular">{formatPercent(accuracyPercent(b.distance, r.settings.accuracyReferencePx))} accuracy</p>
             <p className="mt-2 font-mono text-[12px] text-ink-muted">Ticket {b.number}{b.title ? ` · ${b.title}` : ""}</p>
+            <div className="mt-5">
+              <ResultRevealDialog title="Your best pick" data={{
+                image: b.image ? imageUrl(b.image) : null, w: W, h: H, pick: { x: b.x, y: b.y }, centre: { x: b.jx, y: b.jy },
+                distance: b.distance, accuracy: accuracyPercent(b.distance, r.settings.accuracyReferencePx),
+                rank: r.rank && r.rank.round === b.round ? { rank: r.rank.rank, players: r.rank.players } : null,
+                points: r.ledger.filter((l) => l.reason === "accuracy").reduce((m, l) => Math.max(m, l.delta), 0) || null,
+                label: b.title ? `${b.round} · ${b.title}` : b.round, ticket: b.number,
+              }} />
+            </div>
           </div>
           <ul className="space-y-1.5 text-[13px] text-ink-muted">
             <li className="flex items-center gap-2"><span className="w-3 text-center font-bold text-heat">✕</span> Your pick</li>

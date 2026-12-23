@@ -202,6 +202,7 @@ export function SpotTheBall({
       });
     }
     tick("lock");
+    if (typeof navigator !== "undefined") navigator.vibrate?.(10);
     const id = `p${Date.now()}`;
     onPicks([...picks, { id, ...pending }]);
     onSelect(id);

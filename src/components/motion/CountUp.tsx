@@ -23,6 +23,7 @@ export function CountUp({
   const [shown, setShown] = useState<number | null>(null);
   const [seen, setSeen] = useState(false);
   const go = play ?? seen;
+  const from = useRef(0);
 
   useEffect(() => {
     if (play !== undefined || !ref.current) return;
@@ -39,10 +40,12 @@ export function CountUp({
     const step = (t: number) => {
       if (!t0) t0 = t + delay;
       const k = Math.min(1, Math.max(0, (t - t0) / duration));
-      setShown(value * (1 - Math.pow(1 - k, 4)));
+      const v = from.current + (value - from.current) * (1 - Math.pow(1 - k, 4));
+      setShown(v);
+      if (k >= 1) from.current = value;
       if (k < 1) raf = requestAnimationFrame(step);
     };
-    setShown(0);
+    setShown(from.current);
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
   }, [go, value, duration, delay]);

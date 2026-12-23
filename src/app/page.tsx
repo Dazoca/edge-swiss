@@ -1,26 +1,14 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Masthead } from "@/components/raster/Masthead";
-import { Button, TextLink } from "@/components/raster/Button";
-import { MetaLabel } from "@/components/raster/MetaLabel";
-import { Countdown } from "@/components/raster/Countdown";
-import { Ticker } from "@/components/raster/Ticker";
 import { Footer } from "@/components/raster/Footer";
 import { OpensSoon } from "@/components/raster/OpensSoon";
-import { TrustBar } from "@/components/raster/TrustBar";
-import { Lines } from "@/components/motion/Lines";
-import { Measure } from "@/components/graphics/Measure";
-import { Pitch } from "@/components/graphics/Pitch";
-import { HeroVideo } from "@/components/home/HeroVideo";
-import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
-import { HeroCrosshair } from "@/components/home/HeroCrosshair";
-import { WinnersStrip } from "@/components/home/WinnersStrip";
-import { PAST_WINNERS } from "@/lib/mock/past-winners";
 import { playRows, discountTiers } from "@/lib/data/rows";
 import { QuickAddHost } from "@/components/prizes/QuickAdd";
 import { catalogue } from "@/lib/data";
 import { HOW_STEPS, HOME } from "@/lib/copy";
-import { rand, randShort, num } from "@/lib/utils";
+import { rand, num } from "@/lib/utils";
 import { latestResult } from "@/lib/data/results";
 
 export default async function Home() {
@@ -36,226 +24,118 @@ export default async function Home() {
       </div>
     );
   }
-  const closes = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Africa/Johannesburg" })
+  const closes = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Africa/Johannesburg" })
     .format(new Date(live.closesAt))
-    .replace(",", " ·");
+    .replace(",", " at");
 
-  const liveCount = rows.filter((r) => r.live).length;
   const minPrice = Math.min(...rows.map((r) => r.priceCents));
-  const featured = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)].slice(0, 5);
+  const ordered = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)];
+  const hero = ordered.find((r) => r.photo) ?? ordered[0];
+  const featured = ordered.filter((r) => r.slug !== hero.slug).slice(0, 3);
   return (
     <div className="min-h-screen" data-catalogue={source}>
       <Masthead current="/" />
-      {/* {01} Hero */}
-      <HeroCrosshair className="page flex flex-col gap-8 pb-16 pt-8" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
-        <div className="meta flex flex-wrap gap-x-6 gap-y-2 text-ink-muted">
-          <span>{live.number}</span>
-          <span className="edge-live">Live</span>
-          <span>Closes {closes} SAST</span>
-          <span className="ml-auto hidden md:inline">Move the cursor. Find the centre.</span>
-        </div>
-        <div data-xh={`${live.number} · Spot the Ball`}>
-          <Lines
-            as="h1"
-            className="h-hero"
-            lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-cobalt" }]}
-          />
-        </div>
 
-        <div className="flex flex-wrap items-stretch gap-x-6 gap-y-12">
-          <div className="flex min-w-0 flex-[5_1_360px] flex-col justify-between gap-8">
-            <p className="lead max-w-[44ch]">{HOME.heroLead}</p>
-            <div className="flex flex-col gap-3" data-xh={`Closes ${closes} SAST`}>
-              <MetaLabel>{`— ${live.number} · all ${rows.length} prizes close in`}</MetaLabel>
-              <Countdown to={live.closesAt} variant="rule" />
-            </div>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 self-start" data-xh={`From ${rand(minPrice)} a ticket · one pick`}>
-              <Button href="#prizes" variant="ink">{`Choose your prize · from ${rand(minPrice)} a ticket →`}</Button>
-              <Link href="/prizes" className="border-b border-current py-[10px] font-medium transition-colors hover:text-cobalt">
-                See all {rows.length} prizes ↗
-              </Link>
+      {/* Hero: one prize, one line, one action */}
+      <section className="page lux-hero">
+        <div className="lux-fade flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-16">
+          <div>
+            <p className="lux-eyebrow"><span className="edge-live">Live now</span></p>
+            <h1 className="h-hero mt-6">{HOME.heroTitle}<br /><em className="not-italic text-ink-faint">{HOME.heroTurn}</em></h1>
+          </div>
+          <div className="max-w-[38ch] md:pb-3">
+            <p className="lead">{HOME.heroLead}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <Link href="#prizes" className="lux-btn">Choose a prize</Link>
+              <span className="text-[14px] text-ink-muted">From {rand(minPrice)} a ticket</span>
             </div>
           </div>
-
-          <figure className="m-0 min-w-0 flex-[7_1_420px]" data-xh={`${rows.length} prizes · ${liveCount} live`}>
-            <Link href="/prizes" className="edge-hero-fig edge-hero-fig--video edge-reg field-ink" data-sr data-wipe="lilac" data-wipe-word="Prizes" aria-label={`Film of the prizes. See all ${rows.length} prizes`}>
-              <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" />
-              <i aria-hidden="true" />
-              <i aria-hidden="true" />
-              <span className="meta absolute right-4 top-4 bg-[#f2f1ed] px-3 py-2 text-[#0a0a0a]">
-                Prize or cash alternative
-              </span>
-            </Link>
-            <figcaption className="meta flex justify-between gap-4 border-b border-rule py-3 text-ink-muted">
-              <span>Cars · Gold · Watches · Travel · Tech · Cash</span>
-              <span>{rows.length} prizes · {liveCount} live</span>
-            </figcaption>
-          </figure>
         </div>
-      </HeroCrosshair>
 
-      <Ticker
-        tone="line"
-        items={[
-          `${liveCount} prizes live`,
-          `From ${rand(minPrice).replace(".00", "")} a ticket`,
-          "Cars · Gold · Tech · Travel",
-          "Five expert judges",
-          "Watches · Art · Cash · Luxury",
-          "Overseen by an independent attorney",
-        ]}
-      />
-
-      {/* Recent winners (mock data until real results are published) */}
-      <WinnersStrip winners={PAST_WINNERS} />
-
-      {/* {02} Prize list */}
-      <section className="page" id="prizes">
-        <div className="grid-12 py-16 lg:py-24">
-          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{`${HOME.prizeListLabel}`}</MetaLabel>
-            <span className="flex items-center gap-4">
-              <MetaLabel className="hidden sm:inline">{rows.length} prizes · {liveCount} live</MetaLabel>
-              <Link href="/prizes" className="edge-seeall edge-seeall--sm" data-see-all-top>{`See all ${rows.length} →`}</Link>
+        <Link href={`/prizes/${hero.prizeSlug}`} className="lux-hero__img mt-16 block md:mt-24" aria-label={`View ${hero.prizeName}`}>
+          {hero.photo ? <Image src={hero.photo} alt={hero.prizeName} fill priority sizes="92vw" /> : <span className="lux-noimg is-dark"><small>{hero.category}</small><span>{hero.prizeName}</span></span>}
+          <span className="lux-hero__cap">
+            <span>
+              <span className="block text-[13px] tracking-[0.14em] uppercase opacity-80">The featured prize</span>
+              <span className="lux-h mt-2 block">{hero.prizeName}</span>
             </span>
+            <span className="text-[15px] tabular">{hero.valueCents > 0 ? `Worth ${rand(hero.valueCents).replace(".00", "")} · ` : ""}Closes {closes}</span>
+          </span>
+        </Link>
+      </section>
+
+      {/* Prizes */}
+      <section className="page" id="prizes">
+        <div className="grid-12">
+          <div className="col-span-4 flex flex-wrap items-end justify-between gap-6 md:col-span-6 lg:col-span-12">
+            <div>
+              <p className="lux-eyebrow">The collection</p>
+              <h2 className="h-xl mt-5">{rows.length} prizes, one skill.</h2>
+            </div>
+            <Link href="/prizes" className="lux-link" data-see-all-top>See all {rows.length} prizes</Link>
           </div>
-
-          <Lines
-            className="h-xl col-span-4 mt-8 md:col-span-6 lg:col-span-9"
-            lines={[{ text: HOME.prizeListTitle }, { text: HOME.prizeListTurn, faint: true }]}
-          />
-
-          <div className="edge-bento col-span-4 mt-12 md:col-span-6 lg:col-span-12" data-bento>
-            {featured.map((r, i) => <PrizeCard key={r.slug} row={r} variant={i === 0 ? "feature" : "small"} />)}
+          <div className="lux-grid col-span-4 mt-16 md:col-span-6 lg:col-span-12 lg:mt-24" data-bento>
+            {featured.map((r) => <PrizeCard key={r.slug} row={r} />)}
           </div>
-
-          <div className="col-span-4 mt-10 flex flex-col items-center gap-3 md:col-span-6 lg:col-span-12">
-            <Link href="/prizes" className="edge-seeall" data-see-all>{`See all ${rows.length} prizes →`}</Link>
-            <MetaLabel>Showing {featured.length} of {rows.length} prizes</MetaLabel>
+          <div className="col-span-4 mt-20 flex justify-center md:col-span-6 lg:col-span-12">
+            <Link href="/prizes" className="edge-seeall" data-see-all>{`See all ${rows.length} prizes`}</Link>
           </div>
           <QuickAddHost tiers={tiers} />
         </div>
       </section>
 
-      <TrustBar />
+      <div className="page"><hr className="lux-hair lux-hair--gold" /></div>
 
-      {/* Poster band */}
-      <div className="edge-band" aria-hidden="true">
-        <span data-drift="-0.32">
-          Closest pick wins <b>·</b> Skill, not luck <b>·</b> Closest pick wins <b>·</b> Skill, not luck
-        </span>
-      </div>
-
-      {/* {03} How it works */}
-      <section className="page field-lilac relative overflow-hidden">
-        <Pitch className="pointer-events-none absolute -right-[40%] top-1/2 w-[170%] -translate-y-1/2 text-[color:var(--rule)] md:-right-[8%] md:w-[72%]" />
-        <div className="grid-12 relative py-16 lg:py-24">
-          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{`${HOME.howLabel}`}</MetaLabel>
-            <MetaLabel>4 steps</MetaLabel>
+      {/* How it works */}
+      <section className="page">
+        <div className="grid-12">
+          <div className="col-span-4 md:col-span-6 lg:col-span-6">
+            <p className="lux-eyebrow">{HOME.howLabel}</p>
+            <h2 className="h-xl mt-5">Four steps to a prize.</h2>
           </div>
-
-          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-5">
-            <div className="lg:sticky lg:top-32">
-              <Lines
-                className="h-xl"
-                lines={[{ text: HOME.howTitle }, { text: HOME.howTurn, faint: true }]}
-              />
-              <div className="mt-8" data-sr>
-                <Button href="/how-it-works" variant="ink">
-                  Read the full rules →
-                </Button>
-              </div>
-            </div>
-          </div>
-
-          <ol className="col-span-4 mt-10 md:col-span-6 lg:col-span-6 lg:col-start-7 lg:mt-8">
-            {HOW_STEPS.map((s, i) => (
-              <li
-                key={s.n}
-                className="edge-step grid grid-cols-[auto_1fr] items-start gap-x-6 border-t border-rule py-8 lg:py-12"
-                data-sr
-              >
-                <span className="edge-step__n tabular font-display text-[clamp(64px,9vw,128px)] font-semibold leading-[0.82] tracking-[-0.06em]">
-                  {s.n}
-                </span>
-                <div className="pt-1">
-                  <StepIcon name={(["browse", "ticket", "pick", "win"] as StepIconName[])[i]} className="mb-4" />
-                  <h3 className="font-display text-[clamp(24px,2.6vw,36px)] font-medium leading-none tracking-[-0.03em]">
-                    {s.title}
-                  </h3>
-                  <p className="mt-3 max-w-[40ch] text-[16px] leading-6 text-ink-muted">{s.body}</p>
-                </div>
+          <ol className="lux-steps col-span-4 mt-16 md:col-span-6 lg:col-span-12 lg:mt-24">
+            {HOW_STEPS.map((s) => (
+              <li key={s.n} data-sr>
+                <span className="n">{s.n}</span>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
               </li>
             ))}
           </ol>
+          <div className="col-span-4 mt-16 md:col-span-6 lg:col-span-12">
+            <Link href="/how-it-works" className="lux-link">Read the full rules</Link>
+          </div>
         </div>
       </section>
 
-      {/* {04} Last result */}
+      {/* Last result: one calm number */}
       <section className="page field-ink">
-        <div className="grid-12 py-16 lg:py-24">
-          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{`${HOME.resultLabel}`}</MetaLabel>
-            <MetaLabel>Published {RECENT_RESULT.published}</MetaLabel>
-          </div>
-
-          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-7">
-            <MetaLabel>Winning distance</MetaLabel>
-            <p className="tabular mt-3 font-display text-[clamp(96px,22vw,340px)] font-semibold leading-[0.8] tracking-[-0.07em] text-lime">
-              <span data-count={RECENT_RESULT.distancePx} data-decimals="1">
-                {RECENT_RESULT.distancePx}
-              </span>
-              <span className="ml-2 text-[0.28em] tracking-[-0.03em] text-ink-muted">px</span>
+        <div className="grid-12 items-end gap-y-12">
+          <div className="col-span-4 md:col-span-6 lg:col-span-7">
+            <p className="lux-eyebrow" style={{ color: "#c9b48a" }}>{HOME.resultLabel} · {RECENT_RESULT.published}</p>
+            <p className="lux-big-num tabular mt-8">
+              <span data-count={RECENT_RESULT.distancePx} data-decimals="1">{RECENT_RESULT.distancePx}</span>
+              <span className="ml-3 text-[0.25em] text-[#a8a397]">px from the centre</span>
             </p>
-            <Measure distance={`${RECENT_RESULT.distancePx} px`} accent="lime" className="mt-10 max-w-[560px]" />
           </div>
-
-          <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-4 lg:col-start-9 lg:mt-8 lg:self-end">
-            <h2 className="font-display text-[clamp(28px,3vw,44px)] font-medium leading-none tracking-[-0.03em]" data-sr>
-              {RECENT_RESULT.winner}
-            </h2>
-            <p className="meta mt-3 text-ink-muted">{RECENT_RESULT.competition}</p>
-            <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-rule pt-4" data-sr>
-              {[
-                ["Tickets judged", RECENT_RESULT.ticketsJudged],
-                ["Players", RECENT_RESULT.players],
-                ["Judges", RECENT_RESULT.judges],
-              ].map(([label, value]) => (
-                <div key={label as string}>
-                  <dt><MetaLabel>{label}</MetaLabel></dt>
-                  <dd className="tabular mt-2 font-display text-[28px] font-medium leading-none tracking-[-0.03em]" data-count={value}>
-                    {num(value as number)}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-8" data-sr>
-              <Button href={RECENT_RESULT.href} variant="signal">
-                View the result →
-              </Button>
-            </div>
+          <div className="col-span-4 md:col-span-6 lg:col-span-4 lg:col-start-9">
+            <h2 className="lux-h text-[clamp(30px,3vw,44px)] leading-[1.05]">{RECENT_RESULT.winner}</h2>
+            <p className="mt-3 text-[15px] text-[#a8a397]">{RECENT_RESULT.competition}</p>
+            <p className="mt-6 text-[15px] text-[#a8a397] tabular">{num(RECENT_RESULT.ticketsJudged)} tickets judged by {RECENT_RESULT.judges} judges</p>
+            <Link href={RECENT_RESULT.href} className="lux-btn lux-btn--light mt-10">View the result</Link>
           </div>
         </div>
       </section>
 
-      {/* {05} Closing call */}
-      <section className="page field-cobalt">
-        <div className="grid-12 items-end gap-y-10 py-16 lg:py-28">
-          <div className="col-span-4 md:col-span-6 lg:col-span-8">
-            <MetaLabel className="text-ink">{`${liveCount} prizes live now`}</MetaLabel>
-            <Lines
-              className="h-hero mt-6"
-              lines={[{ text: HOME.closeTitle }, { text: HOME.closeTurn, faint: true }]}
-            />
-          </div>
-          <div className="col-span-4 md:col-span-6 lg:col-span-4" data-sr>
-            <p className="lead max-w-[36ch] text-ink-muted">
-              {HOME.closeLead}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Button href="/prizes" variant="signal">See the prizes →</Button>
-              <TextLink href="/join">Join free →</TextLink>
+      {/* Closing */}
+      <section className="page">
+        <div className="grid-12 text-center">
+          <div className="col-span-4 md:col-span-6 lg:col-span-8 lg:col-start-3">
+            <h2 className="h-xl">{HOME.closeTitle} {HOME.closeTurn}</h2>
+            <p className="lead mx-auto mt-8 max-w-[44ch]">{HOME.closeLead}</p>
+            <div className="mt-12 flex flex-wrap items-center justify-center gap-8">
+              <Link href="/prizes" className="lux-btn">See the prizes</Link>
+              <Link href="/join" className="lux-link">Join free</Link>
             </div>
           </div>
         </div>

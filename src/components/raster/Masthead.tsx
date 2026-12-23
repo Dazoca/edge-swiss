@@ -15,12 +15,12 @@ const NAV = [
 
 export async function Masthead({ current }: { current?: string }) {
   return (
-    <header data-masthead className="page sticky top-0 z-20 border-b-2 border-ink bg-paper">
+    <header data-masthead className="page sticky top-0 z-20 border-b border-rule bg-paper">
       <HeaderHeight />
-      <div className="flex flex-wrap items-center justify-between gap-x-3 sm:gap-x-6 gap-y-0 pt-2 md:py-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 sm:gap-x-6 gap-y-0 pt-2 md:py-6">
         <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-3" aria-label="Edge Swiss home">
           <Logo className="h-6 w-6 shrink-0 sm:h-7 sm:w-7 text-ink" />
-          <span className="whitespace-nowrap font-display text-[22px] font-semibold leading-none tracking-[-0.05em] sm:text-[28px]">
+          <span className="whitespace-nowrap font-serif-d text-[24px] leading-none tracking-[-0.01em] sm:text-[30px]">
             Edge Swiss
           </span>
         </Link>
@@ -34,10 +34,9 @@ export async function Masthead({ current }: { current?: string }) {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`meta inline-flex min-h-[44px] items-center border-b py-[10px] transition-colors hover:text-cobalt md:py-[15px] ${active ? "border-ink" : "border-transparent"}`}
+                    className={`edge-nav inline-flex min-h-[44px] items-center border-b py-[10px] transition-colors hover:text-cobalt md:py-[15px] ${active ? "border-ink" : "border-transparent"}`}
                   >
-                    <span className="mr-1 hidden text-ink-muted sm:inline">{item.index}</span>
-                    {item.label}
+                                        {item.label}
                   </Link>
                 </li>
               );

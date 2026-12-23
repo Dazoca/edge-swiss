@@ -20,7 +20,7 @@ export function BasketLink({ prices = {}, tiers = [], className = "" }: { prices
         n > 0 ? "border-signal bg-signal text-on-signal" : "border-ink text-ink"
       } ${className}`}
     >
-      <span><span className="hidden sm:inline">Basket · </span><span className="edge-roll"><span key={n}>{String(n).padStart(2, "0")}</span></span></span>
+      <span><span className="hidden sm:inline">Basket · </span><span className="edge-roll"><span key={n}>{n}</span></span></span>
       <span className="sm:hidden" aria-hidden>·</span><span className="edge-roll inline-block"><span key={total}>{rand(total)}</span></span>
       <span className="hidden sm:inline">→</span>
     </Link>

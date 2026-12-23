@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "../../styles/luxe.css";
+import { Instrument_Serif } from "next/font/google";
+
+// Luxe display face: high-contrast editorial serif for headlines only; Inter stays for body/UI.
+const serif = Instrument_Serif({ weight: "400", style: ["normal", "italic"], subsets: ["latin"], display: "swap", variable: "--font-serif" });
 import { ScrollFX } from "@/components/motion/ScrollFX";
-import { Cursor } from "@/components/motion/Cursor";
-import { Wipe } from "@/components/motion/Wipe";
 import { RefCapture } from "@/components/auth/RefCapture";
 
 export const metadata: Metadata = {
@@ -15,7 +18,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-ZA" data-theme="paper" suppressHydrationWarning>
+    <html lang="en-ZA" data-theme="paper" className={serif.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
@@ -23,8 +26,6 @@ export default function RootLayout({
         <ScrollFX />
         <RefCapture />
         {children}
-        <Wipe />
-        <Cursor />
       </body>
     </html>
   );

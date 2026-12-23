@@ -49,9 +49,6 @@ export function Footer() {
               Edge Swiss
             </span>
           </Link>
-          <p className="meta mt-4 text-ink-muted">
-            Johannesburg · 26°12′S 28°03′E
-          </p>
         </div>
 
         {COLS.map((col) => (
