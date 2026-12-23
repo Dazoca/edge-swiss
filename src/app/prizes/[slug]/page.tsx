@@ -29,7 +29,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const from = offer ? ` Tickets from R${Math.round(offer.ticketPriceCents / 100)}.` : "";
   const title = `Win a ${prize.brand} ${prize.model} — spot the ball`;
   const description = `Win this ${prize.brand} ${prize.model}, worth ${randShort(prize.rrpCents)}. Spot the ball and place the closest pick to win. South African skill competition.${from}`.slice(0, 160);
-  const photo = (prize.images ?? []).find((u) => u.startsWith("http") || u.startsWith("/"));
   return {
     title,
     description,
@@ -41,9 +40,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       siteName: SITE_NAME,
       locale: "en_ZA",
       type: "website",
-      images: photo ? [{ url: absoluteUrl(photo), alt: `${prize.brand} ${prize.model}` }] : undefined,
+      images: [{ url: `/prizes/${slug}/opengraph-image`, width: 1200, height: 630, alt: `${prize.brand} ${prize.model} — ${randShort(prize.rrpCents)} prize` }],
     },
-    twitter: { card: "summary_large_image", title: `${title} · Edge Swiss`, description },
+    twitter: { card: "summary_large_image", title: `${title} · Edge Swiss`, description, images: [`/prizes/${slug}/opengraph-image`] },
   };
 }
 
