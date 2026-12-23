@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { audit } from "@/lib/admin/judging";
 import { supabaseService as createServiceClient } from "@/lib/supabase-server";
 
@@ -5,6 +6,8 @@ export const dynamic = "force-dynamic";
 
 /** Per-user ledger: ?email= or ?userId= */
 export async function GET(req: Request) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   const u = new URL(req.url);
   const sb = createServiceClient();
   let q = sb.from("users").select("id, email, first_name, last_name, referral_code, referred_by_user_id");
@@ -20,6 +23,8 @@ export async function GET(req: Request) {
 
 /** Manual adjustment with a note: { userId, delta, note } */
 export async function POST(req: Request) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   const b = (await req.json().catch(() => null)) as { userId?: string; delta?: number; note?: string } | null;
   const delta = Number(b?.delta);
   const note = String(b?.note ?? "").trim();

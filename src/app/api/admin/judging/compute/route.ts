@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseService } from "@/lib/supabase-server";
 import { OPEN_FOR_MARKS, audit, computeProvisional, loadCompetition } from "@/lib/admin/judging";
@@ -5,9 +6,11 @@ import { OPEN_FOR_MARKS, audit, computeProvisional, loadCompetition } from "@/li
 /**
  * Re-run the calculation (before the owner confirms): recompute the judged point and the full ranking
  * from the current marks and tickets and replace the provisional result.
- * TODO(auth): no admin/judge auth yet (deferred by owner). Gate this route before launch.
+ * Admin only: gated by middleware.ts and requireAdmin().
  */
 export async function POST(req: NextRequest) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   try {
     const { competitionId } = (await req.json()) as { competitionId?: string };
     const db = supabaseService();

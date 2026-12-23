@@ -1,12 +1,15 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { supabaseService } from "@/lib/supabase-server";
 import { audit, loadCompetition, loadResult } from "@/lib/admin/judging";
 /**
  * Unpublish: competition published -> verifying, results.published_at = null. The result disappears from the public site.
- * TODO(auth): no admin auth yet (deferred by owner). Gate this route before launch.
+ * Admin only: gated by middleware.ts and requireAdmin().
  */
 export async function POST(req: NextRequest) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   try {
     const { competitionId } = (await req.json()) as { competitionId?: string };
     const db = supabaseService();

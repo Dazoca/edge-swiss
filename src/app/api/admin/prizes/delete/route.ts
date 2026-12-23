@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { supabaseService } from "@/lib/supabase-server";
@@ -8,9 +9,11 @@ import { audit, removeFiles, snapshot } from "@/lib/admin/prizes";
  * - Not tied to any ticket, and every linked competition has no tickets/orders/results: hard delete
  *   (competition links, cart items and its photos in storage go with it).
  * - Otherwise: archive (archived_at). Archived prizes are hidden from the public site; history is kept.
- * TODO(auth): no admin auth yet (deferred by owner). Gate this route before launch.
+ * Admin only: gated by middleware.ts and requireAdmin().
  */
 export async function POST(req: NextRequest) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   try {
     const { id } = (await req.json()) as { id?: string };
     if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });

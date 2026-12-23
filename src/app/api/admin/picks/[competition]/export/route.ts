@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseService } from "@/lib/supabase-server";
 import { audit, loadCompetition } from "@/lib/admin/judging";
@@ -11,6 +12,8 @@ export const maxDuration = 60;
  * Each export is written to audit_log. TODO(auth): gate before launch; personal data (emails).
  */
 export async function GET(req: NextRequest, { params }: { params: Promise<{ competition: string }> }) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   const db = supabaseService();
   const comp = await loadCompetition(db, (await params).competition);
   if (!comp) return NextResponse.json({ error: "Competition not found" }, { status: 404 });

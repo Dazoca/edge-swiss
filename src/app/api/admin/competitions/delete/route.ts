@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { supabaseService } from "@/lib/supabase-server";
@@ -7,9 +8,11 @@ import { audit, snapshot } from "@/lib/admin/competitions";
  * Remove a competition.
  * - No tickets and no orders/results/judge marks: hard delete (prize links, cart items and game images go with it).
  * - Otherwise: archive (status 'archived' + archived_at). Tickets are never deleted.
- * TODO(auth): no admin auth yet (deferred by owner). Gate this route before launch.
+ * Admin only: gated by middleware.ts and requireAdmin().
  */
 export async function POST(req: NextRequest) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   try {
     const { id } = (await req.json()) as { id?: string };
     if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });

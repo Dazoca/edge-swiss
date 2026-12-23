@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseService } from "@/lib/supabase-server";
 import { ANSWER_BUCKET, audit, loadCompetition, loadGameImage, loadResult, resultRow, runJudging, sha256Hex } from "@/lib/admin/judging";
@@ -8,9 +9,11 @@ import { rankingCsv } from "@/lib/judging";
  * ticket the owner saw; the full ranking CSV is stored (private bucket) with its SHA-256; the result becomes
  * 'confirmed' (still unpublished: published_at stays null) and the competition moves judging -> verifying
  * (BUILD_SPEC §8.7: winner verification comes before publication).
- * TODO(auth): no admin/judge auth yet (deferred by owner). Gate this route before launch.
+ * Admin only: gated by middleware.ts and requireAdmin().
  */
 export async function POST(req: NextRequest) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   try {
     const { competitionId, ticketId } = (await req.json()) as { competitionId?: string; ticketId?: string };
     const db = supabaseService();

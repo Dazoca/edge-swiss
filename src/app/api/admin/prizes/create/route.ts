@@ -1,10 +1,13 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { supabaseService } from "@/lib/supabase-server";
 import { audit, snapshot, validate, type PrizeInput } from "@/lib/admin/prizes";
 
-// TODO(auth): no admin auth yet (deferred by owner). Gate this route before launch.
+// Admin only: gated by middleware.ts and requireAdmin() / the (secure) layout.
 export async function POST(req: NextRequest) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   try {
     const v = validate((await req.json()) as PrizeInput);
     if ("error" in v) return NextResponse.json({ error: v.error }, { status: 400 });

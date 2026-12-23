@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { supabaseService } from "@/lib/supabase-server";
@@ -6,6 +7,8 @@ import { parseTiers, toDbTiers, type DiscountTier } from "@/lib/discount";
 
 // TODO(auth): no admin auth yet (deferred by owner), same as the other admin routes. Gate before launch.
 export async function POST(req: NextRequest) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   try {
     const { id, tiers } = (await req.json()) as { id?: string; tiers?: DiscountTier[] };
     if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });

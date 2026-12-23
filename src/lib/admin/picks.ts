@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { loadCompetition, loadGameImage, loadMarks, loadPeriodPrizes, loadResult, publicImageUrl } from "@/lib/admin/judging";
 
-// TODO(auth): admin is deliberately unauthenticated for now (owner decision). Gate before launch.
+// Admin only: gated by middleware.ts and requireAdmin() / the (secure) layout.
 
 export const PICK_SORTS = ["created", "ticket", "player", "x", "y", "distance", "rank", "prize"] as const;
 export type PickSort = (typeof PICK_SORTS)[number];

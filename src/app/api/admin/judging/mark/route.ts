@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseService } from "@/lib/supabase-server";
 import { JUDGES_PER_COMPETITION } from "@/lib/judging";
@@ -6,9 +7,11 @@ import { OPEN_FOR_MARKS, audit, computeProvisional, loadCompetition, loadGameIma
 /**
  * A judge places their one mark (slot 1-5 + name; no judge accounts yet). The response never contains other
  * judges' marks. When the 5th mark lands, the provisional result is computed automatically.
- * TODO(auth): no admin/judge auth yet (deferred by owner). Gate this route before launch.
+ * Admin only: gated by middleware.ts and requireAdmin().
  */
 export async function POST(req: NextRequest) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   try {
     const { competitionId, slot, name, x, y } = (await req.json()) as { competitionId?: string; slot?: number; name?: string; x?: number; y?: number };
     const db = supabaseService();

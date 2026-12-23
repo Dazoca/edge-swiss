@@ -1,12 +1,15 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseService } from "@/lib/supabase-server";
 import { IMAGE_TYPES, MAX_IMAGE_BYTES } from "@/lib/admin/prizes";
 import { WINNER_BUCKET } from "@/lib/admin/winners";
 /**
  * Winner photo upload step 1: check declared type/size, return a one-time signed upload URL (winner-images/<competitionId>/<uuid>).
- * TODO(auth): no admin auth yet (deferred by owner). Gate this route before launch.
+ * Admin only: gated by middleware.ts and requireAdmin().
  */
 export async function POST(req: NextRequest) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   try {
     const { competitionId, type, size } = (await req.json()) as { competitionId?: string; type?: string; size?: number };
     if (!competitionId || !/^[0-9a-f-]{36}$/.test(competitionId)) return NextResponse.json({ error: "Invalid competition" }, { status: 400 });

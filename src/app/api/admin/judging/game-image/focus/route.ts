@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseService } from "@/lib/supabase-server";
 import { audit, loadCompetition, loadGameImage } from "@/lib/admin/judging";
@@ -8,6 +9,8 @@ import { audit, loadCompetition, loadGameImage } from "@/lib/admin/judging";
  * TODO(auth): no admin auth yet (deferred by owner), same as the other judging routes.
  */
 export async function POST(req: NextRequest) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   try {
     const { competitionId, x, y } = (await req.json()) as { competitionId?: string; x?: number | null; y?: number | null };
     const db = supabaseService();

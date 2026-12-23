@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseService } from "@/lib/supabase-server";
 import { audit } from "@/lib/admin/judging";
@@ -5,12 +6,14 @@ import { BAN_FOREVER, PII_KEYS, auditSnapshot, isUuid, loadUser, validateProfile
 
 /**
  * User management actions: suspend, reinstate, update, resend-link, anonymise. Every action is audit-logged (entity "user").
- * TODO(auth): no admin auth yet (deferred by owner). Gate this route before launch.
+ * Admin only: gated by middleware.ts and requireAdmin().
  */
 const ACTIONS = ["suspend", "reinstate", "update", "resend-link", "anonymise"] as const;
 const err = (error: string, status: number) => NextResponse.json({ error }, { status });
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string; action: string }> }) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   try {
     const { id, action } = await params;
     if (!isUuid(id)) return err("Bad user id", 400);
@@ -93,6 +96,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     const { data: rows } = await db.from("audit_log").select("id, before, after").eq("entity", "user").eq("entity_id", id);
     const strip = (j: any) => (j && typeof j === "object" && !Array.isArray(j) ? Object.fromEntries(Object.entries(j).filter(([k]) => !PII_KEYS.includes(k) && k !== "reason")) : j);
     for (const r of rows ?? []) await db.from("audit_log").update({ before: strip(r.before), after: strip(r.after) }).eq("id", r.id);
+    const { data: arows } = await db.from("admin_audit").select("id, payload").eq("target", "user:" + id);
+    for (const r of arows ?? []) await db.from("admin_audit").update({ payload: strip(r.payload) }).eq("id", r.id);
     await audit(db, req, "user.anonymise", "user", id, null, { anonymised_at: now });
     return NextResponse.json({ ok: true });
   } catch (e) {

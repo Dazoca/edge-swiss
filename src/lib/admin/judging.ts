@@ -1,3 +1,4 @@
+import { adminAudit, adminFor } from "@/lib/admin-auth";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { judge, JUDGES_PER_COMPETITION, type JudgingOutcome, type Mark, type TicketPick, wonPrizeId } from "@/lib/judging";
 
@@ -45,8 +46,9 @@ export function publicImageUrl(path: string): string {
 }
 
 export async function audit(db: SupabaseClient, req: Request, action: string, entity: string, entityId: string | null, before: unknown, after: unknown) {
+  await adminAudit(db, req, action, entity + (entityId ? ":" + entityId : ""), after ?? before);
   const { error } = await db.from("audit_log").insert({
-    actor_user_id: null, // TODO(auth): set to the admin / judge user id once auth exists
+    actor_user_id: adminFor(req)?.id ?? null,
     action, entity, entity_id: entityId, before, after,
     ip: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null,
     user_agent: req.headers.get("user-agent"),

@@ -1,12 +1,15 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseService } from "@/lib/supabase-server";
 import { MAX_IMAGE_BYTES, sniff } from "@/lib/admin/prizes";
 import { WINNER_BUCKET } from "@/lib/admin/winners";
 /**
  * Winner photo upload step 2: verify the real file signature (PNG/JPEG) and size; otherwise delete and reject.
- * TODO(auth): no admin auth yet (deferred by owner). Gate this route before launch.
+ * Admin only: gated by middleware.ts and requireAdmin().
  */
 export async function POST(req: NextRequest) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   try {
     const { path } = (await req.json()) as { path?: string };
     if (!path || !/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.(png|jpg)$/.test(path)) return NextResponse.json({ error: "Invalid path" }, { status: 400 });

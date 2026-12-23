@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseService } from "@/lib/supabase-server";
 import { IMAGE_TYPES } from "@/lib/admin/prizes";
@@ -6,9 +7,11 @@ import { ANSWER_BUCKET, GAME_BUCKET, GAME_IMAGE_MAX_BYTES, loadCompetition } fro
 /**
  * Step 1 of a game image upload: hand out a signed upload URL for the ball-removed image (public bucket)
  * or the answer image with the ball (private bucket). Step 2 is /game-image/save.
- * TODO(auth): no admin/judge auth yet (deferred by owner). Gate this route before launch.
+ * Admin only: gated by middleware.ts and requireAdmin().
  */
 export async function POST(req: NextRequest) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   try {
     const { competitionId, kind, type, size } = (await req.json()) as { competitionId?: string; kind?: string; type?: string; size?: number };
     const db = supabaseService();

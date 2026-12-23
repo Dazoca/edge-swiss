@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseService } from "@/lib/supabase-server";
 import { removeFiles, storagePath } from "@/lib/admin/prizes";
@@ -5,9 +6,11 @@ import { removeFiles, storagePath } from "@/lib/admin/prizes";
 /**
  * Delete a freshly uploaded photo that was removed before saving. Photos already saved on a prize
  * are deleted by /update when the prize is saved without them, so this refuses any URL still in use.
- * TODO(auth): no admin auth yet (deferred by owner). Gate this route before launch.
+ * Admin only: gated by middleware.ts and requireAdmin().
  */
 export async function POST(req: NextRequest) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   try {
     const { url } = (await req.json()) as { url?: string };
     if (!url || !storagePath(url)) return NextResponse.json({ error: "Not a prize-images URL" }, { status: 400 });

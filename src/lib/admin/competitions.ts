@@ -1,6 +1,7 @@
+import { adminAudit, adminFor } from "@/lib/admin-auth";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-// TODO(auth): admin routes are deliberately unauthenticated for now (owner decision).
+// Admin only: gated by middleware.ts and requireAdmin() / the (secure) layout.
 // Before launch, gate every /admin page and /api/admin route behind an admin session check.
 
 export const ADMIN_STATUSES = ["draft", "scheduled", "live", "closed", "judging", "verifying", "published", "cancelled"] as const;
@@ -106,8 +107,9 @@ export async function snapshot(db: SupabaseClient, id: string) {
 }
 
 export async function audit(db: SupabaseClient, req: Request, action: string, entityId: string, before: unknown, after: unknown) {
+  await adminAudit(db, req, action, entityId, after ?? before);
   const { error } = await db.from("audit_log").insert({
-    actor_user_id: null, // TODO(auth): set to the admin user id once admin auth exists
+    actor_user_id: adminFor(req)?.id ?? null,
     action, entity: "competition", entity_id: entityId, before, after,
     ip: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null,
     user_agent: req.headers.get("user-agent"),

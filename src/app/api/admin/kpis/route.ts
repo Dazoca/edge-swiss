@@ -1,11 +1,14 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextResponse, type NextRequest } from "next/server";
 import { supabaseService } from "@/lib/supabase-server";
 import { kpiBounds, loadKpis, parseKpiQuery } from "@/lib/admin/kpis";
 
 export const dynamic = "force-dynamic";
 
-// TODO(auth): admin auth deferred by owner.
+// Admin only: gated by middleware.ts and requireAdmin() / the (secure) layout.
 export async function GET(req: NextRequest) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   try {
     const q = parseKpiQuery(req.nextUrl.searchParams);
     const b = kpiBounds(q);

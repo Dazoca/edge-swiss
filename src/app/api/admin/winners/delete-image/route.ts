@@ -1,11 +1,14 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseService } from "@/lib/supabase-server";
 import { removeWinnerFiles, winnerStoragePath } from "@/lib/admin/winners";
 /**
  * Delete an unsaved winner photo. Refuses URLs still saved on a winner (those are removed by /save).
- * TODO(auth): no admin auth yet (deferred by owner). Gate this route before launch.
+ * Admin only: gated by middleware.ts and requireAdmin().
  */
 export async function POST(req: NextRequest) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   try {
     const { url } = (await req.json()) as { url?: string };
     if (!url || !winnerStoragePath(url)) return NextResponse.json({ error: "Not a winner-images URL" }, { status: 400 });

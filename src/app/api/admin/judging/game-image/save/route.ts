@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseService } from "@/lib/supabase-server";
 import { sniff } from "@/lib/admin/prizes";
@@ -8,9 +9,11 @@ import { ANSWER_BUCKET, GAME_BUCKET, GAME_IMAGE_MAX_BYTES, audit, imageSize, loa
  * competition's game image (one per competition). The previous file of the same kind is removed.
  * Locked once a result is confirmed, and the ball-removed image is locked once any judge mark exists
  * (marks are coordinates on that image).
- * TODO(auth): no admin/judge auth yet (deferred by owner). Gate this route before launch.
+ * Admin only: gated by middleware.ts and requireAdmin().
  */
 export async function POST(req: NextRequest) {
+  const admin = await requireAdmin(req);
+  if (admin instanceof Response) return admin;
   try {
     const { competitionId, kind, path } = (await req.json()) as { competitionId?: string; kind?: string; path?: string };
     const db = supabaseService();
