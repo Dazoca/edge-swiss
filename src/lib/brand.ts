@@ -33,5 +33,5 @@ export function prizeField(slug: string, override?: { fieldWord?: string; fieldT
 
 /** Uploaded (storage-hosted) photos only; seeded /prizes/*.jpg placeholders keep the flat colour field. */
 export function uploadedImages(images?: string[]): string[] {
-  return (images ?? []).filter((u) => u.startsWith("https://"));
+  return (images ?? []).filter((u) => u.startsWith("https://") || u.startsWith("/prizes/"));
 }
