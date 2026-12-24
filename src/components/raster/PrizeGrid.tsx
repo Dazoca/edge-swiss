@@ -197,20 +197,24 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
         </div>
 
         <div className="grid-12 items-end gap-y-8 pt-8">
-          <Lines as="h1" className="h-shop col-span-4 md:col-span-6 lg:col-span-8" lines={[{ text: PRIZES.title }, { text: PRIZES.turn, className: "text-cobalt" }]} />
+          <h1 className="display-l col-span-4 md:col-span-6 lg:col-span-8">
+            {PRIZES.title}
+            <br />
+            <span className="accent">{PRIZES.turn.replace(/^Pick your/, "pick your")}</span>
+          </h1>
 
           {period ? (
             <div className="col-span-4 md:col-span-6 lg:col-span-4">
               <MetaLabel className="text-ink-muted">{"Closes " + new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "Africa/Johannesburg" }).format(new Date(period.closesAt)) + ", 18:00 SAST"}</MetaLabel>
-              <div className="mt-3 border-t-2 border-t-heat">
-                <Countdown to={period.closesAt} variant="rule" size="md" />
+              <div className="mt-3">
+                <Countdown to={period.closesAt} variant="blocks" />
               </div>
             </div>
           ) : null}
         </div>
       </section>
 
-      <div data-filterbar className="page sticky z-[19] border-b border-rule border-t-2 border-t-ink bg-paper [transform:translateZ(0)]" style={{ top: "calc(var(--hdr-h, 64px) - 2px)" }}>
+      <div data-filterbar className="page sticky z-[19] border-b border-t border-rule bg-bone [transform:translateZ(0)]" style={{ top: "calc(var(--hdr-h, 64px) - 2px)" }}>
         {/* Desktop */}
         <div className="hidden flex-col gap-3 py-3 md:flex">
           <div className="flex flex-wrap items-center gap-x-10 gap-y-3">
