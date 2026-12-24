@@ -59,8 +59,20 @@ body {
 
 /* Raster type scale (mirrors docs/raster-tokens.md) */
 .mega { font: var(--text-mega); letter-spacing: -0.05em; }
-.display-xl { font: var(--text-display-xl); letter-spacing: -0.045em; }
-.display-l { font: var(--text-display-l); letter-spacing: -0.04em; }
+@media (max-width: 699px) {
+  :root, [data-theme="paper"] {
+    --fs-numeral: 88px;
+    --fs-title: 20px;
+    --page-x: 20px;
+    --section-y: 96px;
+    --field-y: 120px;
+    --stack-l: 56px;
+    --stack-m: 28px;
+    --stack-s: 12px;
+  }
+}
+.display-xl { font: 500 var(--fs-display-xl)/0.88 var(--font-display); letter-spacing: -0.045em; }
+.display-l { font: 500 var(--fs-display-l)/0.90 var(--font-display); letter-spacing: -0.045em; }
 .headline { font: var(--text-headline); letter-spacing: -0.03em; }
 .title { font: var(--text-title); letter-spacing: -0.02em; }
 .stat { font: var(--text-stat); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
@@ -815,6 +827,19 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-seeall:hover { background: var(--action); border-color: var(--action); color: var(--on-action); }
 @media (min-width: 640px) { .edge-seeall { width: auto; padding: 0 40px; } }
 .edge-seeall--sm { min-height: 44px; width: auto; padding: 0 16px; font-size: 12px; background: transparent; color: var(--ink); border-color: var(--ink); }
+
+/* design.md prize tile: 4:5 image on the stone set, live tag as a bone chip with a
+   persimmon dot, name left and "From R20" right in taupe. The whole tile is the link. */
+.edge-tile__img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--stone); }
+.edge-tile__img img { object-fit: cover; transition: transform 300ms var(--ease); }
+.edge-tile:hover .edge-tile__img img { transform: scale(1.02); }
+.edge-tile__word { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-poster); font-size: 18cqw; text-transform: uppercase; color: var(--ink); }
+.edge-tile__tag { position: absolute; left: 14px; top: 14px; display: inline-flex; align-items: center; gap: 6px; background: var(--bone); padding: 4px 8px; font: 400 10px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+.edge-tile__tag::before { content: ""; width: 5px; height: 5px; border-radius: 999px; background: var(--persimmon); }
+.edge-tile__body { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 18px 0 24px; }
+.edge-tile__name { font-size: 13px; line-height: 1.4; color: var(--ink); }
+.edge-tile__price { font-size: 13px; color: var(--taupe); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 699px) { .edge-tile__body { flex-direction: column; gap: 4px; } }
 
 /* Home prize rail: three dominant cards, swipe for the rest. Borderless, photo-led. */
 .edge-prail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; padding-bottom: 4px; scrollbar-width: none; }

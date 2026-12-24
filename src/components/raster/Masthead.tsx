@@ -5,47 +5,53 @@ import { discountTiers, priceMap } from "@/lib/data/rows";
 import { AccountLink } from "@/components/auth/AccountLink";
 import { HeaderHeight } from "./HeaderHeight";
 
-const NAV = [
-  { index: "{01}", label: "Prizes", href: "/prizes" },
-  { index: "{02}", label: "How it works", href: "/how-it-works" },
-  { index: "{03}", label: "Judging", href: "/judging" },
-  { index: "{04}", label: "Winners", href: "/winners" },
-  { index: "{05}", label: "Practice", href: "/practice" },
-  { index: "{06}", label: "Help", href: "/help" },
+// design.md: three links left, wordmark centred, links right. All `small`.
+const NAV_LEFT = [
+  { label: "Prizes", href: "/prizes" },
+  { label: "How it works", href: "/how-it-works" },
+  { label: "Judging", href: "/judging" },
+];
+const NAV_RIGHT = [
+  { label: "Winners", href: "/winners" },
+  { label: "Practice", href: "/practice" },
+  { label: "Help", href: "/help" },
 ];
 
+function navLink(item: { label: string; href: string }, current?: string) {
+  const active = current === item.href;
+  return (
+    <Link
+      key={item.href}
+      href={item.href}
+      aria-current={active ? "page" : undefined}
+      className={`text-[13px] leading-none transition-colors ${active ? "text-ink underline decoration-1 underline-offset-4" : "text-taupe hover:text-ink"}`}
+    >
+      {item.label}
+    </Link>
+  );
+}
+
+/** design.md header: 72px, sticky, bone, 1px rule below. Links left, wordmark centred, actions right. */
 export async function Masthead({ current }: { current?: string }) {
   return (
-    <header data-masthead className="page sticky top-0 z-20 border-b-2 border-ink bg-paper">
+    <header data-masthead className="sticky top-0 z-20 border-b border-rule bg-bone">
       <HeaderHeight />
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-0 pt-2 md:py-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-3" aria-label="Edge Swiss home">
-          <Logo className="h-6 w-6 shrink-0 sm:h-7 sm:w-7 text-ink" />
-          <span className="whitespace-nowrap font-display text-[22px] font-semibold leading-none tracking-[-0.05em] sm:text-[28px]">
+      <div className="page flex h-[72px] items-center justify-between gap-6">
+        <nav aria-label="Main" className="hidden flex-1 items-center gap-7 md:flex">
+          {NAV_LEFT.map((item) => navLink(item, current))}
+        </nav>
+
+        <Link href="/" className="flex shrink-0 items-center gap-2 md:absolute md:left-1/2 md:-translate-x-1/2" aria-label="Edge Swiss home">
+          <Logo className="h-6 w-6 shrink-0 text-ink" />
+          <span className="whitespace-nowrap font-display text-[20px] font-medium leading-none tracking-[-0.03em]">
             Edge Swiss
           </span>
         </Link>
 
-        <nav aria-label="Main" className="order-3 -mx-5 w-[calc(100%+40px)] overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:w-full md:px-0 lg:order-none lg:w-auto [&::-webkit-scrollbar]:hidden">
-          <ul className="flex flex-nowrap gap-x-7 whitespace-nowrap">
-            {NAV.map((item) => {
-              const active = current === item.href;
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`nav-link meta inline-flex min-h-[44px] items-center border-b py-[10px] transition-colors md:py-[15px] ${active ? "border-ink text-ink" : "border-transparent text-ink-muted hover:text-ink"}`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
+        <div className="flex flex-1 items-center justify-end gap-6">
+          <nav aria-label="Secondary" className="hidden items-center gap-7 md:flex">
+            {NAV_RIGHT.map((item) => navLink(item, current))}
+          </nav>
           <AccountLink active={current === "/join" || current === "/account"} />
           <BasketLink prices={await priceMap()} tiers={await discountTiers()} />
         </div>

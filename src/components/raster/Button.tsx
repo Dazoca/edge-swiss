@@ -2,23 +2,25 @@ import Link from "next/link";
 import type { MouseEvent, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "ink" | "signal" | "ghost" | "lime";
+type Variant = "ink" | "signal" | "ghost" | "lime" | "bone";
 type Size = "lg" | "md" | "sm";
 
+// design.md buttons: 52px tall, 28px side padding, Inter 15/500, square corners, sentence case.
 const base =
-  "edge-btn inline-flex items-center justify-center gap-3 border border-transparent text-[13px] font-medium uppercase leading-none tracking-[0.06em] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-signal-ink disabled:cursor-not-allowed";
+  "edge-btn inline-flex items-center justify-center gap-2 border border-transparent text-[15px] font-medium leading-none tracking-[-0.01em] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-signal-ink disabled:cursor-not-allowed";
 
 const variants: Record<Variant, string> = {
-  ink: "border-ink bg-ink text-paper [--wipe:var(--signal)] hover:border-signal hover:text-on-signal",
-  signal: "border-signal bg-signal text-on-signal [--wipe:var(--ink)] hover:border-ink hover:text-paper",
-  ghost: "border-ink bg-transparent text-ink [--wipe:var(--ink)] hover:text-paper",
-  lime: "border-signal bg-signal text-on-signal [--wipe:var(--ink)] hover:border-ink hover:text-paper",
+  ink: "border-ink bg-ink text-bone hover:bg-[#2a2825]",
+  signal: "border-ink bg-ink text-bone hover:bg-[#2a2825]",
+  ghost: "border-ink bg-transparent text-ink hover:bg-ink hover:text-bone",
+  lime: "border-ink bg-ink text-bone hover:bg-[#2a2825]",
+  bone: "border-bone bg-bone text-ink hover:bg-white",
 };
 
 const sizes: Record<Size, string> = {
-  lg: "h-[64px] gap-12 px-8",
-  md: "h-12 px-6",
-  sm: "h-8 px-3 text-[11px]",
+  lg: "h-[56px] px-10",
+  md: "h-[52px] px-7",
+  sm: "h-10 px-4 text-[13px]",
 };
 
 export function Button({
