@@ -916,3 +916,8 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-pc--feature .edge-pc__tag { left: 12px; top: 12px; font-size: 11px; padding: 3px 8px; }
 
 @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+
+/* design.md v2 sweep: legacy headline classes inherit the v2 display scale and serif accent. */
+.h-xl { font: 500 var(--fs-display-l)/0.92 var(--font-display); letter-spacing: -0.04em; text-wrap: balance; }
+.h-xl .text-cobalt, h1 .text-cobalt, .lines-load .text-ink-faint { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--persimmon); }

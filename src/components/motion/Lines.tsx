@@ -15,7 +15,7 @@ export function Lines({
     <As className={(As === "h1" ? "lines-load " : "") + (className ?? "")} data-sr={As === "h1" ? undefined : "lines"}>
       {lines.map((l, i) => (
         <span key={i} className="ln">
-          <span className={l.faint ? "text-ink-faint" : l.className}>{l.text}</span>
+          <span className={l.faint ? "accent" : l.className}>{l.text}</span>
         </span>
       ))}
     </As>
