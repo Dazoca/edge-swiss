@@ -59,10 +59,10 @@ export default async function Home() {
       {/* {01} Issue cover — mobile: video behind, headline and CTA over the dark lower third.
           Desktop: headline above, 16:9 video below full-bleed. */}
       <section className="edge-snap relative flex min-h-[calc(100svh-56px)] flex-col overflow-hidden md:min-h-0">
-        <div className="md:hidden">
+        <div className="flex flex-1 flex-col md:hidden">
           <div className="absolute inset-0">
             <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" className="h-full w-full object-cover" />
-            <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(23,22,20,.85) 0%, rgba(23,22,20,.15) 60%, transparent 100%)" }} />
+            <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(23,22,20,.92) 0%, rgba(23,22,20,.78) 38%, rgba(23,22,20,.35) 62%, rgba(23,22,20,.1) 100%)" }} />
           </div>
           <div className="relative mt-auto px-5 pb-6 pt-24">
             <p className="label" style={{ color: "rgba(243,240,232,.8)" }}>
@@ -71,7 +71,7 @@ export default async function Home() {
             <h1 className="display-xl mt-4" style={{ color: "var(--bone)" }}>
               Spot the ball.
               <br />
-              Win the <span className="accent">prize.</span>
+              Win the <span className="accent" style={{ color: "#ff8a5c" }}>prize.</span>
             </h1>
             <p className="mt-3 text-[14px] leading-[1.4]" style={{ color: "rgba(243,240,232,.8)" }}>
               {leadName} · Worth {rand(leadValue).replace(".00", "")} · From {rand(minPrice)}
