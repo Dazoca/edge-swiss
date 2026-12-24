@@ -967,3 +967,64 @@ footer a:hover { opacity: .6; }
 /* Reveal verdict word */
 .eg-reveal__verdict { font-family: var(--font-accent, "Instrument Serif", serif); font-style: italic; font-size: clamp(26px, 6vw, 40px); line-height: 1; letter-spacing: -0.02em; color: var(--persimmon); opacity: 0; transform: translateY(8px); transition: opacity 500ms 150ms, transform 500ms 150ms; }
 .eg-reveal__verdict[data-show="true"] { opacity: 1; transform: none; }
+/* ───────── Premium details pass (2026-12-24) ───────── */
+/* 1. live dot: slow breath */
+.edge-live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 999px; background: var(--persimmon); vertical-align: 1px; animation: edgeLivePulse 2.6s ease-in-out infinite; }
+@keyframes edgeLivePulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(232,87,46,.5); } 50% { opacity: .72; box-shadow: 0 0 0 6px rgba(232,87,46,0); } }
+.edge-live-word { color: var(--bone, #f3f0e8); }
+@media (prefers-reduced-motion: reduce) { .edge-live-dot { animation: none; } }
+
+/* 3. display type: tighter, more cover-like */
+.display-xl { line-height: 0.86; letter-spacing: -0.045em; }
+.display-l { line-height: 0.92; letter-spacing: -0.035em; }
+.accent { font-family: var(--font-accent); font-style: italic; font-weight: 400; }
+h1 .accent, h2 .accent { font-size: 1.06em; letter-spacing: -0.02em; }
+
+/* 2. photo treatment: grain + vignette via pseudo, no assets */
+.edge-pc__img { position: relative; }
+.edge-pc__img::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 100% at 50% 40%, transparent 55%, rgba(20,20,20,.10) 100%); }
+.edge-pc__img::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .10; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.55'/></svg>"); }
+
+/* 4. rail progress rule */
+.edge-rail-rule { height: 2px; background: var(--rule, #d8d1c3); border-radius: 2px; overflow: hidden; }
+.edge-rail-rule > span { display: block; height: 100%; width: 100%; background: var(--persimmon); transform: scaleX(.1); transform-origin: left; transition: transform 260ms cubic-bezier(.2,.7,.2,1); }
+@media (min-width: 768px) { .edge-rail-rule { display: none; } }
+
+/* 5. card hover on desktop */
+@media (hover: hover) and (min-width: 768px) {
+  .edge-pc { transition: transform 300ms cubic-bezier(.2,.7,.2,1), box-shadow 300ms; }
+  .edge-pc:hover { transform: translateY(-2px); }
+  .edge-pgrid > *:hover .edge-pc { box-shadow: 0 18px 40px -24px rgba(20,20,20,.35); }
+  .edge-pc__meta { transition: color 200ms; }
+  .edge-pc:hover .edge-pc__meta { color: var(--ink); }
+}
+
+/* 6. ink button sheen on hover */
+.edge-btn, a[href="#prizes"], .edge-game [data-main], [data-lock] { position: relative; overflow: hidden; }
+.edge-btn::after, .edge-game [data-main]::after, [data-lock]::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; transform: skewX(-18deg); background: linear-gradient(90deg, transparent, rgba(243,240,232,.18), transparent); opacity: 0; }
+@media (hover: hover) {
+  .edge-btn:hover::after, .edge-game [data-main]:hover::after, [data-lock]:hover::after { animation: edgeSheen .85s cubic-bezier(.2,.7,.2,1) forwards; opacity: 1; }
+}
+@keyframes edgeSheen { to { left: 120%; } }
+
+/* 7. editorial dividers: full-bleed breaks vs inset within a section */
+section + section > .grid-12 { border-top: 1px solid var(--rule, #d8d1c3); }
+section + section > .grid-12 > .col-span-4 + .col-span-4 { border-top: 0; }
+
+/* 8. photo shimmer while loading */
+.edge-pc__img { background: linear-gradient(100deg, #e9e3d6 30%, #f2ede2 50%, #e9e3d6 70%); background-size: 200% 100%; animation: edgeShimmer 1.6s linear infinite; }
+.edge-pc__img img { position: relative; z-index: 0; }
+.edge-pc__img img { animation: edgeFadeIn .5s ease-out both; }
+@keyframes edgeShimmer { to { background-position: -200% 0; } }
+@keyframes edgeFadeIn { from { opacity: .25; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .edge-pc__img { animation: none; } .edge-pc__img img { animation: none; } }
+/* 9. wordmark compresses slightly once you scroll (CSS scroll-driven; no JS) */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-masthead] > div > a[href="/"] { animation: edgeMarkShrink linear both; animation-timeline: scroll(root block); animation-range: 0 220px; transform-origin: left center; }
+    @keyframes edgeMarkShrink { to { transform: scale(.93); } }
+    [data-masthead] { animation: edgeHeadShadow linear both; animation-timeline: scroll(root block); animation-range: 0 120px; }
+    @keyframes edgeHeadShadow { to { box-shadow: 0 1px 0 rgba(20,20,20,.06), 0 10px 24px -20px rgba(20,20,20,.5); } }
+  }
+}

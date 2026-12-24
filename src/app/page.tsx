@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RailProgress } from "@/components/home/RailProgress";
 import { Masthead } from "@/components/raster/Masthead";
 import { Button, TextLink } from "@/components/raster/Button";
 import { MetaLabel } from "@/components/raster/MetaLabel";
@@ -66,12 +67,12 @@ export default async function Home() {
           </div>
           <div className="relative mt-auto px-5 pt-24" style={{ paddingBottom: "calc(88px + env(safe-area-inset-bottom))" }}>
             <p className="label" style={{ color: "rgba(243,240,232,.8)" }}>
-              Issue {live.number.replace(/^N°/, "")} · <span style={{ color: "var(--persimmon)" }}>●</span> Live · Closes {closes}
+              Issue {live.number.replace(/^N°/, "")} · <span className="edge-live-dot" aria-hidden="true" /> <span className="edge-live-word">Live</span> · Closes {closes}
             </p>
             <h1 className="display-xl mt-4" style={{ color: "var(--bone)" }}>
               Spot the ball.
               <br />
-              Win the <span className="accent" style={{ color: "#ff8a5c" }}>prize.</span>
+              Win the <span className="accent" style={{ color: "var(--persimmon)" }}>prize.</span>
             </h1>
             <p className="mt-3 text-[14px] leading-[1.4]" style={{ color: "rgba(243,240,232,.8)" }}>
               This week: {leadName} · Worth {rand(leadValue).replace(".00", "")} · From {rand(minPrice)}
@@ -93,7 +94,7 @@ export default async function Home() {
           <div className="page pb-12 pt-10">
             <p className="label flex flex-wrap gap-x-6">
               <span>{live.number}</span>
-              <span>● Live</span>
+              <span className="inline-flex items-center gap-2"><span className="edge-live-dot" aria-hidden="true" />Live</span>
               <span>Closes {closes}</span>
             </p>
             <h1 className="display-xl mt-6">
@@ -137,9 +138,13 @@ export default async function Home() {
             ))}
           </ul>
 
-          <p className="label col-span-4 mt-4 md:col-span-6 lg:col-span-12" aria-hidden="true">
-            {"01 / " + String(featured.length).padStart(2, "0")}
-          </p>
+          <div className="col-span-4 mt-5 md:col-span-6 lg:col-span-12" aria-hidden="true">
+            <p className="edge-rail-rule"><span /></p>
+            <p className="label mt-2">
+              {"01 / " + String(featured.length).padStart(2, "0")}
+            </p>
+          </div>
+          <RailProgress />
           <QuickAddHost tiers={tiers} />
         </div>
       </section>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { SoundToggle } from "@/components/motion/SoundToggle";
 import { FOOTER } from "@/lib/copy";
 import { SUPPORT_EMAIL, COMPANY_NAME, COMPANY_REG, ADDRESS } from "@/lib/site-config";
 
@@ -73,6 +74,7 @@ export function Footer() {
           {FOOTER.legal} <a href={`mailto:${SUPPORT_EMAIL}`} className="text-ink underline underline-offset-2">{SUPPORT_EMAIL}</a>
         </p>
         <p className="mt-2 text-[11px] text-taupe">© 2026 {COMPANY_NAME} · {COMPANY_REG}</p>
+        <div className="mt-3"><SoundToggle /></div>
       </div>
 
       <div className="hidden md:block">

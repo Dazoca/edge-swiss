@@ -27,13 +27,25 @@ export const sound = {
 };
 
 /** One short click. "add" for a ticket, "lock" for a pick. */
-export function tick(kind: "add" | "lock" | "snap") {
+export function tick(kind: "add" | "lock" | "snap" | "win") {
   if (typeof window === "undefined" || !sound.on()) return;
   try {
     ctx ??= new AudioContext();
     const t = ctx.currentTime;
     const o = ctx.createOscillator();
     const g = ctx.createGain();
+    if (kind === "win") {
+      // soft three-note chime
+      [523.25, 659.25, 783.99].forEach((f, i) => {
+        const oo = ctx!.createOscillator(); const gg = ctx!.createGain();
+        oo.type = "sine"; oo.frequency.setValueAtTime(f, t + i * 0.09);
+        gg.gain.setValueAtTime(0.0001, t + i * 0.09);
+        gg.gain.exponentialRampToValueAtTime(0.05, t + i * 0.09 + 0.02);
+        gg.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.09 + 0.5);
+        oo.connect(gg).connect(ctx!.destination); oo.start(t + i * 0.09); oo.stop(t + i * 0.09 + 0.55);
+      });
+      return;
+    }
     o.type = "square";
     o.frequency.setValueAtTime(kind === "snap" ? 2600 : kind === "add" ? 1800 : 900, t);
     o.frequency.exponentialRampToValueAtTime(kind === "add" ? 900 : 300, t + 0.04);

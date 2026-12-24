@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CountUp } from "@/components/motion/CountUp";
+import { tick } from "@/lib/sound";
 
 export type RevealData = {
   image: string | null;        // full image URL
@@ -42,6 +43,7 @@ export function ResultReveal({ data, autoPlay = true, className = "" }: { data: 
 
   useEffect(() => {
     if (step === 3) navigator.vibrate?.(10);
+    if (step === 4) tick("win");
   }, [step]);
 
   const { w: W, h: H, pick, centre } = data;
