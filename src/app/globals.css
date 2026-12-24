@@ -1057,3 +1057,8 @@ section + section > .grid-12 > .col-span-4 + .col-span-4 { border-top: 0; }
   }
   html body .edge-prail > li { scroll-snap-align: none !important; pointer-events: auto; }
 }
+/* Rail pan is transform-based now: the section clips, the list is not a scroll container. */
+@media (max-width: 767.98px) {
+  html body #prizes { overflow-x: clip; }
+  html body .edge-prail { will-change: transform; contain: layout paint; }
+}
