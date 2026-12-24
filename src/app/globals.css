@@ -921,3 +921,7 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 /* design.md v2 sweep: legacy headline classes inherit the v2 display scale and serif accent. */
 .h-xl { font: 500 var(--fs-display-l)/0.92 var(--font-display); letter-spacing: -0.04em; text-wrap: balance; }
 .h-xl .text-cobalt, h1 .text-cobalt, .lines-load .text-ink-faint { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--persimmon); }
+
+/* design.md v2: no decorative scroll ruler on a phone. */
+@media (max-width: 767.98px) { .edge-ruler { display: none !important; } }
+h2 .text-cobalt, h3 .text-cobalt { font-family: var(--font-accent); font-style: italic; font-weight: 400; color: var(--persimmon); }

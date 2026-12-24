@@ -74,12 +74,12 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
     >
       <div className="py-14 lg:py-20">
         <div className="flex items-baseline justify-between border-b border-rule pb-2">
-          <MetaLabel className="text-ink">{`{W} ${label}`}</MetaLabel>
+          <MetaLabel>{label}</MetaLabel>
           <MetaLabel>{pad(index + 1)} / {pad(n)}</MetaLabel>
         </div>
 
         <div className="mt-6 flex items-end justify-between gap-6">
-          <h2 className="h-l max-w-[18ch]">Closest pick. <span className="text-cobalt">Real prize.</span></h2>
+          <h2 className="h-l max-w-[18ch]">Closest pick. <span className="accent">real prize.</span></h2>
           <div className="hidden shrink-0 gap-2 md:flex">
             <button type="button" className={arrow} onClick={() => setUserPaused((p) => !p)} aria-label={userPaused ? "Play winners" : "Pause winners"} aria-pressed={userPaused}>
               {userPaused ? "▶" : "❚❚"}

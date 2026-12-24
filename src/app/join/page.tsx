@@ -24,7 +24,6 @@ export default async function JoinPage() {
       <section className="page">
         <div className="grid-12 pt-6 pb-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"Free membership"}</MetaLabel>
             <MetaLabel>{JOIN.label}</MetaLabel>
           </div>
 
