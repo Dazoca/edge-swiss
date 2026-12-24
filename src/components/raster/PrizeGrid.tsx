@@ -60,7 +60,7 @@ function Pills({ label, options, value, onChange }: { label: string; options: { 
           type="button"
           aria-pressed={value === o.id}
           onClick={() => onChange(o.id)}
-          className={"meta min-h-[44px] whitespace-nowrap rounded-full border border-ink px-3.5 transition-colors md:px-4 " + (value === o.id ? "bg-ink text-paper" : "hover:bg-paper-sunk")}
+          className={"text-[14px] font-medium min-h-[44px] whitespace-nowrap rounded-full border border-ink px-3.5 transition-colors md:px-4 " + (value === o.id ? "bg-ink text-paper" : "hover:bg-paper-sunk")}
         >
           {o.label}
         </button>
@@ -77,7 +77,7 @@ function SortSelect({ value, onChange, sorts, id, block }: { value: string; onCh
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={"meta h-11 min-h-[44px] rounded-full border border-ink bg-paper px-4 pr-8 " + (block ? "w-full" : "")}
+        className={"text-[14px] h-11 min-h-[44px] rounded-full border border-ink bg-paper px-4 pr-8 " + (block ? "w-full" : "")}
       >
         {sorts.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
       </select>
@@ -237,7 +237,7 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
               aria-haspopup="dialog"
               aria-expanded={open}
               aria-controls="prize-filter-sheet"
-              className={"meta min-h-[44px] rounded-full border border-ink px-4 " + (filtersActive ? "bg-ink text-paper" : "")}
+              className={"text-[14px] font-medium min-h-[44px] rounded-full border border-ink px-4 " + (filtersActive ? "bg-ink text-paper" : "")}
             >
               Filter &amp; sort{filtersActive ? " (" + activeCount + ")" : ""}
             </button>

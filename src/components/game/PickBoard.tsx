@@ -69,7 +69,7 @@ export function PickBoard({ image, m, disabled, onLock, lockLabel = "Lock pick" 
           className="inline-flex min-h-[48px] items-center bg-signal px-6 text-[16px] font-medium tracking-[-0.01em] text-white transition-opacity disabled:opacity-40">
           {locked ? "Locked" : lockLabel}
         </button>
-        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-ink-muted" aria-live="polite">
+        <p className="text-[14px] leading-snug text-taupe" aria-live="polite">
           {locked ? "Pick locked" : pending ? `Pick at ${pending.x}, ${pending.y}` : "Tap where you think the ball's centre is"}
         </p>
       </div>

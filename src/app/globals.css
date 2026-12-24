@@ -939,3 +939,9 @@ html body .edge-pgrid > * { min-width: 0 !important; grid-column: auto; }
 @media (min-width: 768px) { html body .edge-pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
 @media (min-width: 1200px) { html body .edge-pgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
 .h-xl .text-ink-faint { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--persimmon); }
+
+/* design.md v2: tile text gets its own inset; meta row never collides. */
+html body .edge-pgrid .edge-pc__body { padding: 12px 12px 14px !important; gap: 6px; }
+.edge-pgrid .edge-pc__body .meta { display: flex; justify-content: space-between; gap: 8px; min-width: 0; }
+.edge-pgrid .edge-pc__body .meta > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 767.98px) { .edge-pgrid .edge-pc__body .meta > *:nth-child(n+2) { display: none; } }
