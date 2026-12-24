@@ -1038,3 +1038,22 @@ section + section > .grid-12 > .col-span-4 + .col-span-4 { border-top: 0; }
   html body .edge-prail { overflow-y: visible; scroll-snap-type: x proximity; touch-action: pan-x pan-y; }
   html body .edge-prail .edge-pc { touch-action: pan-y; }
 }
+/* Rail on phones: no snap at all (snap was the trap). Horizontal swipe still free-scrolls. */
+@media (max-width: 767.98px) {
+  html body .edge-prail { scroll-snap-type: none !important; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+  html body .edge-prail > li { scroll-snap-align: none !important; scroll-snap-stop: normal !important; }
+  html body .edge-prail .edge-pc__img { pointer-events: none; }
+}
+/* Rail becomes a JS-panned strip on phones: no native scroller, so it cannot capture the gesture. */
+@media (max-width: 767.98px) {
+  html body .edge-prail {
+    overflow-x: hidden !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: none !important;
+    touch-action: pan-y !important;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+  html body .edge-prail > li { scroll-snap-align: none !important; pointer-events: auto; }
+}

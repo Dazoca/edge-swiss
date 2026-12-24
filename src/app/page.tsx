@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { RailProgress } from "@/components/home/RailProgress";
+import { PrizeRail } from "@/components/home/PrizeRail";
 import { Masthead } from "@/components/raster/Masthead";
 import { Button, TextLink } from "@/components/raster/Button";
 import { MetaLabel } from "@/components/raster/MetaLabel";
@@ -130,13 +131,13 @@ export default async function Home() {
             <Link href="/prizes" className="label underline decoration-1 underline-offset-4">View all →</Link>
           </div>
 
-          <ul className="edge-prail col-span-4 mt-4 md:col-span-6 lg:col-span-12" aria-label="Prizes on offer">
+          <PrizeRail className="edge-prail col-span-4 mt-4 md:col-span-6 lg:col-span-12">
             {featured.map((r) => (
               <li key={r.slug}>
                 <PrizeCard row={r} />
               </li>
             ))}
-          </ul>
+          </PrizeRail>
 
           <div className="col-span-4 mt-5 md:col-span-6 lg:col-span-12" aria-hidden="true">
             <p className="edge-rail-rule"><span /></p>
