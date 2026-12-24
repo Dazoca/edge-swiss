@@ -57,6 +57,10 @@ body {
   margin: 0;
   background: var(--paper);
 }
+/* Clearance for the mobile tab bar (64px + safe area). */
+@media (max-width: 767.98px) {
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+}
 
 ::selection {
   background: var(--signal);

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /** Muted looping hero film. Plays only while on screen; stays on the poster frame under reduced motion. */
-export function HeroVideo({ src, poster }: { src: string; poster: string }) {
+export function HeroVideo({ src, poster, className = "edge-hero-fig__video" }: { src: string; poster: string; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -19,6 +19,6 @@ export function HeroVideo({ src, poster }: { src: string; poster: string }) {
   }, []);
 
   return (
-    <video ref={ref} className="edge-hero-fig__video" src={src} poster={poster} muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1} />
+    <video ref={ref} className={className} src={src} poster={poster} muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1} />
   );
 }

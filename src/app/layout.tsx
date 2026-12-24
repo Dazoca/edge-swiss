@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "../../styles/game.css";
 import { ScrollFX } from "@/components/motion/ScrollFX";
+import { MobileTabBar } from "@/components/raster/MobileTabBar";
 import { Cursor } from "@/components/motion/Cursor";
 import { Wipe } from "@/components/motion/Wipe";
 import { RefCapture } from "@/components/auth/RefCapture";
@@ -56,6 +57,7 @@ export default function RootLayout({
         <ScrollFX />
         <RefCapture />
         {children}
+        <MobileTabBar />
         <Notifiers />
         <Wipe />
         <Cursor />

@@ -17,18 +17,19 @@ const NAV = [
 
 export async function Masthead({ current }: { current?: string }) {
   return (
-    <header data-masthead className="page sticky top-0 z-20 border-b-2 border-ink bg-paper">
+    <header
+      data-masthead
+      className="page sticky top-0 z-20 border-b border-rule bg-bone"
+      style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
+    >
       <HeaderHeight />
-      <div className="flex items-center justify-between gap-x-2 py-2 md:gap-x-6 md:py-4">
-        <div className="flex items-center gap-2 md:gap-3">
-          <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-3" aria-label="Edge Swiss home">
-            <Logo className="h-6 w-6 shrink-0 sm:h-7 sm:w-7 text-ink" />
-            <span className="whitespace-nowrap font-display text-[18px] font-semibold leading-none tracking-[-0.05em] sm:text-[28px]">
-              Edge Swiss
-            </span>
-          </Link>
-          <MobileMenu items={NAV} current={current} />
-        </div>
+      <div className="flex h-[56px] items-center justify-between gap-x-2 md:h-auto md:gap-x-6 md:py-4">
+        <Link href="/" className="flex shrink-0 items-center gap-2 md:gap-3" aria-label="Edge Swiss home">
+          <Logo className="h-6 w-6 shrink-0 md:h-7 md:w-7 text-ink" />
+          <span className="whitespace-nowrap font-display text-[18px] font-semibold leading-none tracking-[-0.05em] md:text-[28px]">
+            Edge Swiss
+          </span>
+        </Link>
 
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex flex-nowrap gap-x-6 whitespace-nowrap">
@@ -50,7 +51,8 @@ export async function Masthead({ current }: { current?: string }) {
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2 lg:ml-0">
-          <AccountLink active={current === "/join" || current === "/account"} />
+          {/* v2: on a phone the header carries the basket only; Account lives in the tab bar. */}
+          <span className="hidden md:inline"><AccountLink active={current === "/join" || current === "/account"} /></span>
           <BasketLink prices={await priceMap()} tiers={await discountTiers()} />
         </div>
       </div>

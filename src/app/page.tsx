@@ -49,50 +49,77 @@ export default async function Home() {
   const liveCount = rows.filter((r) => r.live).length;
   const minPrice = Math.min(...rows.map((r) => r.priceCents));
   const featured = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)];
+  const lead = featured[0];
+  const leadName = lead.prizeName;
+  const leadValue = lead.valueCents;
   return (
     <div className="min-h-screen" data-catalogue={source}>
       <JsonLd data={graph(organizationLd(), websiteLd())} />
       <Masthead current="/" />
-      {/* {01} Hero */}
-      <HeroCrosshair className="edge-snap page flex flex-col gap-8 pb-12 pt-6 md:pb-16 md:pt-8" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
-        <div className="meta flex flex-wrap gap-x-6 gap-y-2 text-ink-muted">
-          <span>{live.number}</span>
-          <span className="edge-live">Live</span>
-          <span>Closes {closes} SAST</span>
-        </div>
-        <div data-xh={`${live.number} · Spot the Ball`}>
-          <Lines
-            as="h1"
-            className="h-hero"
-            lines={[{ text: HOME.heroTitle }, { text: HOME.heroTurn, className: "text-cobalt" }]}
-          />
+      {/* {01} Issue cover — mobile: video behind, headline and CTA over the dark lower third.
+          Desktop: headline above, 16:9 video below full-bleed. */}
+      <section className="edge-snap relative flex min-h-[calc(100svh-56px)] flex-col overflow-hidden md:min-h-0">
+        <div className="md:hidden">
+          <div className="absolute inset-0">
+            <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" className="h-full w-full object-cover" />
+            <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(23,22,20,.85) 0%, rgba(23,22,20,.15) 60%, transparent 100%)" }} />
+          </div>
+          <div className="relative mt-auto px-5 pb-6 pt-24">
+            <p className="label" style={{ color: "rgba(243,240,232,.8)" }}>
+              Issue {live.number.replace(/^N°/, "")} · <span style={{ color: "var(--persimmon)" }}>●</span> Live · Closes {closes}
+            </p>
+            <h1 className="display-xl mt-4" style={{ color: "var(--bone)" }}>
+              Spot the ball.
+              <br />
+              Win the <span className="accent">prize.</span>
+            </h1>
+            <p className="mt-3 text-[14px] leading-[1.4]" style={{ color: "rgba(243,240,232,.8)" }}>
+              {leadName} · Worth {rand(leadValue).replace(".00", "")} · From {rand(minPrice)}
+            </p>
+            <Link
+              href="#prizes"
+              className="mt-5 flex h-[52px] w-full items-center justify-center text-[16px] font-medium"
+              style={{ background: "var(--bone)", color: "var(--ink)" }}
+            >
+              Choose a prize →
+            </Link>
+            <Link href="/practice" className="mt-4 block text-center text-[14px] underline underline-offset-4" style={{ color: "rgba(243,240,232,.85)" }}>
+              or try a free practice pick →
+            </Link>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-stretch gap-x-6 gap-y-12">
-          <div className="flex min-w-0 flex-[5_1_360px] flex-col justify-between gap-8">
-            <p className="lead max-w-[44ch]">{HOME.heroLead}</p>
-            <div className="flex flex-col gap-3" data-xh={`Closes ${closes} SAST`}>
-              <MetaLabel>{`— ${live.number} · all ${rows.length} prizes close in`}</MetaLabel>
-              <Countdown to={live.closesAt} variant="rule" size="lg" />
-            </div>
-            <div className="flex flex-wrap items-end gap-x-8 gap-y-4 self-start" data-xh={`From ${rand(minPrice)} a ticket · one pick`}>
-              <span className="tabular flex items-baseline gap-2 font-display text-[clamp(30px,3.2vw,46px)] font-semibold leading-none tracking-[-0.04em]">
-                {`From ${rand(minPrice).replace(".00", "")}`}
-                <span className="font-mono text-[11px] font-normal uppercase tracking-[0.08em] text-ink-muted">a ticket</span>
-              </span>
-              <Button href="#prizes" variant="ink">Choose your prize →</Button>
+        <div className="hidden md:block">
+          <div className="page pb-12 pt-10">
+            <p className="label flex flex-wrap gap-x-6">
+              <span>{live.number}</span>
+              <span>● Live</span>
+              <span>Closes {closes}</span>
+            </p>
+            <h1 className="display-xl mt-6">
+              Spot the ball.
+              <br />
+              Win the <span className="accent">prize.</span>
+            </h1>
+            <div className="mt-10 flex items-end justify-between gap-8">
+              <p className="lead max-w-[44ch]">{HOME.heroLead}</p>
+              <div className="flex items-center gap-8">
+                <span className="tabular font-display text-[clamp(30px,3.2vw,46px)] font-semibold leading-none tracking-[-0.04em]">
+                  {`From ${rand(minPrice).replace(".00", "")}`}
+                  <span className="ml-2 font-mono text-[11px] font-normal uppercase tracking-[0.08em] text-ink-muted">a ticket</span>
+                </span>
+                <Button href="#prizes" variant="ink">Choose a prize →</Button>
+              </div>
             </div>
           </div>
-
-          <figure className="m-0 min-w-0 flex-[7_1_420px]" data-xh={`${rows.length} prizes · ${liveCount} live`}>
-            <Link href="/prizes" className="edge-hero-fig edge-hero-fig--video edge-reg field-ink" data-sr data-wipe="lilac" data-wipe-word="Prizes" aria-label={`Film of the prizes. See all ${rows.length} prizes`}>
-              <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" />
-              <i aria-hidden="true" />
-              <i aria-hidden="true" />
-            </Link>
+          <figure className="relative m-0 h-[82vh] w-full overflow-hidden field-ink">
+            <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" className="h-full w-full object-cover" />
+            <figcaption className="absolute bottom-8 left-12 text-[14px]" style={{ color: "var(--bone)" }}>
+              {leadName} · Worth {rand(leadValue).replace(".00", "")} · From {rand(minPrice)}
+            </figcaption>
           </figure>
         </div>
-      </HeroCrosshair>
+      </section>
 
       {/* {02} Prize list */}
       <section className="edge-snap page" id="prizes">
