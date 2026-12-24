@@ -151,7 +151,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
               className={`flex shrink-0 items-baseline gap-3 border-r border-rule px-4 py-3 text-left transition-colors ${on ? "bg-ink text-paper" : "hover:bg-paper-sunk"}`}
             >
               <span className="font-display text-[17px] font-medium tracking-[-0.02em]">{r.prizeName}</span>
-              <span className={`tabular font-mono text-[11px] uppercase tracking-[0.04em] ${done ? (on ? "text-lime" : "text-ok") : on ? "text-paper/60" : "text-ink-muted"}`}>
+              <span className={`tabular font-mono text-[11px] uppercase tracking-[0.04em] ${done ? (on ? "text-persimmon" : "text-ok") : on ? "text-paper/60" : "text-ink-muted"}`}>
                 {n}/{qty(r.slug)}{done ? " ✓" : ""}
               </span>
             </button>
@@ -170,7 +170,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
             style={{ objectPosition: cur.mobileFocus ? `${(cur.mobileFocus.x / cur.imageWidth) * 100}% ${(cur.mobileFocus.y / cur.imageHeight) * 100}%` : "50% 50%" }}
           />
           {curPicks.length > 0 ? (
-            <span className="absolute left-3 top-3 bg-ink px-2 py-1 font-mono text-[12px] text-lime">{curPicks.length} / {qty(cur.slug)} placed</span>
+            <span className="absolute left-3 top-3 bg-ink px-2 py-1 font-mono text-[12px] text-persimmon">{curPicks.length} / {qty(cur.slug)} placed</span>
           ) : null}
         </div>
         <p className="mt-3 text-[15px] leading-[22px] text-ink-muted">{PLAY.mobileHint}</p>
@@ -233,7 +233,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
               <MetaLabel>{`Now playing · ${cur.number}`}</MetaLabel>
               <p className="mt-2 font-display text-[28px] font-medium leading-[1.1] tracking-[-0.02em]">{cur.prizeName}</p>
               <div className="mt-3">
-                <Countdown to={cur.closesAt} tone="lime" />
+                <Countdown to={cur.closesAt} tone="persimmon" />
               </div>
 
               <div className="mt-6 grid grid-cols-3 gap-3 border-t border-rule pt-4">
@@ -244,7 +244,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
                 ].map(([label, value, lime]) => (
                   <div key={String(label)}>
                     <MetaLabel>{label}</MetaLabel>
-                    <p key={String(value)} className={`edge-tick mt-1 font-display text-[32px] font-semibold leading-none tabular-nums ${lime ? "text-lime" : ""}`}>
+                    <p key={String(value)} className={`edge-tick mt-1 font-display text-[32px] font-semibold leading-none tabular-nums ${lime ? "text-persimmon" : ""}`}>
                       {value}
                     </p>
                   </div>
@@ -261,7 +261,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
                 ) : (
                   <ul className="mt-2 max-h-[180px] space-y-1 overflow-y-auto">
                     {curPicks.map((p, i) => (
-                      <li key={p.id} className={`flex items-center justify-between gap-2 text-[13px] ${selected === p.id ? "text-lime" : ""}`}>
+                      <li key={p.id} className={`flex items-center justify-between gap-2 text-[13px] ${selected === p.id ? "text-persimmon" : ""}`}>
                         <button type="button" onClick={() => setSelected(p.id)} className="py-1 text-left tabular-nums">
                           N°{String(i + 1).padStart(3, "0")} · X {p.x} / Y {p.y}
                         </button>
@@ -324,7 +324,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
                 {points.data?.settings.enabled ? <li className="border-b border-rule py-2"><PointsRow afterBulkCents={priced.totalCents} /></li> : null}
                 <li className="flex items-baseline justify-between py-3">
                   <MetaLabel className="text-ink">Total · {tickets} {tickets === 1 ? "pick" : "picks"}</MetaLabel>
-                  <span className="tabular font-display text-[32px] font-semibold leading-none tracking-[-0.03em] text-lime">{rand(total)}</span>
+                  <span className="tabular font-display text-[32px] font-semibold leading-none tracking-[-0.03em] text-persimmon">{rand(total)}</span>
                 </li>
               </ul>
 
@@ -355,7 +355,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
                 </Button>
               </div>
               {notice || payError ? (
-                <p className="mt-4 border border-lime p-3 text-[13px] leading-[18px]" role="status">
+                <p className="mt-4 border border-persimmon p-3 text-[13px] leading-[18px]" role="status">
                   {payError ?? CHECKOUT.notConnected}
                 </p>
               ) : (

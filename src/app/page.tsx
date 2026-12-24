@@ -74,7 +74,7 @@ export default async function Home() {
               Win the <span className="accent" style={{ color: "#ff8a5c" }}>prize.</span>
             </h1>
             <p className="mt-3 text-[14px] leading-[1.4]" style={{ color: "rgba(243,240,232,.8)" }}>
-              {leadName} · Worth {rand(leadValue).replace(".00", "")} · From {rand(minPrice)}
+              This week: {leadName} · Worth {rand(leadValue).replace(".00", "")} · From {rand(minPrice)}
             </p>
             <Link
               href="#prizes"

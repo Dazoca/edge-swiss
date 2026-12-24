@@ -29,7 +29,7 @@ export function Countdown({
   variant = "plain",
 }: {
   to: string;
-  tone?: "ink" | "lime";
+  tone?: "ink" | "lime" | "persimmon";
   size?: "md" | "lg" | "sm";
   /** "rule": four ruled cells with the label under each number. */
   variant?: "plain" | "rule" | "blocks";
@@ -94,7 +94,7 @@ export function Countdown({
         <div key={cell.label}>
           <p
             className={`font-mono text-[10px] uppercase tracking-[0.04em] ${
-              tone === "lime" ? "text-on-frame/60" : "text-ink-muted"
+              tone === "lime" ? "text-on-frame/60" : tone === "persimmon" ? "text-taupe" : "text-ink-muted"
             }`}
           >
             {cell.label}
@@ -102,7 +102,7 @@ export function Countdown({
           <p
             className={`font-display font-semibold leading-none tabular-nums tracking-[-0.04em] ${
               size === "lg" ? "text-[44px] md:text-[72px]" : "text-[28px]"
-            } ${tone === "lime" ? "text-on-frame" : "text-ink"}`}
+            } ${tone === "lime" ? "text-on-frame" : tone === "persimmon" ? "text-persimmon" : "text-ink"}`}
           >
             {now === null ? "—" : <Digits n={cell.value} />}
           </p>
