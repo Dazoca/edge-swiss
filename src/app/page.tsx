@@ -80,12 +80,23 @@ export default async function Home() {
         <div className="flex flex-wrap items-stretch gap-x-6 gap-y-12">
           <div className="flex min-w-0 flex-[5_1_360px] flex-col justify-between gap-8">
             <p className="lead max-w-[44ch]">{HOME.heroLead}</p>
+            <p className="meta flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-rule pt-4 text-ink-muted" data-xh="Skill, not luck">
+              <span className="text-ink">Skill, not luck</span>
+              <span aria-hidden="true">·</span>
+              <span>Closest pick wins</span>
+              <span aria-hidden="true">·</span>
+              <span>Five judges</span>
+            </p>
             <div className="flex flex-col gap-3" data-xh={`Closes ${closes} SAST`}>
               <MetaLabel>{`— ${live.number} · all ${rows.length} prizes close in`}</MetaLabel>
               <Countdown to={live.closesAt} variant="rule" />
             </div>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 self-start" data-xh={`From ${rand(minPrice)} a ticket · one pick`}>
-              <Button href="#prizes" variant="ink">{`Choose your prize · from ${rand(minPrice)} a ticket →`}</Button>
+            <div className="flex flex-wrap items-end gap-x-8 gap-y-4 self-start" data-xh={`From ${rand(minPrice)} a ticket · one pick`}>
+              <span className="tabular flex items-baseline gap-2 font-display text-[clamp(30px,3.2vw,46px)] font-semibold leading-none tracking-[-0.04em]">
+                {`From ${rand(minPrice).replace(".00", "")}`}
+                <span className="font-mono text-[11px] font-normal uppercase tracking-[0.08em] text-ink-muted">a ticket</span>
+              </span>
+              <Button href="#prizes" variant="ink">Choose your prize →</Button>
               <Link href="/prizes" className="border-b border-current py-[10px] font-medium transition-colors hover:text-cobalt">
                 See all {rows.length} prizes ↗
               </Link>

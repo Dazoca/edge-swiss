@@ -35,8 +35,8 @@ export const IS_MOCK_PAST_WINNERS = true;
 export const PAST_WINNERS: PastWinner[] = [
   { id: "mock-1", name: "Thandi M.", town: "Durban", prize: "VW Polo GTI", prizeWord: "Polo GTI", prizeSlug: "vw-polo-gti", competition: "N°014", date: "2026-11-28", ticket: "T-014-08231", distancePx: 3.4 },
   { id: "mock-2", name: "Pieter V.", town: "Stellenbosch", prize: "Rolex Submariner", prizeWord: "Submariner", prizeSlug: "rolex-submariner-date", competition: "N°013", date: "2026-11-14", ticket: "T-013-04417", distancePx: 1.8 },
-  { id: "mock-3", name: "Sibusiso K.", town: "Soweto", prize: "R250 000 cash", prizeWord: "R250 000", competition: "N°012", date: "2026-10-31", ticket: "T-012-11906", distancePx: 5.1 },
+  { id: "mock-3", name: "Sibusiso K.", town: "Soweto", prize: "R250 000 cash", prizeWord: "R250 000", prizeSlug: "cash-r100k", competition: "N°012", date: "2026-10-31", ticket: "T-012-11906", distancePx: 5.1 },
   { id: "mock-4", name: "Aisha P.", town: "Gqeberha", prize: "Apple Setup Pro", prizeWord: "Apple Pro", prizeSlug: "apple-setup-pro", competition: "N°011", date: "2026-10-17", ticket: "T-011-02385", distancePx: 2.6 },
-  { id: "mock-5", name: "Johan D.", town: "Pretoria", prize: "Mauritius for two", prizeWord: "Mauritius", competition: "N°010", date: "2026-10-03", ticket: "T-010-07752", distancePx: 4.3 },
+  { id: "mock-5", name: "Johan D.", town: "Pretoria", prize: "Maldives, seven nights", prizeWord: "Maldives", prizeSlug: "maldives-7-nights", competition: "N°010", date: "2026-10-03", ticket: "T-010-07752", distancePx: 4.3 },
   { id: "mock-6", name: "Lerato N.", town: "Bloemfontein", prize: "1oz Krugerrand ×5", prizeWord: "Krugerrand", prizeSlug: "gold-krugerrand-10oz", competition: "N°009", date: "2026-09-19", ticket: "T-009-05510", distancePx: 0.9 },
 ];

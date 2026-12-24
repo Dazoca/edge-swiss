@@ -156,6 +156,20 @@ export default async function PrizePage({
                   )}
                 </div>
                 {live ? <PlayResponsibly className="mt-3" /> : null}
+
+                <ol className="mt-8 grid grid-cols-3 gap-4 border-t border-rule pt-5">
+                  {[
+                    ["01", "Buy a ticket", "One pick on the match photo"],
+                    ["02", "Mark the ball", "Drag your pick to the centre"],
+                    ["03", "Closest wins", "Five judges mark the ball"],
+                  ].map(([n, title, body]) => (
+                    <li key={n} className="flex flex-col gap-1">
+                      <span className="meta text-ink-muted">{n}</span>
+                      <span className="font-display text-[15px] font-medium leading-tight tracking-[-0.01em] text-ink">{title}</span>
+                      <span className="text-[13px] leading-[18px] text-ink-muted">{body}</span>
+                    </li>
+                  ))}
+                </ol>
               </div>
 
               <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-6 lg:mt-8">
