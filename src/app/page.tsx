@@ -68,25 +68,19 @@ export default async function Home() {
           </div>
           <div className="relative mt-auto px-5 pt-24" style={{ paddingBottom: "calc(88px + env(safe-area-inset-bottom))" }}>
             <p className="label" style={{ color: "rgba(243,240,232,.8)" }}>
-              Issue {live.number.replace(/^N°/, "")} · <span className="edge-live-dot" aria-hidden="true" /> <span className="edge-live-word">Live</span> · Closes {closes}
+              Issue {live.number.replace(/^N°/, "")} · <span className="edge-live-dot" aria-hidden="true" /> <span className="edge-live-word">Live</span>
             </p>
             <h1 className="display-xl mt-4" style={{ color: "var(--bone)" }}>
               Spot the ball.
               <br />
               Win the <span className="accent" style={{ color: "var(--persimmon)" }}>prize.</span>
             </h1>
-            <p className="mt-3 text-[14px] leading-[1.4]" style={{ color: "rgba(243,240,232,.8)" }}>
-              This week: {leadName} · Worth {rand(leadValue).replace(".00", "")} · From {rand(minPrice)}
-            </p>
             <Link
               href="#prizes"
-              className="mt-5 flex h-[52px] w-full items-center justify-center text-[16px] font-medium"
+              className="mt-7 flex h-[54px] w-full items-center justify-center rounded-full text-[16px] font-medium"
               style={{ background: "var(--bone)", color: "var(--ink)" }}
             >
               Choose a prize →
-            </Link>
-            <Link href="/practice" className="mt-4 block text-center text-[14px] underline underline-offset-4" style={{ color: "rgba(243,240,232,.85)" }}>
-              or try a free practice pick →
             </Link>
           </div>
         </div>
