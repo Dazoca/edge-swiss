@@ -5,7 +5,6 @@ import { SpecTable } from "@/components/raster/SpecTable";
 import { Stat } from "@/components/raster/Stat";
 import { Button } from "@/components/raster/Button";
 import { Lines } from "@/components/motion/Lines";
-import { Ticker } from "@/components/raster/Ticker";
 import { Footer } from "@/components/raster/Footer";
 import { JUDGING } from "@/lib/copy";
 
@@ -97,18 +96,8 @@ export default function JudgingPage() {
         </div>
       </section>
 
-      <Ticker
-        items={[
-          "Ledger sealed at close",
-          "Five independent experts",
-          "Consensus marked",
-          "Attorney signs off",
-          "Full ranking published",
-        ]}
-      />
-
       {/* ── Process stages ── */}
-      <section className="page field-lilac">
+      <section className="page">
         <div className="grid-12 py-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{"The process"}</MetaLabel>

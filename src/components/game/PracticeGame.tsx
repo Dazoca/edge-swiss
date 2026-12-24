@@ -86,7 +86,7 @@ export function PracticeGame() {
       ) : (
         <PickBoard key={round} image={gameImageUrl(cur.image)} m={{ width: cur.w, height: cur.h }} onLock={onLock} />
       )}
-      {err && <p className="mt-3 text-[14px] text-[var(--live,#e8442a)]" role="alert">{err}</p>}
+      {err && <p className="mt-3 text-[14px] text-[var(--live,#e8572e)]" role="alert">{err}</p>}
     </div>
   );
 }

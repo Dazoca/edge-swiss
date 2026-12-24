@@ -348,7 +348,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
               </div>
 
               <label className="mt-5 flex items-start gap-3 text-[13px] leading-[18px]">
-                <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#2f4bff]" />
+                <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#1f3a2e]" />
                 <span>{CHECKOUT.confirm}</span>
               </label>
 

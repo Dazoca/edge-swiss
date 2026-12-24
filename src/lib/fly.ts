@@ -50,7 +50,7 @@ export function burst(from: Element, n = 12) {
   if (typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const a = from.getBoundingClientRect();
   const cx = a.left + a.width / 2, cy = a.top + a.height / 2;
-  const colors = ["#c6f432", "#2f4bff", "#e8442a", "#c6f432"];
+  const colors = ["#c6f432", "#1f3a2e", "#e8572e", "#c6f432"];
   for (let i = 0; i < n; i++) {
     const p = document.createElement("span");
     p.className = "eg-spark";

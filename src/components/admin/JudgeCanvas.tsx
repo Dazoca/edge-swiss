@@ -73,18 +73,18 @@ export function JudgeCanvas({ imageSrc, width: IMG_W, height: IMG_H, mark, onMar
       for (let i = 1; i < 12; i++) { const x = dx + (w / 12) * i; ctx.beginPath(); ctx.moveTo(x, dy); ctx.lineTo(x, dy + h); ctx.stroke(); }
       for (let i = 1; i < 8; i++) { const y = dy + (h / 8) * i; ctx.beginPath(); ctx.moveTo(dx, y); ctx.lineTo(dx + w, y); ctx.stroke(); }
 
-      overlay?.picks?.forEach((p) => cross(p, p.winner ? "#e8442a" : "#7aa7ff", p.winner ? 12 : 7, p.label, p.winner ? 2 : 1));
-      overlay?.marks?.forEach((m) => cross(m, "#d4f04c", 9, m.label));
+      overlay?.picks?.forEach((p) => cross(p, p.winner ? "#e8572e" : "#7aa7ff", p.winner ? 12 : 7, p.label, p.winner ? 2 : 1));
+      overlay?.marks?.forEach((m) => cross(m, "#a9bba3", 9, m.label));
       if (overlay?.judged) {
         const s = toScreen(overlay.judged);
-        ctx.strokeStyle = "#f2f1ed"; ctx.lineWidth = 2;
+        ctx.strokeStyle = "#f3f0e8"; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(s.x, s.y, 12, 0, Math.PI * 2); ctx.stroke();
-        cross(overlay.judged, "#f2f1ed", 18, overlay.judged.label, 2);
+        cross(overlay.judged, "#f3f0e8", 18, overlay.judged.label, 2);
       }
       if (mark) {
-        cross(mark, "#e8442a", 12, `X ${mark.x} / Y ${mark.y}`, 2);
+        cross(mark, "#e8572e", 12, `X ${mark.x} / Y ${mark.y}`, 2);
         const s = toScreen(mark);
-        ctx.strokeStyle = "#f2f1ed"; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.arc(s.x, s.y, 16, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = "#f3f0e8"; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.arc(s.x, s.y, 16, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
       }
       const lc = loupeRef.current, lctx = lc?.getContext("2d");
       if (lc && lctx && mark) {
@@ -92,7 +92,7 @@ export function JudgeCanvas({ imageSrc, width: IMG_W, height: IMG_H, mark, onMar
         lc.width = S * dpr; lc.height = S * dpr;
         lctx.fillStyle = "#111111"; lctx.fillRect(0, 0, lc.width, lc.height);
         lctx.drawImage(canvas, (c.x - S / Z / 2) * dpr, (c.y - S / Z / 2) * dpr, (S / Z) * dpr, (S / Z) * dpr, 0, 0, lc.width, lc.height);
-        lctx.strokeStyle = "#d4f04c"; lctx.lineWidth = dpr;
+        lctx.strokeStyle = "#a9bba3"; lctx.lineWidth = dpr;
         lctx.beginPath(); lctx.moveTo(lc.width / 2, 0); lctx.lineTo(lc.width / 2, lc.height); lctx.moveTo(0, lc.height / 2); lctx.lineTo(lc.width, lc.height / 2); lctx.stroke();
       }
     };

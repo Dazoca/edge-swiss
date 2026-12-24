@@ -4,7 +4,6 @@ import { MetaLabel } from "@/components/raster/MetaLabel";
 import { SpecTable } from "@/components/raster/SpecTable";
 import { Button } from "@/components/raster/Button";
 import { Lines } from "@/components/motion/Lines";
-import { Ticker } from "@/components/raster/Ticker";
 import { Footer } from "@/components/raster/Footer";
 import { HOW_IT_WORKS } from "@/lib/copy";
 import { Pitch } from "@/components/graphics/Pitch";
@@ -89,19 +88,8 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      <Ticker
-        items={[
-          "Choose prizes",
-          "Add to basket",
-          "Place picks",
-          "Pay once",
-          "Judges mark the ball",
-          "Closest pick wins",
-        ]}
-      />
-
       {/* ── Steps ── */}
-      <section className="page field-lilac">
+      <section className="page">
         <div className="grid-12 py-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{"The steps"}</MetaLabel>

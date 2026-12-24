@@ -237,15 +237,15 @@ a:hover .edge-img img {
 
 /* Colour fields. Each one re-maps the ink/paper/rule tokens, so every Raster
    component placed inside reads correctly without its own dark or colour variant. */
-.field-ink    { --paper:#0a0a0a; --paper-raised:#161616; --paper-sunk:#1f1f1f; --ink:#f2f1ed; --ink-muted:#a3a29d; --ink-faint:#6f6e6a; --rule:#333333; --rule-faint:#1e1e1e; --signal: #2f4bff; --signal-ink:#7a8cff; --mark:#f2f1ed; }
+.field-ink    { --paper:#171614; --paper-raised:#22211e; --paper-sunk:#2b2926; --ink:#f3f0e8; --ink-muted:#a9a49a; --ink-faint:#7e7a71; --rule:#3a3835; --rule-faint:#262421; --signal:#e8572e; --signal-ink:#e8572e; --mark:#f3f0e8; }
 /* Decorative fields retired: every prize/section field is ink. Blue = action only. */
-.field-cobalt { --paper:#2f4bff; --paper-raised:#3d57ff; --paper-sunk:#2540e6; --ink:#f2f1ed; --ink-muted:#e4e7ff; --ink-faint:rgba(242,241,237,.7); --rule:rgba(242,241,237,.35); --rule-faint:rgba(242,241,237,.14); --signal:#f2f1ed; --on-signal:#0a0a0a; --signal-ink:#f2f1ed; --action:#f2f1ed; --on-action:#0a0a0a; --action-ink:#f2f1ed; --cobalt:#f2f1ed; --mark:#f2f1ed; }
+.field-cobalt { --paper:#1f3a2e; --paper-raised:#24463a; --paper-sunk:#18301f; --ink:#f3f0e8; --ink-muted:#a9bba3; --ink-faint:rgba(243,240,232,.7); --rule:rgba(243,240,232,.28); --rule-faint:rgba(243,240,232,.12); --signal:#a9bba3; --on-signal:#171614; --signal-ink:#a9bba3; --action:#f3f0e8; --on-action:#171614; --action-ink:#f3f0e8; --cobalt:#a9bba3; --mark:#f3f0e8; }
 /* Lilac: big calm blocks + every photo-less prize tile. Blue buttons stay blue on it. Lime/signal tones fold into lilac. */
-.field-lilac, .field-lime, .field-signal { --paper:#c9b8ff; --paper-raised:#d6c9ff; --paper-sunk:#b9a6f5; --ink:#0a0a0a; --ink-muted:#3b3552; --ink-faint:rgba(10,10,10,.55); --rule:rgba(10,10,10,.28); --rule-faint:rgba(10,10,10,.12); --signal-ink:#1d33d6; --action-ink:#1d33d6; --mark:#0a0a0a; }
+.field-lilac, .field-lime, .field-signal { --paper:#e8e3d8; --paper-raised:#efeae0; --paper-sunk:#ddd7c9; --ink:#171614; --ink-muted:#5c574e; --ink-faint:rgba(23,22,20,.5); --rule:rgba(23,22,20,.18); --rule-faint:rgba(23,22,20,.08); --signal-ink:#171614; --action-ink:#171614; --mark:#171614; }
 .edge-pc--feature .field-lilac { --paper:#2f4bff; --paper-sunk:#2540e6; --ink:#f2f1ed; --ink-muted:#e4e7ff; --rule:rgba(242,241,237,.35); --mark:#f2f1ed; }
 .field-cobalt .rs-ticker__item::after { background:#f2f1ed; }
 /* Heat: orange = live / urgency only (countdown bands, ticker). Ink type on it, 5.3:1. */
-.field-heat { --paper:#e8442a; --paper-raised:#ef5a41; --paper-sunk:#d63a21; --ink:#0a0a0a; --ink-muted:#2a0f08; --ink-faint:rgba(10,10,10,.6); --rule:rgba(10,10,10,.3); --rule-faint:rgba(10,10,10,.12); --mark:#0a0a0a; }
+.field-heat { --paper:#e8572e; --paper-raised:#ed6b46; --paper-sunk:#d24b24; --ink:#171614; --ink-muted:#3a1508; --ink-faint:rgba(23,22,20,.6); --rule:rgba(23,22,20,.25); --rule-faint:rgba(23,22,20,.1); --mark:#171614; }
 .field-ink, .field-cobalt, .field-lilac, .field-lime, .field-signal, .field-heat {
   background: var(--paper);
   color: var(--ink);

@@ -8,17 +8,17 @@ export const contentType = "image/png";
 export default function OpengraphImage() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#edece8", color: "#0a0a0a", padding: 56, fontFamily: "Helvetica, Arial, sans-serif" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, letterSpacing: 3, textTransform: "uppercase", color: "#5c5b57" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#f3f0e8", color: "#171614", padding: 56, fontFamily: "Helvetica, Arial, sans-serif" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, letterSpacing: 3, textTransform: "uppercase", color: "#6b665d" }}>
           <span>Edge Swiss</span>
           <span>Spot the Ball · South Africa</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <div style={{ fontSize: 104, fontWeight: 700, lineHeight: 0.92, letterSpacing: -4 }}>Spot the ball.</div>
-          <div style={{ fontSize: 104, fontWeight: 700, lineHeight: 0.92, letterSpacing: -4, color: "#2f4bff" }}>Win the prize.</div>
-          <div style={{ fontSize: 30, marginTop: 22, color: "#5c5b57" }}>Cars, watches, gold and cash. Tickets from R10.</div>
+          <div style={{ fontSize: 104, fontWeight: 700, lineHeight: 0.92, letterSpacing: -4, color: "#1f3a2e" }}>Win the prize.</div>
+          <div style={{ fontSize: 30, marginTop: 22, color: "#6b665d" }}>Cars, watches, gold and cash. Tickets from R10.</div>
         </div>
-        <div style={{ display: "flex", borderTop: "2px solid #0a0a0a", paddingTop: 18, fontSize: 22, letterSpacing: 3, textTransform: "uppercase" }}>
+        <div style={{ display: "flex", borderTop: "2px solid #171614", paddingTop: 18, fontSize: 22, letterSpacing: 3, textTransform: "uppercase" }}>
           <span>Skill competition · 18+ · Closest pick wins</span>
         </div>
       </div>

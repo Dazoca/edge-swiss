@@ -159,7 +159,7 @@ export function ResultDetail({ r }: { r: PublicResult }) {
               </thead>
               <tbody>
                 {r.ranking.map((row, i) => {
-                  const win = i === 0 ? "bg-lime text-[#0a0a0a]" : "";
+                  const win = i === 0 ? "bg-lime text-[#171614]" : "";
                   return (
                     <tr key={row.ticket}>
                       <th scope="row" className={`meta border-b border-rule py-[14px] pl-3 text-left ${win}`}>{String(i + 1).padStart(2, "0")}</th>

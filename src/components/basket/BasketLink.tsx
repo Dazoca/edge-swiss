@@ -16,7 +16,7 @@ export function BasketLink({ prices = {}, tiers = [], className = "" }: { prices
       href="/cart"
       data-basket-target
       aria-label={`Basket, ${n} ${n === 1 ? "ticket" : "tickets"}`}
-      className={`edge-press min-h-[44px] tabular inline-flex items-center gap-2 whitespace-nowrap border px-3 py-[9px] text-[12px] sm:gap-3 sm:py-[13px] sm:text-[13px] font-medium uppercase leading-4 tracking-[0.06em] transition-colors hover:border-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white sm:px-6 ${
+      className={`edge-press min-h-[44px] tabular inline-flex items-center gap-2 whitespace-nowrap border px-3 py-[9px] text-[12px] sm:gap-3 sm:py-[13px] sm:text-[13px] font-medium uppercase leading-4 tracking-[0.06em] transition-colors hover:border-[#171614] hover:bg-[#171614] hover:text-white sm:px-6 ${
         n > 0 ? "border-signal bg-signal text-on-signal" : "border-ink text-ink"
       } ${className}`}
     >
