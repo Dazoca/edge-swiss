@@ -79,7 +79,7 @@ export function TextLink({
     <Link
       href={href}
       className={cn(
-        "text-[13px] font-medium uppercase leading-none tracking-[0.06em] underline decoration-1 underline-offset-[6px] transition-[text-underline-offset] duration-200 hover:underline-offset-[10px] hover:text-signal-ink",
+        "text-[13px] font-medium leading-none tracking-[-0.01em] underline decoration-1 underline-offset-[6px] transition-[text-underline-offset] duration-200 hover:underline-offset-[10px] hover:text-signal-ink",
         className,
       )}
     >

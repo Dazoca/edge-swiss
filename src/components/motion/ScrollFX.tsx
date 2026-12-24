@@ -125,13 +125,7 @@ export function ScrollFX() {
 
   return (
     <>
-      <div className="edge-progress" aria-hidden="true">
-        <span ref={bar} />
-      </div>
-      <div className="edge-ruler" aria-hidden="true">
-        <span ref={fill} className="edge-ruler__fill" />
-        <span ref={read} className="edge-ruler__read" />
-      </div>
+      {/* design.md: no ruler, no crosshair, no decorative motion. */}
     </>
   );
 }

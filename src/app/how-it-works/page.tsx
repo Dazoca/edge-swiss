@@ -64,7 +64,6 @@ export default function HowItWorksPage() {
 
       {/* ── Hero ── */}
       <section className="page relative overflow-hidden border-b border-rule">
-        <Pitch className="pointer-events-none absolute -right-[30%] top-[54%] w-[150%] -translate-y-1/2 text-[color:var(--rule)] md:-right-[4%] md:w-[60%]" />
         <div className="grid-12 relative pt-6 pb-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{"How it works"}</MetaLabel>
