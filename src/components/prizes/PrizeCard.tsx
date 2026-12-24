@@ -56,10 +56,11 @@ export function PrizeCard({ row, variant }: { row: PlayRow; ratio?: string; vari
           </div>
         </div>
       </Link>
-      <div className={`edge-pc__btns${row.live ? "" : " is-single"}`}>
-        {row.live ? <QuickAddButton row={row} /> : null}
-        <Link href={href} className="edge-pc__view meta" aria-label={"View prize: " + row.prizeName}>View prize</Link>
-      </div>
+      {row.live ? (
+        <div className="edge-pc__btns">
+          <QuickAddButton row={row} />
+        </div>
+      ) : null}
     </article>
   );
 }

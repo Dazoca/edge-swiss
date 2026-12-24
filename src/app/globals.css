@@ -81,6 +81,7 @@ body {
 .small { font: var(--text-small); }
 .label { font: var(--text-label); letter-spacing: 0.06em; text-transform: uppercase; }
 .meta { font: var(--text-meta); letter-spacing: 0.04em; text-transform: uppercase; }
+.nav-link { letter-spacing: 0.06em; }
 .meta-l { font: var(--text-meta-l); letter-spacing: 0.02em; }
 .tabular { font-variant-numeric: tabular-nums; }
 
@@ -822,6 +823,26 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-seeall:hover { background: var(--action); border-color: var(--action); color: var(--on-action); }
 @media (min-width: 640px) { .edge-seeall { width: auto; padding: 0 40px; } }
 .edge-seeall--sm { min-height: 44px; width: auto; padding: 0 16px; font-size: 12px; background: transparent; color: var(--ink); border-color: var(--ink); }
+
+/* Home prize rail: three dominant cards, swipe for the rest. Borderless, photo-led. */
+.edge-prail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; padding-bottom: 4px; scrollbar-width: none; }
+.edge-prail::-webkit-scrollbar { display: none; }
+.edge-prail > li { flex: 0 0 calc((100% - 16px) / 1.08); scroll-snap-align: start; display: flex; }
+.edge-prail > li > .edge-pc { flex: 1; border: 0; background: transparent; }
+@media (min-width: 640px) { .edge-prail { gap: 20px; } .edge-prail > li { flex-basis: calc((100% - 20px) / 2.06); } }
+@media (min-width: 1024px) { .edge-prail { gap: 24px; } .edge-prail > li { flex-basis: calc((100% - 48px) / 3); } }
+/* Borderless card: the photo is the card, type sits under it without a rule. */
+.edge-prail .edge-pc__img { aspect-ratio: 4 / 5; background: var(--paper-sunk); }
+@media (min-width: 640px) { .edge-prail .edge-pc__img { aspect-ratio: 4 / 5; } }
+.edge-prail .edge-pc__body { padding: 14px 0 0; gap: 6px; }
+.edge-prail .edge-pc__name { font-size: clamp(20px, 1.7vw, 26px); line-height: 1.05; letter-spacing: -0.025em; }
+.edge-prail .edge-pc__worth { font-size: clamp(22px, 2vw, 30px); }
+.edge-prail .edge-pc__foot { border-top: 0; padding-top: 0; margin-top: 4px; }
+.edge-prail .edge-pc__tag { left: 10px; top: 10px; padding: 4px 8px; }
+.edge-prail .edge-pc__btns { grid-template-columns: 1fr; margin: 12px 0 0; }
+.edge-prail .edge-pc__btns .edge-pc__cta { min-height: 48px; margin: 0; font-size: 13px; }
+.edge-prail .edge-pc:hover .edge-pc__img img { transform: scale(1.03); }
+.edge-prail__hint { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
 
 /* Home bento: 1 featured prize (right, full height) + a 2x2 quadrant (left) of equal cells */
 .edge-bento { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; }

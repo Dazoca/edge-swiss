@@ -56,7 +56,7 @@ export default async function Home() {
 
   const liveCount = rows.filter((r) => r.live).length;
   const minPrice = Math.min(...rows.map((r) => r.priceCents));
-  const featured = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)].slice(0, 5);
+  const featured = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)];
   return (
     <div className="min-h-screen" data-catalogue={source}>
       <JsonLd data={graph(organizationLd(), websiteLd())} />
@@ -151,13 +151,16 @@ export default async function Home() {
             lines={[{ text: HOME.prizeListTitle }, { text: HOME.prizeListTurn, faint: true }]}
           />
 
-          <div className="edge-bento col-span-4 mt-12 md:col-span-6 lg:col-span-12" data-bento>
-            {featured.map((r, i) => <PrizeCard key={r.slug} row={r} variant={i === 0 ? "feature" : "small"} />)}
-          </div>
+          <ul className="edge-prail col-span-4 mt-12 md:col-span-6 lg:col-span-12" aria-label="Prizes on offer">
+            {featured.map((r) => (
+              <li key={r.slug}>
+                <PrizeCard row={r} />
+              </li>
+            ))}
+          </ul>
 
-          <div className="col-span-4 mt-10 flex flex-col items-center gap-3 md:col-span-6 lg:col-span-12">
+          <div className="col-span-4 mt-8 flex flex-col items-center gap-3 md:col-span-6 lg:col-span-12">
             <Link href="/prizes" className="edge-seeall" data-see-all>{`See all ${rows.length} prizes →`}</Link>
-            <MetaLabel>Showing {featured.length} of {rows.length} prizes</MetaLabel>
           </div>
           <QuickAddHost tiers={tiers} />
         </div>
