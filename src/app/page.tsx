@@ -63,7 +63,7 @@ export default async function Home() {
       <section className="edge-snap relative flex min-h-[calc(100svh-56px)] flex-col overflow-hidden md:min-h-0">
         <div className="flex flex-1 flex-col md:hidden">
           <div className="absolute inset-0">
-            <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" className="h-full w-full object-cover" />
+            <HeroVideo src="/video/hero-mobile.mp4" poster="/video/hero-mobile-poster.jpg" className="h-full w-full object-cover" />
             <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(23,22,20,.92) 0%, rgba(23,22,20,.78) 38%, rgba(23,22,20,.35) 62%, rgba(23,22,20,.1) 100%)" }} />
           </div>
           <div className="relative mt-auto px-5 pt-24" style={{ paddingBottom: "calc(88px + env(safe-area-inset-bottom))" }}>
