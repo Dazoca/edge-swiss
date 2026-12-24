@@ -51,7 +51,6 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
             </div>
           </div>
           <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-5">
-            <SearchFrame label="Basket empty" />
           </div>
           </>
         ) : (

@@ -897,3 +897,6 @@ html body .edge-pgrid > * { min-width: 0 !important; grid-column: auto !importan
 @media (prefers-reduced-motion: reduce) { .edge-sheet, .edge-sheet-scrim { transition-duration: 0ms !important; } }
 /* bigger home prize cards on phone */
 @media (max-width: 767.98px) { html body .edge-prail { grid-auto-columns: calc(100% - var(--page-x) * 2 - 16px); gap: 10px; } html body .edge-prail .edge-pc__img { aspect-ratio: 4 / 5; } html body .edge-prail .edge-pc__name { font-size: 24px; line-height: 1.15; } }
+/* audit 2026-12-24: retire lilac/lime/signal fields -> raised cream; quiet winner row */
+html body .field-lilac, html body .field-lime, html body .field-signal, html body .edge-pc--feature .field-lilac { --paper:#ebe6da; --paper-raised:#f7f4ec; --paper-sunk:#e3ddcf; --ink:#141414; --ink-muted:#6b645a; --ink-faint:rgba(20,20,20,.5); --rule:#d8d1c3; --mark:#141414; background-color:#ebe6da; color:#141414; }
+html body .bg-heat, html body .bg-signal { background-color: #ebe6da !important; color: #141414 !important; }

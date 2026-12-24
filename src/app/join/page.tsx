@@ -51,8 +51,8 @@ export default async function JoinPage() {
 
           <ol className="col-span-4 mt-14 md:col-span-6 lg:col-span-5 lg:col-start-8 lg:mt-0">
             {POINTS.map((p) => (
-              <li key={p.n} className="edge-step grid grid-cols-[56px_1fr] gap-4 border-t border-rule py-6 last:border-b" data-sr>
-                <span className="edge-step__n font-mono text-[28px] font-medium leading-none tracking-[-0.04em]">{p.n}</span>
+              <li key={p.n} className="grid grid-cols-[48px_1fr] gap-4 border-t border-rule py-6 last:border-b">
+                <span className="font-display text-[28px] font-medium leading-none tracking-[-0.04em]" style={{ color: "var(--persimmon)" }}>{p.n}</span>
                 <div>
                   <h2 className="font-display text-[22px] font-medium leading-[1.15] tracking-[-0.02em]">{p.title}</h2>
                   <p className="mt-2 text-[15px] leading-6 text-ink-muted">{p.body}</p>

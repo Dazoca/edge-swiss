@@ -154,7 +154,7 @@ export default async function Home() {
           <h2 className="display-l col-span-4 mt-4 md:col-span-6 lg:col-span-7">
             Four steps
             <br />
-            <span className="text-taupe">to a prize</span>
+            <span className="accent">to a prize.</span>
           </h2>
 
           <ol className="col-span-4 mt-10 flex flex-col gap-12 md:col-span-6 lg:col-span-7 lg:col-start-6">
