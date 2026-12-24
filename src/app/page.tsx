@@ -157,19 +157,19 @@ export default async function Home() {
             <span className="accent">to a prize.</span>
           </h2>
 
-          <ol className="col-span-4 mt-10 flex flex-col gap-12 md:col-span-6 lg:col-span-7 lg:col-start-6">
+          <ol className="col-span-4 mt-10 grid grid-cols-1 border-b border-rule md:col-span-6 md:mt-14 md:grid-cols-2 md:gap-x-8 lg:col-span-12 lg:grid-cols-4 lg:border-b-0">
             {HOW_STEPS.map((s) => (
-              <li key={s.n} className="flex flex-col">
-                <span className="tabular font-display text-[72px] font-normal leading-[0.8] tracking-[-0.05em] md:text-[96px]" style={{ color: "var(--persimmon)" }}>
-                  {s.n}
-                </span>
-                <h3 className="mt-4 text-[17px] font-medium leading-tight text-ink">{s.title}</h3>
-                <p className="mt-2 max-w-[40ch] text-[15px] leading-[1.55] text-taupe">{s.body}</p>
+              <li key={s.n} className="grid grid-cols-[52px_minmax(0,1fr)] border-t border-rule py-6 md:block md:pb-10 md:pt-6">
+                <span className="tabular font-mono text-[13px] tracking-[0.06em] text-taupe">{s.n}</span>
+                <div className="md:mt-10 lg:mt-16">
+                  <h3 className="font-display text-[24px] font-medium leading-[1.1] tracking-[-0.02em] text-ink md:text-[28px]">{s.title}</h3>
+                  <p className="mt-2 max-w-[36ch] text-[15px] leading-[1.55] text-taupe">{s.body}</p>
+                </div>
               </li>
             ))}
           </ol>
 
-          <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-7 lg:col-start-6">
+          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-12">
             <Link href="/how-it-works" className="text-[14px] underline decoration-1 underline-offset-4">
               Read the full rules →
             </Link>
