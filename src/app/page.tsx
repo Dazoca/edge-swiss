@@ -124,20 +124,12 @@ export default async function Home() {
       {/* {02} Prize list */}
       <section className="edge-snap page" id="prizes">
         <div className="grid-12 py-10 lg:py-24">
-          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{`${HOME.prizeListLabel}`}</MetaLabel>
-            <span className="flex items-center gap-4">
-              <MetaLabel className="hidden sm:inline">{rows.length} prizes · {liveCount} live</MetaLabel>
-              <Link href="/prizes" className="edge-seeall edge-seeall--sm" data-see-all-top>{`See all ${rows.length} →`}</Link>
-            </span>
+          <div className="col-span-4 flex items-baseline justify-between md:col-span-6 lg:col-span-12">
+            <p className="label text-ink">The prizes</p>
+            <Link href="/prizes" className="label underline decoration-1 underline-offset-4">View all →</Link>
           </div>
 
-          <Lines
-            className="h-xl col-span-4 mt-8 md:col-span-6 lg:col-span-9"
-            lines={[{ text: HOME.prizeListTitle }, { text: HOME.prizeListTurn, faint: true }]}
-          />
-
-          <ul className="edge-prail col-span-4 mt-12 md:col-span-6 lg:col-span-12" aria-label="Prizes on offer">
+          <ul className="edge-prail col-span-4 mt-4 md:col-span-6 lg:col-span-12" aria-label="Prizes on offer">
             {featured.map((r) => (
               <li key={r.slug}>
                 <PrizeCard row={r} />
@@ -145,76 +137,63 @@ export default async function Home() {
             ))}
           </ul>
 
-          <div className="col-span-4 mt-8 flex flex-col items-center gap-3 md:col-span-6 lg:col-span-12">
-            <Link href="/prizes" className="edge-seeall" data-see-all>{`See all ${rows.length} prizes →`}</Link>
-          </div>
+          <p className="label col-span-4 mt-4 md:col-span-6 lg:col-span-12" aria-hidden="true">
+            {"01 / " + String(featured.length).padStart(2, "0")}
+          </p>
           <QuickAddHost tiers={tiers} />
         </div>
       </section>
 
       {/* {03} How it works */}
-      <section className="edge-snap page field-lilac relative overflow-hidden">
-        <Pitch className="pointer-events-none absolute -right-[40%] top-1/2 w-[170%] -translate-y-1/2 text-[color:var(--rule)] md:-right-[8%] md:w-[72%]" />
-        <div className="grid-12 relative py-10 lg:py-24">
-          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{`${HOME.howLabel}`}</MetaLabel>
-            <MetaLabel>4 steps</MetaLabel>
+      <section className="page">
+        <div className="grid-12 py-12 lg:py-24">
+          <div className="col-span-4 md:col-span-6 lg:col-span-12">
+            <p className="label text-ink">How it works</p>
           </div>
 
-          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-5">
-            <div className="lg:sticky lg:top-32">
-              <Lines
-                className="h-xl"
-                lines={[{ text: HOME.howTitle }, { text: HOME.howTurn, faint: true }]}
-              />
-              <div className="mt-8" data-sr>
-                <Button href="/how-it-works" variant="ink">
-                  Read the full rules →
-                </Button>
-              </div>
-            </div>
-          </div>
+          <h2 className="display-l col-span-4 mt-4 md:col-span-6 lg:col-span-7">
+            Four steps
+            <br />
+            <span className="text-taupe">to a prize</span>
+          </h2>
 
-          <ol className="col-span-4 mt-10 md:col-span-6 lg:col-span-6 lg:col-start-7 lg:mt-8">
-            {HOW_STEPS.map((s, i) => (
-              <li
-                key={s.n}
-                className="edge-step grid grid-cols-[auto_1fr] items-start gap-x-6 border-t border-rule py-8 lg:py-12"
-                data-sr
-              >
-                <span className="edge-step__n tabular font-display text-[clamp(64px,9vw,128px)] font-semibold leading-[0.82] tracking-[-0.06em]">
+          <ol className="col-span-4 mt-10 flex flex-col gap-12 md:col-span-6 lg:col-span-7 lg:col-start-6">
+            {HOW_STEPS.map((s) => (
+              <li key={s.n} className="flex flex-col">
+                <span className="tabular font-display text-[72px] font-normal leading-[0.8] tracking-[-0.05em] md:text-[96px]" style={{ color: "var(--persimmon)" }}>
                   {s.n}
                 </span>
-                <div className="pt-1">
-                  <StepIcon name={(["browse", "ticket", "pick", "win"] as StepIconName[])[i]} className="mb-4" />
-                  <h3 className="font-display text-[clamp(24px,2.6vw,36px)] font-medium leading-none tracking-[-0.03em]">
-                    {s.title}
-                  </h3>
-                  <p className="mt-3 max-w-[40ch] text-[16px] leading-6 text-ink-muted">{s.body}</p>
-                </div>
+                <h3 className="mt-4 text-[17px] font-medium leading-tight text-ink">{s.title}</h3>
+                <p className="mt-2 max-w-[40ch] text-[15px] leading-[1.55] text-taupe">{s.body}</p>
               </li>
             ))}
           </ol>
+
+          <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-7 lg:col-start-6">
+            <Link href="/how-it-works" className="text-[14px] underline decoration-1 underline-offset-4">
+              Read the full rules →
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* {05} Closing call */}
-      <section className="edge-snap page field-cobalt">
-        <div className="grid-12 items-end gap-y-10 py-12 lg:py-28">
+      <section className="page" style={{ background: "var(--green)" }}>
+        <div className="grid-12 items-end gap-y-8 px-5 py-24 md:px-12 lg:py-40">
           <div className="col-span-4 md:col-span-6 lg:col-span-8">
-            <MetaLabel className="text-ink">{`${liveCount} prizes live now`}</MetaLabel>
-            <Lines
-              className="h-hero mt-6"
-              lines={[{ text: HOME.closeTitle }, { text: HOME.closeTurn, faint: true }]}
-            />
+            <p className="label" style={{ color: "var(--sage)" }}>{`${liveCount} prizes live now`}</p>
+            <h2 className="display-l mt-4" style={{ color: "var(--bone)" }}>
+              One ticket.
+              <br />
+              <span style={{ color: "var(--sage)" }}>One pick.</span>
+            </h2>
           </div>
-          <div className="col-span-4 md:col-span-6 lg:col-span-4" data-sr>
-            <p className="lead max-w-[36ch] text-ink-muted">
+          <div className="col-span-4 md:col-span-6 lg:col-span-4">
+            <p className="text-[16px] leading-[1.55]" style={{ color: "rgba(243,240,232,.75)" }}>
               {HOME.closeLead}
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Button href="/prizes" variant="signal">See the prizes →</Button>
-              <TextLink href="/join">Join free →</TextLink>
+            <div className="mt-8">
+              <Button href="/prizes" variant="bone">See the prizes →</Button>
             </div>
           </div>
         </div>
