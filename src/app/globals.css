@@ -1348,3 +1348,10 @@ html body .edge-summary div[class*="tabular"], html body .edge-summary .tabular 
 html body .edge-summary > div:last-of-type { margin-top: 20px; }
 html body .edge-summary button[class*="edge-btn"], html body .edge-summary a[class*="edge-btn"] { border-radius: 999px; min-height: 52px; }
 html body .edge-summary .border-t { border-color: var(--rule, #d8d1c3) !important; }
+/* ───────── Desktop game: full-viewport photo, auto-placed pins, undo, line tool (2026-12-24) ───────── */
+@media (min-width: 768px) {
+  html body .edge-stage { height: calc(100svh - 120px); min-height: 520px; max-height: 1100px; }
+}
+/* toolbar buttons share the zoom button look */
+html body .edge-stage .edge-press, html body .edge-stage button { white-space: nowrap; }
+html body .edge-stage button[aria-pressed="true"] { background: var(--bone, #f3f0e8) !important; color: #141414 !important; }

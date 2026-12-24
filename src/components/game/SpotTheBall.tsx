@@ -43,6 +43,11 @@ export function SpotTheBall({
   const [size, setSize] = useState(0);
   const [pulse, setPulse] = useState<{ sx: number; sy: number; text: string; k: number } | null>(null);
   const [loupe, setLoupe] = useState<{ sx: number; sy: number } | null>(null);
+  const [tool, setTool] = useState<"pick" | "line">("pick");
+  const [lineTo, setLineTo] = useState<{ x: number; y: number } | null>(null);
+  const lineStart = useRef<{ x: number; y: number } | null>(null);
+  const downAt = useRef<{ x: number; y: number } | null>(null);
+  const [lines, setLines] = useState<{ id: string; a: { x: number; y: number }; b: { x: number; y: number } }[]>([]);
   const loupeRef = useRef<HTMLCanvasElement>(null);
   const drag = useRef(false);
 
@@ -136,6 +141,23 @@ export function SpotTheBall({
         ctx.fillText(String(i + 1), s.x + 10, s.y - 8);
       });
 
+      // straight-line tools
+      ctx.setLineDash([]);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#7fa98c";
+      lines.forEach((ln) => {
+        const A = toScreen(ln.a), B2 = toScreen(ln.b);
+        ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B2.x, B2.y); ctx.stroke();
+        ctx.beginPath(); ctx.arc(A.x, A.y, 3, 0, Math.PI * 2); ctx.fillStyle = "#7fa98c"; ctx.fill();
+        ctx.beginPath(); ctx.arc(B2.x, B2.y, 3, 0, Math.PI * 2); ctx.fill();
+      });
+      if (lineStart.current && lineTo) {
+        const A = toScreen(lineStart.current), B2 = toScreen(lineTo);
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B2.x, B2.y); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
       if (pending) {
         const s = toScreen(pending);
         ctx.strokeStyle = "#f3f0e8";
@@ -176,7 +198,7 @@ export function SpotTheBall({
     return () => {
       stale = true;
     };
-  }, [picks, selected, zoom, pending, imageSrc, size, loupe, IMG_W, IMG_H]);
+  }, [picks, selected, zoom, pending, imageSrc, size, loupe, IMG_W, IMG_H, lines, lineTo, tool]);
 
   useEffect(() => {
     if (!pulse) return;
@@ -187,6 +209,40 @@ export function SpotTheBall({
   const local = (e: React.PointerEvent) => {
     const r = wrapRef.current!.getBoundingClientRect();
     return { sx: e.clientX - r.left, sy: e.clientY - r.top };
+  };
+
+  /** Drop a pin where the pointer is. No confirm step. */
+  const dropPick = (p: { x: number; y: number }) => {
+    if (full) return;
+    const r = wrapRef.current?.getBoundingClientRect();
+    if (r) {
+      const k = Math.max(r.width / IMG_W, r.height / IMG_H) * zoom;
+      setPulse({ sx: r.width / 2 + (p.x - IMG_W / 2) * k, sy: r.height / 2 + (p.y - IMG_H / 2) * k, text: `X ${p.x} / Y ${p.y}`, k: Date.now() });
+    }
+    tick("lock");
+    if (typeof navigator !== "undefined") navigator.vibrate?.(10);
+    const id = `p${Date.now()}`;
+    onPicks([...picks, { id, ...p }]);
+    engaged("pick");
+    onSelect(id);
+    setPending(null);
+  };
+
+  /** Remove the selected (or newest) pin. */
+  const undoPick = () => {
+    if (!picks.length) return;
+    const id = selected ?? picks[picks.length - 1].id;
+    onPicks(picks.filter((q) => q.id !== id));
+    onSelect(null);
+    setPending(null);
+  };
+
+  const finishLine = () => {
+    const a = lineStart.current;
+    if (!a || !lineTo) { lineStart.current = null; setLineTo(null); return; }
+    setLines((l) => [...l.slice(-3), { id: `l${Date.now()}`, a, b: lineTo }]);
+    lineStart.current = null;
+    setLineTo(null);
   };
 
   const confirmPick = () => {
@@ -236,27 +292,50 @@ export function SpotTheBall({
       tabIndex={0}
       onKeyDown={onKeyDown}
       onPointerMove={(e) => setCursor(toImage(e.clientX, e.clientY))}
-      className="relative w-full overflow-hidden bg-frame outline-none ring-signal-ink focus-visible:ring-2"
-      style={{ touchAction: "none", aspectRatio: `${IMG_W} / ${IMG_H}` }}
+      className="edge-stage relative w-full overflow-hidden bg-frame outline-none ring-signal-ink focus-visible:ring-2"
+      style={{ touchAction: "none" }}
       aria-label="Spot the Ball image. Click to place a pick."
     >
       <canvas
         ref={canvasRef}
         className={`h-full w-full ${full ? "cursor-default" : "cursor-crosshair"}`}
         onPointerDown={(e) => {
+          if (tool === "line") {
+            e.currentTarget.setPointerCapture?.(e.pointerId);
+            drag.current = true;
+            lineStart.current = toImage(e.clientX, e.clientY);
+            setLineTo(lineStart.current);
+            return;
+          }
           if (full) return;
           e.currentTarget.setPointerCapture?.(e.pointerId);
           drag.current = true;
+          downAt.current = { x: e.clientX, y: e.clientY };
           setPending(toImage(e.clientX, e.clientY));
           if (e.pointerType !== "mouse") setLoupe(local(e));
         }}
         onPointerMove={(e) => {
+          if (tool === "line" && drag.current) {
+            const p = toImage(e.clientX, e.clientY);
+            if (lineStart.current) setLineTo(p);
+            return;
+          }
           if (!drag.current) return;
           setPending(toImage(e.clientX, e.clientY));
           if (e.pointerType !== "mouse") setLoupe(local(e));
         }}
-        onPointerUp={() => { drag.current = false; setLoupe(null); }}
-        onPointerCancel={() => { drag.current = false; setLoupe(null); }}
+        onPointerUp={(e) => {
+          drag.current = false; setLoupe(null);
+          if (tool === "line") { finishLine(); return; }
+          if (full) return;
+          // a tap (little movement) drops the pick immediately; a drag also drops it where you let go
+          const p = toImage(e.clientX, e.clientY);
+          const start = downAt.current;
+          const moved = start ? Math.hypot(e.clientX - start.x, e.clientY - start.y) : 0;
+          if (moved < 40) dropPick(p);
+          else dropPick(p);
+        }}
+        onPointerCancel={() => { drag.current = false; setLoupe(null); setLineTo(null); lineStart.current = null; }}
       />
       {loupe ? (
         <canvas
@@ -288,17 +367,25 @@ export function SpotTheBall({
         <button type="button" onClick={() => setZoom((z) => clamp(z + 0.25, 1, 4))} className={zoomBtn} aria-label="Zoom in">+</button>
       </div>
 
+      <div className="absolute left-3 bottom-3 flex gap-1">
+        <button type="button" onClick={() => setTool("pick")} aria-pressed={tool === "pick"} className={zoomBtn + " w-auto px-3 gap-1.5 text-[12px] " + (tool === "pick" ? "bg-bone text-ink" : "")}>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 2v20M2 12h20" /></svg>
+          Pin
+        </button>
+        <button type="button" onClick={() => setTool("line")} aria-pressed={tool === "line"} className={zoomBtn + " w-auto px-3 gap-1.5 text-[12px] " + (tool === "line" ? "bg-bone text-ink" : "")}>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 20L20 4" /></svg>
+          Line
+        </button>
+        <button type="button" onClick={undoPick} disabled={!picks.length} className={zoomBtn + " w-auto px-3 gap-1.5 text-[12px] disabled:opacity-40"}>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M9 14L4 9l5-5" /><path d="M4 9h11a5 5 0 010 10h-3" /></svg>
+          Undo
+        </button>
+      </div>
+
       <div className="absolute left-3 top-3 bg-ink/80 px-2 py-1 font-mono text-[11px] tracking-[0.04em] text-[#7fa98c]">
         X {cursor?.x ?? "—"} / Y {cursor?.y ?? "—"}
       </div>
 
-      {pending && !full ? (
-        <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">
-          <Button size="sm" variant="signal" onClick={confirmPick}>
-            <span className="whitespace-nowrap">Confirm pick · X {pending.x} / Y {pending.y}</span>
-          </Button>
-        </div>
-      ) : null}
       {full ? (
         <p className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-ink/80 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.04em] text-[#7fa98c]">
           All {cap} {cap === 1 ? "pick" : "picks"} placed for this prize
