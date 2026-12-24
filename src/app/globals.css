@@ -1355,3 +1355,14 @@ html body .edge-summary .border-t { border-color: var(--rule, #d8d1c3) !importan
 /* toolbar buttons share the zoom button look */
 html body .edge-stage .edge-press, html body .edge-stage button { white-space: nowrap; }
 html body .edge-stage button[aria-pressed="true"] { background: var(--bone, #f3f0e8) !important; color: #141414 !important; }
+
+/* ───────── Desktop game: the stage fills the viewport (2026-12-25) ───────── */
+@media (min-width: 768px) {
+  /* the game column stretches to the viewport, header included */
+  html body .edge-stage { height: calc(100svh - 57px); min-height: 520px; max-height: none; }
+  /* the play page keeps its header but the game sits directly under it */
+  html body:has(.edge-stage) main.page { padding-top: 0; }
+  html body:has(.edge-stage) main.page > .mt-4.grid { margin-top: 0; }
+  /* the aside runs the full height and scrolls on its own */
+  html body .edge-pay { max-height: calc(100svh - 57px); overflow-y: auto; }
+}
