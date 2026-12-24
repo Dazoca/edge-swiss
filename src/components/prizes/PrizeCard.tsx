@@ -40,22 +40,14 @@ export function PrizeCard({ row, variant }: { row: PlayRow; ratio?: string; vari
           ) : (
             <span className="edge-pc__word" style={{ fontSize: `${size}cqw` }}>{row.word}</span>
           )}
-          <span className={`edge-pc__tag meta${row.live ? " is-live" : ""}`}>
-            {row.live ? "Live" : "Opens soon"}
-          </span>
+          {!row.live ? <span className="edge-pc__flag">Opens soon</span> : new Date(row.closesAt).getTime() - Date.now() < 48 * 3600e3 ? <span className="edge-pc__flag is-hot">Closing soon</span> : null}
           {row.live ? <QuickAddPlus row={row} /> : null}
         </div>
         <div className="edge-pc__body">
-          <div className="meta flex justify-between gap-3 text-ink-muted">
-            <span>{row.number}</span>
-            <span className="truncate">{row.kind}</span>
-          </div>
+          <p className="edge-pc__kind">{row.kind}</p>
           <h3 className="edge-pc__name">{row.prizeName}</h3>
-          {feature && row.valueCents > 0 ? <p className="edge-pc__worth">Worth {rand(row.valueCents).replace(".00", "")}</p> : null}
-          <div className="edge-pc__foot meta tabular mt-auto border-t border-rule pt-2">
-            <span className="whitespace-nowrap text-ink">from {rand(row.priceCents)}</span>
-            <span className="whitespace-nowrap text-ink-muted">closes {closesFmt.format(new Date(row.closesAt))}</span>
-          </div>
+          {row.valueCents > 0 ? <p className="edge-pc__worth">Worth {rand(row.valueCents).replace(".00", "")}</p> : null}
+          <p className="edge-pc__meta tabular">From {rand(row.priceCents).replace(".00", "")} · Closes {closesFmt.format(new Date(row.closesAt))}</p>
         </div>
       </Link>
       {row.live ? (
