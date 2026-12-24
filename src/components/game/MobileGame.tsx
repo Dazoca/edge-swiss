@@ -345,7 +345,8 @@ export function MobileGame(p: Props) {
           <button type="button" onClick={mainAction} disabled={mainDisabled} data-main className="min-h-[52px] w-full rounded-full bg-ink px-4 font-display text-[17px] font-semibold tracking-[-0.01em] text-bone transition-opacity disabled:opacity-40">
             {mainLabel}
           </button>
-          <p className="mt-1.5 text-center text-[11px] leading-[14px] text-taupe">18+ · SA residents · <Link href="/responsible-play" className="underline">Play responsibly</Link></p>
+          <p className="mt-1 text-center text-[11px] leading-[14px] text-taupe tabular">Closest pick to the judged centre wins · scored in px</p>
+          <p className="mt-1 text-center text-[11px] leading-[14px] text-taupe">18+ · SA residents · <Link href="/responsible-play" className="underline">Play responsibly</Link></p>
         </div>
       </div>
 

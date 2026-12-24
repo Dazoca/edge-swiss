@@ -941,3 +941,29 @@ html body .edge-pc__worth { font-weight: 400 !important; font-synthesis: none; f
 .edge-game .eg-pindrop { border-color: #f3f0e8 !important; }
 .edge-game [data-sheet] .font-mono { font-size: 14px; }
 .edge-game [data-sheet] svg { display: none; }
+/* ───────── Motion + micro-interactions (2026-12-24) ───────── */
+html body .edge-progress { display: block !important; height: 2px !important; }
+html body .edge-ruler { display: none !important; }
+/* cards rise in on scroll (opt-in via data-sr) */
+.edge-pc[data-sr] { opacity: 0; transform: translateY(18px); transition: opacity 700ms cubic-bezier(.2,.7,.2,1), transform 700ms cubic-bezier(.2,.7,.2,1); }
+.edge-pc[data-sr][data-in] { opacity: 1; transform: none; }
+.edge-pgrid > *:nth-child(2) .edge-pc[data-sr] { transition-delay: 60ms; }
+.edge-pgrid > *:nth-child(3) .edge-pc[data-sr] { transition-delay: 120ms; }
+.edge-pgrid > *:nth-child(4) .edge-pc[data-sr] { transition-delay: 180ms; }
+@media (prefers-reduced-motion: reduce) { .edge-pc[data-sr] { opacity: 1 !important; transform: none !important; } }
+/* press feedback */
+.edge-pc__plus:active, .edge-basket-pill:active, [data-lock]:active, .edge-game [data-main]:active { transform: scale(.96); }
+.edge-basket-pill { transition: transform 120ms, background-color 160ms, border-color 160ms, color 160ms; }
+[data-lock], .edge-game [data-main] { transition: transform 120ms, opacity 160ms, background-color 160ms; }
+/* nav link underline slide */
+nav[aria-label="Main"] a { position: relative; }
+nav[aria-label="Main"] a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 260ms cubic-bezier(.2,.7,.2,1); }
+nav[aria-label="Main"] a:hover::after, nav[aria-label="Main"] a[aria-current="page"]::after { transform: scaleX(1); }
+/* footer links breathe on hover */
+footer a { transition: opacity 160ms; }
+footer a:hover { opacity: .6; }
+/* step numerals + labels fade in */
+[data-sr] .edge-step-n, [data-sr] .edge-step-l { transition: opacity 500ms 200ms; }
+/* Reveal verdict word */
+.eg-reveal__verdict { font-family: var(--font-accent, "Instrument Serif", serif); font-style: italic; font-size: clamp(26px, 6vw, 40px); line-height: 1; letter-spacing: -0.02em; color: var(--persimmon); opacity: 0; transform: translateY(8px); transition: opacity 500ms 150ms, transform 500ms 150ms; }
+.eg-reveal__verdict[data-show="true"] { opacity: 1; transform: none; }

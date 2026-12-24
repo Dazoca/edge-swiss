@@ -93,11 +93,11 @@ export function SpotTheBall({
     let stale = false;
     const draw = (img?: HTMLImageElement) => {
       if (stale) return;
-      ctx.fillStyle = "#111111";
+      ctx.fillStyle = "#141414";
       ctx.fillRect(0, 0, rect.width, rect.height);
       if (img) ctx.drawImage(img, dx, dy, w, h);
 
-      ctx.strokeStyle = "rgba(212,240,76,0.25)";
+      ctx.strokeStyle = "rgba(243,240,232,0.16)";
       ctx.lineWidth = 1;
       for (let i = 1; i < 12; i++) {
         const x = dx + (w / 12) * i;
@@ -122,7 +122,7 @@ export function SpotTheBall({
       picks.forEach((p, i) => {
         const s = toScreen(p);
         const isSel = p.id === selected;
-        ctx.strokeStyle = isSel ? "#1a1714" : "#d4f04c";
+        ctx.strokeStyle = isSel ? "#e8572e" : "#f3f0e8";
         ctx.lineWidth = isSel ? 2 : 1;
         ctx.beginPath();
         ctx.moveTo(s.x - 10, s.y);
@@ -133,12 +133,12 @@ export function SpotTheBall({
         ctx.fillStyle = ctx.strokeStyle as string;
         ctx.fillRect(s.x - 2.5, s.y - 2.5, 5, 5);
         ctx.font = "11px ui-monospace, monospace";
-        ctx.fillText(`N°${String(i + 1).padStart(3, "0")}`, s.x + 8, s.y - 8);
+        ctx.fillText(String(i + 1), s.x + 10, s.y - 8);
       });
 
       if (pending) {
         const s = toScreen(pending);
-        ctx.strokeStyle = "#f2f1ed";
+        ctx.strokeStyle = "#f3f0e8";
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
@@ -155,10 +155,10 @@ export function SpotTheBall({
         const c = toScreen(pending);
         lc.width = S * dpr;
         lc.height = S * dpr;
-        lctx.fillStyle = "#111111";
+        lctx.fillStyle = "#141414";
         lctx.fillRect(0, 0, lc.width, lc.height);
         lctx.drawImage(canvas, (c.x - S / Z / 2) * dpr, (c.y - S / Z / 2) * dpr, (S / Z) * dpr, (S / Z) * dpr, 0, 0, lc.width, lc.height);
-        lctx.strokeStyle = "#d4f04c";
+        lctx.strokeStyle = "#e8572e";
         lctx.lineWidth = dpr;
         lctx.beginPath();
         lctx.moveTo(lc.width / 2, 0);
@@ -228,7 +228,7 @@ export function SpotTheBall({
     if (e.key === "Enter" && pending) confirmPick();
   };
 
-  const zoomBtn = "flex h-10 w-10 items-center justify-center border border-on-frame/30 bg-ink/70 text-on-frame";
+  const zoomBtn = "flex h-10 w-10 items-center justify-center border border-on-frame/30 bg-ink/70 text-bone";
 
   return (
     <div

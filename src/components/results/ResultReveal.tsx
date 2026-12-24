@@ -46,6 +46,7 @@ export function ResultReveal({ data, autoPlay = true, className = "" }: { data: 
 
   const { w: W, h: H, pick, centre } = data;
   const d = data.distance;
+  const verdict = d <= 4 ? "Bullseye." : d <= 12 ? "Very close." : d <= 30 ? "In the neighbourhood." : d <= 90 ? "Off the mark." : "Miles off.";
   const win = Math.min(H, W, Math.max(900, d * 6));
   const cx = Math.min(W - win / 2, Math.max(win / 2, (pick.x + centre.x) / 2));
   const cy = Math.min(H - win / 2, Math.max(win / 2, (pick.y + centre.y) / 2));
@@ -67,6 +68,7 @@ export function ResultReveal({ data, autoPlay = true, className = "" }: { data: 
         <span className="eg-reveal__ball" style={{ left: `${bx}%`, top: `${by}%` }} />
         <span className="eg-reveal__pin" style={{ left: `${px}%`, top: `${py}%` }} />
       </div>
+      <p className="eg-reveal__verdict" data-show={step >= 4} aria-hidden="true">{verdict}</p>
       <dl className="eg-reveal__stats">
         <div><dt>Distance from centre</dt><dd><CountUp value={d} decimals={1} play={step >= 4} duration={1200} /><small>px</small></dd></div>
         {data.rank ? <div><dt>Rank</dt><dd><CountUp value={data.rank.rank} play={step >= 4} duration={1000} delay={150} /><small>of {data.rank.players}</small></dd></div> : null}

@@ -14,6 +14,7 @@ export function PickBoard({ image, m, disabled, onLock, lockLabel = "Lock pick" 
   const box = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(0);
   const [pending, setPending] = useState<Pt | null>(null);
+  const [hover, setHover] = useState<{ x: number; y: number } | null>(null);
   const [locked, setLocked] = useState<Pt | null>(null);
   useEffect(() => {
     const el = box.current;
@@ -31,7 +32,14 @@ export function PickBoard({ image, m, disabled, onLock, lockLabel = "Lock pick" 
   function place(e: React.PointerEvent<HTMLDivElement>) {
     if (disabled || locked) return;
     const r = e.currentTarget.getBoundingClientRect();
-    setPending(pickAt({ x: e.clientX - r.left, y: e.clientY - r.top }, t, m));
+    const xy = { x: e.clientX - r.left, y: e.clientY - r.top };
+    setPending(pickAt(xy, t, m));
+    setHover(xy);
+  }
+  function track(e: React.PointerEvent<HTMLDivElement>) {
+    if (e.pointerType === "touch") return; // touch has no hover; the crosshair follows the tap
+    const r = e.currentTarget.getBoundingClientRect();
+    setHover({ x: e.clientX - r.left, y: e.clientY - r.top });
   }
   function lock() {
     if (!pending || locked) return;
@@ -42,11 +50,27 @@ export function PickBoard({ image, m, disabled, onLock, lockLabel = "Lock pick" 
 
   return (
     <div className="max-w-[1040px]">
-      <div ref={box} onPointerDown={place} data-board
+      <div ref={box} onPointerDown={place}
+        onPointerMove={track}
+        onPointerLeave={() => setHover(null)} data-board
         className={`relative w-full select-none overflow-hidden bg-ink ${disabled || locked ? "" : "cursor-crosshair"}`}
         style={{ aspectRatio: `${m.width} / ${m.height}`, touchAction: "manipulation" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={image} alt="Spot-the-ball practice photo" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full" />
+        {w > 0 && (hover || s) ? (() => {
+          const at = locked && s ? s : hover ?? s!;
+          const L = 108, Z = 2.4;
+          const iw = w * Z, ih = ((w * m.height) / m.width) * Z;
+          return (
+            <div className="pointer-events-none absolute z-10 overflow-hidden rounded-full border border-bone bg-ink shadow-[0_8px_24px_rgba(0,0,0,.45)]"
+              style={{ width: L, height: L, left: at.x - L / 2, top: at.y - L - 34 }} aria-hidden="true">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={image} alt="" draggable={false} className="absolute left-0 top-0 max-w-none origin-top-left"
+                style={{ width: iw, height: ih, left: L / 2 - (at.x / w) * iw, top: L / 2 - (at.y / (ih / Z)) * ih }} />
+              <span className="absolute left-1/2 top-0 h-full w-px bg-persimmon" /><span className="absolute left-0 top-1/2 h-px w-full bg-persimmon" />
+            </div>
+          );
+        })() : null}
         {s && (
           <div className="pointer-events-none absolute left-0 top-0" style={{ transform: `translate(${s.x}px, ${s.y}px)` }} aria-hidden="true">
             {locked ? (
