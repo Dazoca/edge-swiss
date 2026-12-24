@@ -1327,3 +1327,24 @@ html body [data-filterbar] > div { padding-top: 4px; padding-bottom: 14px; }
 }
 /* filters row: sits in the page margin above the full-bleed grid */
 html body [data-filterbar] > div { padding-left: var(--page-x, 20px); padding-right: var(--page-x, 20px); }
+/* ───────── Basket cleanup (2026-12-24) ───────── */
+/* quantity stepper reads as one pill */
+html body .edge-qty { min-height: 44px; }
+html body .edge-qty button { transition: background-color 140ms, color 140ms; }
+html body .edge-qty .edge-tick { min-width: 26px; }
+/* summary panel: quiet, tight rhythm */
+html body .edge-summary .label, html body .edge-summary .meta { letter-spacing: .08em; }
+html body .edge-summary div[class*="tabular"], html body .edge-summary .tabular { font-variant-numeric: tabular-nums; }
+/* phone: keep clearance above the tab bar and give the summary room */
+@media (max-width: 767.98px) {
+  html body .edge-summary { margin-bottom: 8px; }
+  html body .edge-qty { width: fit-content; }
+}
+/* the big headline: scale down a touch on phone so "Then you play." doesn't wrap awkwardly */
+@media (max-width: 767.98px) {
+  html body .display-l { font-size: clamp(38px, 11vw, 52px); line-height: .92; }
+}
+/* summary: more air between the total row and the CTA; label row quieter */
+html body .edge-summary > div:last-of-type { margin-top: 20px; }
+html body .edge-summary button[class*="edge-btn"], html body .edge-summary a[class*="edge-btn"] { border-radius: 999px; min-height: 52px; }
+html body .edge-summary .border-t { border-color: var(--rule, #d8d1c3) !important; }
