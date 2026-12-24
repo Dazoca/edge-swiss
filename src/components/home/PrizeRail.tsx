@@ -11,7 +11,9 @@ export function PrizeRail({ children, className = "" }: { children: React.ReactN
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(min-width: 768px)").matches) return;
+    if (!el) return;
+    // Phones render the prizes as a plain vertical list; no pan logic needed there.
+    if (window.matchMedia("(max-width: 767.98px)").matches) return;
     const items = Array.from(el.children) as HTMLElement[];
     if (!items.length) return;
 
