@@ -32,7 +32,7 @@ export function LevelMeter({ g }: { g: MyGame | null }) {
       </div>
       <div className="mt-2 h-2 w-full overflow-hidden" style={{ background: "rgba(242,241,237,.14)" }}
         role="progressbar" aria-label={`Level progress to ${level.next?.name ?? "top"}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(level.progress * 100)}>
-        <div className="eg-level-fill h-full bg-lime" style={{ width: `${Math.round(level.progress * 100)}%` }} />
+        <div className="eg-level-fill h-full bg-[#e8552b]" style={{ width: `${Math.round(level.progress * 100)}%` }} />
       </div>
       <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.06em] text-ink-muted">Levels come from skill and taking part, never from spend</p>
     </div>
@@ -82,7 +82,7 @@ export function GameTiles({ g, className = "" }: { g: MyGame | null; className?:
         </div>
       </div>
       <div className="mt-5 flex flex-wrap gap-2">
-        <Link href="/daily" className="inline-flex min-h-[44px] items-center bg-signal px-4 text-[16px] font-medium tracking-[-0.01em] text-white hover:opacity-90">Daily challenge →</Link>
+        <Link href="/daily" className="inline-flex min-h-[44px] items-center bg-ink px-4 text-[16px] font-medium tracking-[-0.01em] text-bone hover:opacity-90">Daily challenge →</Link>
         <Link href="/practice" className="inline-flex min-h-[44px] items-center border border-ink px-4 font-mono text-[12px] font-semibold uppercase tracking-[0.06em] hover:bg-ink hover:text-paper">Practice</Link>
       </div>
       <p className="mt-4 text-[12px] text-ink-muted">Free to play. No purchase needed. 18+ only.</p>

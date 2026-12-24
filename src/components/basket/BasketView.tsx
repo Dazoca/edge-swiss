@@ -1,10 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Button, TextLink } from "@/components/raster/Button";
 import { Ticket } from "@/components/graphics/Ticket";
-import { Crop } from "@/components/graphics/Crop";
 import { PunchStrip } from "@/components/graphics/PunchStrip";
 import { SearchFrame } from "@/components/graphics/SearchFrame";
 import { basket, useBasket, useHydrated } from "@/lib/basket";
@@ -61,20 +61,17 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
                 {CART.title} <span className="text-ink-faint">{CART.turn}</span>
               </h1>
 
-              <ul className="mt-10 border-t-2 border-ink">
+              <ul className="mt-10 border-t border-rule">
                 {lines.map((r) => {
                   const qty = b.items[r.slug];
                   return (
                     <li key={r.slug} className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-rule py-5 md:grid-cols-[96px_minmax(0,1fr)_auto] md:items-center">
                       <Link
                         href={`/prizes/${r.prizeSlug}`}
-                        className={`field-lilac relative flex aspect-[4/5] items-end overflow-hidden p-2`}
-                        data-wipe={r.tone}
-                        data-wipe-word={r.word}
+                        className="relative block aspect-[4/5] overflow-hidden bg-[#e2dbcb]"
                         aria-label={r.prizeName}
                       >
-                        <span className="font-poster text-[20px] uppercase leading-[0.85] text-[color:var(--mark)] md:text-[26px]">{r.word}</span>
-                        <Crop />
+                        {r.photo ? <Image src={r.photo} alt="" fill sizes="96px" className="object-cover" /> : null}
                       </Link>
                       <div className="min-w-0">
                         <MetaLabel>{r.number} · {randShort(r.valueCents)}</MetaLabel>

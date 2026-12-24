@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { PunchStrip } from "@/components/graphics/PunchStrip";
-import { SearchFrame } from "@/components/graphics/SearchFrame";
 import { useState } from "react";
 import { Button, TextLink } from "@/components/raster/Button";
 import { MetaLabel } from "@/components/raster/MetaLabel";
@@ -70,7 +69,6 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
           )}
         </div>
         </div>
-        <SearchFrame label={wantedMissing ? "No ticket" : "Basket empty"} className="min-w-0 flex-[5_1_320px]" />
       </div>
     );
   }
@@ -78,7 +76,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
   if (!member) {
     const n = lines.reduce((a, r) => a + (b.items[r.slug] ?? 0), 0);
     return (
-      <div className="flex flex-wrap items-end gap-x-6 gap-y-10 border-t-2 border-ink py-12" data-gate>
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-10 border-t border-rule py-12" data-gate>
         <div className="min-w-0 flex-[6_1_360px]">
           <h2 className="h-l">
             {PLAY.gateTitle}
@@ -90,7 +88,6 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
             <TextLink href="/cart">{`Basket · ${n} ${n === 1 ? "ticket" : "tickets"} →`}</TextLink>
           </div>
         </div>
-        <SearchFrame label="Members only" className="min-w-0 flex-[5_1_320px]" />
       </div>
     );
   }

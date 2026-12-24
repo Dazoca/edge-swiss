@@ -12,21 +12,21 @@ import { PLAY } from "@/lib/copy";
 export async function PlayShell({ focus, stage }: { focus?: string; stage?: "place" | "pay" }) {
   return (
     <div className="min-h-screen">
-      <header className="page field-ink border-b border-rule">
-        <div className="flex items-center justify-between gap-4 py-3">
+      <header className="page sticky top-0 z-40 border-b border-rule bg-bone">
+        <div className="flex h-14 items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3" aria-label="Edge Swiss home">
-            <Logo className="h-7 w-7" />
-            <span className="hidden whitespace-nowrap font-display text-[20px] font-semibold tracking-[-0.05em] min-[480px]:inline">Edge Swiss</span>
+            <Logo className="h-6 w-6 text-ink" />
+            <span className="whitespace-nowrap font-display text-[20px] font-semibold tracking-[-0.04em]">Edge Swiss</span>
           </Link>
           <div className="flex items-center gap-2">
-            <Link href="/prizes" className="edge-link meta mr-2 hidden sm:inline">Prizes</Link>
+            <Link href="/prizes" className="mr-2 hidden text-[15px] text-taupe transition-colors hover:text-ink sm:inline">Prizes</Link>
             <AccountLink />
             <BasketLink prices={await priceMap()} tiers={await discountTiers()} />
           </div>
         </div>
       </header>
 
-      <main className="page pt-6 pb-16">
+      <main className="page pt-8 pb-16">
         <MetaLabel className="text-ink">{`${PLAY.label}`}</MetaLabel>
         <Lines as="h1" className="h-l mt-3 mb-8" lines={[{ text: "Where was" }, { text: "the ball?", className: "text-ink-faint" }]} />
         <PlaySession rows={await playRows()} tiers={await discountTiers()} focus={focus} initialStage={stage} />

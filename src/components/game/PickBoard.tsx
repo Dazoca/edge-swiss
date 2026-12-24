@@ -51,7 +51,7 @@ export function PickBoard({ image, m, disabled, onLock, lockLabel = "Lock pick" 
           <div className="pointer-events-none absolute left-0 top-0" style={{ transform: `translate(${s.x}px, ${s.y}px)` }} aria-hidden="true">
             {locked ? (
               <>
-                <span className="eg-pindrop absolute -left-[13px] -top-[13px] block h-[26px] w-[26px] rounded-full border-2 border-black bg-lime" />
+                <span className="eg-pindrop absolute -left-[13px] -top-[13px] block h-[26px] w-[26px] rounded-full border-2 border-black bg-[#e8552b]" />
                 <span className="eg-pinring" />
               </>
             ) : (
@@ -66,7 +66,7 @@ export function PickBoard({ image, m, disabled, onLock, lockLabel = "Lock pick" 
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <button type="button" onClick={lock} disabled={!pending || !!locked || disabled} data-lock
-          className="inline-flex min-h-[48px] items-center bg-signal px-6 text-[16px] font-medium tracking-[-0.01em] text-white transition-opacity disabled:opacity-40">
+          className="inline-flex min-h-[48px] items-center bg-ink px-6 text-[16px] font-medium tracking-[-0.01em] text-bone transition-opacity disabled:opacity-40">
           {locked ? "Locked" : lockLabel}
         </button>
         <p className="text-[14px] leading-snug text-taupe" aria-live="polite">

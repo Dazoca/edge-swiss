@@ -25,8 +25,8 @@ export function compactCountdown(to: string, now = Date.now()): string {
 }
 
 const newId = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Math.random()).slice(2));
-const MAG = 96;
-const MAG_ZOOM = 3;
+const MAG = 120;
+const MAG_ZOOM = 2;
 
 type Props = {
   prizeName: string;
@@ -241,7 +241,7 @@ export function MobileGame(p: Props) {
           <p className="truncate font-display text-[16px] font-medium leading-tight">{p.prizeName}</p>
           <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-white/60" aria-label={"Closes in " + compactCountdown(p.closesAt, now)}>{p.number} · {compactCountdown(p.closesAt, now)}</p>
         </div>
-        <p className="px-2 font-mono text-[15px] tabular-nums text-lime" aria-label={picks.length + " of " + cap + " picks placed"} data-progress>{picks.length} / {cap}</p>
+        <p className="px-2 font-mono text-[15px] tabular-nums text-[#ff8a5c]" aria-label={picks.length + " of " + cap + " picks placed"} data-progress>{picks.length} / {cap}</p>
       </div>
 
       {/* photo stage */}
@@ -290,7 +290,7 @@ export function MobileGame(p: Props) {
             className="pointer-events-none absolute left-0 top-0"
             aria-hidden="true"
           >
-            <span className={"absolute -left-[13px] -top-[13px] flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 font-mono text-[12px] font-bold " + (pk.id === editing ? "border-white bg-white text-black" : "border-black bg-lime text-black") + (pk.id === justLocked ? " eg-pindrop" : "")}>{i + 1}</span>
+            <span className={"absolute -left-[13px] -top-[13px] flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 font-mono text-[12px] font-bold " + (pk.id === editing ? "border-white bg-white text-black" : "border-white bg-[#e8552b] text-white") + (pk.id === justLocked ? " eg-pindrop" : "")}>{i + 1}</span>
             {pk.id === justLocked ? <span className="eg-pinring" aria-hidden="true" /> : null}
           </div>
         ))}
@@ -299,22 +299,22 @@ export function MobileGame(p: Props) {
         <div className="pointer-events-none absolute left-1/2 top-1/2" aria-hidden="true">
           <svg width="44" height="44" viewBox="-22 -22 44 44" className="absolute -left-[22px] -top-[22px] overflow-visible">
             <circle r="12" fill="none" stroke="black" strokeWidth="3" /><circle r="12" fill="none" stroke="white" strokeWidth="1.5" />
-            <path d="M-22 0H-5M5 0H22M0 -22V-5M0 5V22" stroke="black" strokeWidth="3" /><path d="M-22 0H-5M5 0H22M0 -22V-5M0 5V22" stroke="#d4ff3a" strokeWidth="1.5" />
-            <circle r="1.2" fill="#d4ff3a" />
+            <path d="M-22 0H-5M5 0H22M0 -22V-5M0 5V22" stroke="black" strokeWidth="3" /><path d="M-22 0H-5M5 0H22M0 -22V-5M0 5V22" stroke="#ff8a5c" strokeWidth="1.5" />
+            <circle r="1.2" fill="#ff8a5c" />
           </svg>
           {/* magnifier, 3× current zoom, above the crosshair */}
-          <div className="absolute overflow-hidden rounded-full border-2 border-white bg-black shadow-lg" style={{ width: MAG, height: MAG, left: -MAG / 2, top: -MAG - 40 }} data-magnifier>
+          <div className="absolute overflow-hidden rounded-full border border-[#f2eee4] bg-black shadow-[0_8px_24px_rgba(0,0,0,.45)]" style={{ width: MAG, height: MAG, left: -MAG / 2, top: -MAG - 40 }} data-magnifier>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img ref={magImgRef} src={src} alt="" draggable={false} className="absolute left-0 top-0 block max-w-none origin-top-left" style={{ width: master.width, height: master.height }} />
-            <span className="absolute left-1/2 top-0 h-full w-px bg-lime/80" /><span className="absolute left-0 top-1/2 h-px w-full bg-lime/80" />
+            <span className="absolute left-1/2 top-0 h-full w-px bg-[#ff8a5c]" /><span className="absolute left-0 top-1/2 h-px w-full bg-[#ff8a5c]" />
           </div>
         </div>
 
         {/* hint / coords */}
         <p className="pointer-events-none absolute inset-x-3 top-2 text-center text-[13px] leading-5 text-white [text-shadow:0_1px_2px_#000]">{editing ? "Line up pick " + editingN + ", then move it here." : PLAY.mobileHint}</p>
-        <span ref={coordsRef} className="pointer-events-none absolute bottom-2 left-2 rounded bg-black/70 px-2 py-1 font-mono text-[12px] tabular-nums" data-coords>X – / Y –</span>
-        <button type="button" onClick={() => setGrid((g) => !g)} aria-pressed={grid} className={btn + " absolute bottom-1 right-1 rounded bg-black/70 px-3 font-mono text-[12px] uppercase"}>Grid {grid ? "on" : "off"}</button>
-        {toast ? <p className="pointer-events-none absolute inset-x-6 top-12 rounded bg-lime px-3 py-2 text-center text-[14px] font-medium text-black motion-safe:animate-[stbpop_.3s_ease-out]">{toast}</p> : null}
+        <span ref={coordsRef} className="pointer-events-none absolute bottom-2 left-2  bg-black/70 px-2 py-1 font-mono text-[12px] tabular-nums" data-coords>X – / Y –</span>
+        <button type="button" onClick={() => setGrid((g) => !g)} aria-pressed={grid} className={btn + " absolute bottom-1 right-1 rounded bg-black/70 px-3 text-[13px]"}>Grid {grid ? "on" : "off"}</button>
+        {toast ? <p className="pointer-events-none absolute inset-x-6 top-12  bg-[#e8552b] px-3 py-2 text-center text-[14px] font-medium text-black motion-safe:animate-[stbpop_.3s_ease-out]">{toast}</p> : null}
       </div>
 
       {/* nudge pad + main action */}
@@ -325,7 +325,7 @@ export function MobileGame(p: Props) {
               key={label}
               type="button"
               aria-label={label}
-              className={"flex h-[44px] w-[44px] items-center justify-center rounded border border-white/25 bg-white/10 text-[18px] active:bg-white/30 " + pos}
+              className={"flex h-[44px] w-[44px] items-center justify-center  border border-white/25 bg-white/10 text-[18px] active:bg-white/30 " + pos}
               onPointerDown={(e) => { e.preventDefault(); startHold(dx, dy); }}
               onPointerUp={stopHold}
               onPointerLeave={stopHold}
@@ -342,7 +342,7 @@ export function MobileGame(p: Props) {
               <button type="button" onClick={() => setEditing(null)} className={btn + " flex-1 rounded border border-white/30 text-[14px]"}>Cancel</button>
             </div>
           ) : null}
-          <button type="button" onClick={mainAction} disabled={mainDisabled} data-main className="min-h-[52px] w-full rounded bg-[#2f4bff] px-3 font-display text-[17px] font-semibold text-white disabled:opacity-40">
+          <button type="button" onClick={mainAction} disabled={mainDisabled} data-main className="min-h-[52px] w-full  bg-bone px-3 font-display text-[17px] font-semibold text-ink disabled:opacity-40">
             {mainLabel}
           </button>
           <p className="mt-1.5 text-center text-[11px] leading-[14px] text-white/60">18+ · SA residents · <Link href="/responsible-play" className="underline">Play responsibly</Link></p>
@@ -360,7 +360,7 @@ export function MobileGame(p: Props) {
           onPointerUp={(e) => { if (swipe.current != null) { const d = e.clientY - swipe.current; if (d < -24) setSheet(true); if (d > 24) setSheet(false); } swipe.current = null; }}
           className="flex min-h-[44px] w-full flex-col items-center justify-center"
         >
-          <span className="h-1 w-10 rounded bg-white/40" aria-hidden="true" />
+          <span className="h-1 w-10  bg-white/40" aria-hidden="true" />
           <span className="sr-only">{sheet ? "Hide order details" : "Show order details"}</span>
         </button>
         <div className="flex items-center gap-2 px-3 pb-2">
@@ -368,7 +368,7 @@ export function MobileGame(p: Props) {
             {Array.from({ length: cap }, (_, i) => {
               const pk = picks[i];
               return pk ? (
-                <span key={pk.id} role="listitem" className="shrink-0"><button type="button" onClick={() => focusPick(pk.id)} aria-label={"Pick " + (i + 1) + " at X " + pk.x + ", Y " + pk.y + ". Move or delete."} className={"flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full font-mono text-[14px] font-bold " + (pk.id === editing ? "bg-white text-black" : "bg-lime text-black")}>{i + 1}</button></span>
+                <span key={pk.id} role="listitem" className="shrink-0"><button type="button" onClick={() => focusPick(pk.id)} aria-label={"Pick " + (i + 1) + " at X " + pk.x + ", Y " + pk.y + ". Move or delete."} className={"flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full font-mono text-[14px] font-bold " + (pk.id === editing ? "bg-white text-black" : "bg-[#e8552b] text-white")}>{i + 1}</button></span>
               ) : (
                 <span key={"e" + i} role="listitem" aria-label={"Pick " + (i + 1) + " not placed"} className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border-2 border-dashed border-white/40 font-mono text-[14px] text-white/50">{i + 1}</span>
               );
@@ -380,13 +380,13 @@ export function MobileGame(p: Props) {
           <div id="stb-sheet" className="space-y-2 border-t border-white/10 px-3 py-3 text-[15px]">
             <div className="flex justify-between"><span>Subtotal · {p.priced.qty} {p.priced.qty === 1 ? "ticket" : "tickets"}</span><span className="font-mono">{rand(p.priced.subtotalCents)}</span></div>
             {p.priced.discountCents > 0 && p.priced.tier ? (
-              <div className="flex justify-between text-lime"><span>Bulk discount · {pct(p.priced.tier.percent)}</span><span className="font-mono">−{rand(p.priced.discountCents)}</span></div>
+              <div className="flex justify-between text-[#ff8a5c]"><span>Bulk discount · {pct(p.priced.tier.percent)}</span><span className="font-mono">−{rand(p.priced.discountCents)}</span></div>
             ) : null}
             <div className="flex justify-between font-semibold"><span>Total</span><span className="font-mono">{rand(p.priced.totalCents)}</span></div>
             {p.priced.next ? (
-              <p className="rounded bg-white/10 px-3 py-2 text-[14px]">Add {p.priced.next.need} more {p.priced.next.need === 1 ? "ticket" : "tickets"} for {pct(p.priced.next.tier.percent)} off your order.</p>
+              <p className=" bg-white/10 px-3 py-2 text-[14px]">Add {p.priced.next.need} more {p.priced.next.need === 1 ? "ticket" : "tickets"} for {pct(p.priced.next.tier.percent)} off your order.</p>
             ) : null}
-            <a href={p.editHref ?? "/cart"} className="flex min-h-[44px] items-center justify-center rounded border border-white/30">Edit basket</a>
+            <a href={p.editHref ?? "/cart"} className="flex min-h-[44px] items-center justify-center  border border-white/30">Edit basket</a>
           </div>
         ) : null}
       </div>

@@ -1,27 +1,32 @@
+import Link from "next/link";
 import { Masthead } from "@/components/raster/Masthead";
 import { Footer } from "@/components/raster/Footer";
-import { MetaLabel } from "@/components/raster/MetaLabel";
-import { Button, TextLink } from "@/components/raster/Button";
-import { Lines } from "@/components/motion/Lines";
-import { SearchFrame } from "@/components/graphics/SearchFrame";
 
 export const metadata = { title: "Page not found" };
 
+/** design.md v2: calm 404. One message, one primary action. */
 export default function NotFound() {
   return (
     <div className="min-h-screen">
       <Masthead />
-      <section className="page flex flex-wrap items-end gap-x-6 gap-y-12 pb-24 pt-12">
-        <div className="flex min-w-0 flex-[6_1_420px] flex-col gap-8">
-          <MetaLabel>404 · Page not found</MetaLabel>
-          <Lines as="h1" className="h-xl" lines={[{ text: "The ball" }, { text: "is not here.", className: "text-ink-faint" }]} />
-          <p className="lead max-w-[40ch]">We looked across the whole frame. This page does not exist, or it has moved.</p>
-          <div className="flex flex-wrap items-center gap-6">
-            <Button href="/prizes" variant="signal">See the prizes →</Button>
-            <TextLink href="/">Back to the start →</TextLink>
+      <section className="page">
+        <div className="grid-12 pb-24 pt-12 md:pt-20">
+          <p className="label col-span-4 md:col-span-6 lg:col-span-12">Page not found</p>
+          <h1 className="display-l col-span-4 mt-4 md:col-span-6 lg:col-span-8">
+            The ball
+            <br />
+            <span className="accent">is not here.</span>
+          </h1>
+          <p className="col-span-4 mt-5 max-w-[40ch] text-[16px] leading-[1.55] text-taupe md:col-span-6">
+            This page does not exist, or it has moved.
+          </p>
+          <div className="col-span-4 mt-8 flex flex-col gap-5 md:col-span-6 md:flex-row md:items-center md:gap-8">
+            <Link href="/prizes" className="edge-cta inline-flex h-[52px] items-center justify-center bg-ink px-8 text-[16px] font-medium text-bone">
+              See the prizes
+            </Link>
+            <Link href="/" className="text-[15px] text-ink underline decoration-1 underline-offset-4">Back to the start →</Link>
           </div>
         </div>
-        <SearchFrame className="min-w-0 flex-[6_1_420px]" />
       </section>
       <Footer />
     </div>

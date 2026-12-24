@@ -68,10 +68,10 @@ export function PracticeGame() {
   return (
     <div data-practice={reveal ? "revealed" : "picking"}>
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
-        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-ink-muted">
+        <p className="text-[14px] leading-snug text-taupe">
           {cur.competition_id === "demo" ? "Demo photo · seeded practice centre" : `Judged round ${cur.number}`} · One pick · Instant result
         </p>
-        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-ink-muted">
+        <p className="text-[14px] leading-snug text-taupe">
           {member ? "Practice XP saved to your level (max 5 a day)" : <><Link href="/account" className="underline">Sign in</Link> to save practice XP</>}
         </p>
       </div>
@@ -79,7 +79,7 @@ export function PracticeGame() {
         <div className="field-ink max-w-[1040px] p-4 md:p-8">
           <ResultReveal key={round} data={reveal} />
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <button type="button" onClick={next} data-next className="inline-flex min-h-[48px] items-center bg-signal px-6 text-[16px] font-medium tracking-[-0.01em] text-white hover:opacity-90">Try another →</button>
+            <button type="button" onClick={next} data-next className="inline-flex min-h-[48px] items-center bg-ink px-6 text-[16px] font-medium tracking-[-0.01em] text-bone hover:opacity-90">Try another →</button>
             <Link href="/daily" className="inline-flex min-h-[48px] items-center border border-current px-6 font-mono text-[13px] font-semibold uppercase tracking-[0.06em]">Daily challenge</Link>
           </div>
         </div>

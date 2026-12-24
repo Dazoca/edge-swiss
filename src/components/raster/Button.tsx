@@ -10,9 +10,9 @@ const base =
 
 const variants: Record<Variant, string> = {
   ink: "border-ink bg-ink text-paper [--wipe:var(--signal)] hover:border-signal hover:text-on-signal",
-  signal: "border-signal bg-signal text-on-signal [--wipe:var(--ink)] hover:border-ink hover:text-paper",
+  signal: "border-ink bg-ink text-bone [--wipe:#2b2620] hover:text-bone",
   ghost: "border-ink bg-transparent text-ink [--wipe:var(--ink)] hover:text-paper",
-  lime: "border-signal bg-signal text-on-signal [--wipe:var(--ink)] hover:border-ink hover:text-paper",
+  lime: "border-ink bg-ink text-bone [--wipe:#2b2620] hover:text-bone",
   bone: "border-bone bg-bone text-ink hover:bg-white",
 };
 

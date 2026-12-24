@@ -16,14 +16,10 @@ export function BasketLink({ prices = {}, tiers = [], className = "" }: { prices
       href="/cart"
       data-basket-target
       aria-label={`Basket, ${n} ${n === 1 ? "ticket" : "tickets"}`}
-      className={`tabular inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap px-2 text-[13px] font-medium leading-none tracking-[-0.01em] transition-colors hover:text-ink ${
-        n > 0 ? "text-ink" : "text-ink-muted"
-      } ${className}`}
+      className={`tabular inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap px-2 text-[15px] leading-none tracking-[-0.01em] text-ink transition-colors ${className}`}
     >
-      <span className="hidden sm:inline">Basket · </span>
-      <span className="edge-roll"><span key={n} className={n > 0 ? "eg-tick" : undefined}>{String(n).padStart(2, "0")}</span></span>
-      <span className="edge-roll inline-block"><span key={total}>{rand(total)}</span></span>
-      <span className="hidden sm:inline">→</span>
+      <span>Basket (<span className="edge-roll"><span key={n} className={n > 0 ? "eg-tick" : undefined}>{n}</span></span>)</span>
+
     </Link>
   );
 }

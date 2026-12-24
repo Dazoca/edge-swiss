@@ -52,7 +52,7 @@ export function PushAsk({ quiet }: { quiet: boolean }) {
         : ios ? <p className="mt-1 text-[14px] text-ink-muted">On iPhone, first tap Share → <b>Add to Home Screen</b>, then open Edge Swiss from your home screen and turn notifications on in Account.</p>
         : <p className="mt-1 text-[14px] text-ink-muted">Results, the daily challenge and closing reminders only. Max one a day. Turn off any time.</p>}
       <div className="mt-3 flex gap-2">
-        {state === "ask" && !ios ? <button type="button" onClick={yes} className="inline-flex min-h-[40px] items-center bg-signal px-4 text-[16px] font-medium tracking-[-0.01em] text-white hover:opacity-90">Yes, notify me</button> : null}
+        {state === "ask" && !ios ? <button type="button" onClick={yes} className="inline-flex min-h-[40px] items-center bg-ink px-4 text-[16px] font-medium tracking-[-0.01em] text-bone hover:opacity-90">Yes, notify me</button> : null}
         {state === "busy" ? <span className="inline-flex min-h-[40px] items-center font-mono text-[12px] uppercase">Waiting…</span> : null}
         {state !== "on" ? <button type="button" onClick={dismiss} className="inline-flex min-h-[40px] items-center border border-ink px-4 font-mono text-[12px] font-semibold uppercase tracking-[0.06em] hover:bg-ink hover:text-paper">{ios || state === "denied" ? "OK" : "Not now"}</button> : null}
       </div>
