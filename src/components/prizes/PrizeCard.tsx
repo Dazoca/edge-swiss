@@ -29,14 +29,28 @@ export function PrizeCard({ row, variant }: { row: PlayRow; ratio?: string; vari
       <Link href={href} aria-label={`View ${row.prizeName}`} className="edge-pc__link">
         <div className={`edge-pc__img${row.photo ? "" : ` field-${row.tone}`}`}>
           {row.photo ? (
-            <Image
-              src={row.photo}
-              alt={row.prizeName}
-              fill
-              sizes={feature ? "(min-width: 1024px) 48vw, 92vw" : "(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"}
-              priority={feature}
-              style={{ objectPosition: FOCAL[row.category] ?? "50% 50%" }}
-            />
+            <>
+              <Image
+                src={row.photo}
+                alt={row.prizeName}
+                fill
+                sizes={feature ? "(min-width: 1024px) 48vw, 92vw" : "(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"}
+                priority={feature}
+                className="edge-pc__photo"
+                style={{ objectPosition: FOCAL[row.category] ?? "50% 50%" }}
+              />
+              {row.photo2 ? (
+                <Image
+                  src={row.photo2}
+                  alt=""
+                  aria-hidden
+                  fill
+                  sizes={feature ? "(min-width: 1024px) 48vw, 92vw" : "(min-width: 1280px) 22vw, 32vw, (min-width: 640px) 45vw, 92vw"}
+                  className="edge-pc__photo edge-pc__photo--alt"
+                  style={{ objectPosition: FOCAL[row.category] ?? "50% 50%" }}
+                />
+              ) : null}
+            </>
           ) : (
             <span className="edge-pc__word" style={{ fontSize: `${size}cqw` }}>{row.word}</span>
           )}

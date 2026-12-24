@@ -1366,3 +1366,17 @@ html body .edge-stage button[aria-pressed="true"] { background: var(--bone, #f3f
   /* the aside runs the full height and scrolls on its own */
   html body .edge-pay { max-height: calc(100svh - 57px); overflow-y: auto; }
 }
+
+/* Prize card hover: swap to the second photo. Touch devices keep the first. */
+@media (hover: hover) and (pointer: fine) {
+  html body .edge-pc__photo { transition: opacity 420ms ease, transform 900ms cubic-bezier(.2,.7,.2,1); }
+  html body .edge-pc__photo--alt { opacity: 0; z-index: 1; }
+  html body .edge-pc:hover .edge-pc__photo--alt,
+  html body .edge-pc:focus-within .edge-pc__photo--alt { opacity: 1; transform: scale(1.03); }
+  html body .edge-pc:hover .edge-pc__photo:not(.edge-pc__photo--alt) { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .edge-pc__photo,
+  html body .edge-pc__photo--alt { transition: none !important; }
+  html body .edge-pc:hover .edge-pc__photo--alt { transform: none; }
+}

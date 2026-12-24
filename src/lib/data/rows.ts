@@ -32,6 +32,8 @@ export type PlayRow = {
   word: string;
   /** First uploaded (storage-hosted) prize photo, if any. */
   photo?: string;
+  /** Second prize photo, shown on card hover. */
+  photo2?: string;
 };
 
 export async function playRows(): Promise<PlayRow[]> {
@@ -60,6 +62,7 @@ export async function playRows(): Promise<PlayRow[]> {
       tone: f.tone,
       word: f.word,
       photo: uploadedImages(p.images)[0],
+      photo2: uploadedImages(p.images)[1],
     }];
   });
 }
