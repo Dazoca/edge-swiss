@@ -1272,3 +1272,58 @@ html body .edge-pc__plus {
 }
 html body .edge-pc__plus > span:first-child { font-size: 17px; font-weight: 400; line-height: 1; }
 html body .edge-pc__plus.is-added { padding: 0 14px 0 11px; }
+/* Price pill, take 2: no width clamp, sits inside the tile, reads as one unit with the tick state */
+html body .edge-pc__plus,
+html body .edge-pgrid .edge-pc__plus,
+html body .edge-pgrid > * .edge-pc__plus {
+  width: auto !important; min-width: 0 !important; height: 36px !important;
+  right: 10px !important; bottom: 10px !important;
+  padding: 0 14px 0 11px !important;
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 999px !important;
+  background: var(--bone, #f3f0e8) !important; color: #141414 !important;
+  font-size: 14px; font-weight: 500; letter-spacing: -0.01em; line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(20,20,20,.14);
+  opacity: 1 !important;
+}
+html body .edge-pc__plus:hover { background: #141414 !important; color: var(--bone, #f3f0e8) !important; }
+html body .edge-pc__plus.is-added { background: var(--green, #1f3a2e) !important; color: var(--bone, #f3f0e8) !important; }
+html body .edge-pgrid > *:hover .edge-pc__plus,
+html body .edge-prail > li:hover .edge-pc__plus { opacity: 1 !important; }
+/* Filters button no longer rides over the tiles */
+html body [data-filterbar] { background: transparent !important; border: 0 !important; }
+html body .edge-filters-btn { background: var(--bone, #f3f0e8); }
+html body .edge-filters-btn[aria-expanded="true"] { background: #141414 !important; color: var(--bone, #f3f0e8) !important; border-color: #141414 !important; }
+/* Filters row sits above the grid, never sticky over photographs */
+html body [data-filterbar] { position: static !important; top: auto !important; }
+html body [data-filterbar] > div { padding-top: 4px; padding-bottom: 14px; }
+/* ───────── Hermès proportions, measured 2026-12-24 (1440vw) ─────────
+   Standard tile: 360 x 480 (3:4 portrait), 4 per row, ZERO gap (tiles touch).
+   Lead tile: 723 x 1073 = 2 cols wide, 2 rows tall (ratio .673).
+   No gutter, no page padding: grid runs full-bleed to both edges. */
+@media (min-width: 768px) {
+  html body .edge-pgrid {
+    gap: 0 !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    padding-inline: 0 !important;
+    background: transparent !important;
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+  }
+  /* 3:4 portrait photo, like the reference */
+  html body .edge-pgrid .edge-pc__img { aspect-ratio: 3 / 4 !important; }
+  html body .edge-pgrid > * { background: #f7f4ec !important; padding: 0 0 26px !important; }
+  html body .edge-pgrid > .edge-pgrid__lead { grid-column: span 2 !important; grid-row: span 2 !important; }
+  /* white gutter between caption rows (Hermès leaves ~12px of paper between tiles) */
+  html body .edge-pgrid .edge-pc__body { padding: 16px 18px 0 !important; }
+  html body .edge-pgrid .edge-pc__kind { font-size: 12px; letter-spacing: .02em; }
+  html body .edge-pgrid .edge-pc__name { font-size: 15px !important; margin-top: 3px; }
+  html body .edge-pgrid .edge-pc__worth { font-size: 14px; margin-top: 3px; }
+  html body .edge-pgrid .edge-pc__meta { font-size: 13px; margin-top: 5px; }
+}
+@media (min-width: 1500px) {
+  html body .edge-pgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+/* filters row: sits in the page margin above the full-bleed grid */
+html body [data-filterbar] > div { padding-left: var(--page-x, 20px); padding-right: var(--page-x, 20px); }
