@@ -1,32 +1,77 @@
-/* Raster — generated from tokens.json */
+/* Edge Swiss — design.md v2 (mobile first, 2026-12-24). Eight colours; token names kept from Raster. */
 :root, [data-theme="paper"] {
-  --paper: #edece8; /* Page ground. Warm off-white, never pure white; in Graphite a near-black, never pure black. */
-  --paper-raised: #f6f5f3; /* Frame cells, cards and panels that sit on paper or on frame. */
-  --paper-sunk: #dad9d4; /* Recessed wells: image placeholders, input fills, the quiet tint block. */
-  --frame: #1a1a1a; /* The dark surround behind a grid of frame cells (the bento gutter). Also full-bleed dark bands. */
-  --on-frame: #f2f1ed; /* Text and marks placed directly on frame. */
-  --ink: #0a0a0a; /* Primary text, headlines, primary button fill. 17:1 on paper. */
-  --ink-muted: #5c5b57; /* Secondary text, metadata, captions. 4.5:1+ on paper, paper-raised and paper-sunk. */
-  --ink-faint: #84837e; /* Large type only (24px+): the grey second line of a two-tone headline. 3:1 on paper. Never body text. */
-  --rule: #c7c6c1; /* Hairlines between rows and columns. Decorative structure, carries no meaning on its own. */
-  --scrim: rgba(10,10,10,0.55); /* Darkening layer under text placed on a photograph. Text on scrim is on-frame. */
-  --rule-strong: var(--ink); /* The one bold rule: masthead base, table head, section start. */
-  --action: #2f4bff; /* Blue. The only action colour: if it is blue, it is clickable. White on it 5.9:1. */
-  --action-ink: #2f4bff; /* Blue at text sizes / links on paper (5.0:1 on #edece8, 5.9:1 on white). */
-  --on-action: #ffffff;
-  --action-on-dark: #7a8cff; /* Blue for text/links on ink (6.2:1 on #0a0a0a). */
-  --win: #d4f04c; /* Lime. Only "you win / you save". As a fill with ink text, or on ink. Never as text on paper. */
-  --signal: var(--action); /* Vermilion. The single accent: big numerals, one word in a headline, ticker bands, the active marker. Small text in signal uses signal-ink. */
-  --signal-ink: var(--action-ink); /* Signal at text sizes below 24px, links on hover, focus rings, errors. 4.6:1 on paper. */
-  --on-signal: var(--on-action); /* Text on a signal fill. Ink, not white: white fails contrast at small sizes. */
-  --ok: #2e6b4c; /* Confirmation only (saved, sent, verified). Never decorative. */
-  --lime: var(--win); /* Acid Signal · acid lime. On ink, frame or photos only (15:1 on ink); as a fill on paper never carries meaning alone. Micro-graphic nodes, up-markers and data highlights on dark. */
-  --cobalt: var(--action); /* Acid Signal · cobalt. The partner to vermilion: data series, nodes and markers on paper, full-bleed campaign fields. Usable as text on paper (5:1). */
-  --on-cobalt: #f2f1ed; /* Text on a cobalt fill. */
-  --heat: #e8442a; /* Orange. Only "live / urgency / heat": ticker strip, countdown band, LIVE + closes-soon markers, the cursor. Always a fill with ink text (5.3:1). Never text on paper (3.3:1), never white on it (4.0:1), never a button. */
-  --on-heat: #0a0a0a;
-  --lilac: #c9b8ff; /* Lilac. Big calm colour blocks (how it works, trust, winners) and every photo-less prize tile. Text on lilac is ink (11:1). */ /* Acid Signal · lilac. Soft relief: campaign fields, secondary data series, quiet backgrounds. Text on lilac is ink. */
-  --rule-faint: #e2e1dc; /* Background grid lines behind diagrams and data panels. Barely visible by design. */
+  --bone: #f3f0e8;   /* Page ground, text on dark fields. 60-70% of a screen. */
+  --stone: #e8e3d8;  /* Bands, image placeholders, prize photo set. */
+  --green: #1f3a2e;  /* The one feature field (final call to action). */
+  --sage: #a9bba3;   /* Second headline line and labels on green. */
+  --taupe: #6b665d;  /* Secondary text, labels, prices. */
+  --persimmon: #e8572e; /* The accent. Large text and marks only. */
+  --rule: #d8d1c3;
+  --scrim: rgba(23,22,20,0.55);
+  --frame: var(--ink);
+  --on-frame: var(--bone);
+  --rule-strong: var(--ink);
+  --paper: var(--bone);
+  --paper-raised: var(--stone);
+  --paper-sunk: var(--stone);
+  --ink: #171614;
+  --ink-muted: var(--taupe);
+  --ink-faint: #8b867c;
+  --action: var(--ink);
+  --action-ink: var(--ink);
+  --on-action: var(--bone);
+  --action-on-dark: var(--bone);
+  --signal: var(--persimmon);
+  --signal-ink: var(--ink);
+  --on-signal: var(--ink);
+  --lilac: var(--stone);
+  --cobalt: var(--green);
+  --on-cobalt: var(--bone);
+  --heat: var(--persimmon);
+  --on-heat: var(--ink);
+  --lime: var(--sage);
+  --win: var(--sage);
+  --rule-faint: #e4ded2;
+  /* v2 type, mobile first */
+  --fs-display-xl: clamp(56px, 15vw, 176px);
+  --fs-display-l: clamp(44px, 11.5vw, 128px);
+  --fs-numeral: 72px;
+  --fs-title: 22px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-label: 12px;
+  /* v2 space, mobile first */
+  --page-x: 20px;
+  --section-y: 96px;
+  --field-y: 120px;
+  --stack-l: 48px;
+  --stack-m: 24px;
+  --stack-s: 12px;
+  /* v2 chrome */
+  --header-h: 56px;
+  --tabbar-h: 64px;
+  --actionbar-h: 72px;
+  --tap: 48px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (min-width: 700px) {
+  :root { --page-x: 32px; --section-y: 120px; --stack-l: 64px; --stack-m: 32px; }
+}
+@media (min-width: 1100px) {
+  :root {
+    --fs-numeral: 120px;
+    --fs-title: 24px;
+    --fs-small: 13px;
+    --fs-label: 11px;
+    --page-x: 48px;
+    --section-y: 160px;
+    --field-y: 200px;
+    --stack-l: 96px;
+    --stack-m: 48px;
+    --stack-s: 16px;
+    --header-h: 72px;
+  }
 }
 [data-theme="graphite"] {
   --paper: #111111;
@@ -82,6 +127,7 @@
   --font-text: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
   --font-poster: Anton, "Arial Narrow", Impact, sans-serif;
+  --font-accent: "Instrument Serif", Georgia, serif;
   --text-mega: 600 160px/0.86 var(--font-display); /* One per page. Covers, hero words that bleed off the edge. */
   --text-display-xl: 500 112px/0.9 var(--font-display); /* Hero headline, product names. */
   --text-display-l: 500 72px/0.94 var(--font-display); /* Section openers, slide titles. */
@@ -241,5 +287,12 @@
   src: url("/fonts/anton-latin-400-normal.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-italic-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
   font-display: swap;
 }
