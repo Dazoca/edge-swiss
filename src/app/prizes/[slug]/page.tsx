@@ -9,7 +9,7 @@ import { Lines } from "@/components/motion/Lines";
 import { AddToBasket } from "@/components/basket/AddToBasket";
 import { BuyBar } from "@/components/raster/BuyBar";
 import { Countdown } from "@/components/raster/Countdown";
-import { PhotoViewerProvider, PrizePhotos } from "@/components/prizes/PhotoViewer";
+import { PhotoViewerProvider, PrizePhotos, PrizeGalleryColumns } from "@/components/prizes/PhotoViewer";
 import { AddTicketsButton } from "@/components/basket/AddTicketsButton";
 import { prizeField, uploadedImages } from "@/lib/brand";
 import { BundlePicker } from "@/components/raster/BundlePicker";
@@ -117,33 +117,52 @@ export default async function PrizePage({
       <main className="min-w-0">
         <section className="lg:page">
           <div className="lg:grid lg:grid-cols-12 lg:gap-x-12 lg:pt-8 lg:pb-16">
-            {/* Photo: edge to edge on a phone, sticky on desktop */}
-            <div className="lg:col-span-7">
-              <div className="lg:sticky lg:top-[88px]">
-                {photos.length > 0 ? (
-                  <PrizePhotos photos={photos} alt={name} />
+            {/* Phone: edge-to-edge carousel. Desktop: full-bleed photo columns with a floating card. */}
+            <div className="lg:hidden">
+              {photos.length > 0 ? (
+                <PrizePhotos photos={photos} alt={name} />
+              ) : (
+                <div className="aspect-[4/5] bg-[#e2dbcb]" aria-hidden />
+              )}
+            </div>
+
+            {/* Desktop: Hermès-style gallery columns + floating buy card */}
+            <div className="hidden lg:col-span-12 lg:block lg:relative">
+              <PrizeGalleryColumns photos={photos} alt={name} />
+              <div className="edge-buycard">
+                <p className="label text-taupe">{issue} · {closesLabel}</p>
+                <h1 className="mt-2 font-display text-[26px] font-medium leading-[1.05] tracking-[-0.03em]">
+                  {prize.brand} <span className="accent">{prize.model}</span>
+                </h1>
+                <p className="mt-3 text-[15px] text-ink">Worth <span className="tabular">{rand(prize.rrpCents)}</span></p>
+                {live ? (
+                  <div className="mt-4">
+                    <Countdown to={competition.closesAt} variant="blocks" />
+                  </div>
+                ) : null}
+                {live ? (
+                  <AddTicketsButton className="mt-5" slug={competition.slug} name={name} priceCents={competition.ticketPriceCents} tiers={tiers} closesLabel={closesLabel} />
                 ) : (
-                  <div className="aspect-[4/5] bg-[#e2dbcb]" aria-hidden />
+                  <p className="mt-5 text-[14px] text-taupe">Tickets open soon.</p>
                 )}
               </div>
             </div>
-
-            <div className="page lg:col-span-5 lg:px-0">
-              <p className="label mt-6 lg:mt-0">
+            <div className="page lg:col-span-12 lg:mx-auto lg:max-w-[760px] lg:px-0 lg:pt-12">
+              <p className="label mt-6 lg:hidden">
                 {issue} · {live ? <span className="text-ink"><span aria-hidden className="mr-1 inline-block h-[6px] w-[6px] translate-y-[-1px] rounded-full" style={{ background: "var(--persimmon)" }} />Live</span> : "Opens soon"}
               </p>
-              <h1 className="display-l edge-prize-title mt-3">
+              <h1 className="display-l edge-prize-title mt-3 lg:hidden">
                 {prize.brand}
                 <br />
                 <span className="accent">{prize.model}</span>
               </h1>
-              <p className="mt-4 text-[17px] leading-[1.4] text-ink">
+              <p className="mt-4 text-[17px] leading-[1.4] text-ink lg:hidden">
                 Worth <span className="tabular">{rand(prize.rrpCents)}</span>
                 <span className="text-taupe"> · From <span className="tabular">{rand(competition.ticketPriceCents)}</span> a ticket</span>
               </p>
 
               {live ? (
-                <div className="mt-8">
+                <div className="mt-8 lg:hidden">
                   <p className="label">Closes in</p>
                   <div className="mt-3">
                     <Countdown to={competition.closesAt} variant="blocks" />
@@ -152,7 +171,7 @@ export default async function PrizePage({
               ) : null}
 
               {live ? (
-                <AddTicketsButton className="mt-8 hidden lg:block" slug={competition.slug} name={name} priceCents={competition.ticketPriceCents} tiers={tiers} closesLabel={closesLabel} />
+                <AddTicketsButton className="mt-8 hidden lg:hidden" slug={competition.slug} name={name} priceCents={competition.ticketPriceCents} tiers={tiers} closesLabel={closesLabel} />
               ) : (
                 <p className="mt-8 text-[15px] text-taupe">Tickets open soon. Check back, or try a <Link href="/practice" className="text-ink underline underline-offset-4">free practice pick →</Link></p>
               )}

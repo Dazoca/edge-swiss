@@ -43,6 +43,27 @@ export function ViewPhotosButton() {
  * design.md v2 · prize page: edge-to-edge 4:5 photo, swipe between photos, tap to open full screen.
  * A small "1 / 6" counter, bottom right. No arrows on a phone; arrows appear on hover with a pointer.
  */
+
+/** Hermès-style desktop gallery: photos as full-height columns, each opening the viewer. */
+export function PrizeGalleryColumns({ photos, alt }: { photos: string[]; alt: string }) {
+  const { open } = useContext(ViewerCtx);
+  if (!photos.length) return null;
+  const cols = photos.slice(0, 3);
+  const pad = Math.max(0, 3 - cols.length);
+  return (
+    <div className="edge-gcols" aria-label={`${alt} photos`}>
+      {cols.map((src, i) => (
+        <button key={src} type="button" onClick={() => open(i)} className="edge-gcols__col" aria-label={`Photo ${i + 1} of ${photos.length}. Open full screen`}>
+          <Image src={src} alt={`${alt}, photo ${i + 1}`} fill priority={i === 0} sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+        </button>
+      ))}
+      {Array.from({ length: pad }).map((_, i) => (
+        <span key={"fill" + i} className="edge-gcols__col edge-gcols__col--pad" aria-hidden="true" />
+      ))}
+    </div>
+  );
+}
+
 export function PrizePhotos({ photos, alt, width = 4, height = 5 }: { photos: string[]; alt: string; width?: number; height?: number }) {
   const { open } = useContext(ViewerCtx);
   const row = useRef<HTMLDivElement>(null);
