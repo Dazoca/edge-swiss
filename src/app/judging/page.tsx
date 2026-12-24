@@ -52,24 +52,18 @@ export default function JudgingPage() {
       <Masthead current="/judging" />
 
       {/* ── Hero ── */}
-      <section className="page border-b border-rule">
-        <div className="grid-12 pt-6 pb-16">
-          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"Judging"}</MetaLabel>
-            <MetaLabel>{JUDGING.label}</MetaLabel>
-          </div>
+      <section className="page">
+        <div className="grid-12 pb-12 pt-8">
+          <p className="label col-span-4 md:col-span-6 lg:col-span-12">Judging</p>
 
-          <Lines
-            as="h1"
-            className="h-xl col-span-4 mt-8 md:col-span-6 lg:col-span-8"
-            lines={[
-              { text: JUDGING.title },
-              { text: JUDGING.turn, className: "text-cobalt" },
-            ]}
-          />
+          <h1 className="display-l col-span-4 mt-4 md:col-span-6 lg:col-span-8">
+            {JUDGING.title.replace("\.", "")}
+            <br />
+            <span className="accent">{JUDGING.turn.replace("\.", "")}</span>
+          </h1>
 
-          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-4 lg:flex lg:items-end">
-            <p className="max-w-[42ch] text-[17px] leading-[26px] text-ink-muted">
+          <div className="col-span-4 mt-5 md:col-span-6 lg:col-span-4 lg:flex lg:items-end">
+            <p className="max-w-[42ch] text-[16px] leading-[1.55] text-taupe">
               {JUDGING.lead}
             </p>
           </div>
@@ -97,18 +91,8 @@ export default function JudgingPage() {
         </div>
       </section>
 
-      <Ticker
-        items={[
-          "Ledger sealed at close",
-          "Five independent experts",
-          "Consensus marked",
-          "Attorney signs off",
-          "Full ranking published",
-        ]}
-      />
-
       {/* ── Process stages ── */}
-      <section className="page field-lilac">
+      <section className="page">
         <div className="grid-12 py-16">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{"The process"}</MetaLabel>
@@ -123,29 +107,25 @@ export default function JudgingPage() {
               >
                 {/* Number */}
                 <div className="col-span-1">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">
+                  <span
+                    className="tabular font-display text-[36px] font-normal leading-[0.8] tracking-[-0.05em] md:text-[56px]"
+                    style={{ color: "var(--persimmon)" }}
+                  >
                     {s.n}
                   </span>
                 </div>
 
                 {/* Title */}
                 <div className="col-span-3 md:col-span-2 lg:col-span-4">
-                  <h2 className="font-display text-[24px] font-medium leading-[1.1] tracking-[-0.02em]">
+                  <h2 className="text-[17px] font-medium leading-tight text-ink">
                     {s.title}
                   </h2>
                 </div>
 
                 {/* Body */}
                 <div className="col-span-4 mt-3 md:col-span-3 md:mt-0 lg:col-span-5">
-                  <p className="text-[15px] leading-6 text-ink-muted">{s.body}</p>
+                  <p className="text-[15px] leading-[1.55] text-taupe">{s.body}</p>
                 </div>
-
-                {/* Connector */}
-                {i < STAGES.length - 1 && (
-                  <div className="col-span-1 hidden lg:flex lg:items-center lg:justify-end">
-                    <span className="font-mono text-[11px] text-ink-faint">↓</span>
-                  </div>
-                )}
               </li>
             ))}
           </ol>

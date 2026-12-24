@@ -64,84 +64,45 @@ export default function HowItWorksPage() {
       <Masthead current="/how-it-works" />
 
       {/* ── Hero ── */}
-      <section className="page relative overflow-hidden border-b border-rule">
-        <Pitch className="pointer-events-none absolute -right-[30%] top-[54%] w-[150%] -translate-y-1/2 text-[color:var(--rule)] md:-right-[4%] md:w-[60%]" />
-        <div className="grid-12 relative pt-6 pb-16">
-          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"How it works"}</MetaLabel>
-            <MetaLabel>Six steps</MetaLabel>
-          </div>
+      <section className="page">
+        <div className="grid-12 pb-12 pt-8">
+          <p className="label col-span-4 md:col-span-6 lg:col-span-12">How it works</p>
 
-          <Lines
-            as="h1"
-            className="h-xl col-span-4 mt-8 md:col-span-6 lg:col-span-8"
-            lines={[
-              { text: HOW_IT_WORKS.title },
-              { text: HOW_IT_WORKS.turn, className: "text-cobalt" },
-            ]}
-          />
+          <h1 className="display-l col-span-4 mt-4 md:col-span-6 lg:col-span-8">
+            {HOW_IT_WORKS.title.replace("\.", "")}
+            <br />
+            <span className="accent">{HOW_IT_WORKS.turn.replace("\.", "")}</span>
+          </h1>
 
-          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-4 lg:flex lg:items-end">
-            <p className="max-w-[42ch] text-[17px] leading-[26px] text-ink-muted">
+          <div className="col-span-4 mt-5 md:col-span-6 lg:col-span-4 lg:flex lg:items-end">
+            <p className="max-w-[42ch] text-[16px] leading-[1.55] text-taupe">
               {HOW_IT_WORKS.lead}
             </p>
           </div>
         </div>
       </section>
 
-      <Ticker
-        items={[
-          "Choose prizes",
-          "Add to basket",
-          "Place picks",
-          "Pay once",
-          "Judges mark the ball",
-          "Closest pick wins",
-        ]}
-      />
-
       {/* ── Steps ── */}
-      <section className="page field-lilac">
-        <div className="grid-12 py-16">
-          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"The steps"}</MetaLabel>
-            <MetaLabel>{STEPS.length} steps</MetaLabel>
-          </div>
-
-          <ol className="col-span-4 mt-10 grid gap-0 md:col-span-6 lg:col-span-12 lg:grid-cols-3">
+      <section className="page">
+        <div className="grid-12 pb-16">
+          <ol className="col-span-4 flex flex-col gap-12 md:col-span-6 lg:col-span-12 lg:grid lg:grid-cols-3 lg:gap-x-8">
             {STEPS.map((s, i) => (
               <li
                 key={s.n}
-                className="border-b border-rule p-8 lg:border-b-0 lg:border-r last:border-r-0"
+                className="flex flex-col"
               >
-                {/* Step number + tag */}
-                <div className="flex items-baseline justify-between">
-                  <span className="font-mono text-[48px] font-medium leading-none tracking-[-0.04em] text-ink-faint">
-                    {s.n}
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-faint border border-rule px-2 py-1">
-                    {s.tag}
-                  </span>
-                </div>
+                {/* Step number: persimmon numeral, 72px on a phone */}
+                <span
+                  className="tabular font-display text-[72px] font-normal leading-[0.8] tracking-[-0.05em] md:text-[96px]"
+                  style={{ color: "var(--persimmon)" }}
+                >
+                  {s.n}
+                </span>
 
-                {/* Divider */}
-                <div className="mt-6 h-px bg-rule" />
-
-                <StepIcon
-                  name={(["browse", "ticket", "pick", "lock", "judge", "win"] as StepIconName[])[i]}
-                  className="mt-6"
-                />
-
-                {/* Title + body */}
-                <h2 className="mt-5 font-display text-[22px] font-medium leading-[1.15] tracking-[-0.02em]">
+                <h2 className="mt-4 text-[17px] font-medium leading-tight text-ink">
                   {s.title}
                 </h2>
-                <p className="mt-3 text-[15px] leading-6 text-ink-muted">{s.body}</p>
-
-                {/* Visual connector — arrow on all but last */}
-                {i < STEPS.length - 1 && (
-                  <p className="mt-6 font-mono text-[11px] text-ink-faint">↓</p>
-                )}
+                <p className="mt-2 max-w-[42ch] text-[15px] leading-[1.55] text-taupe">{s.body}</p>
               </li>
             ))}
           </ol>
