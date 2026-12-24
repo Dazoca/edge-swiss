@@ -1083,3 +1083,11 @@ section + section > .grid-12 > .col-span-4 + .col-span-4 { border-top: 0; }
   html body .edge-rail-rule { display: none !important; }
   html body .edge-prail ~ div[aria-hidden] .label { display: none; }
 }
+/* Hero countdown, on the dark film */
+@media (max-width: 767.98px) {
+  html body .hero-countdown [role="timer"] { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  html body .hero-countdown [role="timer"] > div { border-top: 1px solid rgba(243,240,232,.35) !important; padding-top: 10px !important; }
+  html body .hero-countdown [role="timer"] span[aria-hidden]:first-child { color: var(--bone) !important; font-size: 34px !important; }
+  html body .hero-countdown [role="timer"] .label { color: rgba(243,240,232,.62) !important; }
+}
+html body .hero-countdown { margin-bottom: 4px; }

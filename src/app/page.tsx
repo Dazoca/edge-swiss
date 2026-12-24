@@ -75,13 +75,9 @@ export default async function Home() {
               <br />
               Win the <span className="accent" style={{ color: "var(--persimmon)" }}>prize.</span>
             </h1>
-            <Link
-              href="#prizes"
-              className="mt-7 flex h-[54px] w-full items-center justify-center rounded-full text-[16px] font-medium"
-              style={{ background: "var(--bone)", color: "var(--ink)" }}
-            >
-              Choose a prize →
-            </Link>
+            <div className="mt-7 hero-countdown" data-hero-countdown>
+              <Countdown to={live.closesAt} variant="blocks" />
+            </div>
           </div>
         </div>
 
