@@ -1199,3 +1199,8 @@ html body .hero-countdown { margin-bottom: 4px; }
   /* when there is only one photo, let it take the full width */
   html body .edge-gcols:has(> .edge-gcols__col--pad + .edge-gcols__col--pad) { grid-template-columns: 1.4fr 1fr 1fr; }
 }
+/* Lead prize: 4 grid blocks (2 cols x 2 rows). Needs to beat the base "grid-column: auto !important". */
+@media (min-width: 768px) {
+  html body .edge-pgrid { grid-auto-flow: row !important; }
+  html body .edge-pgrid > .edge-pgrid__lead { grid-column: span 2 !important; grid-row: span 2 !important; }
+}
