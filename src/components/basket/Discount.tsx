@@ -16,13 +16,13 @@ export function DiscountRows({ priced, className = "" }: { priced: Priced; class
             <span className="tabular">{rand(priced.subtotalCents)}</span>
           </div>
           <div className="flex items-baseline justify-between py-1 text-[15px]" data-discount-line>
-            <span>Bulk discount {pct(tier.percent)} <span className="meta text-ink-muted">({priced.qty} tickets)</span></span>
+            <span>Bulk discount {pct(tier.percent)} <span className="text-taupe">· {priced.qty} tickets</span></span>
             <span className="tabular text-ok">−{rand(priced.discountCents)}</span>
           </div>
         </>
       ) : null}
       {next ? (
-        <p className="mt-2 border border-dashed border-rule px-3 py-2 text-[13px] leading-[18px]" data-discount-nudge>
+        <p className="mt-2 text-[13px] leading-[18px]" style={{ color: "var(--persimmon)" }} data-discount-nudge>
           Add {next.need} more {next.need === 1 ? "ticket" : "tickets"} to save {pct(next.tier.percent)}.
         </p>
       ) : null}

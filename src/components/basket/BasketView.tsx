@@ -1,12 +1,10 @@
 "use client";
 
+import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Button, TextLink } from "@/components/raster/Button";
-import { Ticket } from "@/components/graphics/Ticket";
-import { PunchStrip } from "@/components/graphics/PunchStrip";
-import { SearchFrame } from "@/components/graphics/SearchFrame";
 import { basket, useBasket, useHydrated } from "@/lib/basket";
 import { useMember } from "@/lib/member";
 import { rand, randShort } from "@/lib/utils";
@@ -24,6 +22,12 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
   const { member, ready: memberReady } = useMember();
   const needsAccount = memberReady && !member;
   const lines = rows.filter((r) => (b.items[r.slug] ?? 0) > 0);
+  // Drop closed or unknown prizes so the header and tab-bar counts match this page.
+  useEffect(() => {
+    if (!ready || rows.length === 0) return;
+    const live = new Set(rows.map((r) => r.slug));
+    Object.keys(b.items).forEach((slug) => { if (!live.has(slug)) basket.remove(slug); });
+  }, [ready, rows, b.items]);
   const tickets = lines.reduce((a, r) => a + b.items[r.slug], 0);
   const priced = priceOrder(tiers, tickets, lines.reduce((a, r) => a + b.items[r.slug] * r.priceCents, 0));
   const total = priced.totalCents;
@@ -56,66 +60,64 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
         ) : (
           <>
             <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-7">
-              <h1 className="h-xl">
-                {CART.title} <span className="text-ink-faint">{CART.turn}</span>
+              <h1 className="display-l">
+                {CART.title} <span className="accent">{CART.turn}</span>
               </h1>
 
-              <ul className="mt-10 border-t border-rule">
+              <ul className="mt-8 border-t border-rule md:mt-10">
                 {lines.map((r) => {
                   const qty = b.items[r.slug];
                   return (
-                    <li key={r.slug} className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-rule py-5 md:grid-cols-[96px_minmax(0,1fr)_auto] md:items-center">
-                      <Link
-                        href={`/prizes/${r.prizeSlug}`}
-                        className="relative block aspect-[4/5] overflow-hidden bg-[#e2dbcb]"
-                        aria-label={r.prizeName}
-                      >
-                        {r.photo ? <Image src={r.photo} alt="" fill sizes="96px" className="object-cover" /> : null}
+                    <li key={r.slug} className="grid grid-cols-[96px_minmax(0,1fr)] gap-x-4 border-b border-rule py-5 md:grid-cols-[120px_minmax(0,1fr)] md:gap-x-6 md:py-6">
+                      <Link href={`/prizes/${r.prizeSlug}`} className="relative block aspect-[4/5] overflow-hidden bg-[#e2dbcb]" aria-label={r.prizeName}>
+                        {r.photo ? <Image src={r.photo} alt="" fill sizes="120px" className="object-cover" /> : null}
                       </Link>
-                      <div className="min-w-0">
-                        <MetaLabel>{r.number} · {randShort(r.valueCents)}</MetaLabel>
-                        <p className="mt-1 font-display text-[24px] font-medium leading-[1.05] tracking-[-0.03em] md:text-[28px]">{r.prizeName}</p>
-                        <p className="mt-1 text-[13px] leading-[18px] text-ink-muted">{rand(r.priceCents)} a ticket · one pick each</p>
-                        <div className="mt-3"><PunchStrip total={qty} done={(b.picks[r.slug] ?? []).length} /></div>
-                      </div>
-                      <div className="col-span-2 flex items-center justify-between gap-6 md:col-span-1 md:justify-end">
-                        <div className="flex items-center border border-ink">
-                          <button type="button" className="edge-press h-10 w-10 text-[18px]" aria-label={`Remove one ${r.prizeName} ticket`} onClick={() => basket.setQty(r.slug, qty - 1)}>−</button>
-                          <span key={qty} className="edge-tick tabular w-10 text-center font-display text-[20px] font-semibold">{qty}</span>
-                          <button type="button" className="edge-press h-10 w-10 text-[18px]" aria-label={`Add one ${r.prizeName} ticket`} onClick={() => basket.add(r.slug, 1)}>+</button>
+                      <div className="flex min-w-0 flex-col">
+                        <div className="flex items-start justify-between gap-3">
+                          <MetaLabel>{r.number}</MetaLabel>
+                          <button type="button" className="-mr-1 -mt-1 inline-flex h-8 items-center px-1 text-[13px] text-taupe underline-offset-4 hover:text-ink hover:underline" onClick={() => basket.remove(r.slug)} aria-label={`Remove ${r.prizeName}`}>Remove</button>
                         </div>
-                        <p className="tabular w-[104px] text-right font-display text-[20px] font-medium tracking-[-0.02em]">{rand(qty * r.priceCents)}</p>
-                        <button type="button" className="meta text-ink-muted underline underline-offset-4 hover:text-signal-ink" onClick={() => basket.remove(r.slug)}>Remove</button>
+                        <Link href={`/prizes/${r.prizeSlug}`} className="mt-1 font-display text-[20px] font-medium leading-[1.15] tracking-[-0.02em] md:text-[26px]">{r.prizeName}</Link>
+                        <p className="mt-1 text-[13px] leading-[18px] text-taupe">Worth {randShort(r.valueCents)} · {rand(r.priceCents)} a ticket</p>
+                        <div className="mt-auto flex items-end justify-between gap-3 pt-4">
+                          <div className="flex items-center border border-rule bg-[#f7f4ec]">
+                            <button type="button" className="edge-press h-9 w-9 text-[17px] text-ink" aria-label={`Remove one ${r.prizeName} ticket`} onClick={() => basket.setQty(r.slug, qty - 1)}>−</button>
+                            <span key={qty} className="edge-tick tabular w-8 text-center text-[16px] font-medium">{qty}</span>
+                            <button type="button" className="edge-press h-9 w-9 text-[17px] text-ink" aria-label={`Add one ${r.prizeName} ticket`} onClick={() => basket.add(r.slug, 1)}>+</button>
+                          </div>
+                          <p className="tabular text-[17px] font-medium tracking-[-0.01em]">{rand(qty * r.priceCents)}</p>
+                        </div>
                       </div>
                     </li>
                   );
                 })}
               </ul>
 
-              <div className="mt-6">
+              <div className="mt-5">
                 <TextLink href="/prizes">Add another prize →</TextLink>
               </div>
             </div>
 
-            <aside className="col-span-4 mt-12 md:col-span-6 lg:col-span-4 lg:col-start-9 lg:mt-8 lg:self-start lg:sticky lg:top-28">
-              <MetaLabel className="text-ink">Your ticket</MetaLabel>
-              <Ticket
-                className="mt-3"
-                meta={`Admit ${tickets} ${tickets === 1 ? "pick" : "picks"} · ${lines.length} ${lines.length === 1 ? "prize" : "prizes"}`}
-                value={<span key={payable} className="edge-tick inline-block">{rand(payable)}</span>}
-                sideLabel="Tickets"
-                sideValue={String(tickets)}
-                punch={{ total: tickets, done: lines.reduce((n, r) => n + Math.min(b.items[r.slug], (b.picks[r.slug] ?? []).length), 0) }}
-              />
-              <DiscountRows priced={priced} className="mt-4" />
-              {member ? <PointsRow afterBulkCents={total} className="mt-2 border-t border-rule pt-2" showToPay /> : null}
-              <div className="mt-5">
-                <Button href={needsAccount ? "/join?next=/play" : "/play"} variant="signal" block>Proceed to play →</Button>
-                <PlayResponsibly className="mt-3" />
-                <PaymentTrust className="mt-4" />
+            <aside className="col-span-4 mt-10 md:col-span-6 lg:col-span-4 lg:col-start-9 lg:mt-8 lg:self-start lg:sticky lg:top-28">
+              <div className="border border-rule bg-[#f7f4ec] p-5 md:p-6">
+                <MetaLabel className="text-ink">Order summary</MetaLabel>
+                <div className="mt-4 flex items-baseline justify-between text-[15px]">
+                  <span className="text-taupe">{tickets} {tickets === 1 ? "ticket" : "tickets"} · {lines.length} {lines.length === 1 ? "prize" : "prizes"}</span>
+                </div>
+                <DiscountRows priced={priced} className="mt-2" />
+                {member ? <PointsRow afterBulkCents={total} className="mt-2 border-t border-rule pt-2" showToPay /> : null}
+                <div className="mt-4 flex items-baseline justify-between border-t border-rule pt-4">
+                  <span className="text-[15px] font-medium">Total</span>
+                  <span key={payable} className="edge-tick tabular font-display text-[34px] font-medium leading-none tracking-[-0.03em]">{rand(payable)}</span>
+                </div>
+                <div className="mt-5">
+                  <Button href={needsAccount ? "/join?next=/play" : "/play"} variant="signal" block>Proceed to play →</Button>
+                </div>
+                {needsAccount ? <p className="mt-3 text-[13px] leading-[18px] text-ink" data-gate-note>{CART.needAccount}</p> : null}
+                <p className="mt-2 text-[13px] leading-[18px] text-taupe">{CART.next}</p>
               </div>
-              {needsAccount ? <p className="mt-3 text-[13px] font-medium leading-[18px] text-ink" data-gate-note>{CART.needAccount}</p> : null}
-              <p className="mt-3 text-[13px] leading-[18px] text-ink-muted">{CART.next}</p>
+              <PaymentTrust className="mt-5" />
+              <PlayResponsibly className="mt-3" />
             </aside>
           </>
         )}
