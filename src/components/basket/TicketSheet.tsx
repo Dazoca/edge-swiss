@@ -12,9 +12,9 @@ const MAX = 100;
 
 /** design.md v2 · section 7: the ticket picker, in a bottom sheet (side panel on desktop). */
 export function TicketSheet({
-  open, onClose, slug, name, priceCents, closesLabel, tiers = [],
+  open, onClose, slug, name, priceCents, closesLabel, tiers = [], stay = false,
 }: {
-  open: boolean; onClose: () => void; slug: string; name?: string; priceCents: number; closesLabel?: string; tiers?: DiscountTier[];
+  stay?: boolean; open: boolean; onClose: () => void; slug: string; name?: string; priceCents: number; closesLabel?: string; tiers?: DiscountTier[];
 }) {
   const [qty, setQty] = useState(5);
   const [mounted, setMounted] = useState(false);
@@ -148,7 +148,7 @@ export function TicketSheet({
           <button
             type="button"
             className="flex h-[52px] w-full items-center justify-center bg-ink px-6 text-[16px] font-medium text-bone"
-            onClick={() => { basket.add(slug, qty); onClose(); router.push("/cart"); }}
+            onClick={() => { basket.add(slug, qty); onClose(); if (!stay) router.push("/cart"); }}
           >
             <span className="tabular whitespace-nowrap">{label}</span>
           </button>
