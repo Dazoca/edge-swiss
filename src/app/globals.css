@@ -1159,3 +1159,23 @@ html body .hero-countdown { margin-bottom: 4px; }
   html body .edge-prail > li:hover { background: #fbf9f3; }
   html body .edge-prail .edge-pc:hover .edge-pc__img img { transform: none; }
 }
+/* Hermès-style lead tile on the prizes page: first prize spans 2 cols x 2 rows (desktop) */
+@media (min-width: 768px) {
+  html body .edge-pgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  html body .edge-pgrid > .edge-pgrid__lead { grid-column: span 2; grid-row: span 2; }
+  html body .edge-pgrid > .edge-pgrid__lead .edge-pc { height: 100%; display: flex; flex-direction: column; }
+  html body .edge-pgrid > .edge-pgrid__lead .edge-pc__link { flex: 1; }
+  html body .edge-pgrid > .edge-pgrid__lead .edge-pc__img { flex: 1; aspect-ratio: auto !important; min-height: 320px; }
+  html body .edge-pgrid > .edge-pgrid__lead .edge-pc__img img { height: 100%; object-fit: cover; }
+  html body .edge-pgrid > .edge-pgrid__lead .edge-pc__name { font-size: 17px !important; }
+}
+@media (min-width: 1200px) {
+  html body .edge-pgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+/* Lead tile: make the photograph itself fill the 2x2 cell */
+@media (min-width: 768px) {
+  html body .edge-pgrid > .edge-pgrid__lead .edge-pc__link { display: flex; flex-direction: column; height: 100%; }
+  html body .edge-pgrid > .edge-pgrid__lead .edge-pc__img { position: relative; flex: 1 1 auto; aspect-ratio: auto !important; min-height: 0; overflow: hidden; }
+  html body .edge-pgrid > .edge-pgrid__lead .edge-pc__img img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; }
+  html body .edge-pgrid > .edge-pgrid__lead .edge-pc__body { flex: none; }
+}

@@ -295,7 +295,11 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
           </div>
         ) : (
           <div className="edge-pgrid">
-            {list.map((r) => <PrizeCard key={r.slug} row={r} />)}
+            {list.map((r, i) => (
+              <div key={r.slug} className={i === 0 && list.length > 3 ? "edge-pgrid__lead" : undefined}>
+                <PrizeCard row={r} />
+              </div>
+            ))}
           </div>
         )}
         {list.length ? <PlayResponsibly className="mt-6" /> : null}
