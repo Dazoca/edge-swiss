@@ -64,7 +64,7 @@ export function Tile({ title, icon, aside, className = "", tone = "paper", child
   const hid = useId();
   return (
     <section aria-labelledby={hid} id={id}
-      className={`flex flex-col border p-5 md:p-6 ${tone === "lilac" ? "field-lilac border-transparent bg-paper text-ink" : "border-rule bg-paper"} ${className}`}>
+      className={`flex flex-col border p-5 md:p-6 ${tone === "lilac" ? "border-rule bg-paper-raised text-ink" : "border-rule bg-paper"} ${className}`}>
       <div className="mb-5 flex items-center justify-between gap-4">
         <h2 id={hid} className="flex items-center gap-2 font-display text-[19px] font-bold leading-tight tracking-[-0.01em]">
           {icon && <Icon name={icon} className="h-5 w-5 text-ink-muted" />}
@@ -119,7 +119,7 @@ export function PlayerCard({ r, first, last, since, className = "", extra }: { r
   const cardNo = r?.referral.code ? r.referral.code.toUpperCase() : "EDGE";
   return (
     <section aria-label="Player card" className={`relative ${className}`}>
-      <div className="field-ink relative flex h-full flex-col overflow-hidden rounded-[22px] bg-paper p-5 text-ink md:p-7">
+      <div className="edge-card relative flex h-full flex-col overflow-hidden rounded-[18px] border border-rule bg-paper-raised p-5 text-ink md:p-7">
         {/* card frame details */}
         <div className="pointer-events-none absolute inset-2 rounded-[16px] border border-paper/0" style={{ borderColor: "rgba(242,241,237,.12)" }} aria-hidden />
         <div className="relative flex items-center justify-between gap-3">
@@ -137,7 +137,7 @@ export function PlayerCard({ r, first, last, since, className = "", extra }: { r
             {fresh ? (
               <div className="mt-6">
                 <p className="max-w-[34ch] text-[15px] leading-snug text-ink-muted">Your card fills up as you play. Pick a spot, and your accuracy lands here once the round is judged.</p>
-                <Link href="/prizes" className="mt-4 inline-flex min-h-[44px] items-center gap-2 bg-lime px-5 font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0a0a0a] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime">
+                <Link href="/prizes" className="mt-4 inline-flex min-h-[44px] items-center gap-2 bg-ink px-5 font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-bone hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime">
                   Play your first round →
                 </Link>
               </div>
@@ -159,7 +159,7 @@ export function PlayerCard({ r, first, last, since, className = "", extra }: { r
         {extra}
       </div>
       {showRank && r?.rank && (
-        <div className="absolute -top-3 right-5 z-10 rotate-[7deg] border-2 border-[#0a0a0a] bg-lime px-3 py-2 text-center text-[#0a0a0a] shadow-[3px_3px_0_#0a0a0a] md:right-8">
+        <div className="absolute -top-3 right-5 z-10 rotate-[7deg] border border-ink/15 bg-ink px-3 py-2 text-center text-bone shadow-[0_8px_20px_rgba(20,20,20,.12)] md:right-8">
           <span className="block font-display text-[22px] font-bold leading-none tracking-[-0.02em]">Top {r.rank.top_percent}%</span>
           <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.06em]">{r.rank.round}</span>
         </div>
@@ -186,13 +186,13 @@ export function WalletCard({ r, holder, className = "" }: { r: MyRewards; holder
   const code = (r.referral.code || "EDGE").toUpperCase().padEnd(4, "0").slice(-4);
   return (
     <section aria-label="Points wallet" className={`flex flex-col gap-4 ${className}`}>
-      <div className="field-cobalt relative flex aspect-[1.586] min-h-[210px] w-full flex-col justify-between overflow-hidden rounded-[18px] bg-paper p-5 text-ink md:p-6">
+      <div className="edge-card--wallet relative flex aspect-[1.586] min-h-[210px] w-full flex-col justify-between overflow-hidden rounded-[18px] bg-paper p-5 text-ink md:p-6">
         <div className="flex items-start justify-between">
           <span className="font-mono text-[11px] uppercase tracking-[0.1em]">Edge points</span>
           {/* chip */}
           <svg viewBox="0 0 40 30" className="h-[26px] w-[34px]" aria-hidden>
-            <rect x="0.75" y="0.75" width="38.5" height="28.5" rx="5" fill="var(--lilac)" stroke="#0a0a0a" strokeOpacity=".35" />
-            <path d="M0 10h13M0 20h13M27 10h13M27 20h13M13 0v30M27 0v30" stroke="#0a0a0a" strokeOpacity=".35" strokeWidth="1" />
+            <rect x="0.75" y="0.75" width="38.5" height="28.5" rx="5" fill="#e6dfd1" stroke="#141414" strokeOpacity=".25" />
+            <path d="M0 10h13M0 20h13M27 10h13M27 20h13M13 0v30M27 0v30" stroke="#141414" strokeOpacity=".25" strokeWidth="1" />
           </svg>
         </div>
         <div>
@@ -324,14 +324,14 @@ export function BestPick({ r, className = "" }: { r: MyRewards; className?: stri
           <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
             <line x1={((b.x - x0) / win) * 100} y1={((b.y - y0) / win) * 100} x2={((b.jx - x0) / win) * 100} y2={((b.jy - y0) / win) * 100} stroke="white" strokeWidth="1.5" strokeDasharray="4 3" vectorEffect="non-scaling-stroke" />
           </svg>
-          <span className="absolute h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#0a0a0a] bg-lime" style={{ left: pct(b.jx, x0), top: pct(b.jy, y0) }} title="Judged ball centre" />
+          <span className="absolute h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink/15 bg-ink" style={{ left: pct(b.jx, x0), top: pct(b.jy, y0) }} title="Judged ball centre" />
           <span className="absolute -translate-x-1/2 -translate-y-1/2 text-[22px] font-bold leading-none text-heat [text-shadow:0_0_2px_#000]" style={{ left: pct(b.x, x0), top: pct(b.y, y0) }} title="Your pick">✕</span>
         </div>
         <div className="flex flex-col justify-between gap-5">
           <div>
             <MetaLabel>From judged centre</MetaLabel>
             <p className="mt-2 font-display text-[52px] font-bold leading-none tracking-[-0.03em] tabular">{b.distance.toFixed(1)}<span className="text-[0.45em]">px</span></p>
-            <p className="mt-3 inline-block bg-lime px-2 py-1 font-mono text-[12px] font-semibold text-[#0a0a0a] tabular">{formatPercent(accuracyPercent(b.distance, r.settings.accuracyReferencePx))} accuracy</p>
+            <p className="mt-3 inline-block bg-ink px-2 py-1 font-mono text-[12px] font-semibold text-bone tabular">{formatPercent(accuracyPercent(b.distance, r.settings.accuracyReferencePx))} accuracy</p>
             <p className="mt-2 font-mono text-[12px] text-ink-muted">Ticket {b.number}{b.title ? ` · ${b.title}` : ""}</p>
             <div className="mt-5">
               <ResultRevealDialog title="Your best pick" data={{
@@ -345,7 +345,7 @@ export function BestPick({ r, className = "" }: { r: MyRewards; className?: stri
           </div>
           <ul className="space-y-1.5 text-[13px] text-ink-muted">
             <li className="flex items-center gap-2"><span className="w-3 text-center font-bold text-heat">✕</span> Your pick</li>
-            <li className="flex items-center gap-2"><span className="inline-block h-3 w-3 rounded-full border-2 border-ink bg-lime" /> Judged ball centre</li>
+            <li className="flex items-center gap-2"><span className="inline-block h-3 w-3 rounded-full border-2 border-ink bg-ink" /> Judged ball centre</li>
           </ul>
         </div>
       </div>
@@ -363,7 +363,7 @@ export function AccuracyTrend({ r, className = "" }: { r: MyRewards; className?:
   const W = 420, H = 220, padT = 22, padB = 26, padL = 30;
   return (
     <Tile title="Accuracy by round" icon="trend" className={className}
-      aside={delta != null ? <span className={`font-mono text-[12px] font-semibold tabular ${delta >= 0 ? "bg-lime px-1.5 py-0.5 text-[#0a0a0a]" : "text-ink-muted"}`}>{delta >= 0 ? "▲" : "▼"} {Math.abs(delta).toFixed(1)} pts</span> : undefined}>
+      aside={delta != null ? <span className={`font-mono text-[12px] font-semibold tabular ${delta >= 0 ? "bg-ink px-1.5 py-0.5 text-bone" : "text-ink-muted"}`}>{delta >= 0 ? "▲" : "▼"} {Math.abs(delta).toFixed(1)} pts</span> : undefined}>
       {rounds.length === 0 ? (
         <div className="flex min-h-[220px] flex-1 flex-col items-center justify-center gap-3 border border-dashed border-rule bg-paper-raised p-6 text-center">
           <Icon name="trend" className="h-10 w-10 text-ink-faint" />
@@ -455,7 +455,7 @@ function ActivityGroup({ g }: { g: Group }) {
         className="flex min-h-[56px] w-full items-center gap-3 py-2 text-left hover:bg-paper-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-signal-ink">
         <span className="flex shrink-0 -space-x-1.5" aria-hidden>
           {g.reasons.slice(0, 3).map((x) => (
-            <span key={x} className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-paper ${g.total < 0 ? "bg-paper-sunk text-ink-muted" : "bg-lilac text-[#0a0a0a]"}`}>
+            <span key={x} className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-paper ${g.total < 0 ? "bg-paper-sunk text-ink-muted" : "bg-lilac text-bone"}`}>
               <Icon name={REASON_ICON[x] ?? "plus"} className="h-4 w-4" />
             </span>
           ))}
@@ -465,7 +465,7 @@ function ActivityGroup({ g }: { g: Group }) {
           <span className="block truncate font-mono text-[11px] text-ink-muted">{fmtDate(g.date)} · {g.items.length} {g.items.length === 1 ? "entry" : "entries"}</span>
         </span>
         <span className={`font-mono text-[15px] font-semibold tabular ${g.total > 0 ? "text-ink" : "text-ink-muted"}`}>
-          {g.total > 0 ? <span className="bg-lime px-1.5 py-0.5 text-[#0a0a0a]">{signed(g.total)} pts</span> : `${signed(g.total)} pts`}
+          {g.total > 0 ? <span className="bg-ink px-1.5 py-0.5 text-bone">{signed(g.total)} pts</span> : `${signed(g.total)} pts`}
         </span>
         <Icon name="chevron" className={`h-4 w-4 shrink-0 text-ink-muted transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
       </button>
