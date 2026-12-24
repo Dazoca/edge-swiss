@@ -89,7 +89,7 @@ export default async function Home() {
             </p>
             <div className="flex flex-col gap-3" data-xh={`Closes ${closes} SAST`}>
               <MetaLabel>{`— ${live.number} · all ${rows.length} prizes close in`}</MetaLabel>
-              <Countdown to={live.closesAt} variant="rule" />
+              <Countdown to={live.closesAt} variant="rule" size="lg" />
             </div>
             <div className="flex flex-wrap items-end gap-x-8 gap-y-4 self-start" data-xh={`From ${rand(minPrice)} a ticket · one pick`}>
               <span className="tabular flex items-baseline gap-2 font-display text-[clamp(30px,3.2vw,46px)] font-semibold leading-none tracking-[-0.04em]">

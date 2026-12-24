@@ -190,18 +190,24 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
 
   return (
     <>
-      <section className="page flex flex-col gap-8 pb-6 pt-12">
-        <div className="flex flex-wrap justify-between gap-x-6 gap-y-2">
-          <MetaLabel>{"Prize shop"}</MetaLabel>
+      <section className="page pb-8 pt-10">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-rule pb-2">
+          <MetaLabel className="text-ink">{"Prize shop"}</MetaLabel>
           <MetaLabel>{p2(list.length)} of {p2(rows.length)} prizes</MetaLabel>
         </div>
-        <Lines as="h1" className="h-shop" lines={[{ text: PRIZES.title }, { text: PRIZES.turn, className: "text-cobalt" }]} />
-        {period ? (
-          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-t border-rule pt-4">
-            <MetaLabel>{"— " + period.number + " · one competition, " + rows.length + " prizes · closes in"}</MetaLabel>
-            <Countdown to={period.closesAt} variant="rule" />
-          </div>
-        ) : null}
+
+        <div className="grid-12 items-end gap-y-8 pt-8">
+          <Lines as="h1" className="h-shop col-span-4 md:col-span-6 lg:col-span-8" lines={[{ text: PRIZES.title }, { text: PRIZES.turn, className: "text-cobalt" }]} />
+
+          {period ? (
+            <div className="col-span-4 md:col-span-6 lg:col-span-4">
+              <MetaLabel className="text-ink-muted">{"Closes " + new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "Africa/Johannesburg" }).format(new Date(period.closesAt)) + ", 18:00 SAST"}</MetaLabel>
+              <div className="mt-3 border-t-2 border-t-heat">
+                <Countdown to={period.closesAt} variant="rule" size="md" />
+              </div>
+            </div>
+          ) : null}
+        </div>
       </section>
 
       <div data-filterbar className="page sticky z-[19] border-b border-rule border-t-2 border-t-ink bg-paper [transform:translateZ(0)]" style={{ top: "calc(var(--hdr-h, 64px) - 2px)" }}>

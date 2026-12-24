@@ -30,7 +30,7 @@ export function Countdown({
 }: {
   to: string;
   tone?: "ink" | "lime";
-  size?: "md" | "lg";
+  size?: "md" | "lg" | "sm";
   /** "rule": four ruled cells with the label under each number. */
   variant?: "plain" | "rule";
 }) {
@@ -58,7 +58,7 @@ export function Countdown({
       <div role="timer" className="flex border-b border-rule border-t-4 border-t-heat">
         {cells.map((cell, i) => (
           <div key={cell.label} className={`flex flex-1 flex-col gap-1 py-3 ${i ? "border-l border-rule pl-4" : ""}`}>
-            <span className={`font-display text-[clamp(44px,5.4vw,72px)] font-semibold leading-[0.94] tabular-nums tracking-[-0.04em] ${i === 3 ? "" : ""}`}>
+            <span className={`whitespace-nowrap font-display font-semibold leading-[0.94] tabular-nums tracking-[-0.04em] ${size === "lg" ? "text-[clamp(44px,5.4vw,72px)]" : "text-[clamp(34px,3.6vw,60px)]"} ${i === 3 ? "" : ""}`}>
               {now === null ? "—" : <Digits n={cell.value} />}
             </span>
             <span className="meta text-ink-muted">{cell.label.replace("Minutes", "Min").replace("Seconds", "Sec")}</span>
