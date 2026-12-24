@@ -1028,3 +1028,13 @@ section + section > .grid-12 > .col-span-4 + .col-span-4 { border-top: 0; }
     @keyframes edgeHeadShadow { to { box-shadow: 0 1px 0 rgba(20,20,20,.06), 0 10px 24px -20px rgba(20,20,20,.5); } }
   }
 }
+/* Rail: stop it swallowing the vertical swipe (overflow-x:auto implies overflow-y:auto) */
+@media (max-width: 767.98px) {
+  html body .edge-prail { touch-action: pan-y pan-x; overscroll-behavior-y: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
+  html body .edge-prail > li { scroll-snap-stop: normal; }
+  html body .edge-prail { max-height: none; }
+}
+@media (max-width: 767.98px) {
+  html body .edge-prail { overflow-y: visible; scroll-snap-type: x proximity; touch-action: pan-x pan-y; }
+  html body .edge-prail .edge-pc { touch-action: pan-y; }
+}
