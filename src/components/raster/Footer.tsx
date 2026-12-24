@@ -37,10 +37,45 @@ const COLS = [
   },
 ];
 
+const MOBILE_LINKS = [
+  { label: "How it works", href: "/how-it-works" },
+  { label: "Judging", href: "/judging" },
+  { label: "Winners", href: "/winners" },
+  { label: "Help", href: "/help" },
+  { label: "Play responsibly", href: "/responsible-play" },
+  { label: "Terms", href: "/terms" },
+  { label: "Privacy", href: "/legal/privacy" },
+  { label: "Cookies", href: "/legal/cookies" },
+  { label: "PAIA", href: "/legal/paia" },
+];
+
 /** design.md v2 · footer: Bone, a hairline above, plain sans links in taupe. Quiet. */
 export function Footer() {
   return (
     <footer className="page border-t border-rule bg-bone text-ink">
+      {/* Phone: compact. Tab bar already covers Prizes/Play/Basket/Account. */}
+      <div className="py-8 md:hidden">
+        <div className="flex items-center justify-between">
+          <Link href="/" className="inline-flex items-center gap-2" aria-label="Edge Swiss home">
+            <Logo className="h-4 w-4 text-ink" />
+            <span className="font-display text-[17px] font-semibold leading-none tracking-[-0.04em]">Edge Swiss</span>
+          </Link>
+          <span className="label">18+ only</span>
+        </div>
+        <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1">
+          {MOBILE_LINKS.map((l) => (
+            <li key={l.label}>
+              <Link href={l.href} className="inline-flex min-h-[36px] items-center text-[14px] text-taupe">{l.label}</Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 border-t border-rule pt-4 text-[11px] leading-[1.5] text-taupe">
+          {FOOTER.legal} <a href={`mailto:${SUPPORT_EMAIL}`} className="text-ink underline underline-offset-2">{SUPPORT_EMAIL}</a>
+        </p>
+        <p className="mt-2 text-[11px] text-taupe">© 2026 {COMPANY_NAME} · {COMPANY_REG}</p>
+      </div>
+
+      <div className="hidden md:block">
       <div className="grid-12 pb-16 pt-14 md:pb-20">
         <div className="col-span-4 md:col-span-6 lg:col-span-3">
           <Link href="/" className="inline-flex items-center gap-2" aria-label="Edge Swiss home">
@@ -80,6 +115,7 @@ export function Footer() {
             </p>
           </div>
         </div>
+      </div>
       </div>
     </footer>
   );
