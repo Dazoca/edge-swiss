@@ -40,7 +40,7 @@ export async function Masthead({ current }: { current?: string }) {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`meta inline-flex min-h-[44px] items-center border-b py-[15px] transition-colors ${active ? "border-ink text-ink" : "border-transparent text-ink-muted hover:text-ink"}`}
+                    className={`inline-flex min-h-[44px] items-center border-b py-[14px] text-[15px] transition-colors duration-200 ${active ? "border-ink text-ink" : "border-transparent text-taupe hover:text-ink"}`}
                   >
                     {item.label}
                   </Link>

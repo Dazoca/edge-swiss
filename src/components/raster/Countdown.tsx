@@ -32,7 +32,7 @@ export function Countdown({
   tone?: "ink" | "lime";
   size?: "md" | "lg" | "sm";
   /** "rule": four ruled cells with the label under each number. */
-  variant?: "plain" | "rule";
+  variant?: "plain" | "rule" | "blocks";
 }) {
   const target = new Date(to).getTime();
   const [now, setNow] = useState<number | null>(null);
@@ -52,6 +52,26 @@ export function Countdown({
     { label: "Minutes", value: p.minutes },
     { label: "Seconds", value: p.seconds },
   ];
+
+  if (variant === "blocks") {
+    // design.md v2: four numeral blocks, Display M, small label beneath. Calm until the last hour.
+    return (
+      <div role="timer" aria-label={`Closes in ${p.days} days, ${p.hours} hours, ${p.minutes} minutes`} className="grid grid-cols-4 gap-2">
+        {cells.map((cell, i) => (
+          <div key={cell.label} className="flex flex-col items-start border-t border-rule pt-3">
+            <span
+              className="tabular font-display text-[40px] font-medium leading-none tracking-[-0.04em] md:text-[48px]"
+              style={{ color: lastHour && i >= 2 ? "var(--persimmon)" : "var(--ink)" }}
+              aria-hidden
+            >
+              {now === null ? "––" : String(cell.value).padStart(2, "0")}
+            </span>
+            <span className="label mt-2" aria-hidden>{cell.label.replace("Minutes", "Mins").replace("Seconds", "Secs")}</span>
+          </div>
+        ))}
+      </div>
+    );
+  }
 
   if (variant === "rule") {
     return (

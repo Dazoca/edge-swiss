@@ -39,6 +39,52 @@ export function ViewPhotosButton() {
   );
 }
 
+/**
+ * design.md v2 · prize page: edge-to-edge 4:5 photo, swipe between photos, tap to open full screen.
+ * A small "1 / 6" counter, bottom right. No arrows on a phone; arrows appear on hover with a pointer.
+ */
+export function PrizePhotos({ photos, alt, width = 4, height = 5 }: { photos: string[]; alt: string; width?: number; height?: number }) {
+  const { open } = useContext(ViewerCtx);
+  const row = useRef<HTMLDivElement>(null);
+  const [at, setAt] = useState(0);
+  const onScroll = () => {
+    const el = row.current;
+    if (!el) return;
+    setAt(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)));
+  };
+  const go = (d: number) => {
+    const el = row.current;
+    if (el) el.scrollTo({ left: (at + d) * el.clientWidth, behavior: "smooth" });
+  };
+  if (!photos.length) return null;
+  return (
+    <div className="edge-photos group/photos relative" style={{ aspectRatio: `${width} / ${height}` }}>
+      <div ref={row} onScroll={onScroll} className="edge-photos__row" aria-roledescription="carousel" aria-label={`${alt} photos`}>
+        {photos.map((src, i) => (
+          <button
+            key={src}
+            type="button"
+            onClick={() => open(i)}
+            className="edge-photos__slide"
+            aria-label={`Photo ${i + 1} of ${photos.length}. Open full screen`}
+          >
+            <Image src={src} alt={`${alt}, photo ${i + 1}`} fill priority={i === 0} sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+          </button>
+        ))}
+      </div>
+      {photos.length > 1 ? (
+        <>
+          <span className="tabular pointer-events-none absolute bottom-3 right-3 bg-[rgba(23,22,20,.6)] px-2 py-1 text-[12px] leading-none text-bone">
+            {at + 1} / {photos.length}
+          </span>
+          <button type="button" aria-label="Previous photo" onClick={() => go(-1)} disabled={at === 0} className="edge-photos__arrow left-3">←</button>
+          <button type="button" aria-label="Next photo" onClick={() => go(1)} disabled={at >= photos.length - 1} className="edge-photos__arrow right-3">→</button>
+        </>
+      ) : null}
+    </div>
+  );
+}
+
 /** Consistent thumbnail tiles; each opens the viewer. */
 export function PhotoGallery({ photos, alt }: { photos: string[]; alt: string }) {
   const { open } = useContext(ViewerCtx);

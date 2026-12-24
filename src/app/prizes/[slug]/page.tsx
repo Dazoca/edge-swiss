@@ -9,7 +9,8 @@ import { Lines } from "@/components/motion/Lines";
 import { AddToBasket } from "@/components/basket/AddToBasket";
 import { BuyBar } from "@/components/raster/BuyBar";
 import { Countdown } from "@/components/raster/Countdown";
-import { PhotoViewerProvider, PhotoGallery, ViewPhotosButton } from "@/components/prizes/PhotoViewer";
+import { PhotoViewerProvider, PrizePhotos } from "@/components/prizes/PhotoViewer";
+import { AddTicketsButton } from "@/components/basket/AddTicketsButton";
 import { prizeField, uploadedImages } from "@/lib/brand";
 import { BundlePicker } from "@/components/raster/BundlePicker";
 import { Footer } from "@/components/raster/Footer";
@@ -97,167 +98,102 @@ export default async function PrizePage({
   const live = competition.status === "live";
   const field = prizeField(prize.slug, prize);
   const photos = uploadedImages(prize.images);
-  const closes = new Date(competition.closesAt);
+  const name = `${prize.brand} ${prize.model}`;
+  const tiers = await discountTiers();
+  const issue = `Issue ${competition.number.replace(/^N°\s*/, "")}`;
+  const tz = { timeZone: "Africa/Johannesburg" } as const;
+  const closesLabel = `Closes ${new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, ...tz }).format(new Date(competition.closesAt)).replace(",", " ·")}`;
+  const closesLong = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hour12: false, ...tz }).format(new Date(competition.closesAt)).replace(" at ", " · ").replace(",", " ·");
 
   return (
     <PhotoViewerProvider photos={photos} label={competition.number} alt={`${prize.brand} ${prize.model}`}>
-    <div className="min-h-screen pb-[76px] md:pb-0">
+    <div className="min-h-screen pb-[92px] lg:pb-0">
       {(() => { const ld = prizeLd(prize, competition); return ld ? <JsonLd data={ld} /> : null; })()}
       <Masthead current="/prizes" />
       {live ? (
-        <div id="play" className="scroll-mt-24"><BuyBar slug={competition.slug} priceCents={competition.ticketPriceCents} closesAt={competition.closesAt} name={`${prize.brand} ${prize.model}`} tiers={await discountTiers()} closesLabel={`Closes ${new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Africa/Johannesburg" }).format(new Date(competition.closesAt)).replace(",", " ·")}`} /></div>
+        <div id="play" className="scroll-mt-24"><BuyBar slug={competition.slug} priceCents={competition.ticketPriceCents} closesAt={competition.closesAt} name={name} tiers={tiers} closesLabel={closesLabel} /></div>
       ) : null}
 
-      <div>
-        <main className="min-w-0">
-          <section className="page border-b border-rule">
-            <div className="grid-12 pt-6 pb-10">
-              <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-                <MetaLabel className="text-ink">{competition.number}</MetaLabel>
-                <MetaLabel className={live ? "edge-live" : undefined}>
-                  {live ? "Live now" : "Opens soon"}
-                </MetaLabel>
-              </div>
-
-              <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-6">
-                <Lines
-                  as="h1"
-                  className="h-xl"
-                  lines={[{ text: prize.model }, { text: prize.brand, faint: true }]}
-                />
-
-                <p className="lead mt-6 max-w-[48ch] text-ink-muted">{prize.description}</p>
-
-                <div className="mt-8 flex items-end gap-8 border-t border-rule pt-5">
-                  <div>
-                    <MetaLabel>Prize value</MetaLabel>
-                    <p className="tabular mt-1 font-display text-[44px] font-semibold leading-none tracking-[-0.04em]" data-count={prize.rrpCents / 100} data-prefix="R">
-                      {randShort(prize.rrpCents)}
-                    </p>
-                  </div>
-                  <div>
-                    <MetaLabel>Cash alternative</MetaLabel>
-                    <p className="tabular mt-1 font-display text-[28px] font-medium leading-none tracking-[-0.03em] text-ink">
-                      {randShort(prize.cashAlternativeCents)}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-8 flex flex-wrap items-center gap-6">
-                  {live ? (
-                    <AddToBasket slug={competition.slug}>
-                      <TextLink href="/how-it-works">How it works →</TextLink>
-                    </AddToBasket>
-                  ) : (
-                    <>
-                      <Button disabled>Opens soon</Button>
-                      <TextLink href="/how-it-works">How it works →</TextLink>
-                    </>
-                  )}
-                </div>
-                {live ? <PlayResponsibly className="mt-3" /> : null}
-
-                <ol className="mt-8 grid grid-cols-1 gap-4 border-t border-rule pt-5 sm:grid-cols-3">
-                  {[
-                    ["01", "Buy a ticket", "One pick on the match photo"],
-                    ["02", "Mark the ball", "Drag your pick to the centre"],
-                    ["03", "Closest wins", "Five judges mark the ball"],
-                  ].map(([n, title, body]) => (
-                    <li key={n} className="flex flex-col gap-1">
-                      <span className="meta text-ink-muted">{n}</span>
-                      <span className="font-display text-[15px] font-medium leading-tight tracking-[-0.01em] text-ink">{title}</span>
-                      <span className="text-[13px] leading-[18px] text-ink-muted">{body}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-6 lg:mt-8">
-                <div className="group relative" data-sr>
-                  <PrizeField
-                    tone={field.tone}
-                    word={field.word}
-                    src={photos[0]}
-                    left={`${competition.number} · ${prize.brand}`}
-                    right={randShort(prize.rrpCents)}
-                    alt={`${prize.brand} ${prize.model}`}
-                    imageWidth={competition.imageWidth}
-                    imageHeight={competition.imageHeight}
-                  />
-                  <ViewPhotosButton />
-                </div>
+      <main className="min-w-0">
+        <section className="lg:page">
+          <div className="lg:grid lg:grid-cols-12 lg:gap-x-12 lg:pt-8 lg:pb-16">
+            {/* Photo: edge to edge on a phone, sticky on desktop */}
+            <div className="lg:col-span-7">
+              <div className="lg:sticky lg:top-[88px]">
+                {photos.length > 0 ? (
+                  <PrizePhotos photos={photos} alt={name} />
+                ) : (
+                  <div className="aspect-[4/5] bg-[#e2dbcb]" aria-hidden />
+                )}
               </div>
             </div>
-          </section>
 
-          {photos.length > 0 ? (
-            <section className="page border-b border-rule">
-              <div className="py-10">
-                <p className="meta text-ink">Photos</p>
-                <PhotoGallery photos={photos} alt={`${prize.brand} ${prize.model}`} />
-              </div>
-            </section>
-          ) : null}
+            <div className="page lg:col-span-5 lg:px-0">
+              <p className="label mt-6 lg:mt-0">
+                {issue} · {live ? <span className="text-ink"><span aria-hidden className="mr-1 inline-block h-[6px] w-[6px] translate-y-[-1px] rounded-full" style={{ background: "var(--persimmon)" }} />Live</span> : "Opens soon"}
+              </p>
+              <h1 className="display-l edge-prize-title mt-3">
+                {prize.brand}
+                <br />
+                <span className="accent">{prize.model}</span>
+              </h1>
+              <p className="mt-4 text-[17px] leading-[1.4] text-ink">
+                Worth <span className="tabular">{rand(prize.rrpCents)}</span>
+                <span className="text-taupe"> · From <span className="tabular">{rand(competition.ticketPriceCents)}</span> a ticket</span>
+              </p>
 
-          {live ? (
-            <section className="page field-heat">
-              <div className="flex flex-wrap items-end justify-between gap-6 py-8">
-                <div>
-                  <MetaLabel>{`${competition.number} · the whole competition closes in`}</MetaLabel>
+              {live ? (
+                <div className="mt-8">
+                  <p className="label">Closes in</p>
                   <div className="mt-3">
-                    <Countdown to={competition.closesAt} size="lg" />
+                    <Countdown to={competition.closesAt} variant="blocks" />
                   </div>
                 </div>
-                {competition.ticketsSold > 0 ? <MetaLabel className="text-ink">{competition.ticketsSold.toLocaleString("en-US")} tickets sold</MetaLabel> : null}
-              </div>
-            </section>
-          ) : null}
+              ) : null}
 
-          <section className="page border-b border-rule">
-            <div className="grid-12 py-12">
-              <div className="col-span-4 md:col-span-6 lg:col-span-5">
-                <p className="meta text-ink">Tickets</p>
-                <div className="mt-4">
-                  <BundlePicker tiers={await discountTiers()} priceCents={competition.ticketPriceCents} slug={live ? competition.slug : undefined} number={competition.number} />
+              {live ? (
+                <AddTicketsButton className="mt-8 hidden lg:block" slug={competition.slug} name={name} priceCents={competition.ticketPriceCents} tiers={tiers} closesLabel={closesLabel} />
+              ) : (
+                <p className="mt-8 text-[15px] text-taupe">Tickets open soon. Check back, or try a <Link href="/practice" className="text-ink underline underline-offset-4">free practice pick →</Link></p>
+              )}
+
+              <dl className="edge-facts mt-10">
+                <div><dt>Prize value</dt><dd className="tabular">{rand(prize.rrpCents)}</dd></div>
+                <div><dt>Cash alternative</dt><dd className="tabular">{rand(prize.cashAlternativeCents)}</dd></div>
+                <div><dt>Ticket price</dt><dd className="tabular">{rand(competition.ticketPriceCents)}</dd></div>
+                <div><dt>Closes</dt><dd className="tabular">{closesLong}</dd></div>
+                <div><dt>Judged by</dt><dd>Five independent experts</dd></div>
+                {competition.ticketsSold > 0 ? <div><dt>Tickets sold</dt><dd className="tabular">{competition.ticketsSold.toLocaleString("en-ZA")}</dd></div> : null}
+              </dl>
+
+              {prize.description ? (
+                <div className="mt-12">
+                  <p className="label">The prize</p>
+                  <p className="mt-3 max-w-[60ch] text-[16px] leading-[1.6] text-ink">{prize.description}</p>
                 </div>
-                {live ? <PlayResponsibly className="mt-3" /> : null}
+              ) : null}
+
+              <div className="mt-12">
+                <p className="label">How it is judged</p>
+                <p className="mt-3 max-w-[60ch] text-[16px] leading-[1.6] text-taupe">
+                  When the competition closes, five football experts each mark where they believe the ball sat.
+                  An independent attorney signs off the consensus. The pick closest to that mark wins.
+                </p>
+                <Link href="/judging" className="mt-4 inline-block text-[15px] text-ink underline decoration-1 underline-offset-4">
+                  Read the judging process →
+                </Link>
+              </div>
+
+              <div className="mt-12 pb-12 lg:pb-0">
+                {live ? <PlayResponsibly /> : null}
                 <PaymentTrust className="mt-4" />
               </div>
-
-              <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-5 lg:col-start-8 lg:mt-0">
-                <p className="meta text-ink">The details</p>
-                <div className="mt-4">
-                  <SpecTable
-                    rows={[
-                      { label: "Ticket price", value: rand(competition.ticketPriceCents) },
-                      { label: "Prize value", value: randShort(prize.rrpCents) },
-                      { label: "Cash alternative", value: randShort(prize.cashAlternativeCents) },
-                      { label: "Category", value: prize.bodyType },
-                      { label: "Closes", value: closes.toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" }) },
-                    ]}
-                  />
-                </div>
-
-                <div className="mt-8 border-t border-rule pt-4">
-                  <p className="meta text-ink-muted">How it is judged</p>
-                  <p className="mt-2 max-w-[56ch] text-[15px] leading-6 text-ink-muted">
-                    Five football experts independently mark where the ball sat. An independent
-                    attorney signs off the consensus. The pick with the shortest straight-line
-                    distance to that mark wins.
-                  </p>
-                  <div className="mt-4">
-                    <Link href="/judging" className="edge-link text-[13px] font-medium uppercase tracking-[0.06em]">
-                      Read the judging process →
-                    </Link>
-                  </div>
-                </div>
-              </div>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <Footer />
-        </main>
-      </div>
+        <Footer />
+      </main>
     </div>
     </PhotoViewerProvider>
   );

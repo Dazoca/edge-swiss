@@ -802,168 +802,26 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-qa__tick:last-child { margin-left: -2px; }
 .edge-qa__dock { position: sticky; bottom: 0; z-index: 3; margin: 16px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #f2f1ed; border-top: 1px solid #0a0a0a; }
 .edge-qa__save { margin-top: 6px; text-align: center; color: #0a0a0a; } .edge-qa__save b { background: var(--win); padding: 0 4px; }
-.edge-qa__cta, .edge-qa__ghost { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; gap: .4em; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
-.edge-qa__cta--big { min-height: 58px; font-size: 15px; }
-.edge-qa__cta { background: var(--action); color: var(--on-action); border: 1px solid var(--action); transition: background-color 150ms, transform 120ms; }
-.edge-qa__cta:hover { background: #0a0a0a; border-color: #0a0a0a; }
-.edge-qa__cta:active { transform: scale(.985); }
-.edge-qa__tickn { display: inline-block; animation: edge-qa-tick 260ms cubic-bezier(.2,.8,.2,1); }
-.edge-qa__ghost { border: 1px solid #0a0a0a; }
-.edge-qa__ghost:hover { background: #0a0a0a; color: #f2f1ed; }
-.edge-qa__done { position: relative; margin-top: 20px; padding-top: 56px; }
-.edge-qa__burst { position: absolute; left: 0; top: 0; width: 48px; height: 48px; border: 1px solid #0a0a0a; border-radius: 50%; animation: edge-qa-ring 600ms cubic-bezier(.2,.8,.2,1); }
-.edge-qa__burst::before, .edge-qa__burst::after { content: ""; position: absolute; background: var(--action); }
-.edge-qa__burst::before { left: 50%; top: -8px; bottom: -8px; width: 2px; margin-left: -1px; } .edge-qa__burst::after { top: 50%; left: -8px; right: -8px; height: 2px; margin-top: -1px; }
-.edge-qa__burst i { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border: 1px solid #0a0a0a; animation: edge-qa-fly 600ms cubic-bezier(.2,.8,.2,1) both; }
-.edge-qa__burst i:nth-child(1) { --x: -30px; --y: -22px; } .edge-qa__burst i:nth-child(2) { --x: 34px; --y: -26px; } .edge-qa__burst i:nth-child(3) { --x: 38px; --y: 24px; } .edge-qa__burst i:nth-child(4) { --x: -28px; --y: 28px; }
-.edge-qa__legal { padding: 12px 0 16px; }
-.edge-qa__done ~ .edge-qa__legal { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
-.edge-qa input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
-@media (min-width: 640px) {
-  .edge-qa { align-items: center; padding: 24px; }
-  .edge-qa__panel { max-width: 540px; border: 1px solid #0a0a0a; padding: 0 24px; animation-name: edge-qa-pop; box-shadow: 10px 10px 0 var(--action); }
-  .edge-qa__handle { display: none; }
-  .edge-qa__hero { margin: 0 -24px; height: 200px; }
-  .edge-qa__title { font-size: 36px; }
-  .edge-qa__opts { grid-template-columns: repeat(4, 1fr); }
-  .edge-qa__n { font-size: 56px; }
-  .edge-qa__dock { margin: 16px -24px 0; padding: 14px 24px; }
-}
-@keyframes edge-qa-fade { from { opacity: 0; } }
-@keyframes edge-qa-up { from { transform: translateY(100%); } }
-@keyframes edge-qa-pop { from { opacity: 0; transform: translateY(24px) scale(.94); } }
-@keyframes edge-qa-blink { 50% { opacity: .25; } }
-@keyframes edge-qa-tick { from { opacity: 0; transform: translateY(-60%); } }
-@keyframes edge-qa-ring { from { transform: scale(.2) rotate(-90deg); opacity: 0; } }
-@keyframes edge-qa-fly { from { transform: translate(0,0) scale(.2); opacity: 0; } 40% { opacity: 1; } to { transform: translate(var(--x), var(--y)) rotate(45deg); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .edge-qa__overlay, .edge-qa__panel, .edge-qa__live i, .edge-qa__tickn, .edge-qa__burst, .edge-qa__burst i { animation: none; } .edge-qa__burst i { display: none; } .edge-qa__fill, .edge-qa__opt, .edge-qa__cta { transition: none; } .edge-qa__opt:hover { transform: none; } }
-.edge-seeall { display: flex; width: 100%; min-height: 52px; align-items: center; justify-content: center; gap: 8px; background: #0a0a0a; color: #f2f1ed; border: 1px solid #0a0a0a; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; transition: background-color 150ms; }
-.edge-seeall:hover { background: var(--action); border-color: var(--action); color: var(--on-action); }
-@media (min-width: 640px) { .edge-seeall { width: auto; padding: 0 40px; } }
-.edge-seeall--sm { min-height: 44px; width: auto; padding: 0 16px; font-size: 12px; background: transparent; color: var(--ink); border-color: var(--ink); }
+/* design.md v2 · prize page photos */
+.edge-photos { overflow: hidden; background: #e2dbcb; }
+.edge-photos__row { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.edge-photos__row::-webkit-scrollbar { display: none; }
+.edge-photos__slide { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; cursor: zoom-in; }
+.edge-photos__arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; background: var(--bone); color: var(--ink); font-size: 18px; opacity: 0; transition: opacity 200ms; display: none; }
+@media (hover: hover) and (pointer: fine) { .edge-photos__arrow { display: block; } .group\/photos:hover .edge-photos__arrow:not(:disabled) { opacity: 1; } }
+.edge-facts { border-top: 1px solid var(--rule); }
+.edge-facts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.edge-facts dt { color: var(--taupe); }
+.edge-facts dd { color: var(--ink); text-align: right; }
+.edge-cta { transition: background 200ms cubic-bezier(.2,.8,.2,1), transform 120ms; }
+.edge-cta:hover { background: #2b2620; }
+.edge-cta:active { transform: scale(.985); }
+/* The sticky buy bar is fixed to the bottom; an older rule pinned it to the top as well, stretching it full-screen. */
+.edge-sticky[style*="fixed"] { top: auto !important; backdrop-filter: none; }
 
-/* design.md v2 swipe row: 78% cards, 12px gap, first item on the page margin.
-   Declared multi-column, so no vertical scroll snap (v2 forbids scroll-jacking). */
-.edge-prail {
-  display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 12px;
-  overflow-x: auto; scroll-snap-type: x mandatory;
-  padding-inline: var(--page-x); scroll-padding-inline: var(--page-x);
-  margin-inline: calc(-1 * var(--page-x));
-  scrollbar-width: none;
-}
-.edge-prail::-webkit-scrollbar { display: none; }
-.edge-prail > li { scroll-snap-align: start; display: flex; }
-
-.edge-prail > li > .edge-pc { flex: 1; border: 0; background: transparent; }
-@media (min-width: 640px) { .edge-prail { grid-auto-columns: 30%; gap: 20px; } }
-@media (min-width: 1100px) { .edge-prail { grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; padding-inline: 0; margin-inline: 0; } }
-/* Borderless card: the photo is the card, type sits under it without a rule. */
-.edge-prail .edge-pc__img { aspect-ratio: 4 / 5; background: var(--paper-sunk); }
-@media (min-width: 640px) { .edge-prail .edge-pc__img { aspect-ratio: 4 / 5; } }
-.edge-prail .edge-pc__body { padding: 14px 0 0; gap: 6px; }
-.edge-prail .edge-pc__name { font-size: clamp(17px, 1.7vw, 26px); line-height: 1.05; letter-spacing: -0.025em; }
-.edge-prail .edge-pc__worth { font-size: clamp(22px, 2vw, 30px); }
-.edge-prail .edge-pc__foot { border-top: 0; padding-top: 0; margin-top: 4px; }
-.edge-prail .edge-pc__tag { left: 10px; top: 10px; padding: 4px 8px; }
-.edge-prail .edge-pc__btns { grid-template-columns: 1fr; margin: 12px 0 0; }
-.edge-prail .edge-pc__btns .edge-pc__cta { min-height: 48px; margin: 0; font-size: 13px; }
-.edge-prail .edge-pc:hover .edge-pc__img img { transform: scale(1.03); }
-.edge-prail__hint { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
-
-/* Shop grid carries the same borderless, photo-led card treatment as the home rail. */
-.edge-pgrid .edge-pc { border: 0; background: transparent; }
-.edge-pgrid .edge-pc__img { aspect-ratio: 4 / 5; }
-.edge-pgrid .edge-pc__body { padding: 14px 0 0; gap: 6px; }
-.edge-pgrid .edge-pc__name { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.08; letter-spacing: -0.02em; }
-.edge-pgrid .edge-pc__foot { border-top: 0; padding-top: 0; margin-top: 4px; }
-.edge-pgrid .edge-pc__tag { left: 10px; top: 10px; padding: 4px 8px; }
-.edge-pgrid .edge-pc__btns { grid-template-columns: 1fr; margin: 12px 0 0; }
-.edge-pgrid .edge-pc__btns .edge-pc__cta { min-height: 48px; margin: 0; font-size: 13px; }
-@media (max-width: 767.98px) {
-  .edge-pgrid .edge-pc__img { aspect-ratio: 4 / 5; }
-  .edge-pgrid .edge-pc__body { padding: 14px 0 0; }
-  .edge-pgrid .edge-pc__cta { margin: 0; }
-}
-
-/* Home bento: 1 featured prize (right, full height) + a 2x2 quadrant (left) of equal cells */
-.edge-bento { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; }
-@media (min-width: 768px) {
-  .edge-bento { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
-  .edge-bento > .edge-pc--feature { grid-column: 1 / -1; }
-}
-@media (min-width: 1024px) {
-  .edge-bento { grid-template-columns: repeat(4, minmax(0,1fr)); grid-template-rows: repeat(2, 1fr); gap: 20px; align-items: stretch; }
-  .edge-bento > .edge-pc--feature { grid-column: 3 / 5; grid-row: 1 / 3; }
-  .edge-bento > .edge-pc--small:nth-child(2) { grid-column: 1; grid-row: 1; }
-  .edge-bento > .edge-pc--small:nth-child(3) { grid-column: 2; grid-row: 1; }
-  .edge-bento > .edge-pc--small:nth-child(4) { grid-column: 1; grid-row: 2; }
-  .edge-bento > .edge-pc--small:nth-child(5) { grid-column: 2; grid-row: 2; }
-  .edge-bento > .edge-pc { height: 100%; }
-  .edge-pc--feature .edge-pc__img { aspect-ratio: auto; flex: 1 1 auto; min-height: 320px; }
-  /* Small cards stack their two actions so neither label is clipped at narrow widths. */
-  .edge-pc--small .edge-pc__btns { grid-template-columns: 1fr; gap: 6px; margin: 0 10px 10px; }
-  .edge-pc--small .edge-pc__btns .edge-pc__cta, .edge-pc--small .edge-pc__view { min-height: 44px; font-size: 12px; padding: 0 4px; white-space: nowrap; }
-  .edge-pc--small .edge-pc__body { padding: 10px 10px 10px; gap: 6px; }
-  .edge-pc--small .edge-pc__foot { gap: 8px; padding-top: 8px; }
-}
-@media (min-width: 768px) and (max-width: 1023.98px) { .edge-pc--feature .edge-pc__img { aspect-ratio: 16 / 9; } }
-.edge-pc--feature .edge-pc__body { padding: 16px 18px 14px; gap: 10px; flex: 0 0 auto; }
-.edge-pc--feature .edge-pc__name { font-size: clamp(26px, 2.6vw, 40px); line-height: 1; letter-spacing: -0.03em; }
-.edge-pc__worth { font-family: var(--font-display); font-weight: 600; font-size: clamp(20px, 1.8vw, 28px); line-height: 1.05; letter-spacing: -0.02em; color: var(--ink); }
-.edge-pc--feature .edge-pc__foot { font-size: 12px; }
-.edge-pc--feature .edge-pc__btns { margin: 0 18px 18px; gap: 10px; }
-.edge-pc--feature .edge-pc__btns .edge-pc__cta, .edge-pc--feature .edge-pc__view { min-height: 52px; font-size: 14px; }
-.edge-pc--feature .edge-pc__tag { left: 12px; top: 12px; font-size: 11px; padding: 3px 8px; }
-
-@keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-
-/* design.md v2 sweep: legacy headline classes inherit the v2 display scale and serif accent. */
-.h-xl { font: 500 var(--fs-display-l)/0.92 var(--font-display); letter-spacing: -0.04em; text-wrap: balance; }
-.h-xl .text-cobalt, h1 .text-cobalt, .lines-load .text-ink-faint { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--persimmon); }
-
-/* design.md v2: no decorative scroll ruler on a phone. */
-@media (max-width: 767.98px) { .edge-ruler { display: none !important; } }
-h2 .text-cobalt, h3 .text-cobalt { font-family: var(--font-accent); font-style: italic; font-weight: 400; color: var(--persimmon); }
-
-/* design.md v2: lilac retired. Calm blocks become a quiet raised bone surface. */
-.field-lilac, .field-lime, .field-signal { --paper: #ece6d8; --paper-raised: #f4efe3; --paper-sunk: #e2dbcb; --ink: #1a1714; --ink-muted: #6f675c; --ink-faint: rgba(26,23,20,.5); --rule: rgba(26,23,20,.14); --signal-ink: var(--persimmon); --action-ink: var(--persimmon); background: var(--paper); color: var(--ink); }
-
-/* design.md v2: buttons are sentence-case sans, never mono caps. */
-.edge-btn, .edge-btn * { font-family: var(--font-sans), system-ui, sans-serif !important; text-transform: none !important; letter-spacing: -0.01em !important; font-size: 16px; font-weight: 500; }
-.edge-btn:disabled { opacity: .5; }
-
-/* design.md v2: shop grid, two equal columns on a phone, 1px rule gaps. */
-html body .edge-pgrid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-flow: row dense !important; gap: 1px !important; }
-html body .edge-pgrid > * { min-width: 0 !important; grid-column: auto; }
-@media (min-width: 768px) { html body .edge-pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
-@media (min-width: 1200px) { html body .edge-pgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
-.h-xl .text-ink-faint { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--persimmon); }
-
-/* design.md v2: tile text gets its own inset; meta row never collides. */
-html body .edge-pgrid .edge-pc__body { padding: 12px 12px 14px !important; gap: 6px; }
-.edge-pgrid .edge-pc__body .meta { display: flex; justify-content: space-between; gap: 8px; min-width: 0; }
-.edge-pgrid .edge-pc__body .meta > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 767.98px) { .edge-pgrid .edge-pc__body .meta > *:nth-child(n+2) { display: none; } }
-
-/* design.md v2 · section 7: bottom sheet. Side panel from the right on desktop. */
-.edge-sheet-root { position: fixed; inset: 0; z-index: 80; }
-.edge-sheet-scrim { position: absolute; inset: 0; background: rgba(23,22,20,.55); transition: opacity cubic-bezier(.2,.8,.2,1); }
-.edge-sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 90svh; display: flex; flex-direction: column; background: var(--bone); color: var(--ink); box-shadow: 0 -8px 32px rgba(23,22,20,.12); transform: translateY(100%); transition: transform cubic-bezier(.2,.8,.2,1); outline: none; touch-action: pan-y; }
-.edge-sheet[data-shown] { transform: translateY(0); }
-.edge-sheet__handle { width: 32px; height: 4px; background: var(--ink); margin: 8px auto 0; flex: none; }
-.edge-sheet__close { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; font-size: 26px; line-height: 1; color: var(--ink); }
-.edge-sheet__body { overflow-y: auto; overscroll-behavior: contain; padding: 20px 20px 8px; }
-.edge-sheet__foot { flex: none; padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--rule); background: var(--bone); }
-.edge-bundle { aspect-ratio: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 14px; border: 1px solid var(--rule); background: var(--bone); color: var(--ink); transition: background 200ms, color 200ms; }
-.edge-bundle[data-active] { background: var(--ink); color: var(--bone); border-color: var(--ink); }
-.edge-step { width: 48px; height: 48px; border: 1px solid var(--ink); font-size: 24px; line-height: 1; color: var(--ink); }
-.edge-step:disabled { opacity: .3; }
-@media (min-width: 768px) {
-  .edge-sheet { left: auto; top: 0; width: 440px; max-height: none; transform: translateX(100%); box-shadow: -8px 0 32px rgba(23,22,20,.12); }
-  .edge-sheet[data-shown] { transform: translateX(0) !important; }
-  .edge-sheet__handle { display: none; }
-  .edge-sheet__body { flex: 1; padding-top: 56px; }
-  .edge-bundle { aspect-ratio: auto; min-height: 140px; }
-}
-@media (prefers-reduced-motion: reduce) { .edge-sheet, .edge-sheet-scrim { transition-duration: 0ms !important; } }
+/* design.md v2: no decorative ruler or scroll-progress bar. Calm surfaces only. */
+html body .edge-ruler, html body .edge-progress { display: none !important; }
+.edge-flink { transition: color 200ms; }
+.edge-flink:hover { color: var(--ink); }
+.edge-prize-title { overflow-wrap: anywhere; }
+@media (min-width: 1024px) { .edge-prize-title { font-size: clamp(48px, 4.4vw, 72px); } }

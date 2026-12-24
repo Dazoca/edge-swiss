@@ -45,7 +45,7 @@ export function BuyBar({
 
   return (
     <div
-      className={`edge-sticky transition-transform duration-200 ${
+      className={`edge-sticky lg:hidden transition-transform duration-200 ${
         show ? "translate-y-0" : "translate-y-full"
       }`}
       style={{
