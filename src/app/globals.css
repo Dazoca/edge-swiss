@@ -1134,3 +1134,28 @@ html body .hero-countdown { margin-bottom: 4px; }
   html body .edge-pgrid .edge-pc:hover .edge-pc__img img { transform: none; }
   html body .edge-pgrid .edge-pc__flag { top: 10px; left: 10px; }
 }
+/* Home prize row on desktop: same Hermès treatment as the prizes page */
+@media (min-width: 768px) {
+  html body #prizes { padding-left: 0 !important; padding-right: 0 !important; }
+  html body #prizes .grid-12 > .col-span-4:first-child,
+  html body #prizes .grid-12 > .col-span-4:last-child { padding-left: var(--page-x); padding-right: var(--page-x); }
+  html body .edge-prail {
+    gap: 1px !important;
+    padding: 0 !important;
+    margin-inline: 0 !important;
+    background: var(--rule, #d8d1c3) !important;
+    border-top: 1px solid var(--rule, #d8d1c3);
+    border-bottom: 1px solid var(--rule, #d8d1c3);
+  }
+  html body .edge-prail > li { background: #f7f4ec; padding-bottom: 22px; }
+  html body .edge-prail .edge-pc__img { aspect-ratio: 1 / 1 !important; }
+  html body .edge-prail .edge-pc__body { padding: 14px 16px 0 !important; }
+  html body .edge-prail .edge-pc__kind { font-size: 13px; color: #141414; }
+  html body .edge-prail .edge-pc__name { font-family: var(--font-text, inherit); font-size: 15px !important; font-weight: 400; letter-spacing: 0; line-height: 1.35 !important; margin-top: 2px; }
+  html body .edge-prail .edge-pc__worth { font-family: var(--font-text, inherit); font-style: normal; font-size: 14px; margin-top: 2px; }
+  html body .edge-prail .edge-pc__meta { font-size: 13px; margin-top: 4px; }
+  html body .edge-prail .edge-pc__plus { opacity: 0; transition: opacity 180ms; }
+  html body .edge-prail > li:hover .edge-pc__plus { opacity: 1; }
+  html body .edge-prail > li:hover { background: #fbf9f3; }
+  html body .edge-prail .edge-pc:hover .edge-pc__img img { transform: none; }
+}
