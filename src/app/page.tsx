@@ -73,7 +73,7 @@ export default async function Home() {
             <h1 className="display-xl mt-4" style={{ color: "var(--bone)" }}>
               Spot the ball.
               <br />
-              Win the <span className="accent" style={{ color: "var(--persimmon)" }}>prize.</span>
+              Win the <span className="accent" style={{ color: "var(--sage)" }}>prize.</span>
             </h1>
             <div className="mt-7 hero-countdown" data-hero-countdown>
               <Countdown to={live.closesAt} variant="blocks" />

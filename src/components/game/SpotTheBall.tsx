@@ -122,7 +122,7 @@ export function SpotTheBall({
       picks.forEach((p, i) => {
         const s = toScreen(p);
         const isSel = p.id === selected;
-        ctx.strokeStyle = isSel ? "#e8572e" : "#f3f0e8";
+        ctx.strokeStyle = isSel ? "#1f3d2b" : "#f3f0e8";
         ctx.lineWidth = isSel ? 2 : 1;
         ctx.beginPath();
         ctx.moveTo(s.x - 10, s.y);
@@ -158,7 +158,7 @@ export function SpotTheBall({
         lctx.fillStyle = "#141414";
         lctx.fillRect(0, 0, lc.width, lc.height);
         lctx.drawImage(canvas, (c.x - S / Z / 2) * dpr, (c.y - S / Z / 2) * dpr, (S / Z) * dpr, (S / Z) * dpr, 0, 0, lc.width, lc.height);
-        lctx.strokeStyle = "#e8572e";
+        lctx.strokeStyle = "#1f3d2b";
         lctx.lineWidth = dpr;
         lctx.beginPath();
         lctx.moveTo(lc.width / 2, 0);
@@ -288,7 +288,7 @@ export function SpotTheBall({
         <button type="button" onClick={() => setZoom((z) => clamp(z + 0.25, 1, 4))} className={zoomBtn} aria-label="Zoom in">+</button>
       </div>
 
-      <div className="absolute left-3 top-3 bg-ink/80 px-2 py-1 font-mono text-[11px] tracking-[0.04em] text-[#ff8a5c]">
+      <div className="absolute left-3 top-3 bg-ink/80 px-2 py-1 font-mono text-[11px] tracking-[0.04em] text-[#7fa98c]">
         X {cursor?.x ?? "—"} / Y {cursor?.y ?? "—"}
       </div>
 
@@ -300,7 +300,7 @@ export function SpotTheBall({
         </div>
       ) : null}
       {full ? (
-        <p className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-ink/80 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.04em] text-[#ff8a5c]">
+        <p className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-ink/80 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.04em] text-[#7fa98c]">
           All {cap} {cap === 1 ? "pick" : "picks"} placed for this prize
         </p>
       ) : null}

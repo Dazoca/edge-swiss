@@ -5,7 +5,7 @@
   --green: #1f3a2e;  /* The one feature field (final call to action). */
   --sage: #a9bba3;   /* Second headline line and labels on green. */
   --taupe: #6b665d;  /* Secondary text, labels, prices. */
-  --persimmon: #e8572e; /* The accent. Large text and marks only. */
+  --persimmon: #1f3d2b; /* The accent. Large text and marks only. */
   --rule: #d8d1c3;
   --scrim: rgba(23,22,20,0.55);
   --frame: var(--ink);

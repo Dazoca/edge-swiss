@@ -827,7 +827,7 @@ html body .edge-ruler, html body .edge-progress { display: none !important; }
 
 /* design.md v2: lime and cobalt retired. Any remaining accent references resolve to persimmon. */
 :root { --lime: #e8552b; --cobalt: #e8552b; }
-.field-ink { --signal: #ff8a5c; --signal-ink: #ff8a5c; }
+.field-ink { --signal: #7fa98c; --signal-ink: #7fa98c; }
 .edge-loupe { border: 1px solid #f2eee4 !important; box-shadow: 0 8px 24px rgba(0,0,0,.45) !important; }
 
 /* design.md v2: the quieter second line of any headline is the serif accent, never grey. */
@@ -929,7 +929,7 @@ html body .edge-pc__worth { font-weight: 400 !important; font-synthesis: none; f
 .edge-game [role="group"] { gap: 6px; }
 /* bottom sheet: round pick chips */
 .edge-game [data-sheet] [role="list"] button { background: #141414 !important; color: #f3f0e8 !important; }
-.edge-game [data-sheet] [role="list"] button.text-black { background: #e8572e !important; color: #fff !important; }
+.edge-game [data-sheet] [role="list"] button.text-black { background: #1f3d2b !important; color: #fff !important; }
 /* practice + daily board */
 [data-board] { border-radius: 2px; }
 [data-lock] { border-radius: 999px; }
@@ -970,7 +970,7 @@ footer a:hover { opacity: .6; }
 /* ───────── Premium details pass (2026-12-24) ───────── */
 /* 1. live dot: slow breath */
 .edge-live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 999px; background: var(--persimmon); vertical-align: 1px; animation: edgeLivePulse 2.6s ease-in-out infinite; }
-@keyframes edgeLivePulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(232,87,46,.5); } 50% { opacity: .72; box-shadow: 0 0 0 6px rgba(232,87,46,0); } }
+@keyframes edgeLivePulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(31,61,43,.5); } 50% { opacity: .72; box-shadow: 0 0 0 6px rgba(31,61,43,0); } }
 .edge-live-word { color: var(--bone, #f3f0e8); }
 @media (prefers-reduced-motion: reduce) { .edge-live-dot { animation: none; } }
 

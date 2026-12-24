@@ -292,7 +292,7 @@ export function MobileGame(p: Props) {
             className="pointer-events-none absolute left-0 top-0"
             aria-hidden="true"
           >
-            <span className={"absolute -left-[13px] -top-[13px] flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 font-mono text-[12px] font-bold " + (pk.id === editing ? "border-[#e8572e] bg-[#e8572e] text-white" : "border-bone bg-ink text-bone") + (pk.id === justLocked ? " eg-pindrop" : "")}>{i + 1}</span>
+            <span className={"absolute -left-[13px] -top-[13px] flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 font-mono text-[12px] font-bold " + (pk.id === editing ? "border-[#1f3d2b] bg-[#1f3d2b] text-white" : "border-bone bg-ink text-bone") + (pk.id === justLocked ? " eg-pindrop" : "")}>{i + 1}</span>
             {pk.id === justLocked ? <span className="eg-pinring" aria-hidden="true" /> : null}
           </div>
         ))}
@@ -301,14 +301,14 @@ export function MobileGame(p: Props) {
         <div className="pointer-events-none absolute left-1/2 top-1/2" aria-hidden="true">
           <svg width="44" height="44" viewBox="-22 -22 44 44" className="absolute -left-[22px] -top-[22px] overflow-visible">
             <circle r="12" fill="none" stroke="black" strokeWidth="3" /><circle r="12" fill="none" stroke="white" strokeWidth="1.5" />
-            <path d="M-22 0H-5M5 0H22M0 -22V-5M0 5V22" stroke="black" strokeWidth="3" /><path d="M-22 0H-5M5 0H22M0 -22V-5M0 5V22" stroke="#ff8a5c" strokeWidth="1.5" />
-            <circle r="1.2" fill="#ff8a5c" />
+            <path d="M-22 0H-5M5 0H22M0 -22V-5M0 5V22" stroke="black" strokeWidth="3" /><path d="M-22 0H-5M5 0H22M0 -22V-5M0 5V22" stroke="#7fa98c" strokeWidth="1.5" />
+            <circle r="1.2" fill="#7fa98c" />
           </svg>
           {/* magnifier, 3× current zoom, above the crosshair */}
           <div className="absolute overflow-hidden rounded-full border border-[#f2eee4] bg-black shadow-[0_8px_24px_rgba(0,0,0,.45)]" style={{ width: MAG, height: MAG, left: -MAG / 2, top: -MAG - 40 }} data-magnifier>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img ref={magImgRef} src={src} alt="" draggable={false} className="absolute left-0 top-0 block max-w-none origin-top-left" style={{ width: master.width, height: master.height }} />
-            <span className="absolute left-1/2 top-0 h-full w-px bg-[#ff8a5c]" /><span className="absolute left-0 top-1/2 h-px w-full bg-[#ff8a5c]" />
+            <span className="absolute left-1/2 top-0 h-full w-px bg-[#7fa98c]" /><span className="absolute left-0 top-1/2 h-px w-full bg-[#7fa98c]" />
           </div>
         </div>
 
@@ -371,7 +371,7 @@ export function MobileGame(p: Props) {
             {Array.from({ length: cap }, (_, i) => {
               const pk = picks[i];
               return pk ? (
-                <span key={pk.id} role="listitem" className="shrink-0"><button type="button" onClick={() => focusPick(pk.id)} aria-label={"Pick " + (i + 1) + " at X " + pk.x + ", Y " + pk.y + ". Move or delete."} className={"flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full font-mono text-[14px] font-bold " + (pk.id === editing ? "bg-[#e8572e] text-white" : "bg-ink text-bone")}>{i + 1}</button></span>
+                <span key={pk.id} role="listitem" className="shrink-0"><button type="button" onClick={() => focusPick(pk.id)} aria-label={"Pick " + (i + 1) + " at X " + pk.x + ", Y " + pk.y + ". Move or delete."} className={"flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full font-mono text-[14px] font-bold " + (pk.id === editing ? "bg-[#1f3d2b] text-white" : "bg-ink text-bone")}>{i + 1}</button></span>
               ) : (
                 <span key={"e" + i} role="listitem" aria-label={"Pick " + (i + 1) + " not placed"} className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-dashed border-ink/25 font-mono text-[14px] text-ink/40">{i + 1}</span>
               );
