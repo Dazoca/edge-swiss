@@ -157,7 +157,7 @@ export default async function PrizePage({
                 </div>
                 {live ? <PlayResponsibly className="mt-3" /> : null}
 
-                <ol className="mt-8 grid grid-cols-3 gap-4 border-t border-rule pt-5">
+                <ol className="mt-8 grid grid-cols-1 gap-4 border-t border-rule pt-5 sm:grid-cols-3">
                   {[
                     ["01", "Buy a ticket", "One pick on the match photo"],
                     ["02", "Mark the ball", "Drag your pick to the centre"],

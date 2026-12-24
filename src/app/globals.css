@@ -828,7 +828,7 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 /* Home prize rail: three dominant cards, swipe for the rest. Borderless, photo-led. */
 .edge-prail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; padding-bottom: 4px; scrollbar-width: none; }
 .edge-prail::-webkit-scrollbar { display: none; }
-.edge-prail > li { flex: 0 0 calc((100% - 16px) / 1.08); scroll-snap-align: start; display: flex; }
+.edge-prail > li { flex: 0 0 82%; scroll-snap-align: start; display: flex; }
 .edge-prail > li > .edge-pc { flex: 1; border: 0; background: transparent; }
 @media (min-width: 640px) { .edge-prail { gap: 20px; } .edge-prail > li { flex-basis: calc((100% - 20px) / 2.06); } }
 @media (min-width: 1024px) { .edge-prail { gap: 24px; } .edge-prail > li { flex-basis: calc((100% - 48px) / 3); } }
@@ -836,7 +836,7 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-prail .edge-pc__img { aspect-ratio: 4 / 5; background: var(--paper-sunk); }
 @media (min-width: 640px) { .edge-prail .edge-pc__img { aspect-ratio: 4 / 5; } }
 .edge-prail .edge-pc__body { padding: 14px 0 0; gap: 6px; }
-.edge-prail .edge-pc__name { font-size: clamp(20px, 1.7vw, 26px); line-height: 1.05; letter-spacing: -0.025em; }
+.edge-prail .edge-pc__name { font-size: clamp(17px, 1.7vw, 26px); line-height: 1.05; letter-spacing: -0.025em; }
 .edge-prail .edge-pc__worth { font-size: clamp(22px, 2vw, 30px); }
 .edge-prail .edge-pc__foot { border-top: 0; padding-top: 0; margin-top: 4px; }
 .edge-prail .edge-pc__tag { left: 10px; top: 10px; padding: 4px 8px; }
