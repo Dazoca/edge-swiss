@@ -248,7 +248,7 @@ a:hover .edge-img img {
   color: var(--ink);
 }
 
-.h-hero { font: 600 clamp(46px, 11.6vw, 184px)/0.88 var(--font-display); letter-spacing: -0.055em; }
+.h-hero { font: 600 clamp(58px, 17vw, 300px)/0.84 var(--font-display); letter-spacing: -0.06em; }
 h1, h2, h3 { text-wrap: balance; }
 
 /* Scroll progress */
