@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { RailProgress } from "@/components/home/RailProgress";
-import { PrizeRail } from "@/components/home/PrizeRail";
+import { Suspense } from "react";
+import { PrizeGrid, PrizeGridStatic } from "@/components/raster/PrizeGrid";
 import { Masthead } from "@/components/raster/Masthead";
 import { Button, TextLink } from "@/components/raster/Button";
 import { MetaLabel } from "@/components/raster/MetaLabel";
@@ -100,7 +100,9 @@ export default async function Home() {
                   {`From ${rand(minPrice).replace(".00", "")}`}
                   <span className="ml-2 font-mono text-[11px] font-normal uppercase tracking-[0.08em] text-ink-muted">a ticket</span>
                 </span>
-                <Button href="#prizes" variant="ink">Choose a prize →</Button>
+                <div className="hero-countdown" data-hero-countdown>
+                  <Countdown to={live.closesAt} variant="blocks" />
+                </div>
               </div>
             </div>
           </div>
@@ -118,24 +120,14 @@ export default async function Home() {
         <div className="grid-12 py-10 lg:py-24">
           <div className="col-span-4 flex items-baseline justify-between md:col-span-6 lg:col-span-12">
             <p className="label text-ink">The prizes</p>
-            <Link href="/prizes" className="label underline decoration-1 underline-offset-4">View all →</Link>
+            <Link href="/#prizes" className="label underline decoration-1 underline-offset-4">All prizes ↓</Link>
           </div>
 
-          <PrizeRail className="edge-prail col-span-4 mt-4 md:col-span-6 lg:col-span-12">
-            {featured.map((r) => (
-              <li key={r.slug}>
-                <PrizeCard row={r} />
-              </li>
-            ))}
-          </PrizeRail>
-
-          <div className="col-span-4 mt-5 md:col-span-6 lg:col-span-12" aria-hidden="true">
-            <p className="edge-rail-rule"><span /></p>
-            <p className="label mt-2">
-              {"01 / " + String(featured.length).padStart(2, "0")}
-            </p>
+          <div className="col-span-4 mt-6 md:col-span-6 lg:col-span-12">
+            <Suspense fallback={<PrizeGridStatic rows={featured} bare />}>
+              <PrizeGrid rows={featured} bare />
+            </Suspense>
           </div>
-          <RailProgress />
           <QuickAddHost tiers={tiers} />
         </div>
       </section>

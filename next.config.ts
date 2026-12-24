@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
       // "Results" was renamed to "Winners"; keep old links working.
       { source: "/results", destination: "/winners", permanent: true },
       // Terms live at /terms; old footer links pointed at /legal/terms.
+      // Prizes now live on the home page grid.
+      { source: "/prizes", destination: "/#prizes", permanent: false },
+      // Judging is folded into "How it works".
+      { source: "/judging", destination: "/how-it-works#judging", permanent: true },
       { source: "/legal/terms", destination: "/terms", permanent: true },
       { source: "/rules", destination: "/terms", permanent: true },
       { source: "/results/:slug", destination: "/winners/:slug", permanent: true },

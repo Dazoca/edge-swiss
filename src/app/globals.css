@@ -1204,3 +1204,54 @@ html body .hero-countdown { margin-bottom: 4px; }
   html body .edge-pgrid { grid-auto-flow: row !important; }
   html body .edge-pgrid > .edge-pgrid__lead { grid-column: span 2 !important; grid-row: span 2 !important; }
 }
+/* ───────── Deep green footer + bare nav (2026-12-24) ───────── */
+html body footer { background: var(--green, #1f3a2e) !important; color: var(--bone, #f3f0e8) !important; border-top: 0 !important; }
+html body footer a, html body footer p, html body footer span, html body footer .label { color: rgba(243,240,232,.72) !important; }
+html body footer a:hover { color: var(--bone, #f3f0e8) !important; }
+html body footer .border-t, html body footer .border-rule { border-color: rgba(243,240,232,.18) !important; }
+html body footer svg { color: var(--bone, #f3f0e8) !important; }
+html body footer button { color: rgba(243,240,232,.72) !important; }
+/* nav bar: no rule, no fill, transparent over the page */
+html body header[data-masthead] { background: transparent !important; border-bottom: 0 !important; box-shadow: none !important; }
+html body header[data-masthead]::after { display: none !important; }
+/* desktop hero countdown sits on cream (the mobile one sits on the film) */
+@media (min-width: 768px) {
+  html body .hero-countdown [role="timer"] span[aria-hidden]:first-child { color: var(--ink) !important; font-size: 40px !important; }
+  html body .hero-countdown [role="timer"] .label { color: var(--taupe) !important; }
+  html body .hero-countdown [role="timer"] > div { border-top: 1px solid var(--rule) !important; padding-top: 10px !important; }
+  html body .hero-countdown { min-width: 320px; }
+}
+/* ───────── Prize card v4: bigger tiles, visible price button, added state (2026-12-24) ───────── */
+/* The + is always visible and shows the ticket price. */
+html body .edge-pc__plus {
+  position: absolute; right: 12px; bottom: 12px; z-index: 3;
+  width: auto !important; height: 40px !important; min-width: 40px;
+  padding: 0 14px; border-radius: 999px; border: 0;
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 6px;
+  background: var(--bone, #f3f0e8) !important; color: #141414 !important;
+  font-size: 14px; font-weight: 500; line-height: 1;
+  box-shadow: 0 2px 10px rgba(20,20,20,.12);
+  opacity: 1 !important;
+  transition: background-color 160ms, color 160ms, transform 140ms;
+}
+html body .edge-pc__plus:hover { background: #141414 !important; color: var(--bone, #f3f0e8) !important; }
+html body .edge-pc__plus:active { transform: scale(.96); }
+html body .edge-pc__plus-tick { display: inline-flex; }
+html body .edge-pc__plus.is-added { background: var(--green, #1f3a2e) !important; color: var(--bone, #f3f0e8) !important; }
+html body .edge-pc__plus.is-added:hover { background: #141414 !important; }
+/* selected card: a quiet green outline on the whole tile */
+html body .edge-pc:has(.edge-pc__plus.is-added) .edge-pc__img { box-shadow: inset 0 0 0 2px var(--green, #1f3a2e); }
+/* bigger grid tiles on desktop: 3 columns up to 1400, 4 above */
+@media (min-width: 768px) {
+  html body .edge-pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (min-width: 1500px) {
+  html body .edge-pgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+@media (min-width: 768px) {
+  html body .edge-pgrid .edge-pc__name { font-size: 17px !important; }
+  html body .edge-pgrid .edge-pc__body { padding-top: 16px !important; padding-bottom: 4px !important; }
+}
+/* Sticky header is clear over the hero only; add a soft bone fade once the page moves so text never sits on text. */
+html body header[data-masthead] { backdrop-filter: blur(0px); transition: background-color 200ms ease, backdrop-filter 200ms ease; }
+html body header[data-masthead][data-scrolled] { background: rgba(243,240,232,.92) !important; backdrop-filter: saturate(1.1) blur(14px); -webkit-backdrop-filter: saturate(1.1) blur(14px); }

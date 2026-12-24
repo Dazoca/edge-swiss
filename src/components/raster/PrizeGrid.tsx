@@ -86,7 +86,7 @@ function SortSelect({ value, onChange, sorts, id, block }: { value: string; onCh
 }
 
 /** Prize shop: headline, sticky filter bar (sheet on mobile) and the card grid. */
-type GridProps = { rows: PlayRow[]; period?: { number: string; closesAt: string } };
+type GridProps = { rows: PlayRow[]; period?: { number: string; closesAt: string }; bare?: boolean };
 
 /** Live grid: reads filters from the URL (client only, so it sits inside <Suspense>). */
 export function PrizeGrid(props: GridProps) {
@@ -103,7 +103,7 @@ export function PrizeGridStatic(props: GridProps) {
   return <PrizeGridView {...props} sp={EMPTY_SP} />;
 }
 
-function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchParams, "get" | "toString"> }) {
+function PrizeGridView({ rows, period, bare, sp }: GridProps & { sp: Pick<URLSearchParams, "get" | "toString"> }) {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -190,6 +190,7 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
 
   return (
     <>
+      {bare ? null : (
       <section className="page pb-8 pt-10">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-rule pb-2">
           <MetaLabel className="text-ink">{"Prize shop"}</MetaLabel>
@@ -213,6 +214,7 @@ function PrizeGridView({ rows, period, sp }: GridProps & { sp: Pick<URLSearchPar
           ) : null}
         </div>
       </section>
+      )}
 
       <div data-filterbar className="page sticky z-[19] border-b border-t border-rule bg-bone [transform:translateZ(0)]" style={{ top: "calc(var(--hdr-h, 64px) - 2px)" }}>
         {/* Desktop */}
