@@ -826,6 +826,22 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-seeall--sm { min-height: 44px; width: auto; padding: 0 16px; font-size: 12px; background: transparent; color: var(--ink); border-color: var(--ink); }
 
 /* Home prize rail: three dominant cards, swipe for the rest. Borderless, photo-led. */
+/* Mobile: one section per screen. The document is the snap container, each .edge-snap section
+   fills the viewport below the header and flicks snap to its top. Desktop is untouched. */
+@media (max-width: 767.98px) {
+  html:has(.edge-snap) { scroll-snap-type: y mandatory; overscroll-behavior-y: contain; }
+  .edge-snap {
+    scroll-snap-align: start;
+    min-height: calc(100svh - var(--hdr-h, 72px));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.edge-snap) { scroll-snap-type: none; }
+}
+
 .edge-prail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; padding-bottom: 4px; scrollbar-width: none; }
 .edge-prail::-webkit-scrollbar { display: none; }
 .edge-prail > li { flex: 0 0 82%; scroll-snap-align: start; display: flex; }

@@ -7,23 +7,23 @@ import { HeaderHeight } from "./HeaderHeight";
 import { MobileMenu } from "./MobileMenu";
 
 const NAV = [
-  { index: "{01}", label: "Prizes", href: "/prizes" },
-  { index: "{02}", label: "How it works", href: "/how-it-works" },
-  { index: "{03}", label: "Judging", href: "/judging" },
-  { index: "{04}", label: "Winners", href: "/winners" },
-  { index: "{05}", label: "Practice", href: "/practice" },
-  { index: "{06}", label: "Help", href: "/help" },
+  { label: "Prizes", href: "/prizes" },
+  { label: "How it works", href: "/how-it-works" },
+  { label: "Judging", href: "/judging" },
+  { label: "Winners", href: "/winners" },
+  { label: "Practice", href: "/practice" },
+  { label: "Help", href: "/help" },
 ];
 
 export async function Masthead({ current }: { current?: string }) {
   return (
     <header data-masthead className="page sticky top-0 z-20 border-b-2 border-ink bg-paper">
       <HeaderHeight />
-      <div className="flex items-center justify-between gap-x-3 py-2 md:gap-x-6 md:py-4">
+      <div className="flex items-center justify-between gap-x-2 py-2 md:gap-x-6 md:py-4">
         <div className="flex items-center gap-2 md:gap-3">
           <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-3" aria-label="Edge Swiss home">
             <Logo className="h-6 w-6 shrink-0 sm:h-7 sm:w-7 text-ink" />
-            <span className="whitespace-nowrap font-display text-[22px] font-semibold leading-none tracking-[-0.05em] sm:text-[28px]">
+            <span className="whitespace-nowrap font-display text-[18px] font-semibold leading-none tracking-[-0.05em] sm:text-[28px]">
               Edge Swiss
             </span>
           </Link>
@@ -31,7 +31,7 @@ export async function Masthead({ current }: { current?: string }) {
         </div>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex flex-nowrap gap-x-7 whitespace-nowrap">
+          <ul className="flex flex-nowrap gap-x-6 whitespace-nowrap">
             {NAV.map((item) => {
               const active = current === item.href;
               return (
@@ -39,7 +39,7 @@ export async function Masthead({ current }: { current?: string }) {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`nav-link meta inline-flex min-h-[44px] items-center border-b py-[15px] transition-colors ${active ? "border-ink text-ink" : "border-transparent text-ink-muted hover:text-ink"}`}
+                    className={`meta inline-flex min-h-[44px] items-center border-b py-[15px] transition-colors ${active ? "border-ink text-ink" : "border-transparent text-ink-muted hover:text-ink"}`}
                   >
                     {item.label}
                   </Link>

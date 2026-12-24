@@ -54,7 +54,7 @@ export default async function Home() {
       <JsonLd data={graph(organizationLd(), websiteLd())} />
       <Masthead current="/" />
       {/* {01} Hero */}
-      <HeroCrosshair className="page flex flex-col gap-8 pb-12 pt-6 md:pb-16 md:pt-8" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
+      <HeroCrosshair className="edge-snap page flex flex-col gap-8 pb-12 pt-6 md:pb-16 md:pt-8" imageWidth={live.imageWidth} imageHeight={live.imageHeight}>
         <div className="meta flex flex-wrap gap-x-6 gap-y-2 text-ink-muted">
           <span>{live.number}</span>
           <span className="edge-live">Live</span>
@@ -95,7 +95,7 @@ export default async function Home() {
       </HeroCrosshair>
 
       {/* {02} Prize list */}
-      <section className="page" id="prizes">
+      <section className="edge-snap page" id="prizes">
         <div className="grid-12 py-10 lg:py-24">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{`${HOME.prizeListLabel}`}</MetaLabel>
@@ -126,7 +126,7 @@ export default async function Home() {
       </section>
 
       {/* {03} How it works */}
-      <section className="page field-lilac relative overflow-hidden">
+      <section className="edge-snap page field-lilac relative overflow-hidden">
         <Pitch className="pointer-events-none absolute -right-[40%] top-1/2 w-[170%] -translate-y-1/2 text-[color:var(--rule)] md:-right-[8%] md:w-[72%]" />
         <div className="grid-12 relative py-10 lg:py-24">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
@@ -172,7 +172,7 @@ export default async function Home() {
       </section>
 
       {/* {05} Closing call */}
-      <section className="page field-cobalt">
+      <section className="edge-snap page field-cobalt">
         <div className="grid-12 items-end gap-y-10 py-12 lg:py-28">
           <div className="col-span-4 md:col-span-6 lg:col-span-8">
             <MetaLabel className="text-ink">{`${liveCount} prizes live now`}</MetaLabel>
