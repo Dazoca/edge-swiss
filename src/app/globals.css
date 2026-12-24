@@ -925,3 +925,10 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 /* design.md v2: no decorative scroll ruler on a phone. */
 @media (max-width: 767.98px) { .edge-ruler { display: none !important; } }
 h2 .text-cobalt, h3 .text-cobalt { font-family: var(--font-accent); font-style: italic; font-weight: 400; color: var(--persimmon); }
+
+/* design.md v2: lilac retired. Calm blocks become a quiet raised bone surface. */
+.field-lilac, .field-lime, .field-signal { --paper: #ece6d8; --paper-raised: #f4efe3; --paper-sunk: #e2dbcb; --ink: #1a1714; --ink-muted: #6f675c; --ink-faint: rgba(26,23,20,.5); --rule: rgba(26,23,20,.14); --signal-ink: var(--persimmon); --action-ink: var(--persimmon); background: var(--paper); color: var(--ink); }
+
+/* design.md v2: buttons are sentence-case sans, never mono caps. */
+.edge-btn, .edge-btn * { font-family: var(--font-sans), system-ui, sans-serif !important; text-transform: none !important; letter-spacing: -0.01em !important; font-size: 16px; font-weight: 500; }
+.edge-btn:disabled { opacity: .5; }
