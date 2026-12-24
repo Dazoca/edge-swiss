@@ -828,6 +828,17 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 @media (min-width: 640px) { .edge-seeall { width: auto; padding: 0 40px; } }
 .edge-seeall--sm { min-height: 44px; width: auto; padding: 0 16px; font-size: 12px; background: transparent; color: var(--ink); border-color: var(--ink); }
 
+/* Header turns glass once the page has scrolled: translucent bone + backdrop blur. */
+.edge-masthead { transition: background-color 200ms var(--ease), border-color 200ms var(--ease); }
+.edge-masthead[data-scrolled="true"] {
+  background-color: color-mix(in srgb, var(--bone) 82%, transparent);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  backdrop-filter: saturate(140%) blur(14px);
+  border-bottom-color: color-mix(in srgb, var(--rule) 70%, transparent);
+}
+@supports not (backdrop-filter: blur(1px)) { .edge-masthead[data-scrolled="true"] { background-color: var(--bone); } }
+@media (prefers-reduced-transparency: reduce) { .edge-masthead[data-scrolled="true"] { background-color: var(--bone); backdrop-filter: none; } }
+
 /* design.md prize tile: 4:5 image on the stone set, live tag as a bone chip with a
    persimmon dot, name left and "From R20" right in taupe. The whole tile is the link. */
 .edge-tile__img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--stone); }

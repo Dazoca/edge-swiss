@@ -31,10 +31,11 @@ function navLink(item: { label: string; href: string }, current?: string) {
   );
 }
 
-/** design.md header: 72px, sticky, bone, 1px rule below. Links left, wordmark centred, actions right. */
+/** design.md header: 72px, sticky, bone, 1px rule below. Links left, wordmark centred, actions right.
+ *  Once the page has scrolled the bar turns glass: a translucent bone with a backdrop blur. */
 export async function Masthead({ current }: { current?: string }) {
   return (
-    <header data-masthead className="sticky top-0 z-20 border-b border-rule bg-bone">
+    <header data-masthead className="edge-masthead sticky top-0 z-20 border-b border-rule bg-bone">
       <HeaderHeight />
       <div className="page flex h-[72px] items-center justify-between gap-6">
         <nav aria-label="Main" className="hidden flex-1 items-center gap-7 md:flex">
