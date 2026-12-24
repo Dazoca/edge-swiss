@@ -679,8 +679,8 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 @media (min-width: 1024px) { .edge-pgrid5 { grid-template-columns: repeat(5, minmax(0,1fr)) !important; } }
 /* design.md v2 shop grid: two-up on a phone with 1px rule-coloured gaps, edge to edge.
    Three columns at 700px, four at 1100px. Every sixth tile spans both columns. */
-.edge-pgrid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 1px !important; background: var(--rule); margin-inline: calc(-1 * var(--page-x)); }
-.edge-pgrid > * { background: var(--bone); }
+.edge-pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-flow: row !important; grid-auto-columns: initial !important; gap: 1px !important; background: var(--rule); margin-inline: calc(-1 * var(--page-x)); }
+.edge-pgrid > * { background: var(--bone); min-width: 0; }
 .edge-pgrid > :nth-child(6n) { grid-column: span 2; }
 .edge-pgrid > :nth-child(6n) .edge-pc__img { aspect-ratio: 16 / 10; }
 @media (min-width: 700px) { .edge-pgrid { grid-template-columns: repeat(3, minmax(0,1fr)) !important; } }
