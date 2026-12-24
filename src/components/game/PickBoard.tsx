@@ -66,7 +66,7 @@ export function PickBoard({ image, m, disabled, onLock, lockLabel = "Lock pick" 
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <button type="button" onClick={lock} disabled={!pending || !!locked || disabled} data-lock
-          className="inline-flex min-h-[48px] items-center bg-signal px-6 font-mono text-[13px] font-semibold uppercase tracking-[0.06em] text-white transition-opacity disabled:opacity-40">
+          className="inline-flex min-h-[48px] items-center bg-signal px-6 text-[16px] font-medium tracking-[-0.01em] text-white transition-opacity disabled:opacity-40">
           {locked ? "Locked" : lockLabel}
         </button>
         <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-ink-muted" aria-live="polite">

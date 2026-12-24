@@ -82,7 +82,7 @@ export function GameTiles({ g, className = "" }: { g: MyGame | null; className?:
         </div>
       </div>
       <div className="mt-5 flex flex-wrap gap-2">
-        <Link href="/daily" className="inline-flex min-h-[44px] items-center bg-signal px-4 font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-white hover:opacity-90">Daily challenge →</Link>
+        <Link href="/daily" className="inline-flex min-h-[44px] items-center bg-signal px-4 text-[16px] font-medium tracking-[-0.01em] text-white hover:opacity-90">Daily challenge →</Link>
         <Link href="/practice" className="inline-flex min-h-[44px] items-center border border-ink px-4 font-mono text-[12px] font-semibold uppercase tracking-[0.06em] hover:bg-ink hover:text-paper">Practice</Link>
       </div>
       <p className="mt-4 text-[12px] text-ink-muted">Free to play. No purchase needed. 18+ only.</p>

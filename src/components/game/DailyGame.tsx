@@ -64,7 +64,7 @@ export function DailyGame() {
       <div className="field-lilac p-6 md:p-10">
         <h2 className="font-display text-[28px] font-bold tracking-[-0.02em]">Sign in to play today’s photo</h2>
         <p className="mt-3 max-w-[52ch] text-[16px] text-ink-muted">One free pick a day, scored instantly, with a daily leaderboard and streak. No purchase needed. You can <Link href="/practice" className="underline">practise</Link> without an account.</p>
-        <Link href="/account" className="mt-6 inline-flex min-h-[48px] items-center bg-signal px-6 font-mono text-[13px] font-semibold uppercase tracking-[0.06em] text-white">Sign in →</Link>
+        <Link href="/account" className="mt-6 inline-flex min-h-[48px] items-center bg-signal px-6 text-[16px] font-medium tracking-[-0.01em] text-white">Sign in →</Link>
       </div>
     );
   }

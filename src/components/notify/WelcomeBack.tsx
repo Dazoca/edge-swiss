@@ -31,7 +31,7 @@ export function WelcomeBack({ uid }: { uid: string }) {
       </div>
       <p className="mt-1 text-[17px] font-semibold leading-snug">{msg.title}</p>
       <p className="mt-1 text-[14px] text-ink-muted">{msg.body}</p>
-      <Link href={msg.href} onClick={() => setMsg(null)} className="mt-3 inline-flex min-h-[40px] items-center bg-signal px-4 font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-white hover:opacity-90">{msg.cta} →</Link>
+      <Link href={msg.href} onClick={() => setMsg(null)} className="mt-3 inline-flex min-h-[40px] items-center bg-signal px-4 text-[16px] font-medium tracking-[-0.01em] text-white hover:opacity-90">{msg.cta} →</Link>
     </div>
   );
 }

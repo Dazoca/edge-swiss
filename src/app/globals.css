@@ -932,3 +932,10 @@ h2 .text-cobalt, h3 .text-cobalt { font-family: var(--font-accent); font-style: 
 /* design.md v2: buttons are sentence-case sans, never mono caps. */
 .edge-btn, .edge-btn * { font-family: var(--font-sans), system-ui, sans-serif !important; text-transform: none !important; letter-spacing: -0.01em !important; font-size: 16px; font-weight: 500; }
 .edge-btn:disabled { opacity: .5; }
+
+/* design.md v2: shop grid, two equal columns on a phone, 1px rule gaps. */
+html body .edge-pgrid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-flow: row dense !important; gap: 1px !important; }
+html body .edge-pgrid > * { min-width: 0 !important; grid-column: auto; }
+@media (min-width: 768px) { html body .edge-pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+@media (min-width: 1200px) { html body .edge-pgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+.h-xl .text-ink-faint { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--persimmon); }
