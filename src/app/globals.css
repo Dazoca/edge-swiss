@@ -922,3 +922,22 @@ html body .edge-pgrid { gap: 36px 12px !important; padding-left: var(--page-x) !
 html body .edge-pgrid > * { background: transparent !important; outline: 0 !important; box-shadow: none !important; }
 @media (min-width: 768px) { html body .edge-pgrid { gap: 56px 24px !important; } }
 html body .edge-pc__worth { font-weight: 400 !important; font-synthesis: none; font-size: 18px; letter-spacing: -0.01em; }
+/* ───────── Gameplay v2 (2026-12-24) ───────── */
+.edge-game [data-stage] { background: #141414 !important; }
+.edge-game .eg-pindrop, .edge-game .eg-pinring { border-color: #f3f0e8 !important; }
+/* nudge pad: circular group, hairline */
+.edge-game [role="group"] { gap: 6px; }
+/* bottom sheet: round pick chips */
+.edge-game [data-sheet] [role="list"] button { background: #141414 !important; color: #f3f0e8 !important; }
+.edge-game [data-sheet] [role="list"] button.text-black { background: #e8572e !important; color: #fff !important; }
+/* practice + daily board */
+[data-board] { border-radius: 2px; }
+[data-lock] { border-radius: 999px; }
+[data-board] ~ div button[data-lock] { letter-spacing: -0.01em; }
+.eg-reveal__replay { border-radius: 999px; }
+/* Game sheet polish (2026-12-24) */
+.edge-game [data-sheet] a svg { display: none; }
+.edge-game [data-sheet] .justify-between > span:last-child { white-space: nowrap; }
+.edge-game .eg-pindrop { border-color: #f3f0e8 !important; }
+.edge-game [data-sheet] .font-mono { font-size: 14px; }
+.edge-game [data-sheet] svg { display: none; }

@@ -231,17 +231,17 @@ export function MobileGame(p: Props) {
       aria-modal="true"
       aria-label={"Spot the Ball · " + p.prizeName}
       data-stb-mobile
-      className="fixed inset-0 z-[100] flex flex-col bg-black text-white"
+      className="edge-game fixed inset-0 z-[100] flex flex-col bg-bone text-ink"
       style={{ height: "100dvh", paddingTop: "env(safe-area-inset-top)", paddingLeft: "env(safe-area-inset-left)", paddingRight: "env(safe-area-inset-right)" }}
     >
       {/* top bar */}
-      <div className="flex items-center gap-2 border-b border-white/15 px-1 py-1">
-        <button type="button" onClick={p.onClose} className={btn + " text-[22px]"} aria-label="Close game">✕</button>
+      <div className="flex items-center gap-1 border-b border-rule px-2 py-1.5">
+        <button type="button" onClick={p.onClose} className={btn + " rounded-full text-[20px] text-ink"} aria-label="Close game"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
         <div className="min-w-0 flex-1">
-          <p className="truncate font-display text-[16px] font-medium leading-tight">{p.prizeName}</p>
-          <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-white/60" aria-label={"Closes in " + compactCountdown(p.closesAt, now)}>{p.number} · {compactCountdown(p.closesAt, now)}</p>
+          <p className="truncate font-display text-[17px] font-medium leading-tight tracking-[-0.02em]">{p.prizeName}</p>
+          <p className="mt-0.5 text-[12px] leading-tight text-taupe tabular" aria-label={"Closes in " + compactCountdown(p.closesAt, now)}>Closes in {compactCountdown(p.closesAt, now)}</p>
         </div>
-        <p className="px-2 font-mono text-[15px] tabular-nums text-[#ff8a5c]" aria-label={picks.length + " of " + cap + " picks placed"} data-progress>{picks.length} / {cap}</p>
+        <p className="mr-2 rounded-full border border-ink/15 px-3 py-1 text-[13px] font-medium tabular text-ink" aria-label={picks.length + " of " + cap + " picks placed"} data-progress><span className="text-persimmon">{picks.length}</span> / {cap}</p>
       </div>
 
       {/* photo stage */}
@@ -290,7 +290,7 @@ export function MobileGame(p: Props) {
             className="pointer-events-none absolute left-0 top-0"
             aria-hidden="true"
           >
-            <span className={"absolute -left-[13px] -top-[13px] flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 font-mono text-[12px] font-bold " + (pk.id === editing ? "border-white bg-white text-black" : "border-white bg-[#e8552b] text-white") + (pk.id === justLocked ? " eg-pindrop" : "")}>{i + 1}</span>
+            <span className={"absolute -left-[13px] -top-[13px] flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 font-mono text-[12px] font-bold " + (pk.id === editing ? "border-[#e8572e] bg-[#e8572e] text-white" : "border-bone bg-ink text-bone") + (pk.id === justLocked ? " eg-pindrop" : "")}>{i + 1}</span>
             {pk.id === justLocked ? <span className="eg-pinring" aria-hidden="true" /> : null}
           </div>
         ))}
@@ -314,7 +314,7 @@ export function MobileGame(p: Props) {
         <p className="pointer-events-none absolute inset-x-3 top-2 text-center text-[13px] leading-5 text-white [text-shadow:0_1px_2px_#000]">{editing ? "Line up pick " + editingN + ", then move it here." : PLAY.mobileHint}</p>
         <span ref={coordsRef} className="pointer-events-none absolute bottom-2 left-2  bg-black/70 px-2 py-1 font-mono text-[12px] tabular-nums" data-coords>X – / Y –</span>
         <button type="button" onClick={() => setGrid((g) => !g)} aria-pressed={grid} className={btn + " absolute bottom-1 right-1 rounded bg-black/70 px-3 text-[13px]"}>Grid {grid ? "on" : "off"}</button>
-        {toast ? <p className="pointer-events-none absolute inset-x-6 top-12  bg-[#e8552b] px-3 py-2 text-center text-[14px] font-medium text-black motion-safe:animate-[stbpop_.3s_ease-out]">{toast}</p> : null}
+        {toast ? <p className="pointer-events-none absolute inset-x-6 top-14 rounded-full bg-ink px-4 py-2.5 text-center text-[14px] font-medium text-bone shadow-[0_8px_24px_rgba(0,0,0,.28)] motion-safe:animate-[stbpop_.3s_ease-out]">{toast}</p> : null}
       </div>
 
       {/* nudge pad + main action */}
@@ -338,19 +338,19 @@ export function MobileGame(p: Props) {
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           {editing ? (
             <div className="flex gap-1">
-              <button type="button" onClick={() => removePick(editing)} className={btn + " flex-1 rounded border border-white/30 text-[14px]"}>Delete pick {editingN}</button>
-              <button type="button" onClick={() => setEditing(null)} className={btn + " flex-1 rounded border border-white/30 text-[14px]"}>Cancel</button>
+              <button type="button" onClick={() => removePick(editing)} className={btn + " flex-1 rounded-full border border-ink/20 text-[14px] font-medium"}>Delete pick {editingN}</button>
+              <button type="button" onClick={() => setEditing(null)} className={btn + " flex-1 rounded-full border border-ink/20 text-[14px] font-medium"}>Cancel</button>
             </div>
           ) : null}
-          <button type="button" onClick={mainAction} disabled={mainDisabled} data-main className="min-h-[52px] w-full  bg-bone px-3 font-display text-[17px] font-semibold text-ink disabled:opacity-40">
+          <button type="button" onClick={mainAction} disabled={mainDisabled} data-main className="min-h-[52px] w-full rounded-full bg-ink px-4 font-display text-[17px] font-semibold tracking-[-0.01em] text-bone transition-opacity disabled:opacity-40">
             {mainLabel}
           </button>
-          <p className="mt-1.5 text-center text-[11px] leading-[14px] text-white/60">18+ · SA residents · <Link href="/responsible-play" className="underline">Play responsibly</Link></p>
+          <p className="mt-1.5 text-center text-[11px] leading-[14px] text-taupe">18+ · SA residents · <Link href="/responsible-play" className="underline">Play responsibly</Link></p>
         </div>
       </div>
 
       {/* bottom sheet */}
-      <div className="border-t border-white/15 bg-[#111]" style={{ paddingBottom: "env(safe-area-inset-bottom)" }} data-sheet={sheet ? "open" : "closed"}>
+      <div className="border-t border-rule bg-paper" style={{ paddingBottom: "env(safe-area-inset-bottom)" }} data-sheet={sheet ? "open" : "closed"}>
         <button
           type="button"
           aria-expanded={sheet}
@@ -360,7 +360,7 @@ export function MobileGame(p: Props) {
           onPointerUp={(e) => { if (swipe.current != null) { const d = e.clientY - swipe.current; if (d < -24) setSheet(true); if (d > 24) setSheet(false); } swipe.current = null; }}
           className="flex min-h-[44px] w-full flex-col items-center justify-center"
         >
-          <span className="h-1 w-10  bg-white/40" aria-hidden="true" />
+          <span className="h-1 w-10 rounded-full bg-ink/20" aria-hidden="true" />
           <span className="sr-only">{sheet ? "Hide order details" : "Show order details"}</span>
         </button>
         <div className="flex items-center gap-2 px-3 pb-2">
@@ -368,25 +368,25 @@ export function MobileGame(p: Props) {
             {Array.from({ length: cap }, (_, i) => {
               const pk = picks[i];
               return pk ? (
-                <span key={pk.id} role="listitem" className="shrink-0"><button type="button" onClick={() => focusPick(pk.id)} aria-label={"Pick " + (i + 1) + " at X " + pk.x + ", Y " + pk.y + ". Move or delete."} className={"flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full font-mono text-[14px] font-bold " + (pk.id === editing ? "bg-white text-black" : "bg-[#e8552b] text-white")}>{i + 1}</button></span>
+                <span key={pk.id} role="listitem" className="shrink-0"><button type="button" onClick={() => focusPick(pk.id)} aria-label={"Pick " + (i + 1) + " at X " + pk.x + ", Y " + pk.y + ". Move or delete."} className={"flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full font-mono text-[14px] font-bold " + (pk.id === editing ? "bg-[#e8572e] text-white" : "bg-ink text-bone")}>{i + 1}</button></span>
               ) : (
-                <span key={"e" + i} role="listitem" aria-label={"Pick " + (i + 1) + " not placed"} className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border-2 border-dashed border-white/40 font-mono text-[14px] text-white/50">{i + 1}</span>
+                <span key={"e" + i} role="listitem" aria-label={"Pick " + (i + 1) + " not placed"} className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-dashed border-ink/25 font-mono text-[14px] text-ink/40">{i + 1}</span>
               );
             })}
           </div>
-          <p className="shrink-0 font-mono text-[15px] tabular-nums" data-total>{rand(p.priced.totalCents)}</p>
+          <p className="shrink-0 text-[15px] font-medium tabular" data-total>{rand(p.priced.totalCents)}</p>
         </div>
         {sheet ? (
-          <div id="stb-sheet" className="space-y-2 border-t border-white/10 px-3 py-3 text-[15px]">
+          <div id="stb-sheet" className="space-y-2 border-t border-rule px-3 py-3 text-[15px]">
             <div className="flex justify-between"><span>Subtotal · {p.priced.qty} {p.priced.qty === 1 ? "ticket" : "tickets"}</span><span className="font-mono">{rand(p.priced.subtotalCents)}</span></div>
             {p.priced.discountCents > 0 && p.priced.tier ? (
-              <div className="flex justify-between text-[#ff8a5c]"><span>Bulk discount · {pct(p.priced.tier.percent)}</span><span className="font-mono">−{rand(p.priced.discountCents)}</span></div>
+              <div className="flex justify-between text-persimmon"><span>Bulk discount · {pct(p.priced.tier.percent)}</span><span className="font-mono">−{rand(p.priced.discountCents)}</span></div>
             ) : null}
             <div className="flex justify-between font-semibold"><span>Total</span><span className="font-mono">{rand(p.priced.totalCents)}</span></div>
             {p.priced.next ? (
-              <p className=" bg-white/10 px-3 py-2 text-[14px]">Add {p.priced.next.need} more {p.priced.next.need === 1 ? "ticket" : "tickets"} for {pct(p.priced.next.tier.percent)} off your order.</p>
+              <p className="rounded-2xl bg-paper-raised px-3 py-2 text-[14px]">Add {p.priced.next.need} more {p.priced.next.need === 1 ? "ticket" : "tickets"} for {pct(p.priced.next.tier.percent)} off your order.</p>
             ) : null}
-            <a href={p.editHref ?? "/cart"} className="flex min-h-[44px] items-center justify-center  border border-white/30">Edit basket</a>
+            <a href={p.editHref ?? "/cart"} className="flex min-h-[44px] items-center justify-center rounded-full border border-ink">Edit basket</a>
           </div>
         ) : null}
       </div>
