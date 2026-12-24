@@ -20,7 +20,7 @@ export const HOME = {
   heroTitle: "Spot the ball.",
   heroTurn: "Win the prize.",
   heroLead:
-    "Cars, gold, watches, travel, tech and cash. Choose a prize, study the match photo and mark where the centre of the ball was. The closest pick wins it.",
+    "Choose a prize. Mark where the ball was. The closest pick wins it.",
   prizeListLabel: "The prize list",
   prizeListTitle: "Prizes",
   prizeListTurn: "on offer",
@@ -30,29 +30,29 @@ export const HOME = {
   resultLabel: "Last result",
   closeTitle: "One ticket.",
   closeTurn: "One pick.",
-  closeLead: "Choose a prize. Mark where the ball was. Five judges decide. The closest pick in the competition wins the prize it was played for.",
+  closeLead: "Five judges decide. The closest pick wins the prize.",
 } as const;
 
 export const HOW_STEPS = [
   {
     n: "01",
     title: "Browse the prizes",
-    body: "One competition is open at a time, with many prizes in it: cars, gold, tech, travel, watches, art, cash and luxury. Choose the prize you want to play for.",
+    body: "One competition, many prizes. Pick the one you want to play for.",
   },
   {
     n: "02",
     title: "Add tickets to your basket",
-    body: "Each ticket is bought for one prize, at that prize's price, and is one pick on the competition's match photo. Mix prizes in one basket. Bulk discounts count every ticket in the basket: 3+ tickets 5% off, 5+ 10%, 10+ 15%.",
+    body: "A ticket is one pick, for one prize. 3+ tickets 5% off, 5+ 10%, 10+ 15%.",
   },
   {
     n: "03",
     title: "Place your picks",
-    body: "The ball is gone from the photo. Study it. Mark where its centre sat. Drag any pick to adjust it until you pay, inside the game.",
+    body: "The ball is gone from the photo. Mark where its centre sat.",
   },
   {
     n: "04",
     title: "Closest pick wins",
-    body: "Five experts mark the ball independently. The single closest pick in the whole competition wins, and it wins the prize that ticket was bought for.",
+    body: "Five experts mark the ball. The closest pick wins the prize.",
   },
 ] as const;
 
