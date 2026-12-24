@@ -105,7 +105,7 @@ export default async function Home() {
             </div>
           </div>
           <figure className="relative m-0 h-[82vh] w-full overflow-hidden field-ink">
-            <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" className="h-full w-full object-cover" />
+            <HeroVideo src="/video/hero-desktop.mp4" poster="/video/hero-desktop-poster.jpg" className="h-full w-full object-cover" />
             <figcaption className="absolute bottom-8 left-12 text-[14px]" style={{ color: "var(--bone)" }}>
               {leadName} · Worth {rand(leadValue).replace(".00", "")} · From {rand(minPrice)}
             </figcaption>
