@@ -678,6 +678,7 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 @media (min-width: 1024px) { .edge-pgrid5 { grid-template-columns: repeat(5, minmax(0,1fr)) !important; } }
 .edge-pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)) !important; gap: 16px !important; }
 @media (max-width: 767.98px) { .edge-pgrid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 12px !important; } }
+@media (min-width: 1024px) { .edge-pgrid { grid-template-columns: repeat(4, minmax(0,1fr)) !important; gap: 24px !important; } }
 .edge-pc { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--rule); background: var(--paper); transition: border-color 150ms; }
 .edge-pc:hover { border-color: var(--ink); }
 .edge-pc__img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; container-type: inline-size; display: flex; align-items: center; justify-content: center; background: var(--paper-sunk, #e8e7e2); }
@@ -843,6 +844,21 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-prail .edge-pc__btns .edge-pc__cta { min-height: 48px; margin: 0; font-size: 13px; }
 .edge-prail .edge-pc:hover .edge-pc__img img { transform: scale(1.03); }
 .edge-prail__hint { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+
+/* Shop grid carries the same borderless, photo-led card treatment as the home rail. */
+.edge-pgrid .edge-pc { border: 0; background: transparent; }
+.edge-pgrid .edge-pc__img { aspect-ratio: 4 / 5; }
+.edge-pgrid .edge-pc__body { padding: 14px 0 0; gap: 6px; }
+.edge-pgrid .edge-pc__name { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.08; letter-spacing: -0.02em; }
+.edge-pgrid .edge-pc__foot { border-top: 0; padding-top: 0; margin-top: 4px; }
+.edge-pgrid .edge-pc__tag { left: 10px; top: 10px; padding: 4px 8px; }
+.edge-pgrid .edge-pc__btns { grid-template-columns: 1fr; margin: 12px 0 0; }
+.edge-pgrid .edge-pc__btns .edge-pc__cta { min-height: 48px; margin: 0; font-size: 13px; }
+@media (max-width: 767.98px) {
+  .edge-pgrid .edge-pc__img { aspect-ratio: 4 / 5; }
+  .edge-pgrid .edge-pc__body { padding: 14px 0 0; }
+  .edge-pgrid .edge-pc__cta { margin: 0; }
+}
 
 /* Home bento: 1 featured prize (right, full height) + a 2x2 quadrant (left) of equal cells */
 .edge-bento { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; }
