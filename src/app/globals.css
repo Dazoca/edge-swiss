@@ -895,3 +895,5 @@ html body .edge-pgrid > * { min-width: 0 !important; grid-column: auto !importan
   .edge-bundle { aspect-ratio: auto; min-height: 140px; }
 }
 @media (prefers-reduced-motion: reduce) { .edge-sheet, .edge-sheet-scrim { transition-duration: 0ms !important; } }
+/* bigger home prize cards on phone */
+@media (max-width: 767.98px) { html body .edge-prail { grid-auto-columns: calc(100% - var(--page-x) * 2 - 16px); gap: 10px; } html body .edge-prail .edge-pc__img { aspect-ratio: 4 / 5; } html body .edge-prail .edge-pc__name { font-size: 24px; line-height: 1.15; } }
