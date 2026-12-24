@@ -64,7 +64,7 @@ export default async function Home() {
             <HeroVideo src="/video/hero.mp4" poster="/video/hero-poster.jpg" className="h-full w-full object-cover" />
             <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(23,22,20,.92) 0%, rgba(23,22,20,.78) 38%, rgba(23,22,20,.35) 62%, rgba(23,22,20,.1) 100%)" }} />
           </div>
-          <div className="relative mt-auto px-5 pb-6 pt-24">
+          <div className="relative mt-auto px-5 pt-24" style={{ paddingBottom: "calc(88px + env(safe-area-inset-bottom))" }}>
             <p className="label" style={{ color: "rgba(243,240,232,.8)" }}>
               Issue {live.number.replace(/^N°/, "")} · <span style={{ color: "var(--persimmon)" }}>●</span> Live · Closes {closes}
             </p>
