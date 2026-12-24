@@ -7,15 +7,7 @@ import { AccountLink } from "@/components/auth/AccountLink";
 import { HeaderHeight } from "./HeaderHeight";
 import { MobileMenu } from "./MobileMenu";
 
-const NAV_LEFT = [
-  { label: "Prizes", href: "/#prizes" },
-  { label: "How it works", href: "/how-it-works" },
-  { label: "Winners", href: "/winners" },
-];
-const NAV_RIGHT = [
-  { label: "Practice", href: "/practice" },
-  { label: "Daily", href: "/daily" },
-];
+const NAV: { label: string; href: string }[] = [];
 
 export async function Masthead({ current }: { current?: string }) {
   const link = (item: { label: string; href: string }) => {
@@ -50,22 +42,15 @@ export async function Masthead({ current }: { current?: string }) {
       </div>
 
       {/* Desktop: three columns, wordmark centred. */}
-      <div className="page hidden md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-x-6 md:py-5">
-        <nav aria-label="Main" className="justify-self-start">
-          <ul className="flex flex-nowrap gap-x-7 whitespace-nowrap">{NAV_LEFT.map(link)}</ul>
-        </nav>
-
-        <Link href="/" className="flex items-center justify-center gap-3 justify-self-center" aria-label="Edge Swiss home">
+      <div className="page relative hidden md:flex md:items-center md:justify-end md:gap-5 md:py-5">
+        <Link href="/" className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-3" aria-label="Edge Swiss home">
           <Logo className="edge-logo h-8 w-8 shrink-0" />
           <span className="whitespace-nowrap font-display text-[28px] font-semibold leading-none tracking-[-0.05em] text-ink">
             Edge Swiss
           </span>
         </Link>
 
-        <div className="flex items-center justify-self-end gap-5">
-          <nav aria-label="More">
-            <ul className="flex flex-nowrap gap-x-7 whitespace-nowrap">{NAV_RIGHT.map(link)}</ul>
-          </nav>
+        <div className="flex items-center gap-5">
           <AccountLink active={current === "/join" || current === "/account"} />
           <BasketLink prices={await priceMap()} tiers={await discountTiers()} />
         </div>

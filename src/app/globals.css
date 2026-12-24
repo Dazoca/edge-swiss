@@ -1255,3 +1255,20 @@ html body .edge-pc:has(.edge-pc__plus.is-added) .edge-pc__img { box-shadow: inse
 /* Sticky header is clear over the hero only; add a soft bone fade once the page moves so text never sits on text. */
 html body header[data-masthead] { backdrop-filter: blur(0px); transition: background-color 200ms ease, backdrop-filter 200ms ease; }
 html body header[data-masthead][data-scrolled] { background: rgba(243,240,232,.92) !important; backdrop-filter: saturate(1.1) blur(14px); -webkit-backdrop-filter: saturate(1.1) blur(14px); }
+/* Filters: single icon button + drawer (right panel on desktop, bottom sheet on phone) */
+.edge-filters-btn svg { display: block; }
+#prize-filter-sheet { border-radius: 0; }
+@media (min-width: 768px) {
+  #prize-filter-sheet { inset: 0 0 0 auto !important; width: 400px; max-height: none !important; border-top: 0 !important; border-left: 1px solid var(--rule, #d8d1c3); box-shadow: -24px 0 60px -30px rgba(20,20,20,.35); }
+  #prize-filter-sheet > div:first-child { padding-top: 20px; }
+}
+/* Price pill: "+ R20" side by side, always visible */
+html body .edge-pc__plus {
+  height: 38px !important; padding: 0 15px 0 12px; gap: 7px;
+  border-radius: 999px !important;
+  background: var(--bone, #f3f0e8) !important; color: #141414 !important;
+  font-size: 14px; font-weight: 500; letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+html body .edge-pc__plus > span:first-child { font-size: 17px; font-weight: 400; line-height: 1; }
+html body .edge-pc__plus.is-added { padding: 0 14px 0 11px; }

@@ -96,10 +96,6 @@ export default async function Home() {
             <div className="mt-10 flex items-end justify-between gap-8">
               <p className="lead max-w-[44ch]">{HOME.heroLead}</p>
               <div className="flex items-center gap-8">
-                <span className="tabular font-display text-[clamp(30px,3.2vw,46px)] font-semibold leading-none tracking-[-0.04em]">
-                  {`From ${rand(minPrice).replace(".00", "")}`}
-                  <span className="ml-2 font-mono text-[11px] font-normal uppercase tracking-[0.08em] text-ink-muted">a ticket</span>
-                </span>
                 <div className="hero-countdown" data-hero-countdown>
                   <Countdown to={live.closesAt} variant="blocks" />
                 </div>
