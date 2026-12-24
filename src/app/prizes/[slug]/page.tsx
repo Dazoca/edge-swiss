@@ -105,7 +105,7 @@ export default async function PrizePage({
       {(() => { const ld = prizeLd(prize, competition); return ld ? <JsonLd data={ld} /> : null; })()}
       <Masthead current="/prizes" />
       {live ? (
-        <div id="play" className="scroll-mt-24"><BuyBar slug={competition.slug} priceCents={competition.ticketPriceCents} closesAt={competition.closesAt} /></div>
+        <div id="play" className="scroll-mt-24"><BuyBar slug={competition.slug} priceCents={competition.ticketPriceCents} closesAt={competition.closesAt} name={`${prize.brand} ${prize.model}`} tiers={await discountTiers()} closesLabel={`Closes ${new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Africa/Johannesburg" }).format(new Date(competition.closesAt)).replace(",", " ·")}`} /></div>
       ) : null}
 
       <div>

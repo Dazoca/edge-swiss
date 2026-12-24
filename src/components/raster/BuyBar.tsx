@@ -3,17 +3,20 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { rand } from "@/lib/utils";
-import { basket, useBasket } from "@/lib/basket";
+import { useBasket } from "@/lib/basket";
+import { TicketSheet } from "@/components/basket/TicketSheet";
+import type { DiscountTier } from "@/lib/discount";
 
 /** Sticky buy bar: appears after the hero CTA scrolls away. */
 export function BuyBar({
   slug,
   priceCents,
-  closesAt, name }: {
+  closesAt, name, tiers, closesLabel }: {
   slug: string;
   priceCents: number;
-  closesAt: string; name?: string }) {
+  closesAt: string; name?: string; tiers?: DiscountTier[]; closesLabel?: string }) {
   const [show, setShow] = useState(false);
+  const [sheet, setSheet] = useState(false);
   const [time, setTime] = useState("");
   const inBasket = useBasket().items[slug] ?? 0;
 
@@ -62,11 +65,12 @@ export function BuyBar({
             <span className="whitespace-nowrap">View basket ({inBasket}) →</span>
           </Link>
         ) : (
-          <button type="button" onClick={() => basket.add(slug, 1)} className="flex h-[52px] flex-1 items-center justify-center bg-ink px-6 text-[16px] font-medium text-bone" tabIndex={show ? 0 : -1}>
+          <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" className="flex h-[52px] flex-1 items-center justify-center bg-ink px-6 text-[16px] font-medium text-bone" tabIndex={show ? 0 : -1}>
             <span className="whitespace-nowrap">Add ticket</span>
           </button>
         )}
       </div>
+      <TicketSheet open={sheet} onClose={() => setSheet(false)} slug={slug} name={name} priceCents={priceCents} tiers={tiers} closesLabel={closesLabel} />
     </div>
   );
 }
