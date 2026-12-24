@@ -1091,3 +1091,13 @@ section + section > .grid-12 > .col-span-4 + .col-span-4 { border-top: 0; }
   html body .hero-countdown [role="timer"] .label { color: rgba(243,240,232,.62) !important; }
 }
 html body .hero-countdown { margin-bottom: 4px; }
+/* Payment panel on cream (v2): quiet sheet, ink primary, persimmon accent line */
+.edge-pay { border-radius: 4px; }
+.edge-pay ul { border-top: 0; }
+.edge-pay li { border-color: var(--rule, #d8d1c3) !important; }
+.edge-pay [data-methods] button { text-transform: none !important; font-family: var(--font-text, inherit); }
+.edge-pay .meta, .edge-pay .label { color: var(--taupe, #6b665d); }
+.edge-pay input[type="checkbox"] { border-radius: 4px; }
+.edge-pay .tabular { font-variant-numeric: tabular-nums; }
+.edge-pay button[type="button"] .edge-press, .edge-pay .edge-press { border-radius: 999px; }
+@media (max-width: 767.98px) { .edge-pay { margin: 0 -2px; } }

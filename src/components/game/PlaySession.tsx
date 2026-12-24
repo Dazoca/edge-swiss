@@ -227,7 +227,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
           </div>
         </div>
 
-        <aside id="stb-pay" className={`field-ink p-6 lg:self-start ${stage === "place" ? "hidden md:block" : ""}`}>
+        <aside id="stb-pay" className={`edge-pay border border-rule bg-bone p-5 lg:self-start ${stage === "place" ? "hidden md:block" : ""}`}>
           {stage === "place" ? (
             <>
               <MetaLabel>{`Now playing · ${cur.number}`}</MetaLabel>
@@ -300,14 +300,16 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
             </>
           ) : (
             <>
-              <div className="flex items-baseline justify-between border-b border-rule pb-2">
+              <div className="flex items-baseline justify-between border-b border-rule pb-3">
                 <MetaLabel className="text-ink">Checkout</MetaLabel>
                 <button type="button" className="meta text-ink-muted underline underline-offset-4 hover:text-signal-ink" onClick={() => { setStage("place"); setNotice(false); setPayError(null); setIdem(newKey()); }}>
                   ← Adjust picks
                 </button>
               </div>
-              <p className="mt-4 font-display text-[28px] font-medium leading-[1.05] tracking-[-0.02em]">
-                {CHECKOUT.title} <span className="text-ink-faint">{CHECKOUT.turn}</span>
+              <p className="mt-5 font-display text-[30px] font-medium leading-[1.02] tracking-[-0.03em]">
+                {CHECKOUT.title}
+                <br />
+                <span className="accent text-persimmon">{CHECKOUT.turn}</span>
               </p>
 
               <ul className="mt-5 border-t border-rule">
@@ -329,7 +331,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
               </ul>
 
               <MetaLabel as="p" className="mt-5">Pay with</MetaLabel>
-              <div className="mt-2 grid grid-cols-3 gap-2" role="radiogroup" aria-label="Payment method">
+              <div className="mt-2 grid grid-cols-3 gap-2" role="radiogroup" data-methods aria-label="Payment method">
                 {CHECKOUT.methods.map((m, i) => (
                   <button
                     key={m}
@@ -337,7 +339,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
                     role="radio"
                     aria-checked={method === i}
                     onClick={() => setMethod(i)}
-                    className={`edge-press border px-2 py-3 font-mono text-[10px] uppercase tracking-[0.04em] transition-colors ${method === i ? "border-signal bg-signal text-on-signal" : "border-rule hover:border-ink"}`}
+                    className={`edge-press min-h-[48px] rounded-full border px-2 text-[12px] font-medium tracking-[-0.01em] transition-colors ${method === i ? "border-ink bg-ink text-bone" : "border-ink/20 text-ink hover:border-ink/50 hover:border-ink"}`}
                   >
                     {m}
                   </button>
@@ -345,12 +347,12 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
               </div>
 
               <label className="mt-5 flex items-start gap-3 text-[13px] leading-[18px]">
-                <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#2f4bff]" />
+                <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#1f3d2b]" />
                 <span>{CHECKOUT.confirm}</span>
               </label>
 
               <div className="mt-5">
-                <Button variant="signal" block disabled={!agree || busy || left > 0} onClick={pay}>
+                <Button variant="ink" block disabled={!agree || busy || left > 0} onClick={pay}>
                   {busy ? "Starting payment…" : left > 0 ? `Place ${left} more ${left === 1 ? "pick" : "picks"} first` : agree ? `${CTA.checkout.replace(" →", "")} · ${rand(total)} →` : "Tick the box to pay"}
                 </Button>
               </div>
