@@ -18,8 +18,8 @@ export function MobileTabBar() {
     { label: "Account", href: "/account", active: pathname.startsWith("/account") || pathname.startsWith("/join") },
   ];
 
-  // Hidden on the game screen, in checkout, and in the story viewer.
-  if (pathname.startsWith("/play/") || pathname.startsWith("/checkout")) return null;
+  // Hidden on the game screen, in checkout, and on a prize page (the sticky action bar replaces it).
+  if (pathname.startsWith("/play/") || pathname.startsWith("/checkout") || /^\/prizes\/[^/]+/.test(pathname)) return null;
 
   return (
     <nav

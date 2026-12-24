@@ -101,7 +101,7 @@ export default async function PrizePage({
 
   return (
     <PhotoViewerProvider photos={photos} label={competition.number} alt={`${prize.brand} ${prize.model}`}>
-    <div className="min-h-screen">
+    <div className="min-h-screen pb-[76px] md:pb-0">
       {(() => { const ld = prizeLd(prize, competition); return ld ? <JsonLd data={ld} /> : null; })()}
       <Masthead current="/prizes" />
       {live ? (

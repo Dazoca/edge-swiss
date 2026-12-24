@@ -3,6 +3,7 @@ import Image from "next/image";
 import { rand } from "@/lib/utils";
 import type { PlayRow } from "@/lib/data/rows";
 import { QuickAddButton } from "./QuickAddButton";
+import { QuickAddPlus } from "./QuickAddPlus";
 
 const closesFmt = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", timeZone: "Africa/Johannesburg" });
 
@@ -42,6 +43,7 @@ export function PrizeCard({ row, variant }: { row: PlayRow; ratio?: string; vari
           <span className={`edge-pc__tag meta${row.live ? " is-live" : ""}`}>
             {row.live ? "Live" : "Opens soon"}
           </span>
+          {row.live ? <QuickAddPlus row={row} /> : null}
         </div>
         <div className="edge-pc__body">
           <div className="meta flex justify-between gap-3 text-ink-muted">

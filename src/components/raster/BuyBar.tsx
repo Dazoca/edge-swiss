@@ -18,10 +18,8 @@ export function BuyBar({
   const inBasket = useBasket().items[slug] ?? 0;
 
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 620);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    // design.md v2: the action bar is on screen as soon as the prize page loads; it never scrolls away.
+    setShow(true);
   }, []);
 
   useEffect(() => {
@@ -44,30 +42,30 @@ export function BuyBar({
 
   return (
     <div
-      className={`edge-sticky border-b-2 border-ink transition-transform duration-300 ${
-        show ? "translate-y-0" : "-translate-y-full"
+      className={`edge-sticky transition-transform duration-200 ${
+        show ? "translate-y-0" : "translate-y-full"
       }`}
-      style={{ position: "fixed", top: 0, left: 0, right: 0 }}
+      style={{
+        position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 45,
+        background: "var(--bone)", borderTop: "1px solid var(--rule)",
+        paddingBottom: "env(safe-area-inset-bottom, 0px)",
+      }}
       aria-hidden={!show}
     >
-      <div className="bg-heat px-5 py-3 text-on-heat md:px-12">
-        <div className="grid-12 items-center">
-          <p className="meta col-span-2 whitespace-nowrap text-on-heat md:col-span-4">
-            <span className="hidden sm:inline">{name ?? "Live now"} · </span>Closes in <span className="tabular">{time}</span>
-          </p>
-          <div className="col-span-2 flex items-center justify-end gap-4 md:col-span-8">
-            <p className="edge-legal-line hidden whitespace-nowrap !text-on-heat md:block">18+ · SA residents · <Link href="/responsible-play" tabIndex={show ? 0 : -1}>Play responsibly</Link></p>
-            {inBasket > 0 ? (
-              <Link href="/cart" className="inline-flex h-11 items-center gap-2 border border-signal bg-signal px-4 label text-[11px] text-on-signal transition-colors hover:bg-[#1f36d6]" tabIndex={show ? 0 : -1}>
-                <span className="whitespace-nowrap">View basket · {inBasket} →</span>
-              </Link>
-            ) : (
-              <button type="button" onClick={() => basket.add(slug, 1)} className="inline-flex h-11 items-center gap-2 border border-signal bg-signal px-4 label text-[11px] text-on-signal transition-colors hover:bg-[#1f36d6]" tabIndex={show ? 0 : -1}>
-                <span className="whitespace-nowrap">Add to basket<span className="hidden sm:inline"> · {rand(priceCents)} a ticket</span> →</span>
-              </button>
-            )}
-          </div>
+      <div className="flex items-center justify-between gap-4 px-5 py-3 md:px-12">
+        <div className="min-w-0">
+          <p className="text-[14px] leading-tight text-ink">{`From ${rand(priceCents)}`}</p>
+          <p className="label mt-1 whitespace-nowrap">Closes in <span className="tabular">{time}</span></p>
         </div>
+        {inBasket > 0 ? (
+          <Link href="/cart" className="flex h-[52px] flex-1 items-center justify-center bg-ink px-6 text-[16px] font-medium text-bone" tabIndex={show ? 0 : -1}>
+            <span className="whitespace-nowrap">View basket ({inBasket}) →</span>
+          </Link>
+        ) : (
+          <button type="button" onClick={() => basket.add(slug, 1)} className="flex h-[52px] flex-1 items-center justify-center bg-ink px-6 text-[16px] font-medium text-bone" tabIndex={show ? 0 : -1}>
+            <span className="whitespace-nowrap">Add ticket</span>
+          </button>
+        )}
       </div>
     </div>
   );
