@@ -1,19 +1,8 @@
 @import "tailwindcss";
 @import "../../styles/tokens.css";
 
-/* Edge Swiss web ground: white-leaning paper.
-   Raster's paper (#edece8) is tuned for print. On screen it reads as a warm
-   beige that fights photographs. These overrides keep the structure and
-   contrast ratios but lift the ground to near-white. */
-:root, [data-theme="paper"] {
-  --paper: #ffffff;
-  --paper-raised: #f6f5f3;
-  --paper-sunk: #efefec;
-  --rule: #d6d6d2;
-  --rule-faint: #eaeae6;
-  --ink-muted: #5f5e5a;
-  --ink-faint: #8d8c87;
-}
+/* Edge Swiss ground is BONE (#f3f0e8), set in styles/tokens.css per design.md.
+   The earlier white-lift override is gone: bone is the brand paper. */
 [data-theme="graphite"] {
   --paper: #0f0f10;
   --paper-raised: #1a1a1b;
@@ -82,6 +71,8 @@ body {
 .label { font: var(--text-label); letter-spacing: 0.06em; text-transform: uppercase; }
 .meta { font: var(--text-meta); letter-spacing: 0.04em; text-transform: uppercase; }
 .nav-link { letter-spacing: 0.06em; }
+/* design.md: one italic serif word per headline, persimmon on bone. Large type only. */
+.accent { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--persimmon); }
 .meta-l { font: var(--text-meta-l); letter-spacing: 0.02em; }
 .tabular { font-variant-numeric: tabular-nums; }
 
