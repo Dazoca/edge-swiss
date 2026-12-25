@@ -1,6 +1,7 @@
 import { catalogue } from "./index";
 import type { DiscountTier } from "@/lib/discount";
 import { prizeField, uploadedImages } from "@/lib/brand";
+import { isStudioPrize } from "@/lib/studio";
 import type { FieldTone } from "@/components/motion/PrizeField";
 
 /**
@@ -41,6 +42,8 @@ export async function playRows(): Promise<PlayRow[]> {
   return offers.flatMap((c) => {
     const p = prizes.find((x) => x.slug === c.prizeSlug);
     if (!p) return [];
+    // Studio-hero rule: only prizes shot on seamless are shown on the live site.
+    if (!isStudioPrize(uploadedImages(p.images)[0])) return [];
     const f = prizeField(p.slug, p);
     return [{
       slug: c.slug,

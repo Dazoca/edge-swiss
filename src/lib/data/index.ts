@@ -2,6 +2,8 @@ import { cache } from "react";
 import { FIXTURE_OFFERS, FIXTURE_PERIOD, PRIZES } from "./store";
 import type { Offer, Period, Prize } from "./types";
 import { parseTiers } from "@/lib/discount";
+import { uploadedImages } from "@/lib/brand";
+import { isStudioPrize } from "@/lib/studio";
 
 const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -103,6 +105,8 @@ export const catalogue = cache(async (): Promise<Catalogue> => {
       .flatMap((l) => {
         const p = byId.get(l.prize_id);
         if (!p) return [];
+        // Studio-hero rule: the live catalogue lists only prizes shot on seamless.
+        if (!isStudioPrize(uploadedImages(p.images)[0])) return [];
         return [{
           slug: p.slug,
           prizeSlug: p.slug,

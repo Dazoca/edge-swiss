@@ -9,6 +9,7 @@ import { Lines } from "@/components/motion/Lines";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { PRIZES } from "@/lib/copy";
 import type { PlayRow } from "@/lib/data/rows";
+import { gridEditionFor, type GridEdition } from "@/lib/grid-edition";
 
 const TYPE_LABEL: Record<string, string> = {
   car: "Cars", gold: "Gold", tech: "Tech", travel: "Travel", watch: "Watches", art: "Art", cash: "Cash", luxury: "Luxury",
@@ -149,6 +150,17 @@ function PrizeGridView({ rows, period, bare, sp }: GridProps & { sp: Pick<URLSea
     return out;
   };
   const list = apply(price, type, sort);
+  // The grid re-typesets once a day (see lib/grid-edition.ts). Stable during a visit.
+  const [edition] = useState<GridEdition>(() => gridEditionFor());
+  const isLead = (i: number, n: number, e: GridEdition) => {
+    if (n <= 3) return i === 0;
+    switch (e) {
+      case "A": return i === 0;
+      case "B": return i === 0 || i === 1;
+      case "C": return false;
+      case "D": return i === 0;
+    }
+  };
   const activeCount = (price !== "all" ? 1 : 0) + (type !== "all" ? 1 : 0) + (sort !== "featured" ? 1 : 0);
   const filtersActive = activeCount > 0;
   const clear = () => router.push(pathname, { scroll: false });
@@ -282,12 +294,15 @@ function PrizeGridView({ rows, period, bare, sp }: GridProps & { sp: Pick<URLSea
             <button type="button" onClick={clear} className="meta min-h-[44px] rounded-full border border-ink px-5 hover:bg-paper-sunk">Clear filters</button>
           </div>
         ) : (
-          <div className="edge-pgrid">
-            {list.map((r, i) => (
-              <div key={r.slug} className={i === 0 && list.length > 3 ? "edge-pgrid__lead" : undefined}>
-                <PrizeCard row={r} index={i + 1} variant={i === 0 && list.length > 3 ? "feature" : undefined} />
-              </div>
-            ))}
+          <div className="edge-pgrid" data-edition={edition}>
+            {list.map((r, i) => {
+              const lead = isLead(i, list.length, edition);
+              return (
+                <div key={r.slug} className={lead ? "edge-pgrid__lead" : undefined}>
+                  <PrizeCard row={r} index={i + 1} variant={lead ? "feature" : undefined} />
+                </div>
+              );
+            })}
           </div>
         )}
         {list.length ? <PlayResponsibly className="mt-6" /> : null}
