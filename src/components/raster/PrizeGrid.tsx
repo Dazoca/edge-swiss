@@ -150,9 +150,9 @@ function PrizeGridView({ rows, period, bare, sp }: GridProps & { sp: Pick<URLSea
     return out;
   };
   const list = apply(price, type, sort);
-  // Edition D: one tall lead at 01 (see lib/grid-edition.ts).
+  // Edition D: a tall lead tile, repeated down the grid (see lib/grid-edition.ts).
   const edition: GridEdition = gridEditionFor();
-  const isLead = (i: number, n: number) => i === 0 && n > 3;
+  const isLead = (i: number, n: number) => n > 3 && i % 5 === 0;
   const activeCount = (price !== "all" ? 1 : 0) + (type !== "all" ? 1 : 0) + (sort !== "featured" ? 1 : 0);
   const filtersActive = activeCount > 0;
   const clear = () => router.push(pathname, { scroll: false });
