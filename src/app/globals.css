@@ -1605,10 +1605,3 @@ html body .edge-pc__kind { letter-spacing: .06em; text-transform: uppercase; fon
 /* The stepper keeps its intrinsic width inside a basket line so the price shares its row. */
 html body .edge-bline__qty { width: auto !important; min-height: 0 !important; }
 
-/* ───────── Grid editions (2026-12-25) ─────────
-   The grid re-typesets once a day: see lib/grid-edition.ts. Only the tile sizes change. */
-/* Edition C: no lead — the full grid, with every fifth tile wide. */
-html body .edge-pgrid[data-edition="C"] > :nth-child(5n) { grid-column: span 2; }
-@media (max-width: 767.98px) {
-  html body .edge-pgrid[data-edition="C"] > :nth-child(5n) .edge-pc__img { aspect-ratio: 16 / 9 !important; }
-}

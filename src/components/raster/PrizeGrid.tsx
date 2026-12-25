@@ -150,17 +150,9 @@ function PrizeGridView({ rows, period, bare, sp }: GridProps & { sp: Pick<URLSea
     return out;
   };
   const list = apply(price, type, sort);
-  // The grid re-typesets once a day (see lib/grid-edition.ts). Stable during a visit.
-  const [edition] = useState<GridEdition>(() => gridEditionFor());
-  const isLead = (i: number, n: number, e: GridEdition) => {
-    if (n <= 3) return i === 0;
-    switch (e) {
-      case "A": return i === 0;
-      case "B": return i === 0 || i === 1;
-      case "C": return false;
-      case "D": return i === 0;
-    }
-  };
+  // Edition D: one tall lead at 01 (see lib/grid-edition.ts).
+  const edition: GridEdition = gridEditionFor();
+  const isLead = (i: number, n: number) => i === 0 && n > 3;
   const activeCount = (price !== "all" ? 1 : 0) + (type !== "all" ? 1 : 0) + (sort !== "featured" ? 1 : 0);
   const filtersActive = activeCount > 0;
   const clear = () => router.push(pathname, { scroll: false });
@@ -296,7 +288,7 @@ function PrizeGridView({ rows, period, bare, sp }: GridProps & { sp: Pick<URLSea
         ) : (
           <div className="edge-pgrid" data-edition={edition}>
             {list.map((r, i) => {
-              const lead = isLead(i, list.length, edition);
+              const lead = isLead(i, list.length);
               return (
                 <div key={r.slug} className={lead ? "edge-pgrid__lead" : undefined}>
                   <PrizeCard row={r} index={i + 1} variant={lead ? "feature" : undefined} />
