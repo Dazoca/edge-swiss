@@ -20,7 +20,7 @@ const FOCAL: Record<string, string> = {
 };
 
 /** Photo-led prize card. Body links to the prize page; below it "Add ticket" opens the quick-add popup and "View prize" opens the prize page. */
-export function PrizeCard({ row, variant }: { row: PlayRow; ratio?: string; variant?: "feature" | "small" }) {
+export function PrizeCard({ row, variant, index }: { row: PlayRow; ratio?: string; variant?: "feature" | "small"; index?: number }) {
   const feature = variant === "feature";
   const href = `/prizes/${row.prizeSlug}`;
   const size = Math.min(22, 90 / Math.max(3, row.word.length));
@@ -54,14 +54,15 @@ export function PrizeCard({ row, variant }: { row: PlayRow; ratio?: string; vari
           ) : (
             <span className="edge-pc__word" style={{ fontSize: `${size}cqw` }}>{row.word}</span>
           )}
+          {index ? <span className="edge-pc__no" aria-hidden>{String(index).padStart(2, "0")}</span> : null}
           {!row.live ? <span className="edge-pc__flag">Opens soon</span> : new Date(row.closesAt).getTime() - Date.now() < 48 * 3600e3 ? <span className="edge-pc__flag is-hot">Closing soon</span> : null}
           {row.live ? <QuickAddPlus row={row} /> : null}
         </div>
         <div className="edge-pc__body">
           <p className="edge-pc__kind">{row.kind}</p>
           <h3 className="edge-pc__name">{row.prizeName}</h3>
-          {row.valueCents > 0 ? <p className="edge-pc__worth">Worth {rand(row.valueCents).replace(".00", "")}</p> : null}
-          <p className="edge-pc__meta tabular">From {rand(row.priceCents).replace(".00", "")} · Closes {closesFmt.format(new Date(row.closesAt))}</p>
+          {row.valueCents > 0 ? <p className="edge-pc__worth">{rand(row.valueCents).replace(".00", "")}</p> : null}
+          <p className="edge-pc__meta tabular">From {rand(row.priceCents).replace(".00", "")}</p>
         </div>
       </Link>
       {row.live ? (

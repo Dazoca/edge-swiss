@@ -1382,3 +1382,112 @@ html body .edge-stage button[aria-pressed="true"] { background: var(--bone, #f3f
   html body .edge-pc__photo--alt { transition: none !important; }
   html body .edge-pc:hover .edge-pc__photo--alt { transform: none; }
 }
+
+/* ───────── Bottom chrome clearance (2026-12-25) ─────────
+   On phones the tab bar (64px + safe area) and the home-indicator safe area live at the
+   bottom edge. Anything pinned to the bottom must clear both, or its button sits under
+   the tab bar on real iPhones. */
+@media (max-width: 767.98px) {
+  :root { --chrome-b: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  /* Root stays full-bleed so the scrim covers the whole screen; the sheet itself
+     stops at the tab bar and the scrim continues underneath it. */
+  /* The tab bar is hidden while the sheet is open, so the sheet runs to the very
+     bottom edge and the safe area lives in its foot. */
+  html body .edge-sheet { bottom: 0 !important; max-height: calc(100svh - 24px) !important; }
+  html body .edge-sheet__foot { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important; }
+  html body .edge-sheet-scrim { bottom: 0 !important; }
+  html body .edge-sheet__foot { padding-bottom: 12px; }
+  html body .edge-sheet__body { padding-bottom: 4px; }
+  html body .edge-sheet__close { top: 4px; right: 4px; }
+  html body .edge-sheet__handle { margin-top: 10px; }
+  html body .edge-sticky[style*="fixed"] { bottom: var(--chrome-b) !important; padding-bottom: 0 !important; }
+  html body [data-testid="push-ask"] { bottom: calc(var(--chrome-b) + 12px) !important; right: 16px !important; }
+}
+
+/* While the ticket sheet is open on a phone, the tab bar steps aside so the dimmed
+   page reads as one layer and the sheet's button never sits over the nav. */
+body:has(.edge-sheet-root) nav[aria-label="Primary"] { visibility: hidden; }
+
+/* ───────── Luxury prize layout (2026-12-25) ───────── */
+/* Collection index: a quiet mono plate number on the photograph. */
+.edge-pc__no {
+  position: absolute; left: 12px; top: 12px; z-index: 2;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em;
+  color: rgba(243,240,232,.92); text-shadow: 0 1px 6px rgba(20,20,20,.45);
+}
+.edge-pc__flag { top: 10px; left: 10px; }
+.edge-pc__no + .edge-pc__flag { left: auto; right: 10px; top: 10px; }
+
+/* Grid: full-bleed tiles meeting at hairline rules, no gap. */
+@media (max-width: 767.98px) {
+  html body .edge-pgrid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 1px !important; background: var(--rule) !important; margin-inline: calc(-1 * var(--page-x)) !important; padding-left: 0 !important; padding-right: 0 !important; }
+  /* Every sixth tile spans both columns as a wide plate. */
+  html body .edge-pgrid > :nth-child(6n) { grid-column: span 2; }
+  html body .edge-pgrid > :nth-child(6n) .edge-pc__img { aspect-ratio: 16 / 9 !important; }
+  /* Lead tile: a full-bleed hero above the grid. */
+  html body .edge-pgrid > .edge-pgrid__lead { grid-column: 1 / -1 !important; }
+  html body .edge-pgrid > .edge-pgrid__lead .edge-pc { display: flex; flex-direction: column; }
+  html body .edge-pgrid > .edge-pgrid__lead .edge-pc__img { aspect-ratio: 4 / 5 !important; min-height: 0 !important; }
+  html body .edge-pgrid > .edge-pgrid__lead .edge-pc__name { font-size: 30px !important; line-height: 1.02 !important; letter-spacing: -.03em; }
+  html body .edge-pgrid > .edge-pgrid__lead .edge-pc__worth { font-size: 22px; }
+}
+
+/* Worth as a serif figure, the house price tag. */
+html body .edge-pc__worth {
+  font-family: var(--font-display) !important; font-style: normal; font-weight: 500;
+  font-size: 19px; letter-spacing: -.02em; line-height: 1.15;
+}
+/* Cards get air: more room between the plate and its caption. */
+html body .edge-pc__body { padding-top: 16px !important; padding-bottom: 18px !important; }
+html body .edge-pc__kind { letter-spacing: .06em; text-transform: uppercase; font-size: 10px; }
+
+/* Prize page restraint: the worth is the one serif figure on the page. */
+.edge-pr-worth__num {
+  font-family: var(--font-display); font-weight: 500; font-size: 26px; letter-spacing: -.03em;
+  line-height: 1; margin-right: 2px;
+}
+@media (max-width: 767.98px) {
+  /* Countdown on the prize page: smaller numerals, tighter, so it reads as a line, not a billboard. */
+  html body .edge-pr-count .tabular,
+  html body .edge-pr-count [class*="text-\[40px\]"] { font-size: 24px !important; letter-spacing: -.03em !important; }
+  html body .edge-pr-count .label { margin-top: 4px !important; font-size: 10px !important; }
+  html body .edge-pr-count { margin-top: 28px; }
+  html body .edge-pr-count > div { gap: 4px !important; }
+  html body .edge-pr-count > div > div { padding-top: 8px !important; }
+  /* Facts: one compact ruled block, not a tall table. */
+  html body .edge-facts > div { padding: 10px 0 !important; font-size: 14px !important; }
+  html body .edge-facts { margin-top: 32px !important; }
+  /* Gallery tall and full-bleed. */
+  html body .edge-photos { aspect-ratio: 4 / 5; }
+}
+
+/* Phone grid, final word: bone tiles on hairline rules, captions directly under the
+   photograph (no cream block), quiet caption scale. Lead tile above the grid. */
+@media (max-width: 767.98px) {
+  html body .edge-pgrid { background: var(--rule) !important; gap: 1px !important; }
+  html body .edge-pgrid > * { background: var(--bone) !important; padding: 0 0 20px !important; }
+  html body .edge-pgrid > *:hover { background: var(--bone) !important; }
+  html body .edge-pgrid .edge-pc__body { padding: 14px 12px 0 !important; gap: 0 !important; }
+  html body .edge-pgrid .edge-pc__kind {
+    font-family: var(--font-mono); font-size: 10px !important; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--taupe) !important; line-height: 1.4;
+  }
+  html body .edge-pgrid .edge-pc__name {
+    font-family: var(--font-display) !important; font-weight: 500 !important;
+    font-size: 17px !important; line-height: 1.18 !important; letter-spacing: -.02em !important;
+    margin-top: 6px !important;
+  }
+  html body .edge-pgrid .edge-pc__worth {
+    font-family: var(--font-display) !important; font-weight: 500 !important;
+    font-size: 17px !important; letter-spacing: -.02em !important; margin-top: 8px !important;
+  }
+  html body .edge-pgrid .edge-pc__meta { font-size: 13px !important; margin-top: 6px !important; color: var(--taupe); }
+  /* The plus button stays, always visible on touch (no hover to reveal it). */
+  html body .edge-pgrid .edge-pc__plus { opacity: 1 !important; }
+  /* Lead tile caption matches the tiles: bone, larger name. */
+  html body .edge-pgrid > .edge-pgrid__lead { background: var(--bone) !important; }
+  html body .edge-pgrid > .edge-pgrid__lead .edge-pc__body { padding: 20px 20px 0 !important; }
+  html body .edge-pgrid > .edge-pgrid__lead .edge-pc__name { font-size: 30px !important; margin-top: 8px !important; }
+  html body .edge-pgrid > .edge-pgrid__lead .edge-pc__worth { font-size: 24px !important; margin-top: 10px !important; }
+  html body .edge-pgrid > .edge-pgrid__lead .edge-pc__meta { font-size: 14px !important; }
+}

@@ -156,13 +156,13 @@ export default async function PrizePage({
                 <br />
                 <span className="accent">{prize.model}</span>
               </h1>
-              <p className="mt-4 text-[17px] leading-[1.4] text-ink lg:hidden">
-                Worth <span className="tabular">{rand(prize.rrpCents)}</span>
+              <p className="edge-pr-worth mt-4 text-[17px] leading-[1.4] text-ink lg:hidden">
+                <span className="edge-pr-worth__num">{rand(prize.rrpCents).replace(".00", "")}</span>
                 <span className="text-taupe"> · From <span className="tabular">{rand(competition.ticketPriceCents)}</span> a ticket</span>
               </p>
 
               {live ? (
-                <div className="mt-8 lg:hidden">
+                <div className="edge-pr-count mt-8 lg:hidden">
                   <p className="label">Closes in</p>
                   <div className="mt-3">
                     <Countdown to={competition.closesAt} variant="blocks" />

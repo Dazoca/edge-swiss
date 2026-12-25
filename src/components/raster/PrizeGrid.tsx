@@ -285,7 +285,7 @@ function PrizeGridView({ rows, period, bare, sp }: GridProps & { sp: Pick<URLSea
           <div className="edge-pgrid">
             {list.map((r, i) => (
               <div key={r.slug} className={i === 0 && list.length > 3 ? "edge-pgrid__lead" : undefined}>
-                <PrizeCard row={r} />
+                <PrizeCard row={r} index={i + 1} variant={i === 0 && list.length > 3 ? "feature" : undefined} />
               </div>
             ))}
           </div>
