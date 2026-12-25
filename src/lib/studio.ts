@@ -19,6 +19,7 @@ const NON_STUDIO_HEROES = new Set([
   "/prizes/candle-lantern-hand.jpg",
   "/prizes/sand-vial.jpg",
   "/prizes/mokoro-boat.jpg",
+  "/prizes/atelier-07-woodencup.jpg",
   // interior detail (no studio shot of the car exists yet)
   "/prizes/w123-interior.jpg",
 ]);
