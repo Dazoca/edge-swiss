@@ -1491,3 +1491,20 @@ html body .edge-pc__kind { letter-spacing: .06em; text-transform: uppercase; fon
   html body .edge-pgrid > .edge-pgrid__lead .edge-pc__worth { font-size: 24px !important; margin-top: 10px !important; }
   html body .edge-pgrid > .edge-pgrid__lead .edge-pc__meta { font-size: 14px !important; }
 }
+
+/* Hero: "or take the cash" is a supporting line, set smaller than the headline so the
+   hero does not grow a third full-size line. Baseline-aligned, same colour and tracking. */
+.edge-h1-cash {
+  display: block;
+  font-size: 0.46em;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin-top: 0.22em;
+}
+@media (min-width: 768px) {
+  .edge-h1-cash { font-size: 0.4em; margin-top: 0.18em; }
+}
+
+/* Space the cash line clear of the italic "prize" descender; keep it tight to the left edge. */
+.edge-h1-cash { margin-top: 0.34em; }
+@media (min-width: 768px) { .edge-h1-cash { margin-top: 0.26em; } }
