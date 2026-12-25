@@ -16,6 +16,27 @@ import { priceOrder, type DiscountTier } from "@/lib/discount";
 import { DiscountRows } from "./Discount";
 import { PointsRow, usePointsRedemption } from "./PointsToggle";
 
+/**
+ * Basket, Hermès-style (2026-12-25): a quiet step bar across the top, the basket itself
+ * in one lifted card, and a right-hand column of small cards for totals and house notes.
+ */
+function Steps({ step }: { step: 1 | 2 | 3 }) {
+  const items = ["Cart", "Checkout", "Confirmation"];
+  return (
+    <ol className="edge-steps" aria-label="Basket progress">
+      {items.map((label, i) => {
+        const n = (i + 1) as 1 | 2 | 3;
+        return (
+          <li key={label} data-done={n < step ? "" : undefined} data-current={n === step ? "" : undefined}>
+            <span className="edge-steps__dot" aria-hidden />
+            <span className="edge-steps__label">{label}</span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: DiscountTier[] }) {
   const b = useBasket();
   const ready = useHydrated();
@@ -33,94 +54,102 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
   const total = priced.totalCents;
   const points = usePointsRedemption(total);
   const payable = member ? points.r.totalCents : total;
+  const empty = ready && lines.length === 0;
 
   return (
-    <section className="page border-b border-rule">
-      <div className="grid-12 min-h-[520px] pt-6 pb-16">
-        <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-          <MetaLabel className="text-ink">{"Your basket"}</MetaLabel>
-          <MetaLabel>{ready ? `${tickets} ${tickets === 1 ? "ticket" : "tickets"}` : ""}</MetaLabel>
-        </div>
+    <section className="edge-basket">
+      <div className="edge-basket__inner">
+        <Steps step={1} />
 
-        {!ready ? null : lines.length === 0 ? (
-          <>
-          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-7">
-            <h1 className="h-xl">
-              {CART.emptyTitle} <span className="text-ink-faint">{CART.emptyTurn}</span>
-            </h1>
-            <p className="mt-8 max-w-[44ch] text-[17px] leading-[26px] text-ink-muted">{CART.emptyLead}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Button href="/#prizes" variant="signal">See the prizes →</Button>
-              <TextLink href="/account/entries">View your entries →</TextLink>
-            </div>
-          </div>
-          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-5">
-          </div>
-          </>
-        ) : (
-          <>
-            <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-7">
-              <h1 className="display-l">
-                {CART.title} <span className="accent">{CART.turn}</span>
-              </h1>
+        <div className="edge-basket__grid">
+          <div className="edge-basket__main edge-lift">
+            {!ready ? null : empty ? (
+              <div className="edge-basket__empty">
+                <svg aria-hidden width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="miter"><path d="M4.5 8.75h15l-1.4 11.5H5.9z" /><path d="M8.75 8.75V7a3.25 3.25 0 0 1 6.5 0v1.75" /></svg>
+                <p className="edge-basket__emptytitle">Your basket is empty</p>
+                <Link href="/#prizes" className="edge-basket__emptycta">Continue shopping</Link>
+                <p className="mt-6 max-w-[34ch] text-center text-[14px] leading-[1.5] text-taupe">{CART.emptyLead}</p>
+                <TextLink href="/account/entries" className="mt-4">View your entries →</TextLink>
+              </div>
+            ) : (
+              <>
+                <div className="edge-basket__head">
+                  <MetaLabel className="text-ink">Your basket</MetaLabel>
+                  <MetaLabel>{tickets} {tickets === 1 ? "ticket" : "tickets"}</MetaLabel>
+                </div>
 
-              <ul className="mt-8 border-t border-rule md:mt-10">
-                {lines.map((r) => {
-                  const qty = b.items[r.slug];
-                  return (
-                    <li key={r.slug} className="grid grid-cols-[96px_minmax(0,1fr)] gap-x-4 border-b border-rule py-5 md:grid-cols-[120px_minmax(0,1fr)] md:gap-x-6 md:py-6">
-                      <Link href={`/prizes/${r.prizeSlug}`} className="relative block aspect-[3/4] overflow-hidden rounded-[2px] bg-[#e2dbcb]" aria-label={r.prizeName}>
-                        {r.photo ? <Image src={r.photo} alt="" fill sizes="120px" className="object-cover" /> : null}
-                      </Link>
-                      <div className="flex min-w-0 flex-col">
-                        <div className="flex items-start justify-between gap-3">
-                          <MetaLabel>{r.number}</MetaLabel>
-                          <button type="button" className="-mr-1 -mt-1 inline-flex h-8 items-center rounded-full px-2 text-[13px] text-taupe transition-colors hover:text-ink" onClick={() => basket.remove(r.slug)} aria-label={`Remove ${r.prizeName}`}>Remove</button>
-                        </div>
-                        <Link href={`/prizes/${r.prizeSlug}`} className="mt-1 font-display text-[20px] font-medium leading-[1.15] tracking-[-0.02em] md:text-[26px]">{r.prizeName}</Link>
-                        <p className="mt-1 text-[13px] leading-[18px] text-taupe">Worth {randShort(r.valueCents)} · {rand(r.priceCents)} a ticket</p>
-                        <div className="mt-auto flex items-end justify-between gap-3 pt-4">
-                          <div className="edge-qty flex items-center gap-1 rounded-full border border-ink/15 bg-bone px-1">
-                            <button type="button" className="edge-press flex h-9 w-9 items-center justify-center rounded-full text-[18px] text-ink hover:bg-ink hover:text-bone" aria-label={`Remove one ${r.prizeName} ticket`} onClick={() => basket.setQty(r.slug, qty - 1)}>−</button>
-                            <span key={qty} className="edge-tick tabular w-8 text-center text-[16px] font-medium">{qty}</span>
-                            <button type="button" className="edge-press flex h-9 w-9 items-center justify-center rounded-full text-[18px] text-ink hover:bg-ink hover:text-bone" aria-label={`Add one ${r.prizeName} ticket`} onClick={() => basket.add(r.slug, 1)}>+</button>
+                <ul className="edge-basket__lines">
+                  {lines.map((r) => {
+                    const qty = b.items[r.slug];
+                    return (
+                      <li key={r.slug} className="edge-bline">
+                        <Link href={`/prizes/${r.prizeSlug}`} className="edge-bline__img" aria-label={r.prizeName}>
+                          {r.photo ? <Image src={r.photo} alt="" fill sizes="(min-width: 900px) 140px, 96px" className="object-cover" /> : null}
+                        </Link>
+                        <div className="edge-bline__body">
+                          <div className="edge-bline__top">
+                            <MetaLabel>{r.number}</MetaLabel>
+                            <button type="button" className="edge-bline__remove" onClick={() => basket.remove(r.slug)} aria-label={`Remove ${r.prizeName}`}>Remove</button>
                           </div>
-                          <p className="tabular text-[17px] font-medium tracking-[-0.01em]">{rand(qty * r.priceCents)}</p>
+                          <Link href={`/prizes/${r.prizeSlug}`} className="edge-bline__name">{r.prizeName}</Link>
+                          <p className="edge-bline__meta">Worth {randShort(r.valueCents)} · {rand(r.priceCents)} a ticket</p>
+                          <div className="edge-bline__foot">
+                            <div className="edge-qty edge-bline__qty">
+                              <button type="button" aria-label={`Remove one ${r.prizeName} ticket`} onClick={() => basket.setQty(r.slug, qty - 1)}>−</button>
+                              <span key={qty} className="edge-tick tabular">{qty}</span>
+                              <button type="button" aria-label={`Add one ${r.prizeName} ticket`} onClick={() => basket.add(r.slug, 1)}>+</button>
+                            </div>
+                            <p className="edge-bline__price tabular">{rand(qty * r.priceCents)}</p>
+                          </div>
                         </div>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
+                      </li>
+                    );
+                  })}
+                </ul>
 
-              <div className="mt-5">
-                <TextLink href="/#prizes">Add another prize →</TextLink>
+                <div className="edge-basket__more">
+                  <TextLink href="/#prizes">Add another prize →</TextLink>
+                </div>
+              </>
+            )}
+          </div>
+
+          <aside className="edge-basket__side">
+            {empty ? null : (
+            <div className="edge-lift edge-basket__card">
+              <MetaLabel className="text-ink">Order summary</MetaLabel>
+              <div className="mt-4 flex items-baseline justify-between text-[15px]">
+                <span className="text-taupe">{tickets} {tickets === 1 ? "ticket" : "tickets"} · {lines.length} {lines.length === 1 ? "prize" : "prizes"}</span>
               </div>
+              <DiscountRows priced={priced} className="mt-2" />
+              {member ? <PointsRow afterBulkCents={total} className="mt-2 border-t border-rule pt-2" showToPay /> : null}
+              <div className="edge-basket__total">
+                <span className="text-[15px] font-medium">Total</span>
+                <span key={payable} className="edge-tick tabular edge-basket__figure">{rand(payable)}</span>
+              </div>
+              <div className="mt-5">
+                <Button href={needsAccount ? "/join?next=/play" : "/play"} variant="signal" block>Proceed to play →</Button>
+              </div>
+              {needsAccount ? <p className="mt-3 text-[13px] leading-[18px] text-ink" data-gate-note>{CART.needAccount}</p> : null}
+              <p className="mt-2 text-[13px] leading-[18px] text-taupe">{CART.next}</p>
+            </div>
+            )}
+
+            <div className="edge-lift edge-basket__card">
+              <MetaLabel className="text-ink">House notes</MetaLabel>
+              <dl className="edge-basket__notes">
+                <div><dt>Skill, not chance</dt><dd>Five independent experts mark the ball.</dd></div>
+                <div><dt>Refunded in full</dt><dd>If a competition closes before your payment lands.</dd></div>
+                <div><dt>18+ · South Africa</dt><dd>Play responsibly. Support is free.</dd></div>
+              </dl>
             </div>
 
-            <aside className="col-span-4 mt-10 md:col-span-6 lg:col-span-4 lg:col-start-9 lg:mt-8 lg:self-start lg:sticky lg:top-28">
-              <div className="edge-summary rounded-[2px] border border-rule bg-bone p-5 md:p-6">
-                <MetaLabel className="text-ink">Order summary</MetaLabel>
-                <div className="mt-4 flex items-baseline justify-between text-[15px]">
-                  <span className="text-taupe">{tickets} {tickets === 1 ? "ticket" : "tickets"} · {lines.length} {lines.length === 1 ? "prize" : "prizes"}</span>
-                </div>
-                <DiscountRows priced={priced} className="mt-2" />
-                {member ? <PointsRow afterBulkCents={total} className="mt-2 border-t border-rule pt-2" showToPay /> : null}
-                <div className="mt-4 flex items-baseline justify-between border-t border-rule pt-4">
-                  <span className="text-[15px] font-medium">Total</span>
-                  <span key={payable} className="edge-tick tabular font-display text-[34px] font-medium leading-none tracking-[-0.03em]">{rand(payable)}</span>
-                </div>
-                <div className="mt-5">
-                  <Button href={needsAccount ? "/join?next=/play" : "/play"} variant="signal" block>Proceed to play →</Button>
-                </div>
-                {needsAccount ? <p className="mt-3 text-[13px] leading-[18px] text-ink" data-gate-note>{CART.needAccount}</p> : null}
-                <p className="mt-2 text-[13px] leading-[18px] text-taupe">{CART.next}</p>
-              </div>
-              <PaymentTrust className="mt-5" />
+            <div className="edge-basket__card edge-basket__card--plain">
+              <PaymentTrust />
               <PlayResponsibly className="mt-3" />
-            </aside>
-          </>
-        )}
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
   );

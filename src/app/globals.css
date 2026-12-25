@@ -1508,3 +1508,99 @@ html body .edge-pc__kind { letter-spacing: .06em; text-transform: uppercase; fon
 /* Space the cash line clear of the italic "prize" descender; keep it tight to the left edge. */
 .edge-h1-cash { margin-top: 0.34em; }
 @media (min-width: 768px) { .edge-h1-cash { margin-top: 0.26em; } }
+
+/* ───────── Basket, Hermès-style (2026-12-25) ─────────
+   A quiet step bar, the basket in one lifted card, a side column of small cards. */
+.edge-basket { padding: 20px 0 72px; }
+.edge-basket__inner { padding-inline: var(--page-x, 20px); max-width: 1340px; margin-inline: auto; }
+
+/* Step bar: three hairline stops, CART filled. */
+.edge-steps { display: grid; grid-template-columns: repeat(3, 1fr); position: relative; margin: 8px 0 28px; padding: 0; list-style: none; }
+.edge-steps::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 1px; background: var(--rule); }
+.edge-steps li { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.edge-steps li:first-child { align-items: flex-start; }
+.edge-steps li:last-child { align-items: flex-end; }
+.edge-steps__dot { width: 9px; height: 9px; border-radius: 999px; border: 1px solid var(--rule); background: var(--bone); position: relative; z-index: 1; }
+.edge-steps li[data-current] .edge-steps__dot { background: var(--ink); border-color: var(--ink); }
+.edge-steps li[data-done] .edge-steps__dot { background: var(--ink); border-color: var(--ink); }
+.edge-steps__label { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--taupe); }
+.edge-steps li[data-current] .edge-steps__label { color: var(--ink); }
+
+/* Layout: basket left, cards right. */
+.edge-basket__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+@media (min-width: 1024px) {
+  .edge-basket__grid { grid-template-columns: minmax(0, 1fr) 400px; gap: 24px; align-items: start; }
+}
+
+/* The lifted card: a soft off-bone panel, no border, hairline only where it separates rows. */
+.edge-lift { background: #faf8f2; box-shadow: 0 1px 0 rgba(20,20,20,.03), 0 18px 40px -32px rgba(20,20,20,.28); }
+.edge-basket__main { padding: 22px 20px 24px; min-height: 320px; }
+@media (min-width: 768px) { .edge-basket__main { padding: 28px 32px 32px; } }
+
+.edge-basket__head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+
+/* Line items */
+.edge-basket__lines { list-style: none; margin: 0; padding: 0; }
+.edge-bline { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+@media (min-width: 768px) { .edge-bline { grid-template-columns: 132px minmax(0, 1fr); gap: 24px; padding: 26px 0; } }
+.edge-bline__img { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #e6e0d3; }
+.edge-bline__body { display: flex; flex-direction: column; min-width: 0; }
+.edge-bline__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.edge-bline__remove { font-family: var(--font-text, inherit); font-size: 13px; color: var(--taupe); background: none; border: 0; padding: 0; cursor: pointer; transition: color 150ms; }
+.edge-bline__remove:hover { color: var(--ink); }
+.edge-bline__name { margin-top: 6px; font-family: var(--font-display); font-weight: 500; font-size: 21px; line-height: 1.12; letter-spacing: -.02em; color: var(--ink); }
+@media (min-width: 768px) { .edge-bline__name { font-size: 27px; } }
+.edge-bline__meta { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--taupe); }
+.edge-bline__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 16px; }
+.edge-bline__price { font-family: var(--font-display); font-weight: 500; font-size: 21px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+
+/* Quantity stepper: hairline pill, ink on hover. */
+.edge-bline__qty { display: inline-flex; align-items: center; gap: 2px; border: 1px solid rgba(20,20,20,.16); border-radius: 999px; padding: 2px; }
+.edge-bline__qty button { width: 34px; height: 34px; border-radius: 999px; border: 0; background: none; color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; transition: background 150ms, color 150ms; }
+.edge-bline__qty button:hover { background: var(--ink); color: var(--bone); }
+.edge-bline__qty span { width: 32px; text-align: center; font-size: 16px; font-weight: 500; }
+
+.edge-basket__more { margin-top: 18px; }
+
+/* Empty state: centred, like a boutique. */
+.edge-basket__empty { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 380px; padding: 32px 16px; text-align: center; color: var(--ink); }
+.edge-basket__emptytitle { margin-top: 14px; font-size: 17px; }
+.edge-basket__emptycta { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 16px; padding: 0 26px; background: var(--ink); color: var(--bone); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-family: var(--font-mono); }
+
+/* Side column */
+.edge-basket__side { display: flex; flex-direction: column; gap: 20px; }
+.edge-basket__card { padding: 22px 20px 24px; }
+@media (min-width: 768px) { .edge-basket__card { padding: 24px 26px 26px; } }
+.edge-basket__card--plain { background: transparent; box-shadow: none; padding: 0; }
+.edge-basket__total { display: flex; align-items: baseline; justify-content: space-between; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.edge-basket__figure { font-family: var(--font-display); font-weight: 500; font-size: 34px; line-height: 1; letter-spacing: -.03em; }
+.edge-basket__notes { margin: 12px 0 0; }
+.edge-basket__notes > div { padding: 12px 0; border-top: 1px solid var(--rule); }
+.edge-basket__notes dt { font-size: 14px; color: var(--ink); }
+.edge-basket__notes dd { margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--taupe); }
+
+@media (max-width: 767.98px) {
+  .edge-basket { padding-bottom: 48px; }
+  .edge-bsteps, .edge-steps { margin-bottom: 20px; }
+}
+
+/* Basket polish: step labels centre under their stops on every width; phone label size. */
+.edge-steps li:first-child, .edge-steps li:last-child { align-items: center; }
+@media (max-width: 767.98px) {
+  .edge-steps__label { font-size: 9px; letter-spacing: .06em; }
+  .edge-steps { margin-bottom: 18px; }
+}
+/* keep the price clear of the stepper on phone */
+@media (max-width: 767.98px) {
+  .edge-bline__foot { flex-wrap: wrap; row-gap: 10px; }
+  .edge-bline__price { margin-left: auto; }
+}
+
+/* Phone: price and stepper share one row always — price pinned right, stepper left. */
+@media (max-width: 767.98px) {
+  .edge-bline__foot { flex-wrap: nowrap; align-items: center; }
+  .edge-bline__price { margin-left: auto; font-size: 20px; }
+}
+
+/* The stepper keeps its intrinsic width inside a basket line so the price shares its row. */
+html body .edge-bline__qty { width: auto !important; min-height: 0 !important; }
