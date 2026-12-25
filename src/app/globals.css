@@ -1605,3 +1605,28 @@ html body .edge-pc__kind { letter-spacing: .06em; text-transform: uppercase; fon
 /* The stepper keeps its intrinsic width inside a basket line so the price shares its row. */
 html body .edge-bline__qty { width: auto !important; min-height: 0 !important; }
 
+
+/* ───────── Prize grid rhythm (2026-12-25) ─────────
+   Three blocks alternate down the grid: lead LEFT + 4, then two plain rows of 4,
+   then 4 + lead RIGHT. See lib/grid-edition.ts for the cycle maths. */
+/* Right-hand lead: the block is the lead + the FOUR tiles before it. Those four are
+   packed into the left two columns (2 per row over two rows) so the lead sits beside
+   them on the right. Target them by their position in the 18-tile cycle (12-15). */
+@media (min-width: 1200px) {
+  /* Dense packing lets the lead fill the gap beside its pairs (it comes after them in DOM). */
+  html body .edge-pgrid { grid-auto-flow: row dense !important; }
+  html body .edge-pgrid > .edge-pgrid__lead[data-block="right"] { grid-column: 3 / span 2 !important; grid-row: span 2 !important; }
+  /* The four tiles directly before a right lead are packed into the left two
+     columns so the lead sits beside them on the right. Each pair is two rows deep. */
+  html body .edge-pgrid > .edge-pgrid__pair { grid-column: 1 / span 1 !important; }
+  html body .edge-pgrid > .edge-pgrid__pair + .edge-pgrid__pair { grid-column: 2 / span 1 !important; }
+  html body .edge-pgrid > .edge-pgrid__pair ~ .edge-pgrid__pair ~ .edge-pgrid__pair { grid-column: 1 / span 1 !important; }
+  html body .edge-pgrid > .edge-pgrid__pair ~ .edge-pgrid__pair ~ .edge-pgrid__pair ~ .edge-pgrid__pair { grid-column: 2 / span 1 !important; }
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  html body .edge-pgrid > .edge-pgrid__lead[data-block="right"] { grid-column: 2 / span 2 !important; }
+}
+/* On a phone every lead runs full width, left or right alike. */
+@media (max-width: 767.98px) {
+  html body .edge-pgrid > .edge-pgrid__lead[data-block="right"] { grid-column: 1 / -1 !important; }
+}

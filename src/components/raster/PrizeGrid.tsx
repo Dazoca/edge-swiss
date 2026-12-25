@@ -9,7 +9,7 @@ import { Lines } from "@/components/motion/Lines";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { PRIZES } from "@/lib/copy";
 import type { PlayRow } from "@/lib/data/rows";
-import { gridEditionFor, type GridEdition } from "@/lib/grid-edition";
+import { gridEditionFor, gridBlockFor, isBeforeRightLead, type GridEdition } from "@/lib/grid-edition";
 
 const TYPE_LABEL: Record<string, string> = {
   car: "Cars", gold: "Gold", tech: "Tech", travel: "Travel", watch: "Watches", art: "Art", cash: "Cash", luxury: "Luxury",
@@ -150,9 +150,7 @@ function PrizeGridView({ rows, period, bare, sp }: GridProps & { sp: Pick<URLSea
     return out;
   };
   const list = apply(price, type, sort);
-  // Edition D: a tall lead tile, repeated down the grid (see lib/grid-edition.ts).
   const edition: GridEdition = gridEditionFor();
-  const isLead = (i: number, n: number) => n > 3 && i % 5 === 0;
   const activeCount = (price !== "all" ? 1 : 0) + (type !== "all" ? 1 : 0) + (sort !== "featured" ? 1 : 0);
   const filtersActive = activeCount > 0;
   const clear = () => router.push(pathname, { scroll: false });
@@ -288,10 +286,16 @@ function PrizeGridView({ rows, period, bare, sp }: GridProps & { sp: Pick<URLSea
         ) : (
           <div className="edge-pgrid" data-edition={edition}>
             {list.map((r, i) => {
-              const lead = isLead(i, list.length);
+              const block = gridBlockFor(i, list.length);
+              const beforeRight = isBeforeRightLead(i, list.length);
               return (
-                <div key={r.slug} className={lead ? "edge-pgrid__lead" : undefined}>
-                  <PrizeCard row={r} index={i + 1} variant={lead ? "feature" : undefined} />
+                <div
+                  key={r.slug}
+                  className={block ? "edge-pgrid__lead" : beforeRight ? "edge-pgrid__pair" : undefined}
+                  data-block={block ?? undefined}
+                  data-pair={beforeRight ? "" : undefined}
+                >
+                  <PrizeCard row={r} index={i + 1} variant={block ? "feature" : undefined} />
                 </div>
               );
             })}
