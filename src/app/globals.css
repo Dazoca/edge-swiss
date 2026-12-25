@@ -903,7 +903,7 @@ html body .bg-heat, html body .bg-signal { background-color: #ebe6da !important;
 /* premium prize card (2026-12-24) */
 html body .edge-pc { border: 0 !important; background: transparent !important; box-shadow: none !important; }
 html body .edge-pc__img, html body .edge-pgrid > * .edge-pc__img, html body .edge-prail .edge-pc__img { aspect-ratio: 4 / 5 !important; background: #e6e0d3; }
-html body .edge-pc__img img { transition: transform 900ms cubic-bezier(.2,.7,.2,1); }
+html body .edge-pc__img img { transition: transform 1400ms cubic-bezier(.2,.7,.2,1); }
 html body .edge-pc:hover .edge-pc__img img { transform: scale(1.03); }
 html body .edge-pc__tag { display: none !important; }
 .edge-pc__flag { position: absolute; left: 12px; top: 12px; z-index: 2; padding: 6px 11px; border-radius: 999px; background: rgba(243,240,232,.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 12px; font-weight: 500; color: #141414; }
@@ -1371,7 +1371,7 @@ html body .edge-stage button[aria-pressed="true"] { background: var(--bone, #f3f
 
 /* Prize card hover: swap to the second photo. Touch devices keep the first. */
 @media (hover: hover) and (pointer: fine) {
-  html body .edge-pc__photo { transition: opacity 420ms ease, transform 900ms cubic-bezier(.2,.7,.2,1); }
+  html body .edge-pc__photo { transition: opacity 750ms ease, transform 1400ms cubic-bezier(.2,.7,.2,1); }
   html body .edge-pc__photo--alt { opacity: 0; z-index: 1; }
   html body .edge-pc:hover .edge-pc__photo--alt,
   html body .edge-pc:focus-within .edge-pc__photo--alt { opacity: 1; transform: scale(1.03); }
