@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { PunchStrip } from "@/components/graphics/PunchStrip";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button, TextLink } from "@/components/raster/Button";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Countdown } from "@/components/raster/Countdown";
@@ -39,6 +39,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
   const [agree, setAgree] = useState(false);
   const [notice, setNotice] = useState(false);
   const [gameOpen, setGameOpen] = useState(false);
+  const [advanced, setAdvanced] = useState<string | null>(null);
   const isMobile = useIsMobile();
   const points = usePointsChoice();
 
@@ -104,6 +105,25 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
   const redemption = points.on && points.data ? redeem(points.balance, priced.totalCents, points.data.settings) : null;
   const total = priced.totalCents - (redemption?.cents ?? 0);
   const nextOpen = lines.find((r) => r.slug !== cur.slug && picksOf(r.slug).length < qty(r.slug));
+  const curDone = curPicks.length >= qty(cur.slug);
+  // Auto-advance: once every pick for the current prize is placed, move to the next
+  // prize in the basket and tell the player what happened.
+  const nextSlug = nextOpen?.slug;
+  const nextName = nextOpen?.prizeName;
+  useEffect(() => {
+    if (stage !== "place" || !curDone || !nextSlug) return;
+    const t = setTimeout(() => {
+      setActive(nextSlug);
+      setSelected(null);
+      setAdvanced(nextName ?? "next prize");
+    }, 900);
+    return () => clearTimeout(t);
+  }, [curDone, nextSlug, nextName, stage, cur.slug]);
+  useEffect(() => {
+    if (!advanced) return;
+    const t = setTimeout(() => setAdvanced(null), 4200);
+    return () => clearTimeout(t);
+  }, [advanced]);
 
   const pay = async () => {
     setBusy(true);
@@ -134,6 +154,12 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
           <p className="text-[15px] leading-5">{wantedMissing.prizeName} is not in your basket yet.</p>
           <AddToBasket slug={wantedMissing.slug} size="sm" quiet />
         </div>
+      ) : null}
+
+      {advanced ? (
+        <p role="status" className="mb-3 rounded-full bg-ink px-4 py-2.5 text-center text-[14px] font-medium text-bone shadow-[0_8px_24px_rgba(0,0,0,.2)]">
+          All picks placed for this prize · now on {advanced}
+        </p>
       ) : null}
 
       <div className="flex overflow-x-auto border-b-2 border-ink" role="tablist" aria-label="Prizes in your basket">
@@ -204,7 +230,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
         />
       ) : null}
 
-      <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] edge-playgrid">
         <div className="hidden md:block">
           <SpotTheBall
             key={cur.slug}

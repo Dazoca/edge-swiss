@@ -1630,3 +1630,43 @@ html body .edge-bline__qty { width: auto !important; min-height: 0 !important; }
 @media (max-width: 767.98px) {
   html body .edge-pgrid > .edge-pgrid__lead[data-block="right"] { grid-column: 1 / -1 !important; }
 }
+
+/* ───────── Play: the photo takes the whole screen (2026-12-25) ─────────
+   Desktop keeps the game controls (pin / line / undo / zoom) and the pay button in view,
+   but the match image itself runs edge to edge and the order panel floats over it. */
+@media (min-width: 768px) {
+  /* the play grid stops being a 2-column grid: the stage is the page */
+  html body .edge-playgrid { display: block !important; position: relative; margin-top: 0 !important; }
+  html body .edge-playgrid > div:first-child { position: relative; }
+  /* the stage runs the full viewport height, edge to edge */
+  html body .edge-stage {
+    height: calc(100svh - 57px) !important;
+    width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+  }
+  /* the order panel floats over the photo, on the right edge, and scrolls on its own.
+     It stops short of the bottom so the stage controls (pin/line/undo, zoom, grid)
+     stay reachable. */
+  html body .edge-playgrid > .edge-pay {
+    position: fixed !important;
+    right: 20px !important;
+    top: 77px !important;
+    bottom: 20px !important;
+    width: 340px !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    z-index: 30 !important;
+    border: 1px solid var(--rule) !important;
+    background: var(--bone) !important;
+    box-shadow: 0 24px 60px -30px rgba(20, 20, 20, .55) !important;
+  }
+  /* the dock that carries the pay button keeps a little room beside the panel */
+  html body .edge-playgrid > .edge-pay { border-radius: 2px !important; }
+  /* the stage's bottom controls sit in the strip below the panel */
+  html body .edge-stage .absolute.bottom-3 { bottom: 8px !important; }
+  /* the meta line under the stage would fall below the fold now that the photo
+     is full-screen; the same detail lives in the order panel. */
+  html body .edge-playgrid > div:first-child > .mt-3 { display: none !important; }
+}
