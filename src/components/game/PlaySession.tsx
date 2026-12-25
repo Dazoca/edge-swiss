@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { PunchStrip } from "@/components/graphics/PunchStrip";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, TextLink } from "@/components/raster/Button";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Countdown } from "@/components/raster/Countdown";
@@ -42,6 +42,38 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
   const [advanced, setAdvanced] = useState<string | null>(null);
   const isMobile = useIsMobile();
   const points = usePointsChoice();
+
+  // Auto-advance: once every pick for the current prize is placed, move to the next
+  // prize in the basket and say so. These hooks must sit above the early returns
+  // below — React runs hooks in the same order on every render, and an early return
+  // would skip them (error #310). The inputs are pushed in through `auto` state.
+  const [auto, setAuto] = useState<{ key: string; done: boolean; slug: string | null; name: string | null }>({ key: "", done: false, slug: null, name: null });
+  useEffect(() => {
+    // Never auto-advance while the phone game dialog is open: it remounts on prize
+    // change and the player would lose their place mid-pick. The dialog offers its
+    // own "Next prize" action instead.
+    if (stage !== "place" || gameOpen || !auto.done || !auto.slug) return;
+    const t = setTimeout(() => {
+      setActive(auto.slug as string);
+      setSelected(null);
+      setAdvanced(auto.name ?? "next prize");
+    }, 900);
+    return () => clearTimeout(t);
+  }, [auto, stage, gameOpen]);
+  useEffect(() => {
+    if (!advanced) return;
+    const t = setTimeout(() => setAdvanced(null), 4200);
+    return () => clearTimeout(t);
+  }, [advanced]);
+  // The body of the component (below the early returns) computes whether this prize
+  // is done and which prize is next. It writes those into this ref, and the effect
+  // right above re-runs when the ref's key changes.
+  const autoIn = useRef<{ key: string; done: boolean; slug: string | null; name: string | null }>({ key: "", done: false, slug: null, name: null });
+  useEffect(() => {
+    const v = autoIn.current;
+    if (auto.key === v.key) return;
+    setAuto({ ...v });
+  });
 
   if (!ready || !memberReady) return <div className="min-h-[60vh]" />;
 
@@ -106,24 +138,8 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
   const total = priced.totalCents - (redemption?.cents ?? 0);
   const nextOpen = lines.find((r) => r.slug !== cur.slug && picksOf(r.slug).length < qty(r.slug));
   const curDone = curPicks.length >= qty(cur.slug);
-  // Auto-advance: once every pick for the current prize is placed, move to the next
-  // prize in the basket and tell the player what happened.
-  const nextSlug = nextOpen?.slug;
-  const nextName = nextOpen?.prizeName;
-  useEffect(() => {
-    if (stage !== "place" || !curDone || !nextSlug) return;
-    const t = setTimeout(() => {
-      setActive(nextSlug);
-      setSelected(null);
-      setAdvanced(nextName ?? "next prize");
-    }, 900);
-    return () => clearTimeout(t);
-  }, [curDone, nextSlug, nextName, stage, cur.slug]);
-  useEffect(() => {
-    if (!advanced) return;
-    const t = setTimeout(() => setAdvanced(null), 4200);
-    return () => clearTimeout(t);
-  }, [advanced]);
+  const autoKey = `${curDone ? 1 : 0}|${nextOpen?.slug ?? ""}|${cur.slug}`;
+  autoIn.current = { key: autoKey, done: curDone, slug: nextOpen?.slug ?? null, name: nextOpen?.prizeName ?? null };
 
   const pay = async () => {
     setBusy(true);
