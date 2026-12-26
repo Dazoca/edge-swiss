@@ -2192,3 +2192,27 @@ html body header[data-masthead][data-scrolled][data-nav="dark"] {
   border-bottom-color: rgba(243, 240, 232, .14) !important;
 }
 
+
+
+/* ───────── Paper grain (2026-12-26) ─────────
+   A fixed, whisper-thin noise over the whole page so the bone ground reads as stock,
+   not flat hex. Same fractalNoise tile the prize photos use. Multiply blend keeps it
+   in the pigment, 4% opacity — visible as tooth, never as texture. */
+html body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: .085;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23p)'/></svg>");
+  background-size: 160px 160px;
+  background-repeat: repeat;
+}
+/* On a dark field the grain should lighten rather than darken: screen blend. */
+html body[data-theme="graphite"]::after { mix-blend-mode: screen; opacity: .035; }
+@media (prefers-reduced-transparency: reduce) {
+  html body::after { display: none; }
+}
+
