@@ -2484,3 +2484,62 @@ html body .edge-step-item:hover::after { width: 100%; }
   html body .edge-step-num { align-self: start; }
 }
 
+
+
+/* ───────── How it works: a drawing per step, tighter copy (2026-12-26) ─────────
+   Each row is now numeral → copy → drawing, so the page says the same thing in half the
+   words and gives the eye something to land on. The drawings are line work in the
+   site's own weight, tinted deep green, and they draw themselves in as the row arrives. */
+@media (min-width: 768px) {
+  html body .edge-step-item {
+    grid-template-columns: 92px minmax(0, 1fr) minmax(150px, 200px) !important;
+    align-items: start;
+  }
+}
+@media (min-width: 1024px) {
+  html body .edge-step-item {
+    grid-template-columns: 140px minmax(0, 1fr) 240px !important;
+    gap-x: 3rem !important;
+  }
+}
+html body .edge-step-visual {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  color: var(--green, #1f3a2e);
+  opacity: .9;
+}
+/* the drawing arrives with the row: each of its paths draws in, staggered */
+@media (prefers-reduced-motion: no-preference) {
+  html body .edge-step-visual * {
+    opacity: 0;
+    animation: edge-step-draw 620ms cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  html body .edge-step-item[data-in] .edge-step-visual * { animation-play-state: running; }
+  html body .edge-step-visual *:nth-child(1) { animation-delay: 40ms; }
+  html body .edge-step-visual *:nth-child(2) { animation-delay: 110ms; }
+  html body .edge-step-visual *:nth-child(3) { animation-delay: 180ms; }
+  html body .edge-step-visual *:nth-child(4) { animation-delay: 250ms; }
+  html body .edge-step-visual *:nth-child(5) { animation-delay: 320ms; }
+  html body .edge-step-visual *:nth-child(n+6) { animation-delay: 380ms; }
+  @keyframes edge-step-draw {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .edge-step-visual * { opacity: 1; animation: none; }
+}
+
+
+
+/* The copy column was capped at 44ch while the column itself is wide, leaving a gutter of
+   empty space. Let the text use its column and align the drawing to the row's baseline. */
+html body .edge-step-item > div > p { max-width: 52ch !important; }
+html body .edge-step-visual { align-self: start; margin-top: 4px; }
+@media (min-width: 768px) {
+  html body .edge-step-item { align-items: start; }
+  /* the numeral sits a touch higher so it aligns with the title cap-height */
+  html body .edge-step-num { margin-top: -6px; }
+}
+

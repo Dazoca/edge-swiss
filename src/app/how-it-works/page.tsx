@@ -9,6 +9,7 @@ import { Footer } from "@/components/raster/Footer";
 import { HOW_IT_WORKS } from "@/lib/copy";
 import { Pitch } from "@/components/graphics/Pitch";
 import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
+import { StepVisual } from "@/components/graphics/StepVisual";
 
 export const metadata = {
   title: "How it works",
@@ -31,37 +32,37 @@ const STEPS = [
   {
     n: "01",
     title: "Choose your prizes.",
-    body: "One competition runs at a time, with many prizes in it: cars, gold, tech, travel, watches, art, cash and luxury. It is open for a fixed window. When the window closes, judging begins.",
+    body: "One competition at a time, many prizes in it. Cars, gold, tech, travel, watches, art, cash.",
     tag: "Browse",
   },
   {
     n: "02",
-    title: "Add tickets to your basket.",
-    body: "Each ticket is bought for one prize, at that prize's ticket price. Every ticket is a pick on the same match photo. Mix prizes in one basket, then proceed to play.",
+    title: "Add tickets.",
+    body: "Each ticket is one pick on the same match photo, bought at that prize's ticket price. Mix prizes freely.",
     tag: "Basket",
   },
   {
     n: "03",
     title: "Place your picks.",
-    body: "The ball is removed from a real match photograph. Zoom in and mark where you believe its centre sat. Drag or nudge any pick until you pay.",
+    body: "The ball is removed from a real match photograph. Zoom in and mark where its centre sat. Nudge until you pay.",
     tag: "Play",
   },
   {
     n: "04",
     title: "Pay once. Lock everything.",
-    body: "You pay inside the game, once every pick is placed. One payment locks every pick across every prize in your basket. After payment confirms, each pick is written to the append-only entry ledger. Nothing changes after that.",
+    body: "One payment locks every pick across your basket, and writes each one to the append-only ledger.",
     tag: "Lock",
   },
   {
     n: "05",
     title: "Five judges mark the ball.",
-    body: "A panel of five independent football experts each place their own mark on the original image. They work privately, without seeing other marks or any player data. An attorney reviews and signs off.",
+    body: "A panel of five football experts marks the ball privately, without seeing each other's marks or any player data. An attorney signs off.",
     tag: "Judge",
   },
   {
     n: "06",
     title: "Closest pick wins.",
-    body: "Every pick in the competition, whichever prize it was bought for, is measured against the consensus position in a straight line, in image pixels. The single shortest distance wins the prize that ticket was bought for. The full ranking is published with the judging evidence.",
+    body: "Every pick is measured in a straight line against the consensus position. The shortest distance wins the prize that ticket was bought for.",
     tag: "Win",
   },
 ];
@@ -108,12 +109,13 @@ export default function HowItWorksPage() {
                   <h2 className="text-[19px] font-medium leading-tight text-ink md:text-[22px]">
                     {s.title}
                   </h2>
-                  <p className="mt-3 max-w-[46ch] text-[15px] leading-[1.6] text-taupe md:text-[16px]">{s.body}</p>
+                  <p className="mt-3 max-w-[44ch] text-[15px] leading-[1.6] text-taupe">{s.body}</p>
+                  {s.tag ? (
+                    <span className="edge-step-tag mt-4">{s.tag}</span>
+                  ) : null}
                 </div>
 
-                {s.tag ? (
-                  <span className="edge-step-tag col-span-2 mt-1 justify-self-start md:col-span-1 md:mt-2 lg:justify-self-start">{s.tag}</span>
-                ) : null}
+                <StepVisual n={s.n} className="col-span-2 mt-4 md:col-span-1 md:mt-0 lg:col-span-1" />
               </li>
             ))}
           </ol>
