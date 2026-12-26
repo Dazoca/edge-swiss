@@ -26,13 +26,13 @@ export async function PlayShell({ focus, stage }: { focus?: string; stage?: "pla
         </div>
       </header>
 
-      <main className="page pt-8 pb-16">
-        <MetaLabel className="text-ink">{`${PLAY.label}`}</MetaLabel>
-        <Lines as="h1" className="h-l mt-3 mb-8" lines={[{ text: "Where was" }, { text: "the ball?", className: "text-ink-faint" }]} />
+      <main className="page pt-8 pb-16 edge-playshell">
+        <MetaLabel className="text-ink edge-playshell-head">{`${PLAY.label}`}</MetaLabel>
+        <Lines as="h1" className="h-l mt-3 mb-8 edge-playshell-head" lines={[{ text: "Where was" }, { text: "the ball?", className: "text-ink-faint" }]} />
         <PlaySession rows={await playRows()} tiers={await discountTiers()} focus={focus} initialStage={stage} />
-        <p className="mt-10 max-w-[62ch] text-[13px] leading-[18px] text-ink-muted">{PLAY.note}</p>
+        <p className="mt-10 max-w-[62ch] text-[13px] leading-[18px] text-ink-muted edge-playshell-note">{PLAY.note}</p>
       </main>
-      <Footer />
+      <div className="edge-playshell-foot"><Footer /></div>
     </div>
   );
 }

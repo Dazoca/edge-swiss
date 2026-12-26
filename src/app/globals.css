@@ -1768,3 +1768,21 @@ html body .edge-card--member [class*="rounded-[18px]"] { border-radius: 12px !im
   html body .edge-playgrid > .edge-pay[data-dock="closed"] { width: 380px !important; }
 }
 
+
+
+/* ───────── Play: nothing but the game (2026-12-26) ─────────
+   On desktop the play page is the stage: no title block, no note, no footer.
+   The phone keeps the title and note (the game opens as a dialog there). */
+@media (min-width: 768px) {
+  html body .edge-playshell-head,
+  html body .edge-playshell-note,
+  html body .edge-playshell-foot { display: none !important; }
+  html body .edge-playshell { padding-top: 0 !important; padding-bottom: 0 !important; }
+  /* the stage now starts right under the header and runs to the bottom of the screen */
+  html body .edge-stage {
+    height: calc(100svh - 57px) !important;
+  }
+  /* the prize tabs sit directly under the header with a little air */
+  html body .edge-playshell .edge-tabs { margin-top: 0 !important; }
+}
+
