@@ -2103,3 +2103,46 @@ html body .animate-pulse[aria-hidden] {
   .edge-pulse b { animation: edge-type 520ms steps(14) 100ms forwards, edge-fade 320ms linear 2000ms forwards; }
 }
 
+
+
+/* ───────── MOTION PASS v2: actually visible (2026-12-26) ─────────
+   v1 was gated behind html.js and .edge-pgrid[data-in], which never matched: the pages
+   have no <main>, and html.js is added by an inline script that runs after paint.
+   v2 keys off the real DOM: the page root is div.min-h-screen. */
+
+/* Page change: the whole page rises and fades in. */
+@media (prefers-reduced-motion: no-preference) {
+  body > .min-h-screen { animation: edge-page-in 380ms cubic-bezier(.2,.7,.2,1); }
+  @keyframes edge-page-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+  }
+}
+
+/* Colour fields: a subtle camera push as they enter. */
+@media (prefers-reduced-motion: no-preference) {
+  body .field-ink, body .field-cobalt, body .field-lime,
+  body .field-lilac, body .field-signal {
+    transition: transform 900ms cubic-bezier(.2,.8,.2,1);
+    transform: scale(0.97);
+  }
+  body .field-ink[data-in], body .field-cobalt[data-in], body .field-lime[data-in],
+  body .field-lilac[data-in], body .field-signal[data-in] { transform: none; }
+}
+
+/* Prize grid: cards rise. No html.js gate — the attribute does the work. */
+@media (prefers-reduced-motion: no-preference) {
+  body .edge-pgrid > * { opacity: 0; transform: translateY(18px); }
+  body .edge-pgrid[data-in] > * {
+    animation: edge-rise 700ms cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  body .edge-pgrid[data-in] > *:nth-child(1) { animation-delay: 0ms; }
+  body .edge-pgrid[data-in] > *:nth-child(2) { animation-delay: 80ms; }
+  body .edge-pgrid[data-in] > *:nth-child(3) { animation-delay: 160ms; }
+  body .edge-pgrid[data-in] > *:nth-child(4) { animation-delay: 240ms; }
+  body .edge-pgrid[data-in] > *:nth-child(5) { animation-delay: 320ms; }
+  body .edge-pgrid[data-in] > *:nth-child(6) { animation-delay: 400ms; }
+  body .edge-pgrid[data-in] > *:nth-child(n+7) { animation-delay: 460ms; }
+  @keyframes edge-rise { to { opacity: 1; transform: none; } }
+}
+
