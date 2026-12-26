@@ -46,10 +46,6 @@ export default async function Home() {
       </div>
     );
   }
-  const closes = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Africa/Johannesburg" })
-    .format(new Date(live.closesAt))
-    .replace(",", " ·");
-
   const liveCount = rows.filter((r) => r.live).length;
   const featured = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)];
   return (
@@ -84,43 +80,42 @@ export default async function Home() {
         </div>
 
         <div className="hidden md:block">
-          <div className="page pb-12 pt-10">
-            <p className="label flex flex-wrap gap-x-6">
-              <span>{live.number}</span>
-              <span className="inline-flex items-center gap-2"><span className="edge-live-dot" aria-hidden="true" />Live</span>
-              <span>Closes {closes}</span>
-            </p>
-            <h1 className="display-xl mt-6 edge-hero-title">
-              Spot the ball.
-              <br />
-              Win the <span className="accent">prize</span>
-              <span className="edge-h1-cash">or take the cash</span>
-            </h1>
+          <div className="page pb-14 pt-10">
+            {/* Headline left, film right: the hero reads as a cover, not a sentence on a blank. */}
+            <div className="grid grid-cols-12 items-start gap-x-8 gap-y-10">
+              <div className="col-span-7 min-w-0">
+                <p className="label flex flex-wrap gap-x-6">
+                  <span>{live.number}</span>
+                  <span className="inline-flex items-center gap-2"><span className="edge-live-dot" aria-hidden="true" />Live</span>
+                </p>
+                <h1 className="display-xl mt-6 edge-hero-title">
+                  Spot the ball.
+                  <br />
+                  Win the <span className="accent">prize</span>
+                  <span className="edge-h1-cash">or take the cash</span>
+                </h1>
 
-            {/* The countdown sits with the live label, not in a far corner: it is the
-                urgency device and the reason to act now. */}
-            <div className="mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
-              <div className="flex flex-col gap-5">
-                <p className="lead max-w-[44ch]">{HOME.heroLead}</p>
-                <div className="flex flex-wrap items-center gap-4">
+                <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
                   <Button href="/#prizes" variant="signal" size="lg">Pick a prize →</Button>
-                  <Button href="/how-it-works" variant="ghost" size="lg">How it works</Button>
+                  <div className="hero-countdown" data-hero-countdown>
+                    <Countdown to={live.closesAt} variant="blocks" size="sm" />
+                  </div>
                 </div>
+                <Link href="/how-it-works" className="mt-8 inline-flex items-center gap-2 text-[14px] text-taupe underline decoration-1 underline-offset-4 transition-colors hover:text-ink">
+                  How a round works →
+                </Link>
               </div>
-              <div className="hero-countdown" data-hero-countdown>
-                <Countdown to={live.closesAt} variant="blocks" />
-              </div>
-            </div>
 
-            {/* Proof of life: a real winner, linking to the wall. */}
-            <LastWinnerLine />
+              {/* The film as a portrait panel: fills the right half that was empty bone. */}
+              <figure className="edge-hero-figure edge-hero-figure--side relative col-span-5 m-0 overflow-hidden" style={{ aspectRatio: "4 / 5", minHeight: "460px" }}>
+                <div className="edge-hero-figure__media">
+                  <HeroVideo src="/video/hero-desktop.mp4" poster="/video/hero-desktop-poster.jpg" className="h-full w-full object-cover" />
+                </div>
+                <LastWinnerLine overlay />
+              </figure>
+            </div>
           </div>
           <HeroParallax />
-          <figure className="edge-hero-figure relative m-0 h-[82vh] w-full overflow-hidden field-ink">
-            <div className="edge-hero-figure__media">
-              <HeroVideo src="/video/hero-desktop.mp4" poster="/video/hero-desktop-poster.jpg" className="h-full w-full object-cover" />
-            </div>
-          </figure>
         </div>
       </section>
 
