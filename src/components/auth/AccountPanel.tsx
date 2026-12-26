@@ -13,6 +13,8 @@ import { useGame } from "@/lib/use-game";
 import { AutoReveal, GameTiles, LevelMeter, LevelUpWatcher } from "@/components/game/GameBits";
 import { AccuracyTrend, Activity, BestPick, PlayerCard, ReferralPanel, WalletCard } from "@/components/account/RewardsSections";
 import { AccountFrontDoor } from "@/components/account/AccountFrontDoor";
+import { AccountEmpty } from "@/components/account/AccountEmpty";
+import { WalletPlaceholder } from "@/components/account/WalletPlaceholder";
 
 type Profile = { first_name: string; last_name: string; marketing_consent_at: string | null; created_at: string };
 
@@ -109,9 +111,10 @@ export function AccountPanel() {
             <GameTiles g={game} className="lg:col-span-12" />
           </>
         ) : (
-          <div className="min-h-[300px] animate-pulse rounded-[18px] bg-paper-sunk motion-reduce:animate-none lg:col-span-4" aria-hidden />
+          <WalletPlaceholder className="lg:col-span-4" />
         )}
       </div>
+      {rewards && !rewards.stats.total_picks && rewards.balance === 0 ? <AccountEmpty /> : null}
 
       <section className="mt-16 border-t border-rule pt-6" aria-labelledby="acc-settings">
         <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">

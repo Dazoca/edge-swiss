@@ -12,8 +12,8 @@ export default function AccountPage() {
   return (
     <div className="min-h-screen">
       <Masthead current="/account" />
-      <section className="page border-b border-rule">
-        <div className="grid-12 pt-6 pb-6">
+      <section className="page edge-acct-head border-b border-rule">
+        <div className="grid-12 pt-6 pb-10">
           <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
             <MetaLabel className="text-ink">{"Account"}</MetaLabel>
             <MetaLabel>Member</MetaLabel>
@@ -21,9 +21,11 @@ export default function AccountPage() {
           <Lines
             as="h1"
             className="col-span-4 mt-6 font-display text-[36px] font-bold leading-[0.95] tracking-[-0.035em] md:col-span-6 md:text-[48px] lg:col-span-9"
-            lines={[{ text: AUTH.accountTitle }, { text: "Your numbers.", className: "text-ink-faint" }]}
+            lines={[{ text: AUTH.accountTitle }, { text: "Your numbers.", className: "text-ink-faint accent" }]}
           />
         </div>
+      </section>
+      <section className="page border-b border-rule">
         <div className="pb-20 md:pb-28">
           <AccountPanel />
           <div className="px-4"><NotificationSettings /></div>

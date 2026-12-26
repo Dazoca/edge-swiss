@@ -2620,3 +2620,34 @@ html body .field-ink video { background: #000; border: 1px solid rgba(243,240,23
   html body .edge-story-photo:hover { transform: none; }
 }
 
+
+
+/* ───────── Account: less flat (2026-12-26) ─────────
+   The dashboard was a wall of zeros on bone. Now: a deep green band behind the page
+   title so the page opens like the marketing pages do, and a green "nothing here yet"
+   panel that points at the one thing to do instead of leaving an empty grey box. */
+html body .edge-acct-head {
+  background: var(--green, #1f3a2e);
+  color: var(--bone, #f3f0e8);
+}
+html body .edge-acct-head .label,
+html body .edge-acct-head .meta { color: rgba(243, 240, 232, .7) !important; }
+html body .edge-acct-head h1 { color: var(--bone, #f3f0e8); }
+html body .edge-acct-head h1 .accent { color: var(--sage, #a9bba3); }
+html body .edge-acct-head [class*="border-rule"] { border-color: rgba(243, 240, 232, .2) !important; }
+
+/* the empty-state panel: a green field inside the bone page */
+html body .edge-acct-empty {
+  background: var(--green, #1f3a2e);
+  border-radius: 12px;
+  margin: 0 20px 32px;
+}
+@media (min-width: 768px) {
+  html body .edge-acct-empty { margin: 0 48px 40px; }
+}
+/* the section keeps its padding on the field */
+html body .edge-acct-empty .page { padding-inline: 24px; }
+
+/* the settings block earns a little more presence */
+html body [aria-labelledby="acc-settings"] { border-top-width: 2px !important; }
+
