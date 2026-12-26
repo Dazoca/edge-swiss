@@ -111,10 +111,13 @@ export function PlayerCard({ r, first, last, since, className = "", extra }: { r
   const pending = !fresh && acc == null;
   const showRank = Boolean(r?.settings.showRank && r.rank);
   const streak = r?.stats.streak ?? 0;
-  const stats: { k: string; v: string; icon: IconName }[] = [
-    { k: "Streak", v: `${streak}`, icon: "flame" },
-    { k: "Rounds", v: `${played}`, icon: "ticket" },
-    { k: "Picks", v: `${r?.stats.total_picks ?? 0}`, icon: "target" },
+  // The numbers that make a member feel something: a personal best, and where they sit.
+  const bestPx = r?.best ? distance({ x: r.best.x, y: r.best.y }, { x: r.best.jx, y: r.best.jy }) : null;
+  const stats: { k: string; v: string; icon: IconName; raw?: number }[] = [
+    { k: "Streak", v: `${streak}`, icon: "flame", raw: streak },
+    { k: "Rounds", v: `${played}`, icon: "ticket", raw: played },
+    { k: "Picks", v: `${r?.stats.total_picks ?? 0}`, icon: "target", raw: r?.stats.total_picks ?? 0 },
+    ...(bestPx != null ? [{ k: "Best pick", v: `${bestPx.toFixed(1)} px`, icon: "trend" as IconName }] : []),
   ];
   const cardNo = r?.referral.code ? r.referral.code.toUpperCase() : "EDGE";
   return (
@@ -154,11 +157,11 @@ export function PlayerCard({ r, first, last, since, className = "", extra }: { r
           <Ring value={acc} />
         </div>
 
-        <dl className="relative mt-7 grid grid-cols-3 border-t pt-4" style={{ borderColor: "rgba(242,241,237,.16)" }}>
+        <dl className={`relative mt-7 grid border-t pt-4 ${stats.length >= 4 ? "grid-cols-2 gap-y-4 sm:grid-cols-4" : "grid-cols-3"}`} style={{ borderColor: "rgba(242,241,237,.16)" }}>
           {stats.map((s) => (
             <div key={s.k} className="flex flex-col gap-1">
               <dt className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted"><Icon name={s.icon} className="h-3.5 w-3.5" />{s.k}</dt>
-              <dd className="font-display text-[28px] font-bold leading-none tabular md:text-[32px]">{typeof s.v === "number" ? <CountUp value={s.v} /> : s.v}</dd>
+              <dd className="font-display text-[28px] font-bold leading-none tabular md:text-[32px]">{s.raw != null ? <CountUp value={s.raw} /> : s.v}</dd>
             </div>
           ))}
         </dl>
@@ -233,6 +236,13 @@ export function WalletCard({ r, holder, className = "" }: { r: MyRewards; holder
       )}
 
       <Button href="/prizes" variant="signal" block>{bal > 0 ? "Use on your next ticket →" : "Earn points on a round →"}</Button>
+
+      {/* What the balance actually buys, so a number is not a dead end. */}
+      <p className="text-[13px] leading-snug text-ink-muted">
+        {bal > 0
+          ? <>That covers <strong className="text-ink">up to {rand(Math.round((value * s.redeemMaxPercent) / 100))}</strong> of your next basket at checkout.</>
+          : <>Play a round and every point you earn comes off your next ticket.</>}
+      </p>
     </section>
   );
 }

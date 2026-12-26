@@ -18,7 +18,7 @@ import { WalletPlaceholder } from "@/components/account/WalletPlaceholder";
 
 type Profile = { first_name: string; last_name: string; marketing_consent_at: string | null; created_at: string };
 
-export function AccountPanel() {
+export function AccountPanel({ settingsOnly = false }: { settingsOnly?: boolean }) {
   const router = useRouter();
   const { member, ready, suspended } = useMember();
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -96,30 +96,46 @@ export function AccountPanel() {
 
   return (
     <div data-auth="in">
-      {/* Dashboard: DOM order = mobile priority (card, wallet, best pick, trend, activity, referral). */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
-        <PlayerCard r={rewards} first={profile?.first_name ?? ""} last={profile?.last_name ?? ""} since={sinceShort} className="lg:col-span-8" extra={<LevelMeter g={game} />} />
-        <LevelUpWatcher g={game} uid={member.id} />
-        <AutoReveal uid={member.id} />
-        {rewards ? (
-          <>
-            <WalletCard r={rewards} holder={holder} className="lg:col-span-4" />
-            <BestPick r={rewards} className="lg:col-span-7" />
-            <AccuracyTrend r={rewards} className="lg:col-span-5" />
-            <Activity r={rewards} className="lg:col-span-7" />
-            <ReferralPanel r={rewards} className="lg:col-span-5" />
-            <GameTiles g={game} className="lg:col-span-12" />
-          </>
-        ) : (
-          <WalletPlaceholder className="lg:col-span-4" />
-        )}
-      </div>
-      {rewards && !rewards.stats.total_picks && rewards.balance === 0 ? <AccountEmpty /> : null}
+      {!settingsOnly ? (
+        <>
+          {/* Dashboard: DOM order = mobile priority (card, wallet, best pick, trend, activity, referral). */}
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
+            <PlayerCard r={rewards} first={profile?.first_name ?? ""} last={profile?.last_name ?? ""} since={sinceShort} className="lg:col-span-12" extra={<LevelMeter g={game} />} />
+            <LevelUpWatcher g={game} uid={member.id} />
+            <AutoReveal uid={member.id} />
+            {rewards ? (
+              <>
+                <WalletCard r={rewards} holder={holder} className="lg:col-span-4" />
+                <BestPick r={rewards} className="lg:col-span-7" />
+                <AccuracyTrend r={rewards} className="lg:col-span-5" />
+                <Activity r={rewards} className="lg:col-span-7" />
+                <ReferralPanel r={rewards} className="lg:col-span-5" />
+                <GameTiles g={game} className="lg:col-span-12" />
+              </>
+            ) : (
+              <WalletPlaceholder className="lg:col-span-4" />
+            )}
+          </div>
+          {rewards && !rewards.stats.total_picks && rewards.balance === 0 ? <AccountEmpty /> : null}
+          {rewards && rewards.stats.total_picks > 0 && rewards.stats.rounds.every((x) => !x.judged) && rewards.balance === 0 ? <AccountEmpty pending /> : null}
 
-      <section className="mt-16 border-t border-rule pt-6" aria-labelledby="acc-settings">
+          {/* Who is signed in, and the way out — the settings form is its own page. */}
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-6">
+            <MetaLabel>Signed in as {member.email}</MetaLabel>
+            <Button variant="ghost" onClick={signOut}>{AUTH.signOut}</Button>
+          </div>
+        </>
+      ) : null}
+
+      {/* Settings live on /account/settings — the dashboard is numbers-first. */}
+      {settingsOnly ? (
+      <section className="border-t border-rule pt-6" aria-labelledby="acc-settings">
         <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-          <h2 id="acc-settings" className="font-display text-[22px] font-bold leading-tight tracking-[-0.01em]">Settings</h2>
-          <Button href="/account/entries" variant="ghost" size="md">{AUTH.toEntries}</Button>
+          <h2 id="acc-settings" className="font-display text-[22px] font-bold leading-tight tracking-[-0.01em]">{settingsOnly ? "Settings" : "Settings"}</h2>
+          <div className="flex flex-wrap gap-3">
+            {settingsOnly ? <Button href="/account" variant="ghost" size="md">← Your account</Button> : null}
+            <Button href="/account/entries" variant="ghost" size="md">{AUTH.toEntries}</Button>
+          </div>
         </div>
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -159,6 +175,7 @@ export function AccountPanel() {
           <Button variant="ghost" onClick={signOut}>{AUTH.signOut}</Button>
         </div>
       </section>
+      ) : null}
     </div>
   );
 }
