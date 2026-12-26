@@ -382,12 +382,12 @@ export function SpotTheBall({
         </button>
       </div>
 
-      <div className="absolute left-3 top-3 bg-ink/80 px-2 py-1 font-mono text-[11px] tracking-[0.04em] text-[#7fa98c]">
+      <div className="edge-hud-readout absolute left-3 top-3 px-2 py-1 font-mono text-[11px] tracking-[0.04em] text-[#7fa98c]" style={{ background: "rgba(20,20,20,.62)", borderRadius: 999 }}>
         X {cursor?.x ?? "—"} / Y {cursor?.y ?? "—"}
       </div>
 
       {full ? (
-        <p className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-ink/80 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.04em] text-[#7fa98c]">
+        <p className="edge-hud-full absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-2 font-mono text-[11px] uppercase tracking-[0.04em] text-[#7fa98c]" style={{ background: "rgba(20,20,20,.62)", borderRadius: 999 }}>
           All {cap} {cap === 1 ? "pick" : "picks"} placed for this prize
         </p>
       ) : null}

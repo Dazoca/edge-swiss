@@ -1786,3 +1786,126 @@ html body .edge-card--member [class*="rounded-[18px]"] { border-radius: 12px !im
   html body .edge-playshell .edge-tabs { margin-top: 0 !important; }
 }
 
+
+
+/* ───────── Play HUD (2026-12-26) ─────────
+   Desktop play has no page chrome: the prize switcher, the coordinate readout and the
+   status messages float as glass chips over the photo. */
+@media (min-width: 768px) {
+  /* the stage fills the screen from the very top: no header above it */
+  html body .edge-stage {
+    height: 100svh !important;
+  }
+  html body .edge-playshell { padding-top: 0 !important; }
+  html body .edge-playshell > div:first-child { margin-top: 0 !important; }
+
+  /* prize switcher: floating glass tabs, top-left */
+  html body .edge-playshell [role="tablist"] {
+    position: fixed !important;
+    top: 14px !important;
+    left: 14px !important;
+    z-index: 45 !important;
+    max-width: calc(100vw - 420px) !important;
+    border: 0 !important;
+    gap: 6px !important;
+    background: transparent !important;
+    padding: 0 !important;
+    scrollbar-width: none;
+  }
+  html body .edge-playshell [role="tablist"]::-webkit-scrollbar { display: none; }
+  html body .edge-playshell [role="tablist"] button {
+    border: 0 !important;
+    border-radius: 999px !important;
+    padding: 8px 14px !important;
+    background: rgba(20, 20, 20, .62) !important;
+    color: var(--bone, #f3f0e8) !important;
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    box-shadow: 0 4px 16px -6px rgba(0, 0, 0, .5);
+    transition: background-color 160ms, color 160ms;
+  }
+  html body .edge-playshell [role="tablist"] button[aria-selected="true"] {
+    background: var(--bone, #f3f0e8) !important;
+    color: var(--ink, #171614) !important;
+  }
+  html body .edge-playshell [role="tablist"] button[aria-selected="true"] span:first-child { color: var(--ink) !important; }
+  html body .edge-playshell [role="tablist"] button span:last-child { color: rgba(243, 240, 232, .6) !important; }
+  html body .edge-playshell [role="tablist"] button[aria-selected="true"] span:last-child { color: rgba(23, 22, 20, .55) !important; }
+  html body .edge-playshell [role="tablist"] button:hover { background: rgba(20, 20, 20, .8) !important; }
+  html body .edge-playshell [role="tablist"] button[aria-selected="true"]:hover { background: var(--bone, #f3f0e8) !important; }
+
+  /* the "now on X" status message: a glass pill under the tabs */
+  html body .edge-playshell [role="status"] {
+    position: fixed !important;
+    top: 62px !important;
+    left: 14px !important;
+    z-index: 45 !important;
+    border-radius: 999px !important;
+    background: rgba(20, 20, 20, .62) !important;
+    color: var(--bone) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 6px 14px !important;
+    font-size: 12px !important;
+    box-shadow: none !important;
+  }
+}
+
+
+
+/* HUD chips: the coordinate readout, the "all picks placed" pill and the zoom tools all
+   float as blurred glass on the photo, so they read the same as the prize tabs. */
+@media (min-width: 768px) {
+  html body .edge-hud-readout,
+  html body .edge-hud-full {
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    border: 1px solid rgba(243, 240, 232, .12);
+  }
+  /* the readout sits under the tab strip, not on top of it */
+  html body .edge-hud-readout { top: 62px !important; }
+  /* the zoom / grid controls: same glass family */
+  html body .edge-stage .absolute.top-3.right-3 button {
+    background: rgba(20, 20, 20, .62) !important;
+    border-color: rgba(243, 240, 232, .18) !important;
+    color: var(--bone, #f3f0e8) !important;
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  }
+  /* the pin / line / undo tools bottom-left */
+  html body .edge-stage .absolute.bottom-3.left-3 button {
+    background: rgba(20, 20, 20, .62) !important;
+    border-color: rgba(243, 240, 232, .18) !important;
+    color: var(--bone, #f3f0e8) !important;
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  }
+  html body .edge-stage .absolute.bottom-3.left-3 button[aria-pressed="true"] {
+    background: var(--bone, #f3f0e8) !important;
+    color: var(--ink, #171614) !important;
+  }
+}
+
+
+
+/* HUD polish: the readout drops below the tab strip; controls sit in glass. */
+@media (min-width: 768px) {
+  html body .edge-hud-readout { top: 60px !important; }
+  html body .edge-playshell [role="tablist"] { top: 12px !important; }
+  html body .edge-stage > div.absolute.right-3.top-3,
+  html body .edge-stage > div.absolute.left-3.bottom-3 { gap: 4px !important; }
+  html body .edge-stage > div.absolute.right-3.top-3 button,
+  html body .edge-stage > div.absolute.left-3.bottom-3 button {
+    background: rgba(20, 20, 20, .62) !important;
+    border-color: rgba(243, 240, 232, .18) !important;
+    color: var(--bone, #f3f0e8) !important;
+    border-radius: 999px !important;
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  }
+  html body .edge-stage > div.absolute.left-3.bottom-3 button[aria-pressed="true"] {
+    background: var(--bone, #f3f0e8) !important;
+    color: var(--ink, #171614) !important;
+  }
+}
+

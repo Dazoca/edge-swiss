@@ -12,7 +12,9 @@ import { PLAY } from "@/lib/copy";
 export async function PlayShell({ focus, stage }: { focus?: string; stage?: "place" | "pay" }) {
   return (
     <div className="min-h-screen">
-      <header className="page sticky top-0 z-40 border-b border-rule bg-bone">
+      {/* Desktop play is the game and nothing else: no page header, no title, no footer.
+          The phone keeps a slim header because the game opens as a dialog there. */}
+      <header className="page sticky top-0 z-40 border-b border-rule bg-bone md:hidden">
         <div className="flex h-14 items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3" aria-label="Edge Swiss home">
             <Logo className="h-6 w-6 text-ink" />
