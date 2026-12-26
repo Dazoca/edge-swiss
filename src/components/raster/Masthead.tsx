@@ -41,7 +41,6 @@ export async function Masthead({ current }: { current?: string }) {
       <div className="page flex h-[56px] items-center justify-between gap-x-2 md:hidden">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Edge Swiss home">
           <Logo className="edge-logo h-6 w-6 shrink-0" />
-          <span className="whitespace-nowrap font-display text-[18px] font-semibold leading-none tracking-[-0.05em]">Edge Swiss</span>
         </Link>
         <BasketLink prices={await priceMap()} tiers={await discountTiers()} />
       </div>
@@ -50,9 +49,6 @@ export async function Masthead({ current }: { current?: string }) {
       <div className="page relative hidden md:flex md:items-center md:justify-end md:gap-5 md:py-5">
         <Link href="/" className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-3" aria-label="Edge Swiss home">
           <Logo className="edge-logo h-8 w-8 shrink-0" />
-          <span className="whitespace-nowrap font-display text-[28px] font-semibold leading-none tracking-[-0.05em] text-ink">
-            Edge Swiss
-          </span>
         </Link>
 
         <div className="flex items-center gap-5">
