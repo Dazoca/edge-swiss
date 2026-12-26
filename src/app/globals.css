@@ -3013,19 +3013,21 @@ html body .edge-hero-pill.edge-btn {
 }
 html body .edge-hero-pill.edge-btn:hover { background: #fff; border-color: #fff; color: #171614; }
 
-/* 4 ─ the countdown, legible: large bone numerals on a soft plate */
+/* 4 ─ the countdown, legible without a box: large bone numerals straight on the film,
+   with a text shadow for contrast. A plate made it look like a widget. */
 html body .edge-hero-bleed__count {
   color: #f3f0e8;
-  padding: 14px 20px;
-  border-radius: 14px;
-  background: rgba(15, 14, 13, .38);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(243, 240, 232, .14);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 0;
+  text-shadow: 0 2px 18px rgba(15, 14, 13, .6);
 }
 html body .edge-hero-bleed__count * { color: inherit !important; }
-html body .edge-hero-bleed__count [class*="font-display"] { font-size: 44px !important; line-height: 1 !important; letter-spacing: -0.03em; }
-html body .edge-hero-bleed__count [class*="uppercase"] { opacity: .62; font-size: 10px !important; letter-spacing: .1em; }
+html body .edge-hero-bleed__count [class*="font-display"] { font-size: 40px !important; line-height: 1 !important; letter-spacing: -0.03em; }
+html body .edge-hero-bleed__count [class*="uppercase"] { opacity: .68; font-size: 10px !important; letter-spacing: .1em; }
 
 /* 5 ─ the headline and proof line on the film */
 html body .edge-hero-bleed .edge-hero-title { font-size: clamp(56px, 7.2vw, 126px); text-shadow: 0 2px 34px rgba(15,14,13,.5); }
