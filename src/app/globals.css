@@ -2360,3 +2360,26 @@ html body .edge-archive-row a:hover { color: var(--ink); }
 /* the winning-distance figure keeps the persimmon accent, at table scale */
 html body .edge-archive .win-px { font-variant-numeric: tabular-nums; }
 
+
+
+/* ───────── Result reveal: the distance ticks down and lands (2026-12-26) ─────────
+   The winning distance counts DOWN from a big number and settles on the real one, with a
+   brief flash of the accent as it lands. This is the emotional peak of a result, so it
+   gets the only "landing" moment on the site. */
+@keyframes edge-land {
+  0%   { opacity: 1; }
+  35%  { opacity: .55; color: var(--persimmon, #1f3d2b); }
+  100% { opacity: 1; }
+}
+html body .edge-windist [data-countup][data-ready] > span[aria-hidden] {
+  animation: edge-land 520ms cubic-bezier(.2,.8,.2,1) 2100ms both;
+}
+/* the distance in the 8x detail panel lands the same way */
+html body .edge-reg .edge-windist-detail [data-countup][data-ready] > span[aria-hidden] {
+  animation: edge-land 480ms cubic-bezier(.2,.8,.2,1) 3300ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .edge-windist [data-countup][data-ready] > span[aria-hidden],
+  html body .edge-reg .edge-windist-detail [data-countup][data-ready] > span[aria-hidden] { animation: none; }
+}
+

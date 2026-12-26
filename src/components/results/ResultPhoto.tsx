@@ -130,7 +130,7 @@ export function ResultPhoto({
           <span className="absolute h-[9px] w-[9px] bg-[#f2f1ed]" style={{ left: "calc(68% - 4px)", top: "calc(66% - 4px)" }} />
           <span className="meta absolute left-3 top-[24%] text-lime">Judges</span>
           <span className="meta absolute right-3 top-[72%]">Winner</span>
-          <span className="meta tabular absolute bottom-3 left-3">Distance <CountUp value={distance} decimals={1} play={play} delay={2300} duration={1100} /> px</span>
+          <span className="meta tabular edge-windist-detail absolute bottom-3 left-3">Distance <CountUp value={distance} decimals={1} play={play} delay={2300} duration={1100} downFrom={Math.max(distance * 12, 120)} /> px</span>
         </div>
       </div>
 

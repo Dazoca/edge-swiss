@@ -10,6 +10,8 @@ export function CountUp({
   delay = 0,
   play,
   className,
+  /** Count DOWN to the value from `from` instead of up from zero — the result-reveal tick-down. */
+  downFrom,
 }: {
   value: number;
   decimals?: number;
@@ -18,12 +20,12 @@ export function CountUp({
   /** Controlled start. Leave undefined to start when visible. */
   play?: boolean;
   className?: string;
+  downFrom?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [shown, setShown] = useState<number | null>(null);
   const [seen, setSeen] = useState(false);
   const go = play ?? seen;
-  const from = useRef(0);
 
   useEffect(() => {
     if (play !== undefined || !ref.current) return;
@@ -34,21 +36,23 @@ export function CountUp({
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setShown(value);
-    if (!go) return setShown(0);
+    // Before it plays, show the real figure, never the countdown's start value: a
+    // below-the-fold CountUp must not sit there showing 120.0 px.
+    if (!go) return setShown(value);
+    const start = downFrom ?? 0;
     let raf = 0;
     let t0 = 0;
     const step = (t: number) => {
       if (!t0) t0 = t + delay;
       const k = Math.min(1, Math.max(0, (t - t0) / duration));
-      const v = from.current + (value - from.current) * (1 - Math.pow(1 - k, 4));
+      const v = start + (value - start) * (1 - Math.pow(1 - k, 4));
       setShown(v);
-      if (k >= 1) from.current = value;
       if (k < 1) raf = requestAnimationFrame(step);
     };
-    setShown(from.current);
+    setShown(start);
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [go, value, duration, delay]);
+  }, [go, value, duration, delay, downFrom]);
 
   return (
     <span ref={ref} className={className} data-countup data-ready={shown === null ? undefined : "true"}>

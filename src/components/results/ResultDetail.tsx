@@ -26,8 +26,8 @@ export function ResultDetail({ r }: { r: PublicResult }) {
           </div>
           <div className="flex min-w-0 flex-[4_1_280px] flex-col gap-2 border-t-2 border-ink pt-3">
             <MetaLabel>— Winning distance</MetaLabel>
-            <span className="tabular font-display text-[clamp(72px,8vw,120px)] font-semibold leading-[0.85] tracking-[-0.06em] text-ink">
-              <CountUp value={r.distancePx} decimals={1} delay={500} duration={1600} /> <span className="text-[44px] tracking-[-0.03em]">px</span>
+            <span className="tabular edge-windist font-display text-[clamp(72px,8vw,120px)] font-semibold leading-[0.85] tracking-[-0.06em] text-ink">
+              <CountUp value={r.distancePx} decimals={1} delay={500} duration={1600} downFrom={Math.max(r.distancePx * 12, 120)} /> <span className="text-[44px] tracking-[-0.03em]">px</span>
             </span>
             <span className="text-[13px] leading-[18px] text-ink-muted">
               Straight-line distance from the winning pick to the judges&rsquo; position.
