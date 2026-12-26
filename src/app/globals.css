@@ -2919,3 +2919,53 @@ html body .edge-hero-title + div { margin-top: 2.5rem; }
 /* the film is the anchor: it runs the full height of the hero row */
 html body .edge-hero-figure--side { align-self: stretch; }
 
+
+
+/* ───────── Hero: full-bleed film behind the type (2026-12-26) ─────────
+   The film is the whole hero, running edge to edge behind the headline. The name sits
+   on a scrim that is dark where the text is and clear where the picture is, so the
+   video still reads. One screen, one image, one action. */
+html body .edge-hero-bleed { background: var(--frame, #0f0e0d); }
+html body .edge-hero-bleed__media video { width: 100%; height: 100%; object-fit: cover; }
+html body .edge-hero-bleed__scrim {
+  /* dense at the top-left where the type sits, thinning toward the picture */
+  background:
+    linear-gradient(to bottom, rgba(15,14,13,.80) 0%, rgba(15,14,13,.55) 30%, rgba(15,14,13,.18) 58%, rgba(15,14,13,.72) 100%),
+    linear-gradient(to right, rgba(15,14,13,.55) 0%, rgba(15,14,13,.10) 55%, rgba(15,14,13,0) 100%);
+}
+/* the headline over the film: a soft shadow so it holds on a pale frame */
+html body .edge-hero-bleed .edge-hero-title { text-shadow: 0 2px 30px rgba(15,14,13,.45); }
+html body .edge-hero-bleed .edge-h1-cash { color: rgba(243,240,232,.86); }
+
+/* the proof line here is a block in the action row, not an overlay caption */
+html body .edge-hero-bleed .edge-last-winner--overlay {
+  position: static;
+  inset: auto;
+  background: none;
+  padding: 0;
+  color: var(--bone, #f3f0e8);
+}
+html body .edge-hero-bleed .edge-last-winner--overlay .edge-last-winner__dot { background: var(--sage, #a9bba3); }
+
+
+
+/* the countdown over the film: bone numerals on the dark scrim, not ink */
+html body .edge-hero-bleed .hero-countdown { color: var(--bone, #f3f0e8); }
+html body .edge-hero-bleed .hero-countdown [class*="text-ink"],
+html body .edge-hero-bleed .hero-countdown span { color: inherit; }
+
+
+
+/* The hero CTA over the film must be bone-on-ink, not the field's redefined tokens
+   (.field-ink redefines --bone/--signal, which turned the button bone-on-bone). */
+html body .edge-hero-bleed .edge-btn[href="/#prizes"] {
+  background: #f3f0e8;
+  border-color: #f3f0e8;
+  color: #171614;
+}
+html body .edge-hero-bleed .edge-btn[href="/#prizes"]:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #171614;
+}
+

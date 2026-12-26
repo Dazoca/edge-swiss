@@ -14,7 +14,6 @@ import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { HeroCrosshair } from "@/components/home/HeroCrosshair";
 import { LastWinnerLine } from "@/components/home/LastWinnerLine";
-import { HeroParallax } from "@/components/home/HeroParallax";
 import { playRows, discountTiers } from "@/lib/data/rows";
 import { QuickAddHost } from "@/components/prizes/QuickAdd";
 import { catalogue } from "@/lib/data";
@@ -80,18 +79,24 @@ export default async function Home() {
         </div>
 
         <div className="hidden md:block">
-          <div className="page pb-14 pt-10">
-            {/* Headline left, film right: the hero reads as a cover, not a sentence on a blank. */}
-            <div className="grid grid-cols-12 items-start gap-x-8 gap-y-10">
-              <div className="col-span-7 min-w-0">
-                <p className="label flex flex-wrap gap-x-6">
+          {/* Full-bleed film behind the type: the whole hero is the video, with the name
+              over it on a scrim. One screen, one image, one action. */}
+          <section className="edge-hero-bleed relative flex min-h-[calc(100svh-56px)] w-full flex-col overflow-hidden field-ink">
+            <div className="edge-hero-bleed__media absolute inset-0">
+              <HeroVideo src="/video/hero-desktop.mp4" poster="/video/hero-desktop-poster.jpg" className="h-full w-full object-cover" />
+              <div aria-hidden className="edge-hero-bleed__scrim absolute inset-0" />
+            </div>
+
+            <div className="page relative z-10 flex min-h-[calc(100svh-56px)] flex-col justify-between pb-10 pt-10">
+              <div>
+                <p className="label flex flex-wrap gap-x-6" style={{ color: "rgba(243,240,232,.85)" }}>
                   <span>{live.number}</span>
                   <span className="inline-flex items-center gap-2"><span className="edge-live-dot" aria-hidden="true" />Live</span>
                 </p>
-                <h1 className="display-xl mt-6 edge-hero-title">
+                <h1 className="display-xl mt-6 edge-hero-title" style={{ color: "var(--bone)" }}>
                   Spot the ball.
                   <br />
-                  Win the <span className="accent">prize</span>
+                  Win the <span className="accent" style={{ color: "var(--sage)" }}>prize</span>
                   <span className="edge-h1-cash">or take the cash</span>
                 </h1>
 
@@ -101,21 +106,12 @@ export default async function Home() {
                     <Countdown to={live.closesAt} variant="blocks" size="sm" />
                   </div>
                 </div>
-                <Link href="/how-it-works" className="mt-8 inline-flex items-center gap-2 text-[14px] text-taupe underline decoration-1 underline-offset-4 transition-colors hover:text-ink">
-                  How a round works →
-                </Link>
               </div>
 
-              {/* The film as a portrait panel: fills the right half that was empty bone. */}
-              <figure className="edge-hero-figure edge-hero-figure--side relative col-span-5 m-0 overflow-hidden" style={{ aspectRatio: "4 / 5", minHeight: "460px" }}>
-                <div className="edge-hero-figure__media">
-                  <HeroVideo src="/video/hero-desktop.mp4" poster="/video/hero-desktop-poster.jpg" className="h-full w-full object-cover" />
-                </div>
-                <LastWinnerLine overlay />
-              </figure>
+              {/* the proof line keeps the bottom edge; the picture owns the middle */}
+              <LastWinnerLine overlay />
             </div>
-          </div>
-          <HeroParallax />
+          </section>
         </div>
       </section>
 
