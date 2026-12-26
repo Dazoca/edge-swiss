@@ -24,7 +24,7 @@ export default function AccountPage() {
             lines={[{ text: AUTH.accountTitle }, { text: "Your numbers.", className: "text-ink-faint" }]}
           />
         </div>
-        <div className="pb-20">
+        <div className="pb-20 md:pb-28">
           <AccountPanel />
           <div className="px-4"><NotificationSettings /></div>
         </div>

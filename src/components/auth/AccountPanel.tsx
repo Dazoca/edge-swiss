@@ -12,6 +12,7 @@ import { useRewards } from "@/lib/use-rewards";
 import { useGame } from "@/lib/use-game";
 import { AutoReveal, GameTiles, LevelMeter, LevelUpWatcher } from "@/components/game/GameBits";
 import { AccuracyTrend, Activity, BestPick, PlayerCard, ReferralPanel, WalletCard } from "@/components/account/RewardsSections";
+import { AccountFrontDoor } from "@/components/account/AccountFrontDoor";
 
 type Profile = { first_name: string; last_name: string; marketing_consent_at: string | null; created_at: string };
 
@@ -73,14 +74,14 @@ export function AccountPanel() {
   if (!ready) return <p className="meta text-ink-muted" role="status">{AUTH.working}</p>;
 
   if (!member) {
-    return (
-      <div data-auth="out">
-        <p className="max-w-[52ch] text-[17px] leading-[26px] text-ink-muted" data-auth-suspended={suspended ? "" : undefined}>{suspended ? AUTH.suspended : AUTH.signedOut}</p>
-        <div className="mt-8">
-          <Button href="/join" variant="signal">{AUTH.newLink}</Button>
+    if (suspended) {
+      return (
+        <div data-auth="out" data-auth-suspended="">
+          <p className="max-w-[52ch] text-[17px] leading-[26px] text-ink-muted">{AUTH.suspended}</p>
         </div>
-      </div>
-    );
+      );
+    }
+    return <AccountFrontDoor />;
   }
 
   const since = profile?.created_at

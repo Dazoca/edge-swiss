@@ -119,9 +119,15 @@ export function PlayerCard({ r, first, last, since, className = "", extra }: { r
   const cardNo = r?.referral.code ? r.referral.code.toUpperCase() : "EDGE";
   return (
     <section aria-label="Player card" className={`relative ${className}`}>
-      <div className="edge-card relative flex h-full flex-col overflow-hidden rounded-[18px] border border-rule bg-paper-raised p-5 text-ink md:p-7">
-        {/* card frame details */}
-        <div className="pointer-events-none absolute inset-2 rounded-[16px] border border-paper/0" style={{ borderColor: "rgba(242,241,237,.12)" }} aria-hidden />
+      <div className="edge-card edge-card--member relative flex h-full flex-col overflow-hidden rounded-[12px] border border-rule bg-paper-raised p-6 text-ink md:p-8">
+        {/* card frame: a fine double rule plus a faint pitch marking, like a printed membership card */}
+        <div className="pointer-events-none absolute inset-[7px] rounded-[9px] border" style={{ borderColor: "rgba(23,22,20,.10)" }} aria-hidden />
+        <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.05]" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden>
+          <circle cx="420" cy="300" r="190" fill="none" stroke="currentColor" strokeWidth="1" />
+          <circle cx="420" cy="300" r="6" fill="currentColor" />
+          <line x1="0" y1="300" x2="600" y2="300" stroke="currentColor" strokeWidth="1" />
+          <rect x="90" y="30" width="420" height="110" fill="none" stroke="currentColor" strokeWidth="1" />
+        </svg>
         <div className="relative flex items-center justify-between gap-3">
           <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">Edge Swiss · Player card</span>
           <span className="font-mono text-[11px] tracking-[0.1em] text-ink-muted tabular">N°&nbsp;{cardNo}</span>
@@ -186,7 +192,7 @@ export function WalletCard({ r, holder, className = "" }: { r: MyRewards; holder
   const code = (r.referral.code || "EDGE").toUpperCase().padEnd(4, "0").slice(-4);
   return (
     <section aria-label="Points wallet" className={`flex flex-col gap-4 ${className}`}>
-      <div className="edge-card--wallet relative flex aspect-[1.586] min-h-[210px] w-full flex-col justify-between overflow-hidden rounded-[18px] bg-paper p-5 text-ink md:p-6">
+      <div className="edge-card--wallet relative flex aspect-[1.586] min-h-[210px] w-full flex-col justify-between overflow-hidden rounded-[12px] bg-paper p-6 text-ink md:p-7">
         <div className="flex items-start justify-between">
           <span className="font-mono text-[11px] uppercase tracking-[0.1em]">Edge points</span>
           {/* chip */}

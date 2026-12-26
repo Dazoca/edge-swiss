@@ -1683,3 +1683,35 @@ html body header[data-masthead][data-nav="dark"] [data-account-link]{color:var(-
 html body header[data-masthead][data-nav="dark"] [data-account-link]{opacity:.85;}
 html body header[data-masthead][data-nav="dark"] .edge-basket-pill[class*="border-ink/25"]{border-color:rgba(243,240,232,.45) !important;color:var(--bone,#f3f0e8) !important;background:transparent !important;}
 html body header[data-masthead][data-nav="dark"] .edge-basket-pill[class*="bg-ink"]{border-color:var(--bone,#f3f0e8) !important;background:var(--bone,#f3f0e8) !important;color:var(--ink) !important;}
+
+
+/* ───────── Account: member card + wallet as real objects (2026-12-26) ───────── */
+/* The player card reads as a printed membership card: warm paper, a soft top light,
+   an inner edge highlight and a generous lift. */
+html body .edge-card--member {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 42%),
+    linear-gradient(160deg, var(--bone, #f3f0e8) 0%, var(--stone, #e8e3d8) 100%) !important;
+  border-color: rgba(23,22,20,.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 1px 2px rgba(23,22,20,.05), 0 18px 40px -26px rgba(23,22,20,.35);
+}
+/* The wallet reads as plastic: a light sweep and a crisp edge. */
+html body .edge-card--wallet {
+  background:
+    radial-gradient(120% 140% at 12% 0%, rgba(255,255,255,.75) 0%, rgba(255,255,255,0) 52%),
+    linear-gradient(150deg, #f6f3ec 0%, #ebe5d9 58%, #e2dbcd 100%) !important;
+  border: 1px solid rgba(23,22,20,.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(23,22,20,.06), 0 16px 34px -22px rgba(23,22,20,.32);
+  transition: transform 200ms var(--ease, ease), box-shadow 200ms var(--ease, ease);
+}
+html body .edge-card--wallet:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(23,22,20,.06), 0 24px 44px -24px rgba(23,22,20,.38);
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .edge-card--wallet:hover { transform: none; }
+}
+/* Slightly tighter corners across account tiles so the page reads as restraint, not boxes. */
+html body [aria-labelledby] { border-radius: 12px; }
+html body .edge-card--member [class*="rounded-[18px]"] { border-radius: 12px !important; }
+

@@ -115,6 +115,7 @@ export const AUTH = {
   toPlay: "Continue to play →",
   forPlay: "Join free or sign in to play. Your basket is kept.",
   signedOut: "You are signed out. Sign in to see your account.",
+  frontDoorLead: "One account for your picks, your points and your results. Sign in with an email link — no password to remember.",
   accountTitle: "Your account.",
   accountTurn: "Your details.",
   news: "Email me when a new prize opens and when results are published.",
