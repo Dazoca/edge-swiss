@@ -1715,3 +1715,56 @@ html body .edge-card--wallet:hover {
 html body [aria-labelledby] { border-radius: 12px; }
 html body .edge-card--member [class*="rounded-[18px]"] { border-radius: 12px !important; }
 
+
+
+/* ───────── Play: the game owns the screen (2026-12-26) ─────────
+   The order panel no longer floats over the photo: it docks to the bottom-right corner
+   as a compact summary and expands on demand. */
+@media (min-width: 768px) {
+  html body .edge-playgrid > .edge-pay {
+    top: auto !important;
+    bottom: 16px !important;
+    right: 16px !important;
+    width: 340px !important;
+    max-height: calc(100svh - 120px) !important;
+  }
+  /* closed dock: shrink to the summary bar */
+  html body .edge-playgrid > .edge-pay[data-dock="closed"] {
+    width: 340px !important;
+    padding: 12px 14px !important;
+  }
+  html body .edge-playgrid > .edge-pay[data-dock="closed"] .edge-dock-body { display: none !important; }
+  html body .edge-playgrid > .edge-pay[data-dock="open"] .edge-dock-mini { display: none !important; }
+  /* when open the panel grows back to a full scrolling column */
+  html body .edge-playgrid > .edge-pay[data-dock="open"] {
+    padding: 20px !important;
+    max-height: calc(100svh - 100px) !important;
+    overflow-y: auto !important;
+  }
+  /* the docked card is a quiet chip, not a panel: drop the shadow until it opens */
+  html body .edge-playgrid > .edge-pay[data-dock="closed"] {
+    box-shadow: 0 12px 30px -18px rgba(20, 20, 20, .5) !important;
+  }
+  html body .edge-playgrid > .edge-pay[data-dock="open"] {
+    box-shadow: 0 24px 60px -30px rgba(20, 20, 20, .55) !important;
+  }
+  /* the stage's bottom controls must clear the dock */
+  html body .edge-stage .absolute.bottom-3 { bottom: 78px !important; }
+}
+
+
+
+/* Open-clock refinement: the collapsed dock is one tidy row; the stage rides higher. */
+@media (min-width: 768px) {
+  html body .edge-playgrid > .edge-pay[data-dock="closed"] .edge-dock-toggle {
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+  }
+  html body .edge-playgrid > .edge-pay[data-dock="closed"] > .label:first-child { display: none !important; }
+  html body .edge-playgrid > .edge-pay[data-dock="closed"] .edge-dock-mini { margin-top: 10px !important; }
+  html body .edge-playgrid > .edge-pay[data-dock="closed"] { width: 380px !important; }
+}
+

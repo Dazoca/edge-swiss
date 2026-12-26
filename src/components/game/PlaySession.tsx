@@ -39,6 +39,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
   const [agree, setAgree] = useState(false);
   const [notice, setNotice] = useState(false);
   const [gameOpen, setGameOpen] = useState(false);
+  const [dockOpen, setDockOpen] = useState(false);
   const [advanced, setAdvanced] = useState<string | null>(null);
   const isMobile = useIsMobile();
   const points = usePointsChoice();
@@ -269,10 +270,29 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
           </div>
         </div>
 
-        <aside id="stb-pay" className={`edge-pay border border-rule bg-bone p-5 lg:self-start ${stage === "place" ? "hidden md:block" : ""}`}>
+        <aside id="stb-pay" data-dock={dockOpen ? "open" : "closed"} className={`edge-pay border border-rule bg-bone p-5 lg:self-start ${stage === "place" ? "hidden md:block" : ""}`}>
           {stage === "place" ? (
             <>
               <MetaLabel>{`Now playing · ${cur.number}`}</MetaLabel>
+              {/* Desktop: the order dock starts collapsed so the photo owns the screen. */}
+              <button
+                type="button"
+                className="edge-dock-toggle mt-3 hidden w-full items-center justify-between gap-3 border-y border-rule py-2 text-left md:flex"
+                aria-expanded={dockOpen}
+                aria-controls="stb-pay-body"
+                onClick={() => setDockOpen((v) => !v)}
+              >
+                <span className="flex min-w-0 items-baseline gap-3">
+                  <span className="truncate font-display text-[17px] font-medium leading-tight tracking-[-0.02em]">{cur.prizeName}</span>
+                  <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted tabular">
+                    {placed}/{tickets} · {rand(total)}
+                  </span>
+                </span>
+                <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
+                  {dockOpen ? "Hide −" : "Order +"}
+                </span>
+              </button>
+              <div id="stb-pay-body" className="edge-dock-body">
               <p className="mt-2 font-display text-[28px] font-medium leading-[1.1] tracking-[-0.02em]">{cur.prizeName}</p>
               <div className="mt-3">
                 <Countdown to={cur.closesAt} tone="persimmon" />
@@ -339,6 +359,17 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
                 {PLAY.payHint}{" "}
                 <a href="/cart" className="underline underline-offset-4 hover:text-signal-ink">Edit basket</a>
               </p>
+              </div>
+              {/* Collapsed desktop dock: the running total and the checkout button only. */}
+              <div className="edge-dock-mini mt-3 hidden md:flex md:items-center md:justify-between md:gap-3">
+                <span className="flex items-baseline gap-3">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">Total</span>
+                  <span className="tabular font-display text-[22px] font-semibold leading-none tracking-[-0.03em]">{rand(total)}</span>
+                </span>
+                <Button size="sm" variant="signal" disabled={left > 0} onClick={() => setStage("pay")}>
+                  {left > 0 ? `Place ${left} more` : "Checkout →"}
+                </Button>
+              </div>
             </>
           ) : (
             <>
