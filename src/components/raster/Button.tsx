@@ -32,6 +32,7 @@ export function Button({
   type = "button",
   onClick,
   ariaLabel,
+  className,
 }: {
   children: ReactNode;
   href?: string;
@@ -42,12 +43,14 @@ export function Button({
   type?: "button" | "submit";
   onClick?: (e: MouseEvent<HTMLButtonElement>) => void;
   ariaLabel?: string;
+  className?: string;
 }) {
   const cls = cn(
     base,
     variants[variant],
     sizes[size],
     block && "w-full",
+    className,
     disabled &&
       "border-paper-sunk bg-paper-sunk text-ink-muted hover:border-paper-sunk hover:bg-paper-sunk hover:text-ink-muted",
   );

@@ -53,7 +53,7 @@ export default async function Home() {
       <Masthead current="/" />
       {/* {01} Issue cover — mobile: video behind, headline and CTA over the dark lower third.
           Desktop: headline above, 16:9 video below full-bleed. */}
-      <section className="edge-snap relative flex min-h-[calc(100svh-56px)] flex-col overflow-hidden md:min-h-0">
+      <section className="edge-snap relative flex min-h-[calc(100svh-56px)] flex-col overflow-hidden md:min-h-0 md:overflow-visible">
         <div className="flex flex-1 flex-col md:hidden">
           <div className="absolute inset-0">
             <HeroVideo src="/video/hero-mobile.mp4" poster="/video/hero-mobile-poster.jpg" className="h-full w-full object-cover" />
@@ -79,37 +79,32 @@ export default async function Home() {
         </div>
 
         <div className="hidden md:block">
-          {/* Full-bleed film behind the type: the whole hero is the video, with the name
-              over it on a scrim. One screen, one image, one action. */}
-          <section className="edge-hero-bleed relative flex min-h-[calc(100svh-56px)] w-full flex-col overflow-hidden field-ink">
+          {/* Full-bleed film that starts at the very top of the page — behind the masthead —
+              so the nav floats on the picture. Text reordered: headline first, then the
+              proof line, then the countdown, then the pill. */}
+          <section className="edge-hero-bleed relative flex min-h-[100svh] w-full flex-col overflow-hidden field-ink">
             <div className="edge-hero-bleed__media absolute inset-0">
               <HeroVideo src="/video/hero-desktop.mp4" poster="/video/hero-desktop-poster.jpg" className="h-full w-full object-cover" />
               <div aria-hidden className="edge-hero-bleed__scrim absolute inset-0" />
             </div>
 
-            <div className="page relative z-10 flex min-h-[calc(100svh-56px)] flex-col justify-between pb-10 pt-10">
-              <div>
-                <p className="label flex flex-wrap gap-x-6" style={{ color: "rgba(243,240,232,.85)" }}>
-                  <span>{live.number}</span>
-                  <span className="inline-flex items-center gap-2"><span className="edge-live-dot" aria-hidden="true" />Live</span>
-                </p>
-                <h1 className="display-xl mt-6 edge-hero-title" style={{ color: "var(--bone)" }}>
-                  Spot the ball.
-                  <br />
-                  Win the <span className="accent" style={{ color: "var(--sage)" }}>prize</span>
-                  <span className="edge-h1-cash">or take the cash</span>
-                </h1>
+            <div className="page relative z-10 flex min-h-[100svh] flex-col justify-end pb-14" style={{ paddingTop: "calc(var(--hdr-h, 80px) + 24px)" }}>
+              <h1 className="display-xl edge-hero-title" style={{ color: "var(--bone)" }}>
+                Spot the ball.
+                <br />
+                Win the <span className="accent" style={{ color: "var(--sage)" }}>prize</span>
+                <span className="edge-h1-cash">or take the cash</span>
+              </h1>
 
-                <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-                  <Button href="/#prizes" variant="signal" size="lg">Pick a prize →</Button>
-                  <div className="hero-countdown" data-hero-countdown>
-                    <Countdown to={live.closesAt} variant="blocks" size="sm" />
-                  </div>
+              {/* the proof line, then the round, then the way in */}
+              <div className="mt-7"><LastWinnerLine overlay /></div>
+
+              <div className="mt-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+                <div className="hero-countdown edge-hero-bleed__count" data-hero-countdown>
+                  <Countdown to={live.closesAt} variant="blocks" />
                 </div>
+                <Button href="/#prizes" variant="signal" size="lg" className="edge-hero-pill">Pick a prize →</Button>
               </div>
-
-              {/* the proof line keeps the bottom edge; the picture owns the middle */}
-              <LastWinnerLine overlay />
             </div>
           </section>
         </div>

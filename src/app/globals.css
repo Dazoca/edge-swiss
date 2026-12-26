@@ -2969,3 +2969,69 @@ html body .edge-hero-bleed .edge-btn[href="/#prizes"]:hover {
   color: #171614;
 }
 
+
+
+/* ───────── Hero: premium pass (2026-12-26) ─────────
+   The film starts at the very top of the document, behind the masthead, and the nav is
+   transparent while you are in the hero (MastheadAdaptive already flips its ink on dark).
+   The CTA is a pill; the countdown gets real size and a plate so it reads on any frame. */
+
+/* 1 ─ the film runs behind the nav: pull the hero up under the sticky header */
+html body .edge-hero-bleed {
+  margin-top: calc(var(--hdr-h, 80px) * -1);
+  min-height: 100svh;
+}
+html body .edge-hero-bleed > div.relative { min-height: 100svh; }
+
+/* 2 ─ the nav stays fully transparent over the hero; glass only once you scroll past it */
+html body header[data-masthead] {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom-color: transparent !important;
+  transition: background-color 320ms ease, backdrop-filter 320ms ease, border-color 320ms ease;
+}
+/* once scrolled, the existing glass rule takes it (data-scrolled), which is what we want */
+html body header[data-masthead][data-scrolled] { backdrop-filter: blur(14px) !important; -webkit-backdrop-filter: blur(14px) !important; }
+/* the logo and links sit on the film: force bone ink for the hero's data-nav="dark" */
+/* The Logo's bars are hardcoded #141414 when duotone, so `color` never reaches them —
+   over the hero film the mark vanished. Repaint the bars bone and the centre in sage. */
+html body header[data-masthead][data-nav="dark"] .edge-logo rect:not(:nth-child(5)) { fill: var(--bone, #f3f0e8) !important; }
+html body header[data-masthead][data-nav="dark"] .edge-logo rect:nth-child(5) { fill: var(--sage, #a9bba3) !important; }
+html body header[data-masthead][data-nav="dark"] a[href="/how-it-works"],
+html body header[data-masthead][data-nav="dark"] a[href="/winners"] { color: rgba(243,240,232,.82) !important; }
+html body header[data-masthead][data-nav="dark"] a[href="/how-it-works"]:hover,
+html body header[data-masthead][data-nav="dark"] a[href="/winners"]:hover { color: #f3f0e8 !important; }
+
+/* 3 ─ the CTA is a pill */
+html body .edge-hero-pill.edge-btn {
+  border-radius: 999px;
+  background: #f3f0e8;
+  border-color: #f3f0e8;
+  color: #171614;
+  padding-inline: 32px;
+}
+html body .edge-hero-pill.edge-btn:hover { background: #fff; border-color: #fff; color: #171614; }
+
+/* 4 ─ the countdown, legible: large bone numerals on a soft plate */
+html body .edge-hero-bleed__count {
+  color: #f3f0e8;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: rgba(15, 14, 13, .38);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(243, 240, 232, .14);
+}
+html body .edge-hero-bleed__count * { color: inherit !important; }
+html body .edge-hero-bleed__count [class*="font-display"] { font-size: 44px !important; line-height: 1 !important; letter-spacing: -0.03em; }
+html body .edge-hero-bleed__count [class*="uppercase"] { opacity: .62; font-size: 10px !important; letter-spacing: .1em; }
+
+/* 5 ─ the headline and proof line on the film */
+html body .edge-hero-bleed .edge-hero-title { font-size: clamp(56px, 7.2vw, 126px); text-shadow: 0 2px 34px rgba(15,14,13,.5); }
+html body .edge-hero-bleed .edge-last-winner--overlay {
+  position: static; inset: auto; background: none; padding: 0;
+  color: rgba(243,240,232,.86);
+}
+html body .edge-hero-bleed .edge-last-winner--overlay .edge-last-winner__dot { background: var(--sage, #a9bba3); }
+

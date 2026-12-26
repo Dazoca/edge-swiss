@@ -34,6 +34,23 @@ export function MastheadAdaptive() {
           return im.complete && im.naturalWidth ? im : null;
         }
       }
+      // A full-bleed hero film sits UNDER the header, so elementsFromPoint at the centre
+      // hits our own logo and links and finds nothing. When the header floats over a
+      // bleed hero, reach for that hero's video directly.
+      const bleed = document.querySelector<HTMLElement>(".edge-hero-bleed, .edge-reveal-hero");
+      if (bleed) {
+        const v = bleed.querySelector<HTMLVideoElement>("video");
+        if (v && v.readyState >= 2 && v.videoWidth) return v;
+        // the poster tells us the same thing before the video has a frame
+        const img = bleed.querySelector<HTMLImageElement>("img");
+        if (img && img.complete && img.naturalWidth) return img;
+        const p = v?.poster;
+        if (p) {
+          const im = new Image();
+          im.src = p;
+          return im.complete && im.naturalWidth ? im : null;
+        }
+      }
       void r;
       return null;
     };
