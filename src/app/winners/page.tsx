@@ -2,12 +2,13 @@ import { AutoRevealMember } from "@/components/game/GameBits";
 import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Footer } from "@/components/raster/Footer";
+import { Button } from "@/components/raster/Button";
 import Link from "next/link";
 import { ResultDetail } from "@/components/results/ResultDetail";
 import { latestResult, publishedResults } from "@/lib/data/results";
-import { WinnersCarousel } from "@/components/home/WinnersCarousel";
 import { PAST_WINNERS } from "@/lib/mock/past-winners";
 import { playRows } from "@/lib/data/rows";
+import { WinnersWall, type WallCard } from "@/components/winners/WinnersWall";
 
 export const dynamic = "force-dynamic";
 
@@ -29,11 +30,58 @@ const PAST_RESULTS = [
   { number: "N°036", prize: "Maldives — Velaa Island",  winner: "Ticket N°000912", distancePx: 6.3,  players: 44,  published: "2026-06-30" },
 ];
 
+/** Archive prizes are no longer in the live catalogue, so their photos are matched by name here. */
+const ARCHIVE_PHOTO: Record<string, string> = {
+  "vw polo gti": "/prizes/polo-gti.jpg",
+  "rolex submariner": "/prizes/rolex-submariner.jpg",
+  "r250 000 cash": "/prizes/cash-100k.jpg",
+  "apple setup pro": "/prizes/apple-pro-setup.jpg",
+  "maldives, seven nights": "/prizes/maldives-velaa.jpg",
+  "1oz krugerrand": "/prizes/krugerrand-10oz.jpg",
+  "volkswagen golf r": "/prizes/polo-gti.jpg",
+  "toyota gr86": "/prizes/hilux.jpg",
+  "rolex datejust 36": "/prizes/rolex-submariner.jpg",
+  "toyota hilux legend": "/prizes/hilux.jpg",
+  "apple pro setup": "/prizes/apple-pro-setup.jpg",
+  "maldives — velaa island": "/prizes/maldives-velaa.jpg",
+};
+
+/** Find a prize photo for a prize name: the archive map first (exact), then the live catalogue. */
+function photoFor(prizeName: string, rows: Awaited<ReturnType<typeof playRows>>) {
+  const key = prizeName.toLowerCase().trim();
+  const mapped = ARCHIVE_PHOTO[key];
+  if (mapped) return mapped;
+  const first = key.split(/[,\s]/)[0];
+  return rows.find((row) => row.photo && row.prizeSlug.toLowerCase().includes(first))?.photo;
+}
+
 export default async function WinnersPage() {
   const [r, published, rows] = await Promise.all([latestResult(), publishedResults(), playRows()]);
-  const archive = published.length
-    ? published.map((p) => ({ number: p.number, prize: p.prizeName, winner: p.story ? `${p.winner} · ${p.story.displayName}` : p.winner, distancePx: p.distancePx, players: p.players, published: p.published, href: p.href }))
-    : PAST_RESULTS.map((p) => ({ ...p, href: null as string | null }));
+
+  // The wall: published results first, then the fixture archive. Both are the same card.
+  const wall: WallCard[] = published.length
+    ? published.map((p) => ({
+        id: p.number,
+        name: p.story?.displayName ?? p.winner,
+        town: p.story?.town,
+        prize: p.prizeName,
+        image: p.story?.photos[0] ?? photoFor(p.prizeName, rows),
+        competition: p.number,
+        date: p.published,
+        distancePx: p.distancePx,
+        href: p.href,
+      }))
+    : PAST_WINNERS.map((w) => ({
+        id: w.id,
+        name: w.name,
+        town: w.town,
+        prize: w.prize,
+        image: w.prizeImage ?? photoFor(w.prize, rows) ?? rows.find((row) => row.prizeSlug === w.prizeSlug && row.photo)?.photo,
+        competition: w.competition,
+        date: w.date,
+        distancePx: w.distancePx,
+        href: null,
+      }));
 
   return (
     <div className="min-h-screen">
@@ -57,46 +105,25 @@ export default async function WinnersPage() {
         </div>
       </section>
 
-      {/* Past winners (mock data until real results are published) */}
-      <WinnersCarousel bare winners={PAST_WINNERS.map((w) => ({ ...w, prizeImage: w.prizeImage ?? rows.find((row) => row.prizeSlug === w.prizeSlug && row.photo)?.photo }))} />
+      {/* ── The wall: six faces of the competition, photo-led. ── */}
+      <WinnersWall cards={wall} />
 
+      {/* ── Latest result: the full evidence sits below the wall. ── */}
       <ResultDetail r={r} />
 
-      {/* ── Past results archive ── */}
-      <section className="page border-b border-rule">
+      {/* ── Judging: a short trust line, the detail lives on each result page. ── */}
+      <section className="page">
         <div className="grid-12 py-16">
-          <div className="col-span-4 flex items-baseline justify-between border-b border-rule pb-2 md:col-span-6 lg:col-span-12">
-            <MetaLabel className="text-ink">{"All winners"}</MetaLabel>
-            <MetaLabel>{archive.length} published</MetaLabel>
-          </div>
-
-          <div className="col-span-4 mt-8 md:col-span-6 lg:col-span-12">
-            {/* Table header */}
-            <div className="hidden grid-cols-5 gap-4 border-b border-rule pb-3 lg:grid">
-              {["Competition", "Prize", "Winner", "Distance", "Published"].map((h) => (
-                <MetaLabel key={h}>{h}</MetaLabel>
-              ))}
+          <MetaLabel className="col-span-4 text-ink md:col-span-6 lg:col-span-12">How these are judged</MetaLabel>
+          <div className="col-span-4 mt-6 md:col-span-6 lg:col-span-7">
+            <p className="max-w-[54ch] text-[16px] leading-[1.6] text-taupe">
+              Five independent football experts mark the ball privately. The consensus position is the mean of their
+              marks, an attorney signs the result off, and every ticket is measured against it in a straight line.
+              The full ranking and evidence are published with every result.
+            </p>
+            <div className="mt-8">
+              <Button href="/how-it-works" variant="ghost">How it works →</Button>
             </div>
-
-            {/* Rows */}
-            {archive.map((pr) => (
-              <div
-                key={pr.number}
-                className="edge-archive-row grid grid-cols-2 gap-x-4 gap-y-1 border-b border-rule py-5 lg:grid-cols-5 lg:items-baseline lg:gap-4 lg:py-4"
-              >
-                {pr.href ? <Link href={pr.href} className="meta text-ink underline underline-offset-4">{pr.number}</Link> : <MetaLabel className="text-ink">{pr.number}</MetaLabel>}
-                <p className="font-display text-[17px] font-medium leading-none tracking-[-0.01em] lg:col-start-2">
-                  {pr.prize}
-                </p>
-                <p className="col-span-2 mt-1 font-mono text-[11px] uppercase tracking-[0.04em] text-ink-muted lg:col-span-1 lg:col-start-3 lg:mt-0">
-                  {pr.winner}
-                </p>
-                <p className="font-mono text-[13px] text-signal-ink lg:col-start-4">
-                  {pr.distancePx} px
-                </p>
-                <MetaLabel className="lg:col-start-5">{pr.published}</MetaLabel>
-              </div>
-            ))}
           </div>
         </div>
       </section>

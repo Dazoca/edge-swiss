@@ -2543,3 +2543,63 @@ html body .edge-step-visual { align-self: start; margin-top: 4px; }
   html body .edge-step-num { margin-top: -6px; }
 }
 
+
+
+/* ───────── Winners wall (2026-12-26) ─────────
+   The archive was a table; it is now a wall of prize photographs. Photo 4:3, winner and
+   distance beneath, one link per card. Same reach-in as the prize grid: the photo lifts a
+   little and the distance chip fills with ink. */
+html body .edge-wall__img {
+  aspect-ratio: 4 / 3;
+  display: block;
+  transition: transform 420ms cubic-bezier(.2,.8,.2,1);
+}
+html body .edge-wall__card { overflow: hidden; }
+html body .edge-wall__card:hover .edge-wall__img { transform: scale(1.02); }
+html body .edge-wall__photo {
+  transition: transform 720ms cubic-bezier(.2,.8,.2,1), filter 400ms;
+}
+html body .edge-wall__card:hover .edge-wall__photo { transform: scale(1.06); }
+
+/* the ordinal in the corner: quiet until hovered */
+html body .edge-wall__no {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: rgba(243, 240, 232, .9);
+  text-shadow: 0 1px 6px rgba(20,20,20,.55);
+}
+
+/* the distance chip: the number that matters, in the corner of the photo */
+html body .edge-wall__px {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: .04em;
+  padding: 4px 8px 5px;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, .62);
+  color: var(--bone, #f3f0e8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 200ms, color 200ms;
+}
+html body .edge-wall__card:hover .edge-wall__px {
+  background: var(--green, #1f3a2e);
+  color: var(--bone, #f3f0e8);
+}
+
+/* the word tile for cards with no photo yet */
+html body .edge-wall__word {
+  letter-spacing: -0.04em;
+  opacity: .55;
+}
+
+/* the card itself rises in as the wall scrolls into view (ScrollFX reads data-sr) */
+html body .edge-wall__link { text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html body .edge-wall__img, html body .edge-wall__photo, html body .edge-wall__px { transition: none; }
+  html body .edge-wall__card:hover .edge-wall__img,
+  html body .edge-wall__card:hover .edge-wall__photo { transform: none; }
+}
+
