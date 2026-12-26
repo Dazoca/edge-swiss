@@ -1254,9 +1254,7 @@ html body .edge-pc:has(.edge-pc__plus.is-added) .edge-pc__img { box-shadow: inse
   html body .edge-pgrid .edge-pc__name { font-size: 17px !important; }
   html body .edge-pgrid .edge-pc__body { padding-top: 16px !important; padding-bottom: 4px !important; }
 }
-/* Sticky header is clear over the hero only; add a soft bone fade once the page moves so text never sits on text. */
-html body header[data-masthead] { backdrop-filter: blur(0px); transition: background-color 200ms ease, backdrop-filter 200ms ease; }
-html body header[data-masthead][data-scrolled] { background: rgba(243,240,232,.92) !important; backdrop-filter: saturate(1.1) blur(14px); -webkit-backdrop-filter: saturate(1.1) blur(14px); }
+/* Sticky header glass lives in the "Masthead: semi-transparent when scrolled" block at the end of this file. */
 /* Filters: single icon button + drawer (right panel on desktop, bottom sheet on phone) */
 .edge-filters-btn svg { display: block; }
 #prize-filter-sheet { border-radius: 0; }
@@ -1674,8 +1672,9 @@ html body .edge-bline__qty { width: auto !important; min-height: 0 !important; }
 /* ───────── Adaptive nav (2026-12-26) ─────────
    The header never takes a bar: it stays transparent over the page and flips its ink
    to suit whatever is behind it (data-nav is set by MastheadAdaptive). */
-html body header[data-masthead]{background:transparent !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
-html body header[data-masthead][data-scrolled]{background:transparent !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
+html body header[data-masthead]{background:transparent !important;}
+/* NOTE: the scrolled glass lives further down ("Masthead: semi-transparent when scrolled");
+   this block only clears the fill at the top of the page. */
 /* dark backdrop: bone text and logo */
 html body header[data-masthead][data-nav="dark"] a[href="/"],
 html body header[data-masthead][data-nav="dark"] .edge-logo,
@@ -2144,5 +2143,52 @@ html body .animate-pulse[aria-hidden] {
   body .edge-pgrid[data-in] > *:nth-child(6) { animation-delay: 400ms; }
   body .edge-pgrid[data-in] > *:nth-child(n+7) { animation-delay: 460ms; }
   @keyframes edge-rise { to { opacity: 1; transform: none; } }
+}
+
+
+
+/* ───────── Account pill (2026-12-26) ─────────
+   "Sign in / Account" sits in a pill that matches the basket pill, so the right side of
+   the masthead reads as one pair instead of a link plus a button. */
+.edge-account-pill { transition: transform 120ms, background-color 160ms, border-color 160ms, color 160ms; }
+.edge-account-pill:active { transform: scale(.96); }
+/* on a dark backdrop the pill flips to bone ink, like the basket pill */
+html body header[data-masthead][data-nav="dark"] .edge-account-pill {
+  border-color: rgba(243, 240, 232, .45) !important;
+  color: var(--bone, #f3f0e8) !important;
+  background: transparent !important;
+}
+html body header[data-masthead][data-nav="dark"] .edge-account-pill [data-points-badge] { opacity: .7; }
+/* the dot: still shows membership state inside the pill */
+.edge-account-pill { gap: 8px; }
+
+
+
+/* ───────── Masthead: semi-transparent when scrolled (2026-12-26) ─────────
+   The header stays clear over the hero and picks up a soft bone glass once the page
+   moves — enough to keep the ink readable over photos, not enough to become a bar.
+   On a dark backdrop the glass goes ink instead, so bone ink keeps its contrast. */
+html body header[data-masthead] {
+  background: transparent !important;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  transition: background-color 220ms ease, backdrop-filter 220ms ease;
+}
+html body header[data-masthead][data-scrolled][data-nav="light"] {
+  background: rgba(243, 240, 232, .72) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+html body header[data-masthead][data-scrolled][data-nav="dark"] {
+  background: rgba(20, 20, 20, .55) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+/* the hairline that separates the glass from the page */
+html body header[data-masthead][data-scrolled] {
+  border-bottom: 1px solid var(--rule) !important;
+}
+html body header[data-masthead][data-scrolled][data-nav="dark"] {
+  border-bottom-color: rgba(243, 240, 232, .14) !important;
 }
 

@@ -9,7 +9,6 @@ import { HeaderHeight } from "./HeaderHeight";
 import { MobileMenu } from "./MobileMenu";
 
 const NAV: { label: string; href: string }[] = [
-  { label: "Prizes", href: "/prizes" },
   { label: "How it works", href: "/how-it-works" },
   { label: "Winners", href: "/winners" },
 ];
