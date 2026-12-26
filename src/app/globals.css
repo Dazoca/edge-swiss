@@ -1670,20 +1670,3 @@ html body .edge-bline__qty { width: auto !important; min-height: 0 !important; }
      is full-screen; the same detail lives in the order panel. */
   html body .edge-playgrid > div:first-child > .mt-3 { display: none !important; }
 }
-
-/* ───────── Desktop hero: deep green field (2026-12-26) ─────────
-   The headline sits on the house green, bone type, sage accent — same field as the
-   final call to action. Mobile keeps its film cover. */
-@media (min-width: 768px) {
-  html body .edge-hero-desk { background: var(--green, #1f3a2e) !important; }
-  html body .edge-hero-desk .label { color: var(--sage, #a9bba3) !important; }
-  html body .edge-hero-desk .display-xl { color: var(--bone, #f3f0e8) !important; }
-  html body .edge-hero-desk .display-xl .accent { color: var(--sage, #a9bba3) !important; }
-  html body .edge-hero-desk .edge-h1-cash { color: var(--bone, #f3f0e8) !important; }
-  html body .edge-hero-desk .lead { color: rgba(243,240,232,.78) !important; }
-  html body .edge-hero-desk .hero-countdown [role="timer"] span[aria-hidden]:first-child { color: var(--bone, #f3f0e8) !important; }
-  html body .edge-hero-desk .hero-countdown [role="timer"] .label { color: var(--sage, #a9bba3) !important; }
-  html body .edge-hero-desk .hero-countdown [role="timer"] > div { border-top-color: rgba(243,240,232,.22) !important; }
-  html body .edge-hero-desk .edge-live-dot { background: var(--sage, #a9bba3) !important; }
-  html body .edge-hero-desk figcaption { color: var(--bone, #f3f0e8) !important; }
-}

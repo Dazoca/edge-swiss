@@ -82,7 +82,7 @@ export default async function Home() {
           </div>
         </div>
 
-        <div className="hidden md:block edge-hero-desk">
+        <div className="hidden md:block">
           <div className="page pb-12 pt-10">
             <p className="label flex flex-wrap gap-x-6">
               <span>{live.number}</span>
