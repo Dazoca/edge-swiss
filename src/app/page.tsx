@@ -13,7 +13,6 @@ import { HeroVideo } from "@/components/home/HeroVideo";
 import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { HeroCrosshair } from "@/components/home/HeroCrosshair";
-import { LastWinnerLine } from "@/components/home/LastWinnerLine";
 import { playRows, discountTiers } from "@/lib/data/rows";
 import { QuickAddHost } from "@/components/prizes/QuickAdd";
 import { catalogue } from "@/lib/data";
@@ -72,9 +71,6 @@ export default async function Home() {
             <div className="mt-7 hero-countdown" data-hero-countdown>
               <Countdown to={live.closesAt} variant="blocks" />
             </div>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Button href="/#prizes" variant="bone" size="md">Pick a prize →</Button>
-            </div>
           </div>
         </div>
 
@@ -96,14 +92,9 @@ export default async function Home() {
                 <span className="edge-h1-cash">or take the cash</span>
               </h1>
 
-              {/* the proof line, then the round, then the way in */}
-              <div className="mt-7"><LastWinnerLine overlay /></div>
-
-              <div className="mt-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-                <div className="hero-countdown edge-hero-bleed__count" data-hero-countdown>
-                  <Countdown to={live.closesAt} variant="blocks" />
-                </div>
-                <Button href="/#prizes" variant="signal" size="lg" className="edge-hero-pill">Pick a prize →</Button>
+              {/* the round — the only thing left under the headline */}
+              <div className="mt-8 hero-countdown edge-hero-bleed__count" data-hero-countdown>
+                <Countdown to={live.closesAt} variant="blocks" />
               </div>
             </div>
           </section>

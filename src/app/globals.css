@@ -3037,3 +3037,16 @@ html body .edge-hero-bleed .edge-last-winner--overlay {
 }
 html body .edge-hero-bleed .edge-last-winner--overlay .edge-last-winner__dot { background: var(--sage, #a9bba3); }
 
+
+
+/* the countdown sits under the headline at its natural width, not stretched across the
+   page: it was a full-width block once the flex row around it went away */
+html body .edge-hero-bleed__count { display: inline-block; width: auto; }
+html body .edge-hero-bleed__count > * { justify-content: flex-start; }
+
+
+
+/* the parent is a flex column, so the countdown was being stretched to its track width —
+   align-self keeps it at its own width in the bottom-left corner */
+html body .edge-hero-bleed .page > .edge-hero-bleed__count { align-self: flex-start; }
+
