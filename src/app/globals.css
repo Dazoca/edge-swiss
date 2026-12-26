@@ -2790,3 +2790,96 @@ html body .edge-reveal-hero__type {
 }
 @media (min-width: 1600px) { html body .edge-reveal-hero__type { font-size: 11vw; } }
 
+
+
+/* ───────── Hero: action, urgency, proof (2026-12-26) ─────────
+   1. A primary CTA in the hero (there was none above the fold).
+   2. The prize caption as a strip with a real price pill (was 14px grey on dark).
+   3. Countdown sits beside the lead copy, not in a far corner.
+   4. A proof-of-life line: the last winner, their distance, linking to the wall. */
+html body .edge-price-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--bone, #f3f0e8);
+  /* NOT var(--ink): inside .field-ink that is redefined to bone, so the pill went
+     bone on bone and the label vanished. */
+  color: #171614;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* the proof line: a live dot, the name and distance, the link */
+html body .edge-last-winner {
+  text-decoration: none;
+}
+html body .edge-last-winner__dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--green, #1f3a2e);
+  transform: translateY(-1px);
+}
+html body .edge-last-winner:hover strong { color: var(--green, #1f3a2e); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html body .edge-last-winner__dot { animation: edge-proof-pulse 2.8s ease-in-out infinite; }
+  @keyframes edge-proof-pulse {
+    0%, 100% { opacity: 1; transform: translateY(-1px) scale(1); }
+    50%      { opacity: .45; transform: translateY(-1px) scale(1.35); }
+  }
+}
+
+
+
+/* The hero prize teaser: one prize, with its photo, right where someone decides. */
+html body .edge-hero-prize {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid var(--rule, #d8d1c3);
+  border-radius: 10px;
+  text-decoration: none;
+  background: var(--bone, #f3f0e8);
+  transition: border-color 200ms, background-color 200ms;
+}
+html body .edge-hero-prize:hover { border-color: var(--ink, #171614); background: #fff; }
+html body .edge-hero-prize__img {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+html body .edge-hero-prize__body { display: flex; flex-direction: column; gap: 2px; }
+html body .edge-hero-prize__k {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--taupe, #6b665d);
+}
+html body .edge-hero-prize__n { font-size: 15px; font-weight: 600; color: var(--ink, #171614); }
+html body .edge-hero-prize__s { font-size: 13px; color: var(--taupe, #6b665d); }
+html body .edge-hero-prize__go {
+  margin-left: 6px;
+  font-size: 16px;
+  color: var(--ink, #171614);
+  transition: transform 200ms;
+}
+html body .edge-hero-prize:hover .edge-hero-prize__go { transform: translateX(3px); }
+
+/* the parallax figure needs a transform origin that keeps the crop centred */
+html body .edge-hero-figure__media {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  transform-origin: center center;
+}
+

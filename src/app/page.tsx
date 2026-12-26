@@ -13,6 +13,8 @@ import { HeroVideo } from "@/components/home/HeroVideo";
 import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { HeroCrosshair } from "@/components/home/HeroCrosshair";
+import { LastWinnerLine } from "@/components/home/LastWinnerLine";
+import { HeroParallax } from "@/components/home/HeroParallax";
 import { playRows, discountTiers } from "@/lib/data/rows";
 import { QuickAddHost } from "@/components/prizes/QuickAdd";
 import { catalogue } from "@/lib/data";
@@ -79,6 +81,9 @@ export default async function Home() {
             <div className="mt-7 hero-countdown" data-hero-countdown>
               <Countdown to={live.closesAt} variant="blocks" />
             </div>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Button href="/#prizes" variant="bone" size="md">Pick a prize →</Button>
+            </div>
           </div>
         </div>
 
@@ -89,25 +94,58 @@ export default async function Home() {
               <span className="inline-flex items-center gap-2"><span className="edge-live-dot" aria-hidden="true" />Live</span>
               <span>Closes {closes}</span>
             </p>
-            <h1 className="display-xl mt-6">
+            <h1 className="display-xl mt-6 edge-hero-title">
               Spot the ball.
               <br />
               Win the <span className="accent">prize</span>
               <span className="edge-h1-cash">or take the cash</span>
             </h1>
-            <div className="mt-10 flex items-end justify-between gap-8">
-              <p className="lead max-w-[44ch]">{HOME.heroLead}</p>
-              <div className="flex items-center gap-8">
-                <div className="hero-countdown" data-hero-countdown>
-                  <Countdown to={live.closesAt} variant="blocks" />
+
+            {/* The countdown sits with the live label, not in a far corner: it is the
+                urgency device and the reason to act now. */}
+            <div className="mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
+              <div className="flex flex-col gap-5">
+                <p className="lead max-w-[44ch]">{HOME.heroLead}</p>
+                <div className="flex flex-wrap items-center gap-4">
+                  <Button href="/#prizes" variant="signal" size="lg">Pick a prize →</Button>
+                  <Button href="/how-it-works" variant="ghost" size="lg">How it works</Button>
                 </div>
+                {/* Someone is here with a hole in their afternoon. Show them what
+                    they could win, right here, before they have to scroll. */}
+                {lead.photo ? (
+                  <Link href={`/prizes/${lead.prizeSlug}`} className="edge-hero-prize group">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={lead.photo} alt={`${leadName} prize`} className="edge-hero-prize__img" />
+                    <span className="edge-hero-prize__body">
+                      <span className="edge-hero-prize__k">{lead.kind}</span>
+                      <span className="edge-hero-prize__n">{leadName}</span>
+                      <span className="edge-hero-prize__s">Worth {rand(lead.valueCents).replace(".00", "")} · tickets from {rand(lead.priceCents).replace(".00", "")}</span>
+                    </span>
+                    <span className="edge-hero-prize__go" aria-hidden="true">→</span>
+                  </Link>
+                ) : null}
+              </div>
+              <div className="hero-countdown" data-hero-countdown>
+                <Countdown to={live.closesAt} variant="blocks" />
               </div>
             </div>
+
+            {/* Proof of life: a real winner, linking to the wall. */}
+            <LastWinnerLine />
           </div>
-          <figure className="relative m-0 h-[82vh] w-full overflow-hidden field-ink">
-            <HeroVideo src="/video/hero-desktop.mp4" poster="/video/hero-desktop-poster.jpg" className="h-full w-full object-cover" />
-            <figcaption className="absolute bottom-8 left-12 text-[14px]" style={{ color: "var(--bone)" }}>
-              {leadName} · Worth {rand(leadValue).replace(".00", "")} · From {rand(minPrice)}
+          <HeroParallax />
+          <figure className="edge-hero-figure relative m-0 h-[82vh] w-full overflow-hidden field-ink">
+            <div className="edge-hero-figure__media">
+              <HeroVideo src="/video/hero-desktop.mp4" poster="/video/hero-desktop-poster.jpg" className="h-full w-full object-cover" />
+            </div>
+            {/* The prize strip: the one sentence that has to land on this screen. */}
+            <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-12 pb-8 pt-16" style={{ background: "linear-gradient(to top, rgba(20,20,20,.78), rgba(20,20,20,0))" }}>
+              <span className="block">
+                <span className="block text-[13px] uppercase tracking-[0.08em]" style={{ color: "rgba(243,240,232,.7)" }}>The prize on the cover</span>
+                <span className="mt-2 block font-display text-[clamp(22px,2.4vw,34px)] font-medium leading-none tracking-[-0.02em]" style={{ color: "var(--bone)" }}>{leadName}</span>
+                <span className="mt-2 block text-[15px]" style={{ color: "rgba(243,240,232,.8)" }}>Worth {rand(leadValue).replace(".00", "")}</span>
+              </span>
+              <span className="edge-price-pill shrink-0">From {rand(minPrice)}</span>
             </figcaption>
           </figure>
         </div>
