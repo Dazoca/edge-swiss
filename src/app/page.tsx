@@ -51,11 +51,7 @@ export default async function Home() {
     .replace(",", " ·");
 
   const liveCount = rows.filter((r) => r.live).length;
-  const minPrice = Math.min(...rows.map((r) => r.priceCents));
   const featured = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)];
-  const lead = featured[0];
-  const leadName = lead.prizeName;
-  const leadValue = lead.valueCents;
   return (
     <div className="min-h-screen" data-catalogue={source}>
       <JsonLd data={graph(organizationLd(), websiteLd())} />
@@ -110,20 +106,6 @@ export default async function Home() {
                   <Button href="/#prizes" variant="signal" size="lg">Pick a prize →</Button>
                   <Button href="/how-it-works" variant="ghost" size="lg">How it works</Button>
                 </div>
-                {/* Someone is here with a hole in their afternoon. Show them what
-                    they could win, right here, before they have to scroll. */}
-                {lead.image ? (
-                  <Link href={`/prizes/${lead.prizeSlug}`} className="edge-hero-prize group">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={lead.photo ?? lead.image} alt={`${leadName} prize`} className="edge-hero-prize__img" />
-                    <span className="edge-hero-prize__body">
-                      <span className="edge-hero-prize__k">{lead.kind}</span>
-                      <span className="edge-hero-prize__n">{leadName}</span>
-                      <span className="edge-hero-prize__s">Worth {rand(lead.valueCents).replace(".00", "")} · tickets from {rand(lead.priceCents).replace(".00", "")}</span>
-                    </span>
-                    <span className="edge-hero-prize__go" aria-hidden="true">→</span>
-                  </Link>
-                ) : null}
               </div>
               <div className="hero-countdown" data-hero-countdown>
                 <Countdown to={live.closesAt} variant="blocks" />
