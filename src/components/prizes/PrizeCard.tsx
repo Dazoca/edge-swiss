@@ -59,7 +59,7 @@ export function PrizeCard({ row, variant, index }: { row: PlayRow; ratio?: strin
           {row.live ? <QuickAddPlus row={row} /> : null}
         </div>
         <div className="edge-pc__body">
-          <p className="edge-pc__kind">{row.kind}</p>
+          <p className="edge-pc__kind"><span className="edge-pc__chip">{row.kind}</span></p>
           <h3 className="edge-pc__name">{row.prizeName}</h3>
           {row.valueCents > 0 ? <p className="edge-pc__worth">{rand(row.valueCents).replace(".00", "")}</p> : null}
           <p className="edge-pc__meta tabular">From {rand(row.priceCents).replace(".00", "")}</p>
