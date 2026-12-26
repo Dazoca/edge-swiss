@@ -3,12 +3,16 @@ import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Footer } from "@/components/raster/Footer";
 import { Lines } from "@/components/motion/Lines";
 import { AccountPanel } from "@/components/auth/AccountPanel";
-import { NotificationSettings } from "@/components/notify/NotificationSettings";
+import { AccountLiveStrip } from "@/components/account/AccountLiveStrip";
+import { Button } from "@/components/raster/Button";
+import { catalogue } from "@/lib/data";
 import { AUTH } from "@/lib/copy";
 
 export const metadata = { title: "Account", robots: { index: false, follow: false } };
+export const dynamic = "force-dynamic";
 
-export default function AccountPage() {
+export default async function AccountPage() {
+  const { period } = await catalogue();
   return (
     <div className="min-h-screen">
       <Masthead current="/account" />
@@ -25,10 +29,18 @@ export default function AccountPage() {
           />
         </div>
       </section>
-      <section className="page border-b border-rule">
+
+      {/* Why come back: the live round, its close time and a way in. */}
+      {period ? <AccountLiveStrip closesAt={period.closesAt} number={period.number} /> : null}
+
+      <section className="page">
         <div className="pb-20 md:pb-28">
           <AccountPanel />
-          <div className="px-4"><NotificationSettings /></div>
+          {/* Settings live on their own page so the dashboard stays numbers-first. */}
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-6">
+            <MetaLabel>Settings</MetaLabel>
+            <Button href="/account/settings" variant="ghost" size="md">Email, name &amp; preferences →</Button>
+          </div>
         </div>
       </section>
       <Footer />
