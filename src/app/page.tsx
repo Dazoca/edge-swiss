@@ -112,10 +112,10 @@ export default async function Home() {
                 </div>
                 {/* Someone is here with a hole in their afternoon. Show them what
                     they could win, right here, before they have to scroll. */}
-                {lead.photo ? (
+                {lead.image ? (
                   <Link href={`/prizes/${lead.prizeSlug}`} className="edge-hero-prize group">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={lead.photo} alt={`${leadName} prize`} className="edge-hero-prize__img" />
+                    <img src={lead.photo ?? lead.image} alt={`${leadName} prize`} className="edge-hero-prize__img" />
                     <span className="edge-hero-prize__body">
                       <span className="edge-hero-prize__k">{lead.kind}</span>
                       <span className="edge-hero-prize__n">{leadName}</span>
