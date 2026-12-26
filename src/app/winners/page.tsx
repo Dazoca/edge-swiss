@@ -6,7 +6,7 @@ import { Button } from "@/components/raster/Button";
 import Link from "next/link";
 import { ResultDetail } from "@/components/results/ResultDetail";
 import { latestResult, publishedResults } from "@/lib/data/results";
-import { PAST_WINNERS } from "@/lib/mock/past-winners";
+import { PAST_WINNERS, pastWinnerSlug } from "@/lib/mock/past-winners";
 import { playRows } from "@/lib/data/rows";
 import { WinnersWall, type WallCard } from "@/components/winners/WinnersWall";
 
@@ -80,7 +80,7 @@ export default async function WinnersPage() {
         competition: w.competition,
         date: w.date,
         distancePx: w.distancePx,
-        href: null,
+        href: `/winners/${pastWinnerSlug(w)}`,
       }));
 
   return (

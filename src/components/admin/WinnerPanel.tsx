@@ -101,6 +101,39 @@ export function WinnerPanel({ view }: { view: WinnerView }) {
         onBusy={setUploading}
       />
 
+      <h3 className={`${label} mb-3 mt-8`}>Handover video (optional)</h3>
+      <div className="grid gap-3 md:grid-cols-2">
+        <label className="flex flex-col gap-1 text-[13px]">
+          <span className="text-ink-muted">Video URL (MP4 in winner-images)</span>
+          <input
+            type="url"
+            className="border border-rule bg-paper px-3 py-2 text-[14px]"
+            value={f.videoUrl ?? ""}
+            onChange={(e) => set("videoUrl", e.target.value)}
+            placeholder="https://…/winner-images/…mp4"
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-[13px]">
+          <span className="text-ink-muted">Poster image URL (optional)</span>
+          <input
+            type="url"
+            className="border border-rule bg-paper px-3 py-2 text-[14px]"
+            value={f.videoPoster ?? ""}
+            onChange={(e) => set("videoPoster", e.target.value)}
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-[13px] md:col-span-2">
+          <span className="text-ink-muted">Video caption (optional)</span>
+          <input
+            type="text"
+            className="border border-rule bg-paper px-3 py-2 text-[14px]"
+            value={f.videoCaption ?? ""}
+            onChange={(e) => set("videoCaption", e.target.value)}
+            placeholder="Handing over the Polo GTI at the dealership"
+          />
+        </label>
+      </div>
+
       <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-rule pt-6">
         <button type="button" className={btnSolid} disabled={busy || uploading || !dirty} onClick={save}>{uploading ? "Uploading…" : "Save winner"}</button>
         {published ? (

@@ -13,9 +13,14 @@ export async function POST(req: NextRequest) {
   try {
     const { competitionId, type, size } = (await req.json()) as { competitionId?: string; type?: string; size?: number };
     if (!competitionId || !/^[0-9a-f-]{36}$/.test(competitionId)) return NextResponse.json({ error: "Invalid competition" }, { status: 400 });
-    if (!(IMAGE_TYPES as readonly string[]).includes(type ?? "")) return NextResponse.json({ error: "Only PNG and JPEG images are allowed" }, { status: 400 });
-    if (!size || size > MAX_IMAGE_BYTES) return NextResponse.json({ error: "Images must be 10 MB or smaller" }, { status: 400 });
-    const path = `${competitionId}/${crypto.randomUUID()}.${type === "image/png" ? "png" : "jpg"}`;
+    const isVideo = type === "video/mp4";
+    if (isVideo && (!size || size > 25 * 1024 * 1024)) return NextResponse.json({ error: "Videos must be 25 MB or smaller" }, { status: 400 });
+    if (!isVideo && !(IMAGE_TYPES as readonly string[]).includes(type ?? "")) return NextResponse.json({ error: "Only PNG, JPEG or MP4 are allowed" }, { status: 400 });
+    if (!size || size > MAX_IMAGE_BYTES) {
+      if (!isVideo) return NextResponse.json({ error: "Images must be 10 MB or smaller" }, { status: 400 });
+    }
+    const ext = type === "image/png" ? "png" : isVideo ? "mp4" : "jpg";
+    const path = `${competitionId}/${crypto.randomUUID()}.${ext}`;
     const { data, error } = await supabaseService().storage.from(WINNER_BUCKET).createSignedUploadUrl(path);
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
     return NextResponse.json({ path, signedUrl: data.signedUrl });

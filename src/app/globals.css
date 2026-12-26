@@ -2603,3 +2603,20 @@ html body .edge-wall__link { text-decoration: none; }
   html body .edge-wall__card:hover .edge-wall__photo { transform: none; }
 }
 
+
+
+/* ───────── Winner story page (2026-12-26) ─────────
+   Each winner gets their own page: name, prize, story, a photo gallery and the handover
+   video. The lead photo is the hero — it is the proof the prize exists. */
+html body .edge-story-lead,
+html body .edge-story-photo {
+  transition: transform 620ms cubic-bezier(.2,.8,.2,1);
+}
+html body .edge-story-photo:hover { transform: scale(1.02); }
+/* the video band keeps its controls usable on the bone ground */
+html body .field-ink video { background: #000; border: 1px solid rgba(243,240,232,.18); }
+@media (prefers-reduced-motion: reduce) {
+  html body .edge-story-lead, html body .edge-story-photo { transition: none; }
+  html body .edge-story-photo:hover { transform: none; }
+}
+

@@ -34,6 +34,8 @@ export type PublicResult = {
   ranking: { ticket: string; distancePx: number }[];
   ledgerHeadHash: string | null;
   story: { displayName: string; town: string; headline: string; text: string; photos: string[] } | null;
+  /** Handover video for the winner page (optional). */
+  video: { url: string; poster?: string; caption?: string } | null;
 };
 
 export const FIXTURE_RESULT: PublicResult = {
@@ -46,6 +48,7 @@ export const FIXTURE_RESULT: PublicResult = {
   ticket: RECENT_RESULT.winner.replace("Ticket ", ""),
   imageSrc: null,
   story: null,
+  video: null,
 };
 
 const TIE: Record<string, string> = { none: "None", lock_time: "Earlier pick lock", panel_vote: "Panel vote" };
@@ -74,7 +77,7 @@ async function loadPublished(slug?: string): Promise<PublicResult[]> {
   // The prize won is the prize the winning ticket was bought for (results.prize_id).
   const wonIds = comps.map((c) => ((Array.isArray(c.results) ? c.results[0] : c.results) as Record<string, any>)?.prize_id).filter(Boolean);
   const [winners, images, links, tickets] = await Promise.all([
-    db.from("winners").select("competition_id, ticket_id, display_name, headline, story, town, photos, publicity_consent, prize_choice").in("competition_id", ids),
+    db.from("winners").select("competition_id, ticket_id, display_name, headline, story, town, photos, publicity_consent, prize_choice, video_url, video_poster, video_caption").in("competition_id", ids),
     db.from("game_images").select("competition_id, public_image_path, width_px, height_px, sha256_public").in("competition_id", ids),
     db.from("prizes").select("id, brand, model").in("id", wonIds.length ? wonIds : ["00000000-0000-0000-0000-000000000000"]),
     db.from("tickets").select("competition_id, user_id").in("competition_id", ids),
@@ -116,6 +119,9 @@ async function loadPublished(slug?: string): Promise<PublicResult[]> {
       ranking: top.slice(0, 10).map((t) => ({ ticket: `N°${t.number}`, distancePx: Number(t.distance) })),
       ledgerHeadHash: r.ledger_head_hash ?? null,
       story: { displayName: w.display_name, town: w.town, headline: w.headline, text: w.story, photos: (w.photos as string[]) ?? [] },
+      video: (w.video_url ?? "").trim()
+        ? { url: w.video_url as string, poster: (w.video_poster as string) || undefined, caption: (w.video_caption as string) || undefined }
+        : null,
     });
   }
   return out.sort((a, b) => b.published.localeCompare(a.published));

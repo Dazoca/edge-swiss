@@ -40,3 +40,6 @@ export const PAST_WINNERS: PastWinner[] = [
   { id: "mock-5", name: "Johan D.", town: "Pretoria", prize: "Maldives, seven nights", prizeWord: "Maldives", prizeSlug: "maldives-7-nights", competition: "N°010", date: "2026-10-03", ticket: "T-010-07752", distancePx: 4.3 },
   { id: "mock-6", name: "Lerato N.", town: "Bloemfontein", prize: "1oz Krugerrand ×5", prizeWord: "Krugerrand", prizeSlug: "gold-krugerrand-10oz", competition: "N°009", date: "2026-09-19", ticket: "T-009-05510", distancePx: 0.9 },
 ];
+
+/** Public slug used by /winners/<slug> for the fixture archive (until real results exist). */
+export const pastWinnerSlug = (w: PastWinner) => w.id.replace(/^mock-/, "n");

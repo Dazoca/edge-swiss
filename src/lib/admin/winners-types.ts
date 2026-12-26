@@ -9,6 +9,10 @@ export type WinnerForm = {
   town: string;
   consent: boolean;
   photos: string[];
+  /** Handover video (public URL in the winner-images bucket), optional. */
+  videoUrl: string;
+  videoPoster: string;
+  videoCaption: string;
   verificationStatus: (typeof VERIFICATION)[number];
   prizeChoice: (typeof PRIZE_CHOICE)[number] | null;
   fulfilmentStatus: (typeof FULFILMENT)[number];
