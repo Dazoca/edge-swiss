@@ -41,7 +41,7 @@ export default async function WinnersPage() {
       <AutoRevealMember />
 
       {/* Past winners (mock data until real results are published) */}
-      <WinnersCarousel winners={PAST_WINNERS.map((w) => ({ ...w, prizeImage: w.prizeImage ?? rows.find((row) => row.prizeSlug === w.prizeSlug && row.photo)?.photo }))} />
+      <WinnersCarousel lime winners={PAST_WINNERS.map((w) => ({ ...w, prizeImage: w.prizeImage ?? rows.find((row) => row.prizeSlug === w.prizeSlug && row.photo)?.photo }))} />
 
       <ResultDetail r={r} />
 

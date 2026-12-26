@@ -5,6 +5,7 @@ import { ScrollFX } from "@/components/motion/ScrollFX";
 import { MobileTabBar } from "@/components/raster/MobileTabBar";
 import { Cursor } from "@/components/motion/Cursor";
 import { Wipe } from "@/components/motion/Wipe";
+import { LogoEgg } from "@/components/motion/LogoEgg";
 import { RefCapture } from "@/components/auth/RefCapture";
 import { Notifiers } from "@/components/notify/Notifiers";
 import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, IS_INDEXABLE_ENV } from "@/lib/seo";
@@ -55,6 +56,7 @@ export default function RootLayout({
       </head>
       <body>
         <ScrollFX />
+        <LogoEgg />
         <RefCapture />
         {children}
         <MobileTabBar />

@@ -2217,3 +2217,124 @@ html body[data-theme="graphite"]::after { mix-blend-mode: screen; opacity: .035;
   html body::after { display: none; }
 }
 
+
+
+/* ═══════════════ SURPRISE · COLOUR · FUN (2026-12-26) ═══════════════
+   Small, earned moments. The page stays disciplined: one colour event per screen,
+   nothing bounces, nothing fires on every scroll. */
+
+/* ── 1. Prize category colour: a 4px edge on the card, plus the index number ───── */
+/* One accent per category, drawn from the brand palette. The edge is the only
+   colour a prize card carries, so the grid gets rhythm without noise. */
+.edge-pc[data-cat="car"]     { --cat: var(--persimmon, #1f3d2b); }
+.edge-pc[data-cat="watch"]   { --cat: #6b665d; }
+.edge-pc[data-cat="gold"]    { --cat: #c9971f; }
+.edge-pc[data-cat="cash"]    { --cat: var(--green, #1f3a2e); }
+.edge-pc[data-cat="tech"]    { --cat: #2f4bff; }
+.edge-pc[data-cat="travel"]  { --cat: #8a7bc4; }
+.edge-pc[data-cat="luxury"]  { --cat: #b07c4f; }
+.edge-pc[data-cat="art"]     { --cat: #e8442a; }
+.edge-pc .edge-pc__img { position: relative; }
+html body .edge-pc::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--cat, var(--rule));
+  z-index: 4;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms cubic-bezier(.2,.8,.2,1);
+}
+html body .edge-pc[data-in]::before,
+html body .edge-pc:hover::before { transform: scaleX(1); }
+/* the N° label takes the category ink on hover */
+html body .edge-pc:hover .edge-pc__no { color: var(--cat, var(--ink)); }
+/* the price pill tints to the category on hover */
+html body .edge-pc:hover .edge-pc__plus { box-shadow: 0 0 0 2px var(--cat, transparent); }
+
+/* ── 2. Last hour: the countdown turns persimmon and breathes ──────────────────── */
+@keyframes edge-urgent {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .55; }
+}
+html body .edge-countdown--urgent [role="timer"] span[aria-hidden] {
+  color: #c0392b !important;
+  animation: edge-urgent 1.6s ease-in-out infinite;
+}
+
+/* ── 3. Winners: one full lime field for the strip ─────────────────────────────── */
+/* The winners page gets the one full-colour moment on the site: a lime band behind
+   the strip, so the rest of the page reads calmer by contrast. */
+html body .field-lime-full {
+  background: #d4f04c !important;
+  color: #0a0a0a !important;
+}
+html body .field-lime-full .edge-label,
+html body .field-lime-full p,
+html body .field-lime-full span { color: #0a0a0a !important; }
+html body .field-lime-full [class*="border-rule"] { border-color: rgba(10,10,10,.25) !important; }
+
+/* ── 4. The logo easter egg: five quick taps turns the cursor into a crosshair ─── */
+html body.edge-egg { cursor: crosshair; }
+html body.edge-egg * { cursor: crosshair !important; }
+html body.edge-egg::before {
+  content: "";
+  position: fixed;
+  left: 0; right: 0; top: 50%;
+  height: 1px;
+  background: rgba(212, 240, 76, .55);
+  z-index: 9997;
+  pointer-events: none;
+  animation: edge-eggline 3.2s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes edge-eggline {
+  0%   { transform: scaleX(0); transform-origin: left center; opacity: 1; }
+  70%  { transform: scaleX(1); transform-origin: left center; opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+/* a small confirmation chip */
+html body .edge-egg-chip {
+  position: fixed;
+  left: 50%; bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background: #0a0a0a;
+  color: #d4f04c;
+  font: 500 11px/1 var(--font-mono, monospace);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 999px;
+  pointer-events: none;
+  animation: edge-eggchip 3.2s ease forwards;
+}
+@keyframes edge-eggchip {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  12%  { opacity: 1; transform: translateX(-50%) translateY(0); }
+  82%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ── 5. Ticket fan on checkout success ─────────────────────────────────────────── */
+@keyframes edge-fan {
+  0%   { opacity: 0; transform: translateY(18px) rotate(-4deg) scale(.94); }
+  60%  { opacity: 1; transform: translateY(-4px) rotate(1.5deg) scale(1.01); }
+  100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html body .edge-ticket-new { animation: edge-fan 560ms cubic-bezier(.2,.8,.2,1) both; }
+  html body .edge-ticket-new:nth-child(2) { animation-delay: 90ms; }
+  html body .edge-ticket-new:nth-child(3) { animation-delay: 180ms; }
+  html body .edge-ticket-new:nth-child(4) { animation-delay: 270ms; }
+}
+/* a sound choice is a fun thing to click */
+html body .edge-egg-ready { animation: edge-stamp 380ms cubic-bezier(.2,.8,.2,1); }
+
+@media (prefers-reduced-motion: reduce) {
+  html body .edge-pc::before { transition: none; transform: scaleX(1); }
+  html body .edge-countdown--urgent [role="timer"] span[aria-hidden] { animation: none; }
+  html body .edge-egg::before, html body .edge-egg-chip { animation: none; display: none; }
+  html body .edge-ticket-new { animation: none; }
+}
+

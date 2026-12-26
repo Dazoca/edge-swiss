@@ -69,7 +69,7 @@ export function OrderStatus({ id }: { id: string }) {
       {o.status === "paid" ? (
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {d.tickets.map((t) => (
-            <Ticket key={t.id} meta={`Ticket ${t.number} · ${prizeLabel(t.prizes)}`} value={`X ${num(t.pick_x)} / Y ${num(t.pick_y)}`} sideLabel="Locked" sideValue="Paid" />
+            <Ticket key={t.id} className="edge-ticket-new" meta={`Ticket ${t.number} · ${prizeLabel(t.prizes)}`} value={`X ${num(t.pick_x)} / Y ${num(t.pick_y)}`} sideLabel="Locked" sideValue="Paid" />
           ))}
         </div>
       ) : (

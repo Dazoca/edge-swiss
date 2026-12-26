@@ -15,7 +15,7 @@ function fmt(d: string) {
  * plus a thumbnail rail. Arrows, keyboard, swipe, autoplay (paused on
  * hover/focus/user pause/reduced motion).
  */
-export function WinnersCarousel({ winners, label = "Past winners" }: { winners: PastWinner[]; label?: string }) {
+export function WinnersCarousel({ winners, label = "Past winners", lime = false }: { winners: PastWinner[]; label?: string; lime?: boolean }) {
   const n = winners.length;
   const [index, setIndex] = useState(0);
   const [hover, setHover] = useState(false);
@@ -60,7 +60,7 @@ export function WinnersCarousel({ winners, label = "Past winners" }: { winners: 
   return (
     <section
       id="past-winners"
-      className="page edge-wf scroll-mt-20 border-b border-rule"
+      className={`page edge-wf scroll-mt-20 border-b border-rule${lime ? " field-lime-full" : ""}`}
       aria-roledescription="carousel"
       aria-label={label}
       onMouseEnter={() => setHover(true)}

@@ -56,7 +56,7 @@ export function Countdown({
   if (variant === "blocks") {
     // design.md v2: four numeral blocks, Display M, small label beneath. Calm until the last hour.
     return (
-      <div role="timer" aria-label={`Closes in ${p.days} days, ${p.hours} hours, ${p.minutes} minutes`} className="grid grid-cols-4 gap-2">
+      <div role="timer" aria-label={`Closes in ${p.days} days, ${p.hours} hours, ${p.minutes} minutes`} className={`grid grid-cols-4 gap-2 ${lastHour ? "edge-countdown--urgent" : ""}`}>
         {cells.map((cell, i) => (
           <div key={cell.label} className="flex flex-col items-start border-t border-rule pt-3">
             <span
@@ -75,7 +75,7 @@ export function Countdown({
 
   if (variant === "rule") {
     return (
-      <div role="timer" className="flex border-b border-rule border-t-4 border-t-heat">
+      <div role="timer" className={`flex border-b border-rule border-t-4 border-t-heat ${lastHour ? "edge-countdown--urgent" : ""}`}>
         {cells.map((cell, i) => (
           <div key={cell.label} className={`flex flex-1 flex-col gap-1 py-3 ${i ? "border-l border-rule pl-4" : ""}`}>
             <span className={`whitespace-nowrap font-display font-semibold leading-[0.94] tabular-nums tracking-[-0.04em] ${size === "lg" ? "text-[clamp(34px,5.4vw,74px)]" : "text-[clamp(28px,3.6vw,60px)]"} ${i === 3 ? "" : ""}`}>

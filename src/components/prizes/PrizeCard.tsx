@@ -25,7 +25,7 @@ export function PrizeCard({ row, variant, index }: { row: PlayRow; ratio?: strin
   const href = `/prizes/${row.prizeSlug}`;
   const size = Math.min(22, 90 / Math.max(3, row.word.length));
   return (
-    <article data-sr className={`edge-pc group${feature ? " edge-pc--feature" : ""}${variant === "small" ? " edge-pc--small" : ""}`}>
+    <article data-sr data-cat={row.category} className={`edge-pc group${feature ? " edge-pc--feature" : ""}${variant === "small" ? " edge-pc--small" : ""}`}>
       <Link href={href} aria-label={`View ${row.prizeName}`} className="edge-pc__link">
         <div className={`edge-pc__img${row.photo ? "" : ` field-${row.tone}`}`}>
           {row.photo ? (
