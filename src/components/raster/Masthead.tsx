@@ -8,7 +8,11 @@ import { AccountLink } from "@/components/auth/AccountLink";
 import { HeaderHeight } from "./HeaderHeight";
 import { MobileMenu } from "./MobileMenu";
 
-const NAV: { label: string; href: string }[] = [];
+const NAV: { label: string; href: string }[] = [
+  { label: "Prizes", href: "/prizes" },
+  { label: "How it works", href: "/how-it-works" },
+  { label: "Winners", href: "/winners" },
+];
 
 export async function Masthead({ current }: { current?: string }) {
   const link = (item: { label: string; href: string }) => {
@@ -53,6 +57,18 @@ export async function Masthead({ current }: { current?: string }) {
         </Link>
 
         <div className="flex items-center gap-5">
+          <nav aria-label="Main" className="mr-3 hidden items-center gap-7 lg:flex">
+            {NAV.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={current === item.href ? "page" : undefined}
+                className={`edge-navlink text-[15px] leading-none tracking-[-0.01em] transition-colors ${current === item.href ? "text-ink" : "text-taupe hover:text-ink"}`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
           <AccountLink active={current === "/join" || current === "/account"} />
           <BasketLink prices={await priceMap()} tiers={await discountTiers()} />
         </div>

@@ -1909,3 +1909,25 @@ html body .edge-card--member [class*="rounded-[18px]"] { border-radius: 12px !im
   }
 }
 
+
+
+/* ───────── Desktop nav (2026-12-26) ─────────
+   The masthead carries real links now (Prizes, How it works, Winners) beside the
+   account and basket controls. A hairline grows under the link on hover. */
+html body .edge-navlink { position: relative; }
+html body .edge-navlink::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms cubic-bezier(.2,.7,.2,1);
+}
+html body .edge-navlink:hover::after { transform: scaleX(1); }
+html body .edge-navlink[aria-current="page"]::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  html body .edge-navlink::after { transition: none; }
+}
+
