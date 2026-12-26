@@ -90,27 +90,30 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      {/* ── Steps ── */}
-      <section className="page">
-        <div className="grid-12 pb-16">
-          <ol className="col-span-4 flex flex-col gap-12 md:col-span-6 lg:col-span-12 lg:grid lg:grid-cols-3 lg:gap-x-8">
+      {/* ── Steps: one per row, deep green field behind the numerals ── */}
+      <section className="page edge-howsteps">
+        <div className="grid-12 pb-20">
+          <ol className="col-span-4 md:col-span-6 lg:col-span-12">
             {STEPS.map((s, i) => (
               <li
                 key={s.n}
-                className="flex flex-col"
+                className="edge-step-item grid grid-cols-[76px_1fr] items-start gap-x-5 gap-y-2 border-t border-rule py-10 md:grid-cols-[140px_1fr] md:gap-x-10 md:py-14 lg:grid-cols-[220px_minmax(0,1fr)_minmax(0,32ch)] lg:gap-x-12"
+                data-sr
               >
-                {/* Step number: persimmon numeral, 72px on a phone */}
-                <span
-                  className="tabular font-display text-[72px] font-normal leading-[0.8] tracking-[-0.05em] md:text-[96px]"
-                  style={{ color: "var(--persimmon)" }}
-                >
+                <span className="edge-step-num tabular font-display text-[64px] font-normal leading-[0.8] tracking-[-0.05em] md:text-[96px] lg:text-[128px]">
                   {s.n}
                 </span>
 
-                <h2 className="mt-4 text-[17px] font-medium leading-tight text-ink">
-                  {s.title}
-                </h2>
-                <p className="mt-2 max-w-[42ch] text-[15px] leading-[1.55] text-taupe">{s.body}</p>
+                <div className="min-w-0">
+                  <h2 className="text-[19px] font-medium leading-tight text-ink md:text-[22px]">
+                    {s.title}
+                  </h2>
+                  <p className="mt-3 max-w-[46ch] text-[15px] leading-[1.6] text-taupe md:text-[16px]">{s.body}</p>
+                </div>
+
+                {s.tag ? (
+                  <span className="edge-step-tag col-span-2 mt-1 justify-self-start md:col-span-1 md:mt-2 lg:justify-self-start">{s.tag}</span>
+                ) : null}
               </li>
             ))}
           </ol>
