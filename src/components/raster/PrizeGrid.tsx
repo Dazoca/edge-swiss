@@ -284,7 +284,7 @@ function PrizeGridView({ rows, period, bare, sp }: GridProps & { sp: Pick<URLSea
             <button type="button" onClick={clear} className="meta min-h-[44px] rounded-full border border-ink px-5 hover:bg-paper-sunk">Clear filters</button>
           </div>
         ) : (
-          <div className="edge-pgrid" data-edition={edition}>
+          <div className="edge-pgrid" data-edition={edition} data-grid-reveal>
             {list.map((r, i) => {
               const block = gridBlockFor(i, list.length);
               const beforeRight = isBeforeRightLead(i, list.length);

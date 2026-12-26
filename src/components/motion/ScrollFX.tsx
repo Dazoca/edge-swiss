@@ -62,6 +62,23 @@ export function ScrollFX() {
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
     seen.forEach((el) => io.observe(el));
+
+    // The prize grid rises in once, as a staggered block. Watch the grid itself so the
+    // stagger starts when the first row appears, not when each card does.
+    const grids = Array.from(document.querySelectorAll<HTMLElement>("[data-grid-reveal]:not([data-in])"));
+    const go = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          (e.target as HTMLElement).setAttribute("data-in", "true");
+          go.unobserve(e.target);
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.05 },
+    );
+    grids.forEach((el) => go.observe(el));
+    // grids mounted later (filters change the list)
+    const gridTracked = new WeakSet<Element>(grids);
     // Pick up nodes mounted after this effect (client-rendered / suspended sections).
     const tracked = new WeakSet<Element>(seen);
     const mo = new MutationObserver(() => {
@@ -70,11 +87,29 @@ export function ScrollFX() {
         tracked.add(el);
         io.observe(el);
       });
+      document.querySelectorAll<HTMLElement>("[data-grid-reveal]:not([data-in])").forEach((el) => {
+        if (gridTracked.has(el)) return;
+        gridTracked.add(el);
+        go.observe(el);
+      });
     });
     mo.observe(document.body, { childList: true, subtree: true });
 
-    const par = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
-    const drift = Array.from(document.querySelectorAll<HTMLElement>("[data-drift]"));
+    // Colour fields slide into scale as they enter the viewport: a camera move, not a cut.
+    const fields = Array.from(document.querySelectorAll<HTMLElement>(".field-ink, .field-cobalt, .field-lime, .field-lilac, .field-signal"));
+    const fio = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          (e.target as HTMLElement).setAttribute("data-in", "true");
+          fio.unobserve(e.target);
+        }
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.04 },
+    );
+    fields.forEach((el) => fio.observe(el));
+
+    const par = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));    const drift = Array.from(document.querySelectorAll<HTMLElement>("[data-drift]"));
     const secs = Array.from(document.querySelectorAll<HTMLElement>("section"));
     let raf = 0;
     const frame = () => {
@@ -116,6 +151,8 @@ export function ScrollFX() {
     window.addEventListener("resize", onScroll);
     return () => {
       io.disconnect();
+      go.disconnect();
+      fio.disconnect();
       mo.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
