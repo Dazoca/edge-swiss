@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MastheadScroll } from "./MastheadScroll";
+import { MastheadAdaptive } from "./MastheadAdaptive";
 import { Logo } from "./Logo";
 import { BasketLink } from "@/components/basket/BasketLink";
 import { discountTiers, priceMap } from "@/lib/data/rows";
@@ -32,6 +33,7 @@ export async function Masthead({ current }: { current?: string }) {
     >
       <HeaderHeight />
       <MastheadScroll />
+      <MastheadAdaptive />
       {/* Phone: wordmark left, basket right. */}
       <div className="page flex h-[56px] items-center justify-between gap-x-2 md:hidden">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Edge Swiss home">

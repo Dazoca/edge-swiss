@@ -1670,3 +1670,16 @@ html body .edge-bline__qty { width: auto !important; min-height: 0 !important; }
      is full-screen; the same detail lives in the order panel. */
   html body .edge-playgrid > div:first-child > .mt-3 { display: none !important; }
 }
+
+/* ───────── Adaptive nav (2026-12-26) ─────────
+   The header never takes a bar: it stays transparent over the page and flips its ink
+   to suit whatever is behind it (data-nav is set by MastheadAdaptive). */
+html body header[data-masthead]{background:transparent !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
+html body header[data-masthead][data-scrolled]{background:transparent !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
+/* dark backdrop: bone text and logo */
+html body header[data-masthead][data-nav="dark"] a[href="/"],
+html body header[data-masthead][data-nav="dark"] .edge-logo,
+html body header[data-masthead][data-nav="dark"] [data-account-link]{color:var(--bone,#f3f0e8) !important;}
+html body header[data-masthead][data-nav="dark"] [data-account-link]{opacity:.85;}
+html body header[data-masthead][data-nav="dark"] .edge-basket-pill[class*="border-ink/25"]{border-color:rgba(243,240,232,.45) !important;color:var(--bone,#f3f0e8) !important;background:transparent !important;}
+html body header[data-masthead][data-nav="dark"] .edge-basket-pill[class*="bg-ink"]{border-color:var(--bone,#f3f0e8) !important;background:var(--bone,#f3f0e8) !important;color:var(--ink) !important;}
