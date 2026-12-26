@@ -138,15 +138,6 @@ export default async function Home() {
             <div className="edge-hero-figure__media">
               <HeroVideo src="/video/hero-desktop.mp4" poster="/video/hero-desktop-poster.jpg" className="h-full w-full object-cover" />
             </div>
-            {/* The prize strip: the one sentence that has to land on this screen. */}
-            <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-12 pb-8 pt-16" style={{ background: "linear-gradient(to top, rgba(20,20,20,.78), rgba(20,20,20,0))" }}>
-              <span className="block">
-                <span className="block text-[13px] uppercase tracking-[0.08em]" style={{ color: "rgba(243,240,232,.7)" }}>The prize on the cover</span>
-                <span className="mt-2 block font-display text-[clamp(22px,2.4vw,34px)] font-medium leading-none tracking-[-0.02em]" style={{ color: "var(--bone)" }}>{leadName}</span>
-                <span className="mt-2 block text-[15px]" style={{ color: "rgba(243,240,232,.8)" }}>Worth {rand(leadValue).replace(".00", "")}</span>
-              </span>
-              <span className="edge-price-pill shrink-0">From {rand(minPrice)}</span>
-            </figcaption>
           </figure>
         </div>
       </section>
