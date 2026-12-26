@@ -15,7 +15,7 @@ function fmt(d: string) {
  * plus a thumbnail rail. Arrows, keyboard, swipe, autoplay (paused on
  * hover/focus/user pause/reduced motion).
  */
-export function WinnersCarousel({ winners, label = "Past winners", lime = false }: { winners: PastWinner[]; label?: string; lime?: boolean }) {
+export function WinnersCarousel({ winners, label = "Past winners", bare = false }: { winners: PastWinner[]; label?: string; bare?: boolean }) {
   const n = winners.length;
   const [index, setIndex] = useState(0);
   const [hover, setHover] = useState(false);
@@ -60,7 +60,7 @@ export function WinnersCarousel({ winners, label = "Past winners", lime = false 
   return (
     <section
       id="past-winners"
-      className={`page edge-wf scroll-mt-20 border-b border-rule${lime ? " field-lime-full" : ""}`}
+      className={`page edge-wf scroll-mt-20 border-b border-rule${bare ? " edge-wf--bare" : ""}`}
       aria-roledescription="carousel"
       aria-label={label}
       onMouseEnter={() => setHover(true)}
@@ -73,12 +73,12 @@ export function WinnersCarousel({ winners, label = "Past winners", lime = false 
       }}
     >
       <div className="py-14 lg:py-20">
-        <div className="flex items-baseline justify-between border-b border-rule pb-2">
+        <div className={`flex items-baseline justify-between border-b border-rule pb-2${bare ? " edge-wf__rail-top" : ""}`}>
           <MetaLabel>{label}</MetaLabel>
           <MetaLabel>{pad(index + 1)} / {pad(n)}</MetaLabel>
         </div>
 
-        <div className="mt-6 flex items-end justify-between gap-6">
+        <div className={`mt-6 flex items-end justify-between gap-6${bare ? " edge-wf__head" : ""}`}>
           <h2 className="h-l max-w-[18ch]">Closest pick. <span className="accent">real prize.</span></h2>
           <div className="hidden shrink-0 gap-2 md:flex">
             <button type="button" className={arrow} onClick={() => setUserPaused((p) => !p)} aria-label={userPaused ? "Play winners" : "Pause winners"} aria-pressed={userPaused}>

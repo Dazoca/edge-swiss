@@ -40,8 +40,25 @@ export default async function WinnersPage() {
       <Masthead current="/winners" />
       <AutoRevealMember />
 
+      {/* ── Hero: the page earns a title, like every other editorial page. ── */}
+      <section className="page border-b border-rule">
+        <div className="grid-12 pb-10 pt-8">
+          <p className="label col-span-4 text-ink md:col-span-6 lg:col-span-12">Winners</p>
+          <h1 className="display-l col-span-4 mt-4 md:col-span-6 lg:col-span-8">
+            Closest pick.
+            <br />
+            <span className="accent">Real prize.</span>
+          </h1>
+          <div className="col-span-4 mt-5 md:col-span-6 lg:col-span-4 lg:flex lg:items-end">
+            <p className="max-w-[42ch] text-[16px] leading-[1.55] text-taupe">
+              Every prize we have given away, who won it, and how close they were. Read the winning pick, the panel's position and the distance in pixels.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Past winners (mock data until real results are published) */}
-      <WinnersCarousel lime winners={PAST_WINNERS.map((w) => ({ ...w, prizeImage: w.prizeImage ?? rows.find((row) => row.prizeSlug === w.prizeSlug && row.photo)?.photo }))} />
+      <WinnersCarousel bare winners={PAST_WINNERS.map((w) => ({ ...w, prizeImage: w.prizeImage ?? rows.find((row) => row.prizeSlug === w.prizeSlug && row.photo)?.photo }))} />
 
       <ResultDetail r={r} />
 
@@ -65,7 +82,7 @@ export default async function WinnersPage() {
             {archive.map((pr) => (
               <div
                 key={pr.number}
-                className="grid grid-cols-2 gap-x-4 gap-y-1 border-b border-rule py-5 lg:grid-cols-5 lg:items-baseline lg:gap-4 lg:py-4"
+                className="edge-archive-row grid grid-cols-2 gap-x-4 gap-y-1 border-b border-rule py-5 lg:grid-cols-5 lg:items-baseline lg:gap-4 lg:py-4"
               >
                 {pr.href ? <Link href={pr.href} className="meta text-ink underline underline-offset-4">{pr.number}</Link> : <MetaLabel className="text-ink">{pr.number}</MetaLabel>}
                 <p className="font-display text-[17px] font-medium leading-none tracking-[-0.01em] lg:col-start-2">
