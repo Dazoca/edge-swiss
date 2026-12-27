@@ -75,29 +75,31 @@ export default async function Home() {
         </div>
 
         <div className="hidden md:block">
-          {/* Full-bleed film that starts at the very top of the page — behind the masthead —
-              so the nav floats on the picture. Text reordered: headline first, then the
-              proof line, then the countdown, then the pill. */}
-          <section className="edge-hero-bleed relative flex min-h-[100svh] w-full flex-col overflow-hidden field-ink">
-            <div className="edge-hero-bleed__media absolute inset-0">
+          {/* Headline on bone, film full-width below: the original composition. The hero
+              says one thing in display type, and the film carries the picture at full size. */}
+          <div className="page pb-12 pt-10">
+            <p className="label flex flex-wrap gap-x-6">
+              <span>{live.number}</span>
+              <span className="inline-flex items-center gap-2"><span className="edge-live-dot" aria-hidden="true" />Live</span>
+            </p>
+            <h1 className="display-xl mt-6 edge-hero-title">
+              Spot the ball.
+              <br />
+              Win the <span className="accent">prize</span>
+              <span className="edge-h1-cash">or take the cash</span>
+            </h1>
+
+            {/* the round — the only thing left under the headline */}
+            <div className="mt-10 hero-countdown" data-hero-countdown>
+              <Countdown to={live.closesAt} variant="blocks" />
+            </div>
+          </div>
+
+          <figure className="edge-hero-figure relative m-0 h-[82vh] w-full overflow-hidden field-ink">
+            <div className="edge-hero-figure__media">
               <HeroVideo src="/video/hero-desktop.mp4" poster="/video/hero-desktop-poster.jpg" className="h-full w-full object-cover" />
-              <div aria-hidden className="edge-hero-bleed__scrim absolute inset-0" />
             </div>
-
-            <div className="page relative z-10 flex min-h-[100svh] flex-col justify-end pb-14" style={{ paddingTop: "calc(var(--hdr-h, 80px) + 24px)" }}>
-              <h1 className="display-xl edge-hero-title" style={{ color: "var(--bone)" }}>
-                Spot the ball.
-                <br />
-                Win the <span className="accent" style={{ color: "var(--sage)" }}>prize</span>
-                <span className="edge-h1-cash">or take the cash</span>
-              </h1>
-
-              {/* the round — the only thing left under the headline */}
-              <div className="mt-8 hero-countdown edge-hero-bleed__count" data-hero-countdown>
-                <Countdown to={live.closesAt} variant="blocks" />
-              </div>
-            </div>
-          </section>
+          </figure>
         </div>
       </section>
 

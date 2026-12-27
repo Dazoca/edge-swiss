@@ -3050,3 +3050,10 @@ html body .edge-hero-bleed__count > * { justify-content: flex-start; }
    align-self keeps it at its own width in the bottom-left corner */
 html body .edge-hero-bleed .page > .edge-hero-bleed__count { align-self: flex-start; }
 
+
+
+/* On the bone hero the countdown is a block in a full-width column, so its 4-col grid
+   spread across the page. Size it to content and let the four blocks sit flush left. */
+html body .page > .hero-countdown { width: fit-content; max-width: 100%; }
+html body .page > .hero-countdown > * { width: max-content; }
+
