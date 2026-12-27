@@ -82,16 +82,19 @@ export default async function Home() {
               <span>{live.number}</span>
               <span className="inline-flex items-center gap-2"><span className="edge-live-dot" aria-hidden="true" />Live</span>
             </p>
-            <h1 className="display-xl mt-6 edge-hero-title">
-              Spot the ball.
-              <br />
-              Win the <span className="accent">prize</span>
-              <span className="edge-h1-cash">or take the cash</span>
+            {/* The headline rises out of a mask, line by line — the same rise the page titles
+                use, so it starts on load without waiting for JS. */}
+            <h1 className="display-xl mt-6 edge-hero-title lines-load">
+              <span className="ln"><span>Spot the ball.</span></span>
+              <span className="ln"><span>Win the <span className="accent">prize</span></span></span>
+              <span className="ln"><span className="edge-h1-cash">or take the cash</span></span>
             </h1>
 
-            {/* the round — the only thing left under the headline */}
-            <div className="mt-10 hero-countdown" data-hero-countdown>
-              <Countdown to={live.closesAt} variant="blocks" />
+            {/* the round — on the right, opposite the headline */}
+            <div className="edge-hero-foot mt-8">
+              <div className="hero-countdown" data-hero-countdown>
+                <Countdown to={live.closesAt} variant="blocks" />
+              </div>
             </div>
           </div>
 

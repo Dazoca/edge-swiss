@@ -3057,3 +3057,48 @@ html body .edge-hero-bleed .page > .edge-hero-bleed__count { align-self: flex-st
 html body .page > .hero-countdown { width: fit-content; max-width: 100%; }
 html body .page > .hero-countdown > * { width: max-content; }
 
+
+
+/* ───────── Hero: the headline at full display scale, and it rises (2026-12-27) ─────────
+   "Spot the ball. Win the prize" should own the screen. The type is set at a display size
+   far bigger than display-xl, and each line rises out of a mask on load (.lines-load).
+   The countdown moves to the right edge, opposite the headline. */
+html body .edge-hero-title {
+  font-family: var(--font-display, "Inter Tight", sans-serif);
+  font-weight: 500;
+  font-size: clamp(64px, 12.4vw, 208px);
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  text-wrap: nowrap;
+}
+/* the "or take the cash" line keeps its supporting size but scales with the headline */
+html body .edge-hero-title .edge-h1-cash {
+  font-size: 0.32em;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin-top: 0.16em;
+}
+/* the mask needs room for the descending italic "p" in "prize" */
+html body .edge-hero-title .ln { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+/* the rise is already on .lines-load — make it a touch slower so the display size reads */
+html body .edge-hero-title.lines-load .ln > span { animation-duration: 1100ms; }
+html body .edge-hero-title.lines-load .ln:nth-child(1) > span { animation-delay: 60ms; }
+html body .edge-hero-title.lines-load .ln:nth-child(2) > span { animation-delay: 180ms; }
+html body .edge-hero-title.lines-load .ln:nth-child(3) > span { animation-delay: 300ms; }
+
+/* the countdown sits on the right, opposite the headline */
+html body .edge-hero-foot { display: flex; justify-content: flex-end; }
+html body .edge-hero-foot .hero-countdown { width: fit-content; }
+html body .edge-hero-foot .hero-countdown > * { width: max-content; }
+
+@media (prefers-reduced-motion: reduce) {
+  html body .edge-hero-title.lines-load .ln > span { animation: none; }
+}
+
+
+
+/* the countdown aligns to the headline's last line rather than floating below it */
+html body .edge-hero-foot { align-items: flex-end; margin-top: 0; }
+html body .edge-hero-title { margin-bottom: 0; }
+html body .edge-hero-title + .edge-hero-foot { margin-top: -0.9rem; }
+
