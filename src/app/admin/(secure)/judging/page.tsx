@@ -14,7 +14,7 @@ export default async function JudgingListPage() {
   const ids = all.map((c) => c.id);
   const [{ data: marks }, { data: imgs }, { data: results }] = await Promise.all([
     db.from("judge_marks").select("competition_id").in("competition_id", ids),
-    db.from("game_images").select("competition_id, width_px, height_px, answer_image_path").in("competition_id", ids),
+    db.from("game_images").select("competition_id, width_px, height_px").in("competition_id", ids),
     db.from("results").select("competition_id, status").in("competition_id", ids),
   ]);
   const count = (id: string) => (marks ?? []).filter((m) => m.competition_id === id).length;
@@ -54,13 +54,13 @@ export default async function JudgingListPage() {
         )}
 
         <h2 className="font-display text-[28px] font-medium tracking-[-0.02em] mb-3">Game images · other periods</h2>
-        <p className="text-ink-muted mb-3 text-[14px]">Upload the ball-removed image (and the private answer image) ahead of closing.</p>
+        <p className="text-ink-muted mb-3 text-[14px]">Upload the ball-removed image ahead of closing.</p>
         <table className="w-full text-[14px]">
           <thead><tr className={th}><th className="py-2">N°</th><th>Period</th><th>Status</th><th>Image</th><th /></tr></thead>
           <tbody>{others.map((c) => { const g = img(c.id); return (
             <tr key={c.id} className="border-b border-rule">
               <td className="py-3 font-mono">{c.number}</td><td>{c.title ?? c.slug}</td><td className="font-mono text-[12px] uppercase">{c.status}</td>
-              <td className="font-mono text-[12px]">{g ? `${g.width_px}×${g.height_px}${g.answer_image_path ? " + answer" : ""}` : <span className="text-ink-muted">none</span>}</td>
+              <td className="font-mono text-[12px]">{g ? `${g.width_px}×${g.height_px}` : <span className="text-ink-muted">none</span>}</td>
               <td className="text-right"><Link href={`/admin/judging/${c.id}`} className="font-mono text-[11px] uppercase tracking-[0.08em] hover:underline">Manage →</Link></td>
             </tr>); })}</tbody>
         </table>

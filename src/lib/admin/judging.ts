@@ -6,8 +6,8 @@ import { judge, JUDGES_PER_COMPETITION, type JudgingOutcome, type Mark, type Tic
 // Before launch, gate /admin/judging and /api/admin/judging behind admin / judge sessions, and tie
 // judge_marks.judge_user_id to the signed-in judge instead of a typed slot + name.
 
-export const GAME_BUCKET = "game-images"; // public: the ball-removed image players see
-export const ANSWER_BUCKET = "game-answers"; // private: the original with the ball
+export const GAME_BUCKET = "game-images"; // public: the ball-removed image players and judges see
+export const ANSWER_BUCKET = "game-answers"; // private: held the legacy answer image; now only ranking CSV snapshots
 export const GAME_IMAGE_MAX_BYTES = 25 * 1024 * 1024;
 export const JUDGING_STATUSES = ["closed", "judging", "verifying", "published"] as const;
 /** Marks may be placed / reset / re-run only while the competition is in one of these. */
@@ -66,7 +66,7 @@ export async function loadCompetition(db: SupabaseClient, id: string) {
 
 export async function loadGameImage(db: SupabaseClient, competitionId: string) {
   const { data } = await db.from("game_images").select("*").eq("competition_id", competitionId).maybeSingle();
-  return data as null | { id: string; competition_id: string; public_image_path: string; answer_image_path: string | null; width_px: number; height_px: number; sha256_public: string | null; sha256_answer: string | null; mobile_focus_x: number | null; mobile_focus_y: number | null; judges_x: number | null; judges_y: number | null };
+  return data as null | { id: string; competition_id: string; public_image_path: string; width_px: number; height_px: number; sha256_public: string | null; mobile_focus_x: number | null; mobile_focus_y: number | null; judges_x: number | null; judges_y: number | null };
 }
 
 export async function loadMarks(db: SupabaseClient, competitionId: string): Promise<MarkRow[]> {
@@ -160,15 +160,10 @@ export async function judgingView(db: SupabaseClient, id: string): Promise<impor
   ]);
   const prizeName = (id: string | null | undefined) => (id ? prizes.find((p) => p.id === id)?.name ?? "Unknown prize" : null);
   const complete = marks.length === JUDGES_PER_COMPETITION;
-  let answerSrc: string | null = null;
-  if (img?.answer_image_path) {
-    const { data } = await db.storage.from(ANSWER_BUCKET).createSignedUrl(img.answer_image_path, 3600);
-    answerSrc = data?.signedUrl ?? null;
-  }
   const r = result as null | Record<string, any>;
   return {
     competition: { id: comp.id, number: comp.number, title: comp.title, slug: comp.slug, status: comp.status, closesAt: comp.closes_at },
-    image: img ? { src: publicImageUrl(img.public_image_path), width: img.width_px, height: img.height_px, sha256: img.sha256_public, answerSrc, sha256Answer: img.sha256_answer, focus: img.mobile_focus_x != null && img.mobile_focus_y != null ? { x: img.mobile_focus_x, y: img.mobile_focus_y } : null } : null,
+    image: img ? { src: publicImageUrl(img.public_image_path), width: img.width_px, height: img.height_px, sha256: img.sha256_public, focus: img.mobile_focus_x != null && img.mobile_focus_y != null ? { x: img.mobile_focus_x, y: img.mobile_focus_y } : null } : null,
     marks: marks.map((m) => ({ slot: m.judge_slot, name: m.judge_name, markedAt: m.marked_at, ...(complete ? { x: m.x, y: m.y } : {}) })),
     ticketCount: tickets.count ?? 0,
     prizes,

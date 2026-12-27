@@ -60,7 +60,7 @@ function MobileFocus({ comp, image, onDone }: { comp: string; image: { width: nu
   );
 }
 
-function Upload({ comp, kind, label, hint, disabled, onDone }: { comp: string; kind: "public" | "answer"; label: string; hint: string; disabled?: boolean; onDone: (m: string) => void }) {
+function Upload({ comp, kind, label, hint, disabled, onDone }: { comp: string; kind: "public"; label: string; hint: string; disabled?: boolean; onDone: (m: string) => void }) {
   const ref = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<string | null>(null);
   async function go(file: File) {
@@ -90,7 +90,6 @@ export function JudgingAdmin({ view }: { view: JudgingView }) {
   const router = useRouter();
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
-  const [showAnswer, setShowAnswer] = useState(false);
   const { competition: c, image, marks, result } = view;
   const complete = marks.length === 5;
   const editable = c.status === "closed" || c.status === "judging";
@@ -130,11 +129,10 @@ export function JudgingAdmin({ view }: { view: JudgingView }) {
       <section>
         <h2 className="font-display text-[28px] font-medium tracking-[-0.02em] mb-3">Game image</h2>
         {image ? (
-          <p className="font-mono text-[11px] text-ink-muted mb-3 break-all">{image.width}×{image.height}px · SHA-256 {image.sha256 ?? "—"}{image.sha256Answer ? ` · answer SHA-256 ${image.sha256Answer}` : " · no answer image"}</p>
+          <p className="font-mono text-[11px] text-ink-muted mb-3 break-all">{image.width}×{image.height}px · SHA-256 {image.sha256 ?? "—"}</p>
         ) : <p className="text-[14px] text-ink-muted mb-3">No game image yet. Judging can't start until the ball-removed image is uploaded.</p>}
         <div className="grid gap-4 sm:grid-cols-2">
           <Upload comp={c.id} kind="public" label="Ball-removed image" hint="Public. What players and judges see. Locked once a judge has marked it." disabled={busy || confirmed || marks.length > 0} onDone={(t) => { setMsg({ ok: true, text: t }); router.refresh(); }} />
-          <Upload comp={c.id} kind="answer" label="Answer image (optional)" hint="Private. The original photo with the ball, same pixel size." disabled={busy || confirmed || !image} onDone={(t) => { setMsg({ ok: true, text: t }); router.refresh(); }} />
         </div>
         {image ? <MobileFocus comp={c.id} image={image} onDone={(t, ok) => { setMsg({ ok, text: t }); router.refresh(); }} /> : null}
       </section>
@@ -195,9 +193,8 @@ export function JudgingAdmin({ view }: { view: JudgingView }) {
 
           <div className="mb-2 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
             <span><span className="text-lime bg-ink px-1">+</span> judge marks</span><span>◯ judged point</span><span className="text-signal">+ winner</span><span style={{ color: "#7aa7ff" }}>+ top picks</span>
-            {image.answerSrc ? <label className="ml-auto flex items-center gap-2"><input type="checkbox" checked={showAnswer} onChange={(e) => setShowAnswer(e.target.checked)} /> show answer image</label> : null}
           </div>
-          <JudgeCanvas imageSrc={showAnswer && image.answerSrc ? image.answerSrc : image.src} width={image.width} height={image.height} overlay={overlay} />
+          <JudgeCanvas imageSrc={image.src} width={image.width} height={image.height} overlay={overlay} />
 
           {result?.top.length ? (
             <table className="mt-6 w-full text-[14px]">
