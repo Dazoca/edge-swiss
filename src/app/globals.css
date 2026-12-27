@@ -3102,3 +3102,24 @@ html body .edge-hero-foot { align-items: flex-end; margin-top: 0; }
 html body .edge-hero-title { margin-bottom: 0; }
 html body .edge-hero-title + .edge-hero-foot { margin-top: -0.9rem; }
 
+
+
+/* The hero headline gets its OWN keyframes name. ".lines-load" shared "edge-rise" with
+   two later prize-grid blocks that redeclare edge-rise with only a "to" — same-name
+   keyframes replace each other, so the hero's rise lost its translateY start and became
+   a no-op. edge-hero-rise is used by nothing else. */
+@keyframes edge-hero-rise {
+  from { transform: translate3d(0, 108%, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+html body .edge-hero-title.lines-load .ln > span {
+  animation-name: edge-hero-rise;
+  animation-duration: 1100ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .edge-hero-title.lines-load .ln > span { animation: none; }
+}
+
