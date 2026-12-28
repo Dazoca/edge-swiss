@@ -1,9 +1,9 @@
 /** The mark: four outer bars in ink, the centre square in deep green. */
-export function Logo({ className, duotone = true }: { className?: string; duotone?: boolean }) {
+export function Logo({ className, duotone = true, label }: { className?: string; duotone?: boolean; label?: string }) {
   return (
     <svg
       viewBox="0 0 96 96"
-      aria-label="Edge Swiss"
+      aria-label={label ?? "Logo"}
       className={className}
       role="img"
     >
