@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { TextPage, Q } from "@/components/raster/TextPage";
 import { ContactBlock } from "@/components/raster/ContactBlock";
@@ -6,20 +5,16 @@ import { SUPPORT_EMAIL } from "@/lib/site-config";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqLd, graph } from "@/lib/seo";
 import { FAQ } from "@/lib/faq";
-import { getBrand } from "@/lib/skin";
 
 
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { name } = await getBrand();
-  return {
+export const metadata = {
   title: "Help",
-  description: `Answers on playing spot the ball, tickets, payment, refunds, winners and age rules at ${name}. Still stuck? Email the team, we reply in two days.`,
+  description: "Answers on playing spot the ball, tickets, payment, refunds, winners and age rules at Edge Swiss. Still stuck? Email the team, we reply in two days.",
   alternates: { canonical: "/help" },
-  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${name} · Spot the Ball prize competitions in South Africa` }],  title: `Help · ${name}`, description: "Answers on playing spot the ball, tickets, payment, refunds, winners and age rules.", url: "/help", siteName: `${name}`, locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: "Help · Edge Swiss", description: "Answers on playing spot the ball, tickets, payment, refunds, winners and age rules.", url: "/help", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
-}
 
 export default function HelpPage() {
   return (

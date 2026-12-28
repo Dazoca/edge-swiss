@@ -6,7 +6,7 @@ import { HIDE_KEY } from "@/lib/notify/activity";
 import { currentSubscription, disablePush, enablePush, needsHomeScreen, pushSupported } from "@/lib/push/client";
 
 /** /account: push on/off + activity pop-ups on/off. */
-export function NotificationSettings({ brandName = "this site" }: { brandName?: string } = {}) {
+export function NotificationSettings() {
   const { member } = useMember();
   const [push, setPush] = useState<"loading" | "on" | "off" | "blocked" | "unsupported" | "ios">("loading");
   const [busy, setBusy] = useState(false);
@@ -49,7 +49,7 @@ export function NotificationSettings({ brandName = "this site" }: { brandName?: 
         <div>
           <p className="text-[15px] font-semibold">Push notifications</p>
           <p className="mt-1 text-[13px] text-ink-muted">Results, the daily challenge and round-closing reminders. Max one a day (results always come through).</p>
-          {push === "ios" ? <p className="mt-2 text-[13px]">On iPhone: tap Share → <b>Add to Home Screen</b>, open {brandName} from there, then turn this on.</p> : null}
+          {push === "ios" ? <p className="mt-2 text-[13px]">On iPhone: tap Share → <b>Add to Home Screen</b>, open Edge Swiss from there, then turn this on.</p> : null}
           {push === "blocked" ? <p className="mt-2 text-[13px]">Blocked in your browser settings. Allow notifications for this site to turn them on.</p> : null}
           {push === "unsupported" ? <p className="mt-2 text-[13px]">This browser doesn&apos;t support web push.</p> : null}
         </div>

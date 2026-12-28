@@ -1,24 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { TextPage } from "@/components/raster/TextPage";
 import { ContactBlock } from "@/components/raster/ContactBlock";
-import { getBrand } from "@/lib/skin";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { name } = await getBrand();
-  return {
+export const metadata = {
   title: "Rules",
-  description: `The ${name} competition rules in plain language: who may enter, how tickets and picks work, how we judge, payment, refunds and prize claims.`,
+  description: "The Edge Swiss competition rules in plain language: who may enter, how tickets and picks work, how we judge, payment, refunds and prize claims.",
   alternates: { canonical: "/terms" },
-  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${name} · Spot the Ball prize competitions in South Africa` }],  title: `Rules · ${name}`, description: "Who may enter, how tickets and picks work, how we judge, payment, refunds and prize claims.", url: "/terms", siteName: `${name}`, locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: "Rules · Edge Swiss", description: "Who may enter, how tickets and picks work, how we judge, payment, refunds and prize claims.", url: "/terms", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
-}
 
-export default async function TermsPage() {
-  const { name } = await getBrand();
+export default function TermsPage() {
   return (
-    <TextPage current="/terms" label="Rules" title="Competition rules." lead={`A plain-language summary of how ${name} competitions run.`}>
+    <TextPage current="/terms" label="Rules" title="Competition rules." lead="A plain-language summary of how Edge Swiss competitions run.">
       <h2>1. Who can enter</h2>
       <p>South African residents aged 18 or over. One account per person. We verify the winner&rsquo;s South African ID and phone number before a prize is handed over.</p>
 
@@ -49,7 +43,7 @@ export default async function TermsPage() {
         share of a basket shown at checkout. Points have no cash value, can&apos;t be exchanged for cash, and are
         non-transferable. Points expire 12 months after they are earned (the oldest points are used first). Points earned on an
         order that is refunded or reversed are removed, and points used on an order that doesn&apos;t complete are returned.
-        Points obtained by self-referral, duplicate accounts or other abuse may be removed. {name} may change or end the
+        Points obtained by self-referral, duplicate accounts or other abuse may be removed. Edge Swiss may change or end the
         programme at any time.
       </p>
       <h2>Contact</h2>

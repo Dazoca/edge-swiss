@@ -10,7 +10,7 @@ import { LogoEgg } from "@/components/motion/LogoEgg";
 import { RefCapture } from "@/components/auth/RefCapture";
 import { Notifiers } from "@/components/notify/Notifiers";
 import { BasketDrawerHost } from "@/components/basket/BasketDrawerHost";
-import { SITE_URL, IS_INDEXABLE_ENV, descriptionFor } from "@/lib/seo";
+import { SITE_URL, DEFAULT_DESCRIPTION, IS_INDEXABLE_ENV } from "@/lib/seo";
 import { getBrand } from "@/lib/skin";
 
 const gsc = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
@@ -25,13 +25,13 @@ export async function generateMetadata(): Promise<Metadata> {
       default: `${name} · Spot the Ball prize competitions in South Africa`,
       template: `%s · ${name}`,
     },
-    description: descriptionFor(name),
+    description: DEFAULT_DESCRIPTION,
     applicationName: name,
     manifest: "/manifest.webmanifest",
     alternates: { canonical: "/" },
     openGraph: {
       title: `${name} · Spot the Ball prize competitions`,
-      description: descriptionFor(name),
+      description: DEFAULT_DESCRIPTION,
       url: "/",
       siteName: name,
       locale: "en_ZA",
@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title: `${name} · Spot the Ball prize competitions`,
-      description: descriptionFor(name),
+      description: DEFAULT_DESCRIPTION,
       creator: brand.skin === "jol" ? undefined : "@edgeswiss",
       images: ["/opengraph-image"],
     },

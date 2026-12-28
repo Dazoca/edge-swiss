@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { AutoRevealMember } from "@/components/game/GameBits";
 import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
@@ -10,20 +9,16 @@ import { latestResult, publishedResults } from "@/lib/data/results";
 import { PAST_WINNERS, pastWinnerSlug } from "@/lib/mock/past-winners";
 import { playRows } from "@/lib/data/rows";
 import { WinnersWall, type WallCard } from "@/components/winners/WinnersWall";
-import { getBrand } from "@/lib/skin";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { name } = await getBrand();
-  return {
+export const metadata = {
   title: "Winners",
-  description: `Meet every ${name} winner. See the winning pick, the judges position, the distance in pixels and the full ranking for each past prize.`,
+  description: "Meet every Edge Swiss winner. See the winning pick, the judges position, the distance in pixels and the full ranking for each past prize.",
   alternates: { canonical: "/winners" },
-  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${name} · Spot the Ball prize competitions in South Africa` }],  title: `Winners · ${name}`, description: `Meet every ${name} winner. See the winning pick, the judges position, the distance in pixels and the full ranking for each past prize.`, url: "/winners", siteName: `${name}`, locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: "Winners · Edge Swiss", description: "Meet every Edge Swiss winner. See the winning pick, the judges position, the distance in pixels and the full ranking for each past prize.", url: "/winners", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
-}
 
 // Fixture archive, shown only until the first real result is published.
 const PAST_RESULTS = [

@@ -2,18 +2,16 @@ import { ImageResponse } from "next/og";
 import { getPrize, getOffer } from "@/lib/data";
 import { absoluteUrl, SITE_URL } from "@/lib/seo";
 import { randShort } from "@/lib/utils";
-import { getBrand } from "@/lib/skin";
 
-export const alt = "Prize share card";
+export const alt = "Edge Swiss prize";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 /** Per-prize share card: the prize photo, name, value and the entry price. */
 export default async function OpengraphImage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { name } = await getBrand();
   const [prize, offer] = await Promise.all([getPrize(slug), getOffer(slug)]);
-  const title = prize ? `${prize.brand} ${prize.model}` : `${name} prize`;
+  const title = prize ? `${prize.brand} ${prize.model}` : "Edge Swiss prize";
   const value = prize ? randShort(prize.rrpCents) : "";
   const from = offer ? `Tickets from R${Math.round(offer.ticketPriceCents / 100)}` : "Spot the Ball · South Africa";
   const photo = prize?.images?.find((u) => u.startsWith("http") || u.startsWith("/"));
@@ -28,7 +26,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
         )}
         <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 44 }}>
           <div style={{ fontSize: 20, letterSpacing: 3, textTransform: "uppercase", color: "#5c5b57", display: "flex", justifyContent: "space-between" }}>
-            <span>{name}</span>
+            <span>Edge Swiss</span>
             <span>Spot the Ball</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
