@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../../styles/tokens.css";
+@import "../../styles/jol-fonts.css";
 
 /* Edge Swiss ground is BONE (#f3f0e8) per design.md v2. */
 [data-theme="graphite"] {
@@ -3598,4 +3599,277 @@ html body [data-theme="charcoal-test"] a[class*="bg-ink"] { background: var(--in
 html body [data-theme="charcoal-test"] .edge-pgrid > * { background: var(--paper-raised) !important; }
 html body [data-theme="charcoal-test"] .edge-prail > li { background: var(--paper-raised) !important; }
 html body [data-theme="charcoal-test"] .edge-pgrid { background: var(--rule) !important; }
+
+
+
+/* ───────── Jol site skin: the whole site reskinned (see public/jol/jol-site.css) ───────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   JOL SITE SKIN — the whole Edge Swiss site, reskinned as Jol.
+   Loaded after the site's own CSS on every page. Nothing in the markup changes:
+   the tokens are re-pointed at Jol's night theme and the shared components
+   (buttons, cards, header, footer, countdown, drawer) get Jol's shapes.
+
+   Jol: the page stays plain and dark; the objects carry the colour in pairs.
+   Night theme: paper #0e0b12, ink #ffffff, panel #1e1a24, muted #aaa3b4, line #7d7689.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── 1. THE GROUND: re-point the Edge Swiss tokens at Jol's night palette ── */
+:root, [data-theme="paper"], [data-theme="charcoal-test"] {
+  --bone: #0e0b12;        /* page ground: Jol night paper */
+  --stone: #1e1a24;       /* raised surfaces / panels */
+  --green: #1e1a24;       /* the old feature field -> a plain panel */
+  --sage: #b79bff;        /* second voice -> jacaranda */
+  --taupe: #aaa3b4;       /* muted */
+  --persimmon: #ffd02e;   /* the accent -> mielie */
+  --rule: #2a2534;        /* hairlines (soft, on near-black) */
+  --paper: #0e0b12;
+  --paper-raised: #1e1a24;
+  --paper-sunk: #181320;
+  --ink: #ffffff;
+  --ink-muted: #aaa3b4;
+  --ink-faint: #7d7689;
+  --rule-faint: #1b1722;
+  --rule-strong: #ffffff;
+  --action: #ffd02e;
+  --on-action: #3a0a3f;
+  --signal: #ffd02e;
+  --signal-ink: #ffd02e;
+  --on-signal: #3a0a3f;
+  --lime: #6fe3a1;
+  --cobalt: #2b50ff;
+  --on-cobalt: #ffffff;
+  --heat: #ff6a1a;
+  --on-heat: #3a0a3f;
+  --ok: #6fe3a1;
+  --mark: #ffffff;
+  --frame: #0a0810;
+  --on-frame: #ffffff;
+  --win: #6fe3a1;
+  --scrim: rgba(0, 0, 0, .55);
+}
+
+html, body { background: #0e0b12 !important; }
+
+/* ── 2. TYPE: Bagel Fat One for the loud, Onest for the rest ── */
+html body .display-xl, html body .display-l, html body .headline, html body .mega,
+html body .title, html body .stat,
+html body h1, html body h2, html body h3 {
+  font-family: "Bagel Fat One", "Arial Rounded MT Bold", system-ui, sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.015em !important;
+}
+html body, html body p, html body li, html body label, html body .body, html body .small,
+html body .lead, html body .meta, html body .label {
+  font-family: "Onest", "Helvetica Neue", Arial, sans-serif !important;
+}
+html body .label { font-weight: 800 !important; letter-spacing: 0 !important; text-transform: none !important; }
+html body .meta { font-weight: 800 !important; letter-spacing: 0 !important; }
+
+/* ── 3. THE HEADER: plain dark bar, 3px white rule, mielie basket ── */
+html body header[data-masthead] {
+  background: #0e0b12 !important;
+  border-bottom: 3px solid #ffffff !important;
+  box-shadow: none !important;
+}
+html body header[data-masthead] .edge-logo rect:not(:nth-child(5)) { fill: #ffffff !important; }
+html body header[data-masthead] .edge-logo rect:nth-child(5) { fill: #ffd02e !important; }
+html body header[data-masthead] nav a,
+html body header[data-masthead] a[href="/how-it-works"],
+html body header[data-masthead] a[href="/winners"],
+html body header[data-masthead] [data-account-link] {
+  font-family: "Onest", sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 16px !important;
+  color: #ffffff !important;
+}
+html body header[data-masthead] .edge-basket-pill {
+  background: #ffd02e !important;
+  color: #3a0a3f !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 5px 0 #3a0a3f !important;
+  height: 48px !important;
+  font-family: "Bagel Fat One", sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 400 !important;
+  padding-inline: 16px !important;
+}
+html body header[data-masthead] .edge-basket-pill:hover { transform: translateY(-1px); }
+html body header[data-masthead] .edge-account-pill { border-color: #ffffff !important; color: #ffffff !important; }
+
+/* the mobile tab bar: dark, with a mielie active item */
+html body .edge-tabbar, html body nav.fixed.bottom-0 {
+  background: #1e1a24 !important;
+  border-top: 3px solid #ffffff !important;
+}
+
+/* ── 4. BUTTONS: thick edge, Bagel, rounded 14px, sinks on press ── */
+html body .edge-btn {
+  border: 0 !important;
+  border-radius: 14px !important;
+  font-family: "Bagel Fat One", sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 24px !important;
+  letter-spacing: -0.01em !important;
+  box-shadow: 0 6px 0 #3a0a3f !important;
+  transition: transform 90ms, box-shadow 90ms !important;
+}
+html body .edge-btn:active { transform: translateY(6px); box-shadow: 0 0 0 #3a0a3f !important; }
+html body .edge-btn[class*="signal"],
+html body .edge-btn[class*="ink"] {
+  background: #ffd02e !important;
+  color: #3a0a3f !important;
+}
+html body .edge-btn[class*="ghost"] {
+  background: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 0 #7d7689 !important;
+}
+html body .edge-btn[class*="bone"] {
+  background: #ffffff !important;
+  color: #3a0a3f !important;
+  box-shadow: 0 6px 0 #b79bff !important;
+}
+html body .edge-btn:disabled {
+  background: #1e1a24 !important;
+  color: #7d7689 !important;
+  box-shadow: none !important;
+}
+
+/* ── 5. PRIZE CARDS: colour blocks — every card carries a Jol colour pair ── */
+html body .edge-pgrid { gap: 20px !important; padding-inline: 28px !important; }
+html body .edge-pgrid > * { background: transparent !important; }
+html body .edge-pc { background: transparent !important; border: 0 !important; }
+
+html body .edge-pgrid > *:nth-child(6n+1) .edge-pc__img { --jf: #ffd02e; --jo: #3a0a3f; }
+html body .edge-pgrid > *:nth-child(6n+2) .edge-pc__img { --jf: #ff7fae; --jo: #3a0a3f; }
+html body .edge-pgrid > *:nth-child(6n+3) .edge-pc__img { --jf: #2b50ff; --jo: #ffffff; }
+html body .edge-pgrid > *:nth-child(6n+4) .edge-pc__img { --jf: #ff6a1a; --jo: #3a0a3f; }
+html body .edge-pgrid > *:nth-child(6n+5) .edge-pc__img { --jf: #b79bff; --jo: #3a0a3f; }
+html body .edge-pgrid > *:nth-child(6n+6) .edge-pc__img { --jf: #6fe3a1; --jo: #06402f; }
+
+html body .edge-pc__img {
+  background: var(--jf, #ffd02e) !important;
+  border-radius: 26px !important;
+  padding: 18px 18px 0 !important;
+  overflow: hidden !important;
+  aspect-ratio: 4 / 3.4 !important;
+}
+html body .edge-pc__img img {
+  border-radius: 14px !important;
+  object-fit: cover !important;
+  inset: 18px 18px 0 !important;
+  width: calc(100% - 36px) !important;
+  height: calc(100% - 18px) !important;
+  transition: transform 280ms cubic-bezier(.2,1.6,.4,1) !important;
+}
+html body .edge-pc:hover .edge-pc__img img { transform: rotate(-3deg) scale(1.04) !important; }
+html body .edge-pc__no {
+  color: var(--jo, #3a0a3f) !important;
+  font-family: "Bagel Fat One", sans-serif !important;
+  font-size: 30px !important;
+  opacity: 1 !important;
+}
+html body .edge-pc__plus {
+  right: 14px !important; bottom: 12px !important;
+  width: 56px !important; height: 56px !important;
+  background: #0e0b12 !important;
+  color: #ffffff !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 0 var(--jo, #3a0a3f) !important;
+  font-family: "Bagel Fat One", sans-serif !important;
+  font-size: 30px !important;
+}
+html body .edge-pc:hover .edge-pc__plus { background: #ffd02e !important; color: #3a0a3f !important; }
+html body .edge-pc__flag {
+  background: #ff6a1a !important; color: #3a0a3f !important;
+  border-radius: 999px !important;
+  font-family: "Onest", sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 14px !important;
+  padding: 8px 14px !important;
+}
+html body .edge-pc__flag.is-hot { background: #ff7fae !important; }
+html body .edge-pc__name {
+  font-family: "Bagel Fat One", sans-serif !important;
+  font-weight: 400 !important;
+  color: #ffffff !important;
+  font-size: 28px !important;
+  line-height: 1 !important;
+}
+html body .edge-pc__worth { font-family: "Bagel Fat One", sans-serif !important; color: #ffffff !important; font-size: 24px !important; }
+html body .edge-pc__kind, html body .edge-pc__meta { font-family: "Onest", sans-serif !important; font-weight: 600 !important; color: #aaa3b4 !important; }
+
+/* ── 6. COUNTDOWN: four coloured Jol tiles ── */
+html body .hero-countdown [role="timer"] { display: flex; gap: 10px; }
+html body .hero-countdown [role="timer"] > * {
+  border-radius: 14px !important; border: 0 !important;
+  min-width: 96px !important; padding: 16px 10px 13px !important; text-align: center !important;
+}
+html body .hero-countdown [role="timer"] > *:nth-child(1) { background: #ffd02e !important; color: #3a0a3f !important; }
+html body .hero-countdown [role="timer"] > *:nth-child(2) { background: #ff7fae !important; color: #3a0a3f !important; }
+html body .hero-countdown [role="timer"] > *:nth-child(3) { background: #6fe3a1 !important; color: #06402f !important; }
+html body .hero-countdown [role="timer"] > *:nth-child(4) { background: #b79bff !important; color: #3a0a3f !important; }
+html body .hero-countdown [role="timer"] span { color: inherit !important; }
+
+/* ── 7. SECTIONS: the closing call becomes a sky field ── */
+html body section[style*="--green"] { background: #2b50ff !important; }
+html body section[style*="--green"] .display-l { color: #ffffff !important; }
+html body section[style*="--green"] .display-l span { color: #ffd02e !important; }
+html body section[style*="--green"] p { color: #ffffff !important; }
+html body section[style*="--green"] .label { color: #ffffff !important; }
+
+/* ── 8. FOOTER: plain, ink on dark ── */
+html body footer {
+  background: #0e0b12 !important;
+  color: #ffffff !important;
+  border-top: 3px solid #ffffff !important;
+}
+html body footer a, html body footer p, html body footer span,
+html body footer .label, html body footer button, html body footer svg { color: #ffffff !important; }
+html body footer a { font-weight: 600 !important; }
+html body footer .border-t, html body footer .border-rule { border-color: #2a2534 !important; }
+
+/* ── 9. THE PAPER GRAIN: off on the dark ground ── */
+html body::after { display: none !important; }
+
+/* ── 10. FORMS & FIELDS: 3px white outline, rounded ── */
+html body input:not([type="checkbox"]):not([type="radio"]),
+html body select, html body textarea {
+  border-radius: 14px !important;
+  border: 2px solid #4a4358 !important;
+  background: #0e0b12 !important;
+  color: #ffffff !important;
+}
+html body input:focus-visible, html body select:focus-visible, html body textarea:focus-visible {
+  border-color: #b79bff !important;
+  outline: 0 !important;
+}
+
+/* ── 11. THE BASKET DRAWER: dark, Jol objects ── */
+html body .edge-drawer__panel {
+  background: #1e1a24 !important;
+  color: #ffffff !important;
+}
+html body .edge-drawer__panel .edge-dl__name { color: #ffffff !important; }
+
+/* ── 12. REDUCED MOTION ── */
+@media (prefers-reduced-motion: reduce) {
+  html body *, html body *::before, html body *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+
+/* ── 13. THE GRID CELLS are forced to #f7f4ec !important by the live CSS. Repaint them
+   from the Jol night palette, and the card copy with them. ── */
+html body .edge-pgrid > * { background: #0e0b12 !important; }
+html body .edge-prail > li { background: #0e0b12 !important; }
+html body .edge-pgrid { background: transparent !important; }
+html body .edge-pc__name, html body .edge-pc__worth { color: #ffffff !important; }
+html body .edge-pc__kind, html body .edge-pc__meta { color: #aaa3b4 !important; }
+html body .edge-pc__img { background: var(--jf, #ffd02e) !important; }
+/* the "From R20" price line under the name */
+html body .edge-pc__meta, html body .edge-pc__price, html body .edge-pc__from { color: #aaa3b4 !important; }
 

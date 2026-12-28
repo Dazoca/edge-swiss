@@ -1,0 +1,185 @@
+/* ───────── JOL SKIN (preview) ─────────
+   Restyles the real Edge Swiss home page components as Jol, without changing their
+   markup, content or behaviour. Scoped to .jol-skin so the live site is untouched.
+
+   Jol's idea: the page stays plain; the objects carry the colour and the fun.
+   Colours come in pairs (bright + deep partner): mielie/plum, protea/plum, sky/white,
+   naartjie/plum, jacaranda/plum, soda/veld. */
+
+/* ── the ground stays plain white; copy switches to Onest ── */
+.jol-skin {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  --jol-bg: var(--paper);
+}
+.jol-skin .edge-snap,
+.jol-skin section,
+.jol-skin .page { background: var(--paper); }
+.jol-skin body, .jol-skin { font-weight: 450; }
+
+/* ── type: Bagel Fat One for the loud headlines, Onest for the rest ── */
+.jol-skin .display-xl,
+.jol-skin .display-l,
+.jol-skin h1, .jol-skin h2, .jol-skin h3,
+.jol-skin .edge-hero-title,
+.jol-skin .font-display {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.015em !important;
+}
+.jol-skin .display-xl { font-size: clamp(56px, 9vw, 120px) !important; line-height: 0.9 !important; }
+.jol-skin .display-l  { font-size: clamp(44px, 7vw, 72px) !important; line-height: 0.95 !important; }
+.jol-skin .label, .jol-skin .lead, .jol-skin p, .jol-skin li, .jol-skin .body {
+  font-family: var(--font-text) !important;
+}
+.jol-skin .label { font-weight: 800 !important; letter-spacing: 0 !important; text-transform: none !important; font-size: 14px !important; }
+.jol-skin .meta { font-family: var(--font-text) !important; font-weight: 800 !important; letter-spacing: 0 !important; }
+
+/* ── the hero: the headline takes a mielie/sky colour pair, the accent word becomes protea ── */
+.jol-skin .edge-hero-title .accent { color: var(--protea) !important; font-family: var(--font-display) !important; font-style: normal !important; }
+.jol-skin .edge-h1-cash { font-family: var(--font-text) !important; font-weight: 800 !important; font-size: 0.22em !important; }
+.jol-skin .edge-hero-title .ln > span { display: inline-block; }
+.jol-skin .edge-live-dot { background: var(--naartjie) !important; width: 12px !important; height: 12px !important; }
+.jol-skin .edge-live-word { font-weight: 800 !important; }
+.jol-skin .edge-hero-figure { border-radius: var(--radius-lg) !important; margin: 0 28px 28px !important; width: auto !important; }
+.jol-skin .edge-hero-figure__media { border-radius: var(--radius-lg) !important; overflow: hidden; }
+
+/* ── countdown → four coloured Jol tiles ── */
+.jol-skin .hero-countdown [role="timer"] { display: flex; gap: 10px; }
+.jol-skin .hero-countdown [role="timer"] > * {
+  background: var(--mielie); color: var(--plum);
+  border-radius: var(--radius-md) !important; border: 0 !important;
+  min-width: 96px; padding: 16px 10px 13px !important; text-align: center;
+}
+.jol-skin .hero-countdown [role="timer"] > *:nth-child(1) { background: var(--mielie); color: var(--plum); }
+.jol-skin .hero-countdown [role="timer"] > *:nth-child(2) { background: var(--protea); color: var(--plum); }
+.jol-skin .hero-countdown [role="timer"] > *:nth-child(3) { background: var(--soda); color: var(--veld); }
+.jol-skin .hero-countdown [role="timer"] > *:nth-child(4) { background: var(--jacaranda); color: var(--plum); }
+.jol-skin .hero-countdown [role="timer"] span { color: inherit !important; }
+.jol-skin .hero-countdown [role="timer"] span[aria-hidden] { font-family: var(--font-display) !important; font-size: 54px !important; line-height: 0.95 !important; font-weight: 400 !important; }
+
+/* ── the masthead: plain, white, thick bottom edge, jumping wordmark ── */
+.jol-skin header[data-masthead] {
+  background: var(--paper) !important;
+  border-bottom: 3px solid var(--ink) !important;
+}
+.jol-skin header[data-masthead] a[href="/"] .edge-logo rect:not(:nth-child(5)) { fill: var(--ink) !important; }
+.jol-skin header[data-masthead] a[href="/"] .edge-logo rect:nth-child(5) { fill: var(--sky) !important; }
+.jol-skin header[data-masthead] nav a { font-family: var(--font-text) !important; font-weight: 800 !important; font-size: 16px !important; }
+.jol-skin header[data-masthead] .edge-basket-pill {
+  background: var(--mielie) !important; color: var(--plum) !important;
+  border: 0 !important; border-radius: var(--radius-md) !important;
+  box-shadow: 0 5px 0 var(--plum); height: 48px !important; font-family: var(--font-display) !important;
+  font-size: 20px !important; font-weight: 400 !important;
+}
+.jol-skin header[data-masthead] [data-account-link] { font-weight: 800 !important; }
+
+/* ── the prize grid: every card is a Jol picture card — a colour block with the photo in it ── */
+.jol-skin .edge-pgrid { gap: 20px !important; padding-left: 28px !important; padding-right: 28px !important; }
+.jol-skin .edge-pgrid > * { background: transparent !important; }
+.jol-skin .edge-pgrid > *:nth-child(6n+1) .edge-pc__img { --jol-f: var(--mielie); --jol-o: var(--plum); }
+.jol-skin .edge-pgrid > *:nth-child(6n+2) .edge-pc__img { --jol-f: var(--protea); --jol-o: var(--plum); }
+.jol-skin .edge-pgrid > *:nth-child(6n+3) .edge-pc__img { --jol-f: var(--sky); --jol-o: var(--white); }
+.jol-skin .edge-pgrid > *:nth-child(6n+4) .edge-pc__img { --jol-f: var(--naartjie); --jol-o: var(--plum); }
+.jol-skin .edge-pgrid > *:nth-child(6n+5) .edge-pc__img { --jol-f: var(--jacaranda); --jol-o: var(--plum); }
+.jol-skin .edge-pgrid > *:nth-child(6n+6) .edge-pc__img { --jol-f: var(--soda); --jol-o: var(--veld); }
+
+.jol-skin .edge-pc { background: transparent !important; border: 0 !important; }
+.jol-skin .edge-pc__img {
+  background: var(--jol-f, var(--mielie)) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: 18px 18px 0 !important;
+  overflow: hidden !important;
+  aspect-ratio: 4 / 3.4 !important;
+}
+.jol-skin .edge-pc__img img {
+  border-radius: var(--radius-md) !important;
+  object-fit: cover !important;
+  inset: 18px 18px 0 !important;
+  width: calc(100% - 36px) !important;
+  height: calc(100% - 18px) !important;
+  transition: transform 280ms cubic-bezier(.2,1.6,.4,1) !important;
+}
+.jol-skin .edge-pc:hover .edge-pc__img img { transform: rotate(-3deg) scale(1.04) !important; }
+/* the index number -> a ticket-style corner number in the pair's ink */
+.jol-skin .edge-pc__no { color: var(--jol-o, var(--plum)) !important; font-family: var(--font-display) !important; font-size: 30px !important; position: absolute; left: 22px; bottom: 12px; opacity: 1 !important; }
+/* the "+" add button -> a thick mielie button */
+.jol-skin .edge-pc__plus {
+  right: 14px !important; bottom: 12px !important; width: 56px !important; height: 56px !important;
+  background: var(--paper) !important; color: var(--ink) !important;
+  border-radius: var(--radius-md) !important; box-shadow: 0 6px 0 var(--jol-o, var(--plum)) !important;
+  font-family: var(--font-display) !important; font-size: 30px !important; font-weight: 400 !important;
+}
+.jol-skin .edge-pc:hover .edge-pc__plus { background: var(--mielie) !important; color: var(--plum) !important; }
+/* flags -> Jol chips */
+.jol-skin .edge-pc__flag { background: var(--naartjie) !important; color: var(--plum) !important; border-radius: var(--radius-full) !important; font-family: var(--font-text) !important; font-weight: 800 !important; font-size: 14px !important; padding: 8px 14px !important; }
+.jol-skin .edge-pc__flag.is-hot { background: var(--protea) !important; color: var(--plum) !important; }
+/* card text: the name in Bagel, the meta in Onest */
+.jol-skin .edge-pc__name { font-family: var(--font-display) !important; font-weight: 400 !important; color: var(--ink) !important; font-size: 30px !important; line-height: 1 !important; letter-spacing: -0.01em !important; }
+.jol-skin .edge-pc__worth { font-family: var(--font-display) !important; color: var(--ink) !important; font-size: 26px !important; }
+.jol-skin .edge-pc__kind, .jol-skin .edge-pc__meta { font-family: var(--font-text) !important; font-weight: 600 !important; color: var(--muted) !important; }
+
+/* the product filters/heading above the grid: plain */
+.jol-skin .edge-prhead, .jol-skin .edge-prail { font-family: var(--font-text) !important; }
+
+/* ── how it works: four numbered steps become four coloured cards ── */
+.jol-skin .grid-12 > ol > li:nth-child(1) { background: var(--mielie); color: var(--plum); }
+.jol-skin .grid-12 > ol > li:nth-child(2) { background: var(--protea); color: var(--plum); }
+.jol-skin .grid-12 > ol > li:nth-child(3) { background: var(--sky); color: var(--white); }
+.jol-skin .grid-12 > ol > li:nth-child(4) { background: var(--soda); color: var(--veld); }
+.jol-skin .grid-12 > ol > li {
+  border: 0 !important;
+  border-radius: var(--radius-lg) !important;
+  padding: 24px !important;
+}
+.jol-skin .grid-12 > ol > li span { color: inherit !important; font-family: var(--font-display) !important; font-size: 36px !important; }
+.jol-skin .grid-12 > ol > li h3 { color: inherit !important; }
+.jol-skin .grid-12 > ol > li p { color: inherit !important; opacity: .9; }
+
+/* ── the closing call: sky field ── */
+.jol-skin section[style*="--green"] { background: var(--sky) !important; border-radius: 0; }
+.jol-skin section[style*="--green"] .display-l { color: var(--white) !important; }
+.jol-skin section[style*="--green"] .display-l span { color: var(--mielie) !important; }
+.jol-skin section[style*="--green"] .label { color: var(--white) !important; }
+.jol-skin section[style*="--green"] p { color: var(--white) !important; }
+.jol-skin section[style*="--green"] a.edge-btn {
+  background: var(--mielie) !important; color: var(--plum) !important;
+  border-radius: var(--radius-md) !important; box-shadow: 0 7px 0 var(--plum) !important;
+  font-family: var(--font-display) !important; font-size: 25px !important; font-weight: 400 !important;
+  min-height: 60px !important; padding: 0 26px !important;
+}
+
+/* ── buttons across the page: thick edge, Bagel, rounded ── */
+.jol-skin .edge-btn {
+  border-radius: var(--radius-md) !important;
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-size: 24px !important;
+  box-shadow: 0 6px 0 var(--plum) !important;
+  border: 0 !important;
+}
+.jol-skin .edge-btn[class*="signal"], .jol-skin .edge-btn[class*="ink"] {
+  background: var(--mielie) !important; color: var(--plum) !important;
+}
+
+/* ── footer: plain, with a thick top rule ── */
+.jol-skin footer { border-top: 3px solid var(--ink) !important; background: var(--paper) !important; }
+.jol-skin footer * { font-family: var(--font-text) !important; }
+
+/* ── reduced motion: everything rests ── */
+@media (prefers-reduced-motion: reduce) {
+  .jol-skin *, .jol-skin *::before, .jol-skin *::after { animation: none !important; transition: none !important; }
+}
+
+
+/* The live footer is dark green with bone text. On the white Jol ground that left
+   white-on-white text, so repaint the footer copy to ink. */
+.jol-skin footer { background: var(--paper) !important; border-top: 3px solid var(--ink) !important; }
+.jol-skin footer a, .jol-skin footer p, .jol-skin footer span, .jol-skin footer .label,
+.jol-skin footer button, .jol-skin footer svg { color: var(--ink) !important; }
+.jol-skin footer a { font-weight: 600 !important; }
+.jol-skin footer a:hover { opacity: .6; }
+.jol-skin footer .border-t, .jol-skin footer .border-rule { border-color: var(--rule) !important; }
+.jol-skin footer h2, .jol-skin footer h3, .jol-skin footer strong { color: var(--ink) !important; }
+
