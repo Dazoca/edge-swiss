@@ -3149,3 +3149,64 @@ html body .eg-reveal { position: relative; }
   html body [data-board] .pointer-events-none > span { animation: edge-pick-pop 260ms cubic-bezier(.2,.9,.3,1.2); }
 }
 
+
+
+/* ───────── Basket drawer (2026-12-28) ─────────
+   The basket slides in from the right over the page you were on, so adding a ticket and
+   getting on with your picks never leaves the grid. The full /cart page stays as the deep
+   link and the "View full basket" route. */
+html body .edge-drawer { position: fixed; inset: 0; z-index: 80; }
+html body .edge-drawer__scrim {
+  position: absolute; inset: 0;
+  background: rgba(20, 20, 20, .38);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  cursor: pointer;
+  border: 0;
+}
+html body .edge-drawer[data-open="true"] .edge-drawer__scrim { opacity: 1; }
+html body .edge-drawer__panel {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: min(440px, 100%);
+  display: flex; flex-direction: column;
+  background: var(--bone, #f3f0e8);
+  box-shadow: -24px 0 60px rgba(20, 20, 20, .22);
+  transform: translateX(100%);
+  transition: transform 280ms cubic-bezier(.2, .8, .2, 1);
+  padding: 18px 20px 22px;
+  overflow-y: auto;
+}
+html body .edge-drawer[data-open="true"] .edge-drawer__panel { transform: none; }
+@media (min-width: 640px) { html body .edge-drawer__panel { padding: 22px 26px 26px; } }
+
+html body .edge-drawer__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+html body .edge-drawer__close { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); background: none; border: 0; cursor: pointer; }
+html body .edge-drawer__close:hover { color: var(--ink); }
+
+html body .edge-drawer__lines { display: flex; flex-direction: column; }
+html body .edge-dl { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+html body .edge-dl__img { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper-sunk, #e8e3d7); border-radius: 6px; }
+html body .edge-dl__body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+html body .edge-dl__top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+html body .edge-dl__remove { font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--taupe); background: none; border: 0; cursor: pointer; }
+html body .edge-dl__remove:hover { color: var(--ink); }
+html body .edge-dl__name { font-size: 15px; font-weight: 600; line-height: 1.2; color: var(--ink); }
+html body .edge-dl__meta { font-size: 12px; color: var(--taupe); }
+html body .edge-dl__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+html body .edge-dl__price { font-size: 15px; font-weight: 600; }
+
+html body .edge-drawer__qty { display: inline-flex; align-items: center; border: 1px solid var(--rule); border-radius: 999px; }
+html body .edge-drawer__qty button { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; cursor: pointer; font-size: 15px; color: var(--ink); }
+html body .edge-drawer__qty span { min-width: 26px; text-align: center; font-size: 14px; font-weight: 600; }
+
+html body .edge-drawer__foot { margin-top: 18px; }
+html body .edge-drawer__total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1px solid var(--rule); }
+html body .edge-drawer__figure { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: -0.03em; }
+
+html body .edge-drawer__empty { padding: 28px 0; display: flex; flex-direction: column; align-items: flex-start; }
+html body .edge-drawer__emptytitle { font-family: var(--font-display); font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+
+@media (prefers-reduced-motion: reduce) {
+  html body .edge-drawer__panel, html body .edge-drawer__scrim { transition: none; }
+}
+

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { basket } from "@/lib/basket";
+import { openBasketDrawer } from "./BasketDrawer";
 import { rand } from "@/lib/utils";
 import { pct, priceOrder, type DiscountTier } from "@/lib/discount";
 
@@ -148,7 +149,7 @@ export function TicketSheet({
           <button
             type="button"
             className="flex h-[52px] w-full items-center justify-center bg-ink px-6 text-[16px] font-medium text-bone"
-            onClick={() => { basket.add(slug, qty); onClose(); if (!stay) router.push("/cart"); }}
+            onClick={() => { basket.add(slug, qty); onClose(); if (!stay) setTimeout(() => openBasketDrawer(), 80); }}
           >
             <span className="tabular whitespace-nowrap">{label}</span>
           </button>

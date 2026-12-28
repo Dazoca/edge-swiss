@@ -8,6 +8,7 @@ import { Wipe } from "@/components/motion/Wipe";
 import { LogoEgg } from "@/components/motion/LogoEgg";
 import { RefCapture } from "@/components/auth/RefCapture";
 import { Notifiers } from "@/components/notify/Notifiers";
+import { BasketDrawerHost } from "@/components/basket/BasketDrawerHost";
 import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, IS_INDEXABLE_ENV } from "@/lib/seo";
 
 const gsc = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
@@ -59,6 +60,7 @@ export default function RootLayout({
         <LogoEgg />
         <RefCapture />
         {children}
+        <BasketDrawerHost />
         <MobileTabBar />
         <Notifiers />
         <Wipe />
