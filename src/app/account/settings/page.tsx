@@ -4,6 +4,7 @@ import { Footer } from "@/components/raster/Footer";
 import { Lines } from "@/components/motion/Lines";
 import { AccountPanel } from "@/components/auth/AccountPanel";
 import { NotificationSettings } from "@/components/notify/NotificationSettings";
+import { getBrand } from "@/lib/skin";
 
 export const metadata = { title: "Settings", robots: { index: false, follow: false } };
 
@@ -12,7 +13,8 @@ export const metadata = { title: "Settings", robots: { index: false, follow: fal
  * The dashboard is for numbers; this is the form. AccountPanel renders the settings
  * block only (it reads `settingsOnly` so the dashboard can keep its cards).
  */
-export default function AccountSettingsPage() {
+export default async function AccountSettingsPage() {
+  const { name } = await getBrand();
   return (
     <div className="min-h-screen">
       <Masthead current="/account" />
@@ -32,7 +34,7 @@ export default function AccountSettingsPage() {
       <section className="page">
         <div className="pb-20 md:pb-28">
           <AccountPanel settingsOnly />
-          <div className="px-4"><NotificationSettings /></div>
+          <div className="px-4"><NotificationSettings brandName={name} /></div>
         </div>
       </section>
       <Footer />

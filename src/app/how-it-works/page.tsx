@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { FreePlayStrip } from "@/components/game/FreePlayStrip";
 import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
@@ -10,15 +11,19 @@ import { HOW_IT_WORKS } from "@/lib/copy";
 import { Pitch } from "@/components/graphics/Pitch";
 import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 import { StepVisual } from "@/components/graphics/StepVisual";
+import { getBrand } from "@/lib/skin";
 
-export const metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const { name } = await getBrand();
+  return {
   title: "How it works",
   description:
     "Six steps from prize to result: pick a prize, spot the ball, place your pick and let the panel decide. Skill competitions for South Africa.",
   alternates: { canonical: "/how-it-works" },
-  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: "How it works · Edge Swiss", description: "Pick a prize, spot the ball, place your pick and let the panel decide. Skill competitions for South Africa.", url: "/how-it-works", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${name} · Spot the Ball prize competitions in South Africa` }],  title: `How it works · ${name}`, description: "Pick a prize, spot the ball, place your pick and let the panel decide. Skill competitions for South Africa.", url: "/how-it-works", siteName: `${name}`, locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
+}
 
 const JUDGE_STAGES = [
   { n: "01", title: "Ledger sealed.", body: "The moment the competition closes, the entry ledger is sealed and its head hash is published. No ticket can be added or changed from this point." },
@@ -67,7 +72,8 @@ const STEPS = [
   },
 ];
 
-export default function HowItWorksPage() {
+export default async function HowItWorksPage() {
+  const { name } = await getBrand();
   return (
     <div className="min-h-screen">
       <Masthead current="/how-it-works" />
@@ -85,7 +91,7 @@ export default function HowItWorksPage() {
 
           <div className="col-span-4 mt-5 md:col-span-6 lg:col-span-4 lg:flex lg:items-end">
             <p className="max-w-[42ch] text-[16px] leading-[1.55] text-taupe">
-              {HOW_IT_WORKS.lead}
+              {HOW_IT_WORKS.lead.replace("Edge Swiss", name)}
             </p>
           </div>
         </div>

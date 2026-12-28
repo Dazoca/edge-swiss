@@ -1,15 +1,20 @@
+import type { Metadata } from "next";
 import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Footer } from "@/components/raster/Footer";
 import { DailyGame } from "@/components/game/DailyGame";
+import { getBrand } from "@/lib/skin";
 
-export const metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const { name } = await getBrand();
+  return {
   title: "Daily challenge",
   description: "One free spot the ball photo a day, the same for everyone in South Africa. One pick, scored instantly, with a daily leaderboard and a streak.",
   alternates: { canonical: "/daily" },
-  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: "Daily challenge · Edge Swiss", description: "One free spot the ball photo a day, the same for everyone. One pick, scored instantly.", url: "/daily", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${name} · Spot the Ball prize competitions in South Africa` }],  title: `Daily challenge · ${name}`, description: "One free spot the ball photo a day, the same for everyone. One pick, scored instantly.", url: "/daily", siteName: `${name}`, locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
+}
 
 export default function Page() {
   return (

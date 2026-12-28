@@ -1,15 +1,20 @@
+import type { Metadata } from "next";
 import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Footer } from "@/components/raster/Footer";
 import { PracticeGame } from "@/components/game/PracticeGame";
+import { getBrand } from "@/lib/skin";
 
-export const metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const { name } = await getBrand();
+  return {
   title: "Practice",
   description: "Practise spot the ball for free. One judged photo, one pick, an instant distance and accuracy score. No prizes, no points, nothing to pay.",
   alternates: { canonical: "/practice" },
-  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: "Practice · Edge Swiss", description: "Practise spot the ball for free. One judged photo, one pick, an instant distance score.", url: "/practice", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${name} · Spot the Ball prize competitions in South Africa` }],  title: `Practice · ${name}`, description: "Practise spot the ball for free. One judged photo, one pick, an instant distance score.", url: "/practice", siteName: `${name}`, locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
+}
 
 export default function Page() {
   return (
