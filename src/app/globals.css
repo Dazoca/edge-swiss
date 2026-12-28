@@ -3988,3 +3988,14 @@ html body .edge-playshell [role="tablist"] button[aria-selected="true"] span:fir
 html body .edge-playshell [role="tablist"] button[aria-selected="true"] span:last-child { color: rgba(58,10,63,.6) !important; }
 html body .edge-playshell [role="status"] { color: #ffffff !important; }
 
+
+
+/* ═══ 18. INLINE var(--bone) HEADINGS ═══
+   Two headings set their colour inline with var(--bone): the mobile hero headline on the
+   film, and the closing call's headline. With --bone now the dark ground, both go dark.
+   On an inline style only an !important rule wins. */
+html body h1[style*="--bone"], html body h2[style*="--bone"] { color: #ffffff !important; }
+/* the mobile hero's sage "prize" and the countdown on the film */
+html body [style*="--sage"] { color: #b79bff !important; }
+html body [style*="rgba(243,240,232"] { color: #ffffff !important; }
+
