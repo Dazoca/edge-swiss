@@ -3529,3 +3529,73 @@ html body .edge-hud__tools .edge-hud__pad { grid-template-columns: repeat(3, 40p
 html body .edge-hud__action--slim { padding: 10px 12px; }
 html body .edge-hud__action--slim .edge-hud__fine { display: none; }
 
+
+
+/* ───────── Dark home test theme (2026-12-28) ─────────
+   A preview-only theme: dark grainy charcoal ground instead of bone, with cobalt blue,
+   white and light grey as the accents. Scoped to [data-theme="charcoal-test"] so the live
+   home page (data-theme="paper" on <html>) is untouched. */
+html body [data-theme="charcoal-test"] {
+  --bone: #1c1c1d;        /* the charcoal ground (was: page bone) */
+  --stone: #262628;       /* raised surfaces */
+  --ink: #f2f1ed;         /* primary text: white */
+  --ink-muted: #a3a29d;   /* light grey secondary */
+  --ink-faint: #75746f;
+  --taupe: #a3a29d;
+  --rule: #343436;
+  --rule-faint: #262628;
+  --rule-strong: var(--ink);
+  --green: #1b2334;       /* the feature field becomes a deep blue-charcoal */
+  --sage: #8fb2ff;        /* the second headline line -> light cobalt */
+  --persimmon: #6b8cff;   /* the accent -> cobalt */
+  --cobalt: #5b7cfa;      /* the stronger accent */
+  --lime: #5b7cfa;
+  --signal: #5b7cfa;
+  --signal-ink: #8fb2ff;
+  --on-signal: #0b0b0c;
+  --paper: var(--bone);
+  --paper-raised: var(--stone);
+  --paper-sunk: #2a2a2c;
+  --frame: #0d0d0e;
+  --on-frame: var(--ink);
+  --scrim: rgba(0, 0, 0, .6);
+  --ok: #6fbf8f;
+  --mark: var(--ink);
+  background: var(--bone);
+  color: var(--ink);
+}
+/* the grain: on a dark ground it lightens instead of darkening (screen blend) */
+html body:has([data-theme="charcoal-test"])::after { mix-blend-mode: screen; opacity: .05; }
+html body [data-theme="charcoal-test"] ::selection { background: #5b7cfa; color: #fff; }
+
+/* the bone-on-ink buttons flip: ink is now white, so a "bone" button is white on charcoal */
+html body [data-theme="charcoal-test"] .edge-btn[class*="bg-ink"],
+html body [data-theme="charcoal-test"] a[class*="bg-ink"] { background: var(--ink); color: #171614; border-color: var(--ink); }
+
+
+
+/* The prize card text is hardcoded ink (#141414) and the meta uses a light taupe fallback,
+   so on a charcoal ground the card copy stayed dark-on-dark. Repaint it for the test theme. */
+html body [data-theme="charcoal-test"] .edge-pc__name,
+html body [data-theme="charcoal-test"] .edge-pc__worth { color: var(--ink) !important; }
+html body [data-theme="charcoal-test"] .edge-pc__kind,
+html body [data-theme="charcoal-test"] .edge-pc__meta { color: var(--ink-muted) !important; }
+html body [data-theme="charcoal-test"] .edge-pc__img { background: #2a2a2c !important; }
+/* the "+" add button and the flag stay frosted white chips on the photo */
+html body [data-theme="charcoal-test"] .edge-pc__plus,
+html body [data-theme="charcoal-test"] .edge-pc__flag { background: rgba(242,241,237,.92); color: #141414; }
+/* the price filter pills and other control chrome use ink; make sure they read on charcoal */
+html body [data-theme="charcoal-test"] .edge-pgrid ~ * .border-ink,
+html body [data-theme="charcoal-test"] button[class*="border-ink"],
+html body [data-theme="charcoal-test"] a[class*="border-ink"] { border-color: var(--ink) !important; color: var(--ink) !important; }
+html body [data-theme="charcoal-test"] button[class*="bg-ink"],
+html body [data-theme="charcoal-test"] a[class*="bg-ink"] { background: var(--ink) !important; color: #141414 !important; }
+
+
+
+/* The prize grid cells are forced to #f7f4ec with !important, so the dark theme never
+   reached them. Repaint the cells (and the rail items) from the theme tokens. */
+html body [data-theme="charcoal-test"] .edge-pgrid > * { background: var(--paper-raised) !important; }
+html body [data-theme="charcoal-test"] .edge-prail > li { background: var(--paper-raised) !important; }
+html body [data-theme="charcoal-test"] .edge-pgrid { background: var(--rule) !important; }
+
