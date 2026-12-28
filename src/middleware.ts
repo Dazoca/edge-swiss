@@ -16,24 +16,32 @@ async function status(token: string | undefined): Promise<200 | 401 | 404> {
 
 const PREVIEW = (process.env.VERCEL_ENV ?? "production") !== "production";
 
-async function handle(req: NextRequest) {
+/**
+ * Two skins, one site: the Edge Swiss look and the Jol white-label look.
+ * The skin is chosen by hostname — the Jol host gets Jol, every other host gets Edge Swiss —
+ * and forwarded on the REQUEST so the root layout can read it with headers().
+ */
+const JOL_HOSTS = (process.env.NEXT_PUBLIC_JOL_HOSTS ?? "edge-jol.vercel.app")
+  .split(",")
+  .map((h) => h.trim().toLowerCase())
+  .filter(Boolean);
+
+function skinFor(req: NextRequest): "jol" | "edge" {
+  const host = (req.headers.get("host") ?? "").toLowerCase().split(":")[0];
+  return JOL_HOSTS.includes(host) ? "jol" : "edge";
+}
+
+/** Admin-only session gate. Returns null for any non-admin path (pass straight through). */
+async function adminGate(req: NextRequest): Promise<NextResponse | null> {
   const path = req.nextUrl.pathname;
-  // Only admin routes need the session check; every other path passes straight through.
-  if (!path.startsWith("/admin") && !path.startsWith("/api/admin")) return NextResponse.next();
-  if (path === "/admin/login") {
-    const res = NextResponse.next();
-    res.headers.set("X-Robots-Tag", "noindex, nofollow");
-    return res;
-  }
+  if (!path.startsWith("/admin") && !path.startsWith("/api/admin")) return null;
+  if (path === "/admin/login") return NextResponse.next();
+
   const isApi = path.startsWith("/api/admin");
   const token = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "") || req.cookies.get(COOKIE)?.value;
   const s = await status(token);
-  if (s === 200) {
-    const res = NextResponse.next();
-    res.headers.set("X-Robots-Tag", "noindex, nofollow");
-    res.headers.set("Cache-Control", "no-store");
-    return res;
-  }
+
+  if (s === 200) return NextResponse.next();
   if (isApi) return NextResponse.json({ error: s === 401 ? "Sign in first." : "Not found" }, { status: s, headers: { "Cache-Control": "no-store" } });
   if (s === 401) {
     const to = new URL("/admin/login", req.url);
@@ -45,9 +53,21 @@ async function handle(req: NextRequest) {
 }
 
 export async function middleware(req: NextRequest) {
-  const res = await handle(req);
-  // Preview and branch deployments must never be indexed, whatever the page metadata says.
-  if (PREVIEW) res.headers.set("X-Robots-Tag", "noindex, nofollow");
+  const skin = skinFor(req);
+  // The skin is a request header so server components (the root layout) can read it.
+  const h = new Headers(req.headers);
+  h.set("x-edge-skin", skin);
+  const pass = NextResponse.next({ request: { headers: h } });
+
+  // Admin gate runs on admin paths; when it returns null the plain pass-through is used.
+  const gate = req.nextUrl.pathname.startsWith("/admin") || req.nextUrl.pathname.startsWith("/api/admin")
+    ? await adminGate(req)
+    : null;
+
+  const res = gate ?? pass;
+  res.headers.set("x-edge-skin", skin);
+  // The Jol host is a working preview: keep it out of search whatever the page metadata says.
+  if (skin === "jol" || PREVIEW) res.headers.set("X-Robots-Tag", "noindex, nofollow");
   return res;
 }
 
