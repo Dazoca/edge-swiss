@@ -7,7 +7,6 @@ import { discountTiers, priceMap } from "@/lib/data/rows";
 import { AccountLink } from "@/components/auth/AccountLink";
 import { HeaderHeight } from "./HeaderHeight";
 import { MobileMenu } from "./MobileMenu";
-import { getBrand } from "@/lib/skin";
 
 const NAV: { label: string; href: string }[] = [
   { label: "How it works", href: "/how-it-works" },
@@ -15,7 +14,6 @@ const NAV: { label: string; href: string }[] = [
 ];
 
 export async function Masthead({ current }: { current?: string }) {
-  const brand = await getBrand();
   const link = (item: { label: string; href: string }) => {
     const active = current === item.href;
     return (
@@ -41,16 +39,16 @@ export async function Masthead({ current }: { current?: string }) {
       <MastheadAdaptive />
       {/* Phone: wordmark left, basket right. */}
       <div className="page flex h-[56px] items-center justify-between gap-x-2 md:hidden">
-        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={brand.homeLabel}>
-          <Logo className="edge-logo h-6 w-6 shrink-0" label={brand.name} />
+        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Edge Swiss home">
+          <Logo className="edge-logo h-6 w-6 shrink-0" />
         </Link>
         <BasketLink prices={await priceMap()} tiers={await discountTiers()} />
       </div>
 
       {/* Desktop: three columns, wordmark centred. */}
       <div className="page relative hidden md:flex md:items-center md:justify-end md:gap-5 md:py-5">
-        <Link href="/" className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-3" aria-label={brand.homeLabel}>
-          <Logo className="edge-logo h-8 w-8 shrink-0" label={brand.name} />
+        <Link href="/" className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-3" aria-label="Edge Swiss home">
+          <Logo className="edge-logo h-8 w-8 shrink-0" />
         </Link>
 
         <div className="flex items-center gap-5">

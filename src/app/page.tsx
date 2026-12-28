@@ -19,26 +19,20 @@ import { catalogue } from "@/lib/data";
 import { HOW_STEPS, HOME } from "@/lib/copy";
 import { rand, randShort } from "@/lib/utils";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { graph, organizationLd, websiteLd, descriptionFor } from "@/lib/seo";
+import { graph, organizationLd, websiteLd, DEFAULT_DESCRIPTION } from "@/lib/seo";
 import type { Metadata } from "next";
-import { getBrand } from "@/lib/skin";
 
 const HOME_TITLE = "Spot the Ball prize competitions in South Africa";
-export async function generateMetadata(): Promise<Metadata> {
-  const brand = await getBrand();
-  const name = brand.name;
-  return {
-    // The layout title template does not apply to the same segment, so the suffix is explicit here.
-    title: `${HOME_TITLE} · ${name}`,
-    description: descriptionFor(name),
-    alternates: { canonical: "/" },
-    openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${name} · Spot the Ball prize competitions in South Africa` }],  title: `${HOME_TITLE} · ${name}`, description: descriptionFor(name), url: "/", siteName: name, locale: "en_ZA", type: "website" },
-    twitter: { card: "summary_large_image", title: `${HOME_TITLE} · ${name}`, description: descriptionFor(name) },
-  };
+export const metadata: Metadata = {
+  // The layout title template does not apply to the same segment, so the suffix is explicit here.
+  title: `${HOME_TITLE} · Edge Swiss`,
+  description: DEFAULT_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: `${HOME_TITLE} · Edge Swiss`, description: DEFAULT_DESCRIPTION, url: "/", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  twitter: { card: "summary_large_image", title: `${HOME_TITLE} · Edge Swiss`, description: DEFAULT_DESCRIPTION },
 };
 
 export default async function Home() {
-  const brand = await getBrand();
   const [rows, tiers] = await Promise.all([playRows(), discountTiers()]);
   const { source, period: live } = await catalogue();
   if (!live || rows.length === 0) {
@@ -54,7 +48,7 @@ export default async function Home() {
   const featured = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)];
   return (
     <div className="min-h-screen" data-catalogue={source}>
-      <JsonLd data={graph(organizationLd(brand.name), websiteLd(brand.name))} />
+      <JsonLd data={graph(organizationLd(), websiteLd())} />
       <Masthead current="/" />
       {/* {01} Issue cover — mobile: video behind, headline and CTA over the dark lower third.
           Desktop: headline above, 16:9 video below full-bleed. */}

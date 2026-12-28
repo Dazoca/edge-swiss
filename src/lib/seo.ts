@@ -36,28 +36,24 @@ export const zar = (cents: number) => (cents / 100).toFixed(2);
 /** Serialise JSON-LD safely for an inline <script> (no "</script>" breakouts). */
 export const jsonLdString = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
 
-export const organizationLd = (name: string = SITE_NAME) => ({
+export const organizationLd = () => ({
   "@type": "Organization",
   "@id": `${SITE_URL}/#organization`,
-  name,
+  name: SITE_NAME,
   url: SITE_URL,
   logo: absoluteUrl("/icon-512.png"),
   email: "support@edgeswiss.co.za",
   areaServed: { "@type": "Country", name: "South Africa" },
 });
 
-export const websiteLd = (name: string = SITE_NAME) => ({
+export const websiteLd = () => ({
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
-  name,
+  name: SITE_NAME,
   url: SITE_URL,
   inLanguage: "en-ZA",
   publisher: { "@id": `${SITE_URL}/#organization` },
 });
-
-/** The default page description, with the brand name swapped in. */
-export const descriptionFor = (name: string = SITE_NAME) =>
-  `Spot the ball and win a car, a watch, gold or cash. ${name} runs skill competitions for adults in South Africa, judged by an expert panel. Tickets from R10.`;
 
 export const breadcrumbLd = (items: { name: string; path: string }[]) => ({
   "@type": "BreadcrumbList",

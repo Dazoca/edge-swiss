@@ -52,36 +52,11 @@ async function adminGate(req: NextRequest): Promise<NextResponse | null> {
   return NextResponse.rewrite(new URL("/__not-found", req.url), { status: 404 });
 }
 
-/**
- * The Jol host is a white-label shopfront: it must not expose any trace of the old Edge Swiss
- * design system — the design pages, the design-system download, the token/style docs.
- * Blocked paths on the Jol host return a plain 404, as if they never existed.
- */
-const JOL_BLOCKED = [
-  /^\/design(\/|$)/,                 // the design system pages + the dark-home / hero-reveal previews
-  /^\/edge-swiss-design-system\.zip$/, // the downloadable design system bundle
-  /^\/docs(\/|$)/,                  // any docs served statically (design.md, journey pack, …)
-  /^\/jol\/tokens\.css$/,            // the raw Jol token file (the skin loads it itself)
-];
-
-function isBlockedOnJol(path: string): boolean {
-  return JOL_BLOCKED.some((re) => re.test(path));
-}
-
 export async function middleware(req: NextRequest) {
   const skin = skinFor(req);
   // The skin is a request header so server components (the root layout) can read it.
   const h = new Headers(req.headers);
   h.set("x-edge-skin", skin);
-
-  // The Jol host never shows the original design system or its docs.
-  if (skin === "jol" && isBlockedOnJol(req.nextUrl.pathname)) {
-    const nf = new NextResponse("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
-    nf.headers.set("x-edge-skin", skin);
-    nf.headers.set("X-Robots-Tag", "noindex, nofollow");
-    return nf;
-  }
-
   const pass = NextResponse.next({ request: { headers: h } });
 
   // Admin gate runs on admin paths; when it returns null the plain pass-through is used.
