@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { JudgeCanvas, type Overlay } from "@/components/admin/JudgeCanvas";
 import { AdminJudgeAggregate, AdminJudgeMarks, AdminJudgeStrip } from "@/components/admin/AdminJudgePanels";
+import { JudgeInput } from "@/components/admin/JudgeInput";
 import type { JudgingView } from "@/lib/admin/judging-types";
 
 async function post(url: string, body: unknown) {
@@ -119,6 +120,15 @@ export function JudgingAdmin({ view }: { view: JudgingView }) {
 
       {/* ── The aggregation: what the five marks add up to, and the closest pick. */}
       {complete ? <AdminJudgeAggregate view={view} confirmed={confirmed} /> : null}
+
+      {/* ── Judge input, right here: place a mark on the same canvas the judge game uses. */}
+      <section aria-label="Judge input">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="font-display text-[28px] font-medium tracking-[-0.02em]">Place a judge mark</h2>
+          {image && editable && !complete ? <Link href={`/admin/judging/${c.id}/judge`} className={btn}>Open judge game →</Link> : null}
+        </div>
+        <JudgeInput view={view} />
+      </section>
       <section>
         <h2 className="font-display text-[28px] font-medium tracking-[-0.02em] mb-3">Prizes in this period</h2>
         <p className="text-[14px] text-ink-muted mb-3">One image, one judging, one ranking across every prize. The closest ticket wins the prize it was bought for.</p>
@@ -148,7 +158,6 @@ export function JudgingAdmin({ view }: { view: JudgingView }) {
           <h2 className="font-display text-[28px] font-medium tracking-[-0.02em]">Judges · {marks.length} of 5</h2>
           <div className="flex gap-2">
             <Link href={`/admin/competitions/${c.id}/picks`} className={btn}>Player picks →</Link>
-            {image && editable && !complete ? <Link href={`/admin/judging/${c.id}/judge`} className={btn}>Open judge game →</Link> : null}
           </div>
         </div>
         <table className="w-full text-[14px]">

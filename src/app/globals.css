@@ -3381,3 +3381,33 @@ html body .edge-judge-agg__sub { font-size: 13px; color: var(--ink); }
 html body .edge-judge-agg__note { font-size: 13px; color: var(--ink-muted); }
 html body .edge-judge-agg__warn { font-size: 13px; color: var(--persimmon, #e8552b); }
 
+
+
+/* ───────── Admin judging: judge input on the page (2026-12-28) ─────────
+   The judge game was only reachable through a small link buried in the judges table.
+   The marking canvas now sits on the judging page itself: pick a slot, type a name, click
+   the image, submit. Same canvas and same API as the standalone judge game. */
+html body .edge-judge-input { display: flex; flex-direction: column; gap: 14px; }
+html body .edge-judge-input__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px; }
+html body .edge-judge-input__k { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); display: block; margin-bottom: 4px; }
+html body .edge-judge-input__slots { display: flex; gap: 4px; }
+html body .edge-judge-input__slot {
+  height: 40px; width: 48px; border: 2px solid var(--ink); background: transparent;
+  font-family: var(--font-mono); font-size: 13px; cursor: pointer;
+}
+html body .edge-judge-input__slot[data-on] { background: var(--ink); color: var(--paper, #f3f0e8); }
+html body .edge-judge-input__slot:disabled { border-color: var(--rule); color: var(--ink-muted); text-decoration: line-through; cursor: default; }
+html body .edge-judge-input__name { flex: 1 1 200px; }
+html body .edge-judge-input__field { height: 40px; width: 100%; border: 2px solid var(--ink); background: var(--paper, #f3f0e8); padding: 0 12px; font-size: 15px; }
+html body .edge-judge-input__hint { font-size: 14px; color: var(--ink-muted); }
+html body .edge-judge-input__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+html body .edge-judge-input__submit {
+  border: 2px solid var(--persimmon, #e8552b); background: var(--persimmon, #e8552b);
+  color: var(--paper, #f3f0e8); padding: 12px 20px;
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em;
+  cursor: pointer;
+}
+html body .edge-judge-input__submit:disabled { opacity: .4; cursor: default; }
+html body .edge-judge-input__err { color: var(--persimmon, #e8552b); font-size: 14px; }
+html body .edge-judge-input__done { color: var(--ok, #2f7d4f); font-size: 14px; }
+
