@@ -2837,6 +2837,43 @@ html body .edge-last-winner:hover strong { color: var(--green, #1f3a2e); }
 
 
 
+/* The hero prize teaser: one prize, with its photo, right where someone decides. */
+html body .edge-hero-prize {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid var(--rule, #d8d1c3);
+  border-radius: 10px;
+  text-decoration: none;
+  background: var(--bone, #f3f0e8);
+  transition: border-color 200ms, background-color 200ms;
+}
+html body .edge-hero-prize:hover { border-color: var(--ink, #171614); background: #fff; }
+html body .edge-hero-prize__img {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+html body .edge-hero-prize__body { display: flex; flex-direction: column; gap: 2px; }
+html body .edge-hero-prize__k {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--taupe, #6b665d);
+}
+html body .edge-hero-prize__n { font-size: 15px; font-weight: 600; color: var(--ink, #171614); }
+html body .edge-hero-prize__s { font-size: 13px; color: var(--taupe, #6b665d); }
+html body .edge-hero-prize__go {
+  margin-left: 6px;
+  font-size: 16px;
+  color: var(--ink, #171614);
+  transition: transform 200ms;
+}
+html body .edge-hero-prize:hover .edge-hero-prize__go { transform: translateX(3px); }
 
 /* the parallax figure needs a transform origin that keeps the crop centred */
 html body .edge-hero-figure__media {
@@ -3561,59 +3598,4 @@ html body [data-theme="charcoal-test"] a[class*="bg-ink"] { background: var(--in
 html body [data-theme="charcoal-test"] .edge-pgrid > * { background: var(--paper-raised) !important; }
 html body [data-theme="charcoal-test"] .edge-prail > li { background: var(--paper-raised) !important; }
 html body [data-theme="charcoal-test"] .edge-pgrid { background: var(--rule) !important; }
-
-
-
-/* ───────── Hero: the cobalt colour event (2026-12-28) ─────────
-   The headline sits on a cobalt field with white display type; the film below stays calm.
-   Under the headline: the way in (a white pill), the countdown, and one line saying what
-   the game is. The prize on the cover is captioned on the film. */
-html body .edge-hero-cta {
-  display: inline-flex; align-items: center; justify-content: center;
-  height: 52px; padding: 0 28px; border-radius: 999px;
-  background: #f2f1ed; color: #171614;
-  font: 500 16px/1 var(--font-text); letter-spacing: -0.01em; text-decoration: none;
-  transition: background-color 160ms ease, transform 160ms ease;
-}
-html body .edge-hero-cta:hover { background: #fff; transform: translateY(-1px); }
-html body .edge-hero-cta:focus-visible { outline: 2px solid #f2f1ed; outline-offset: 3px; }
-
-html body .edge-hero-lead {
-  font-size: 16px; line-height: 1.4; color: rgba(242,241,237,.82);
-  max-width: 34ch; margin-left: auto;
-}
-
-/* the countdown on cobalt: white numerals, tone-on-tone labels */
-html body .field-cobalt .hero-countdown { color: #f2f1ed; }
-html body .field-cobalt .hero-countdown [role="timer"] span { color: #f2f1ed !important; }
-html body .field-cobalt .hero-countdown [class*="border-rule"] { border-color: rgba(242,241,237,.35) !important; }
-
-/* the live dot + label on cobalt */
-html body .field-cobalt .edge-live-dot { background: #f2f1ed; }
-
-/* the prize on the cover: a caption on the film's lower edge */
-html body .edge-hero-cap {
-  position: absolute; left: var(--page-x, 48px); bottom: 28px; z-index: 2;
-  display: flex; flex-direction: column; gap: 2px;
-  color: #f3f0e8; text-shadow: 0 1px 12px rgba(0,0,0,.55);
-  pointer-events: none;
-}
-html body .edge-hero-cap__k {
-  font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
-  letter-spacing: .08em; color: rgba(243,240,232,.72);
-}
-html body .edge-hero-cap__n {
-  font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 34px);
-  font-weight: 500; letter-spacing: -0.02em; line-height: 1;
-}
-html body .edge-hero-cap__v { font-size: 15px; color: rgba(243,240,232,.8); }
-
-
-
-/* On the cobalt hero the accent word (normally the deep green "prize") would be nearly
-   invisible; keep it white but set apart in the italic serif, and lift the small label
-   out of low contrast. */
-html body .field-cobalt .edge-hero-title .accent { color: #f2f1ed; }
-html body .field-cobalt .edge-hero-title .edge-h1-cash { color: rgba(242,241,237,.82); }
-html body .field-cobalt .label { color: rgba(242,241,237,.78); }
 
