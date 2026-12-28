@@ -237,13 +237,24 @@ export function MobileGame(p: Props) {
       style={{ height: "100dvh", paddingTop: "env(safe-area-inset-top)", paddingLeft: "env(safe-area-inset-left)", paddingRight: "env(safe-area-inset-right)" }}
     >
       {/* top bar */}
-      <div className="flex items-center gap-1 border-b border-rule px-2 py-1.5">
-        <button type="button" onClick={p.onClose} className={btn + " rounded-full text-[20px] text-ink"} aria-label="Close game"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
+      <div className="edge-hud__top">
+        <button type="button" onClick={p.onClose} className={btn + " rounded-full text-ink"} aria-label="Close game"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
         <div className="min-w-0 flex-1">
           <p className="truncate font-display text-[17px] font-medium leading-tight tracking-[-0.02em]">{p.prizeName}</p>
           <p className="mt-0.5 text-[12px] leading-tight text-taupe tabular" aria-label={"Closes in " + compactCountdown(p.closesAt, now)}>Closes in {compactCountdown(p.closesAt, now)}</p>
         </div>
-        <p className="mr-2 rounded-full border border-ink/15 px-3 py-1 text-[13px] font-medium tabular text-ink" aria-label={picks.length + " of " + cap + " picks placed"} data-progress><span className="text-persimmon">{picks.length}</span> / {cap}</p>
+        {/* progress ring: picks placed of cap */}
+        <span className="edge-hud__ring" aria-label={picks.length + " of " + cap + " picks placed"} data-progress>
+          <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+            <circle cx="19" cy="19" r="15.5" fill="none" stroke="currentColor" strokeOpacity=".16" strokeWidth="4" />
+            <circle cx="19" cy="19" r="15.5" fill="none" stroke="#e8552b" strokeWidth="4"
+              strokeDasharray={2 * Math.PI * 15.5}
+              strokeDashoffset={2 * Math.PI * 15.5 * (1 - Math.min(1, picks.length / Math.max(1, cap)))}
+              strokeLinecap="round" transform="rotate(-90 19 19)"
+              style={{ transition: "stroke-dashoffset 320ms ease" }} />
+          </svg>
+          <span className="edge-hud__ringnum tabular">{picks.length}<span className="edge-hud__ringcap">/{cap}</span></span>
+        </span>
       </div>
 
       {/* photo stage */}
@@ -312,22 +323,25 @@ export function MobileGame(p: Props) {
           </div>
         </div>
 
-        {/* hint / coords */}
-        <p className="pointer-events-none absolute inset-x-3 top-2 text-center text-[13px] leading-5 text-white [text-shadow:0_1px_2px_#000]">{editing ? "Line up pick " + editingN + ", then move it here." : PLAY.mobileHint}</p>
-        <span ref={coordsRef} className="pointer-events-none absolute bottom-2 left-2  bg-black/70 px-2 py-1 font-mono text-[12px] tabular-nums" data-coords>X – / Y –</span>
-        <button type="button" onClick={() => setGrid((g) => !g)} aria-pressed={grid} className={btn + " absolute bottom-1 right-1 rounded bg-black/70 px-3 text-[13px]"}>Grid {grid ? "on" : "off"}</button>
-        {toast ? <p className="pointer-events-none absolute inset-x-6 top-14 rounded-full bg-ink px-4 py-2.5 text-center text-[14px] font-medium text-bone shadow-[0_8px_24px_rgba(0,0,0,.28)] motion-safe:animate-[stbpop_.3s_ease-out]">{toast}</p> : null}
+        {/* ── HUD: hint pill at the top, coords + grid in a bottom chip row ── */}
+        <p className="edge-hud__hint">{editing ? "Line up pick " + editingN + ", then move it here." : PLAY.mobileHint}</p>
+        <div className="edge-hud__chips">
+          <span ref={coordsRef} className="edge-hud__chip edge-hud__chip--coords" data-coords>X – / Y –</span>
+          <button type="button" onClick={() => setGrid((g) => !g)} aria-pressed={grid}
+            className="edge-hud__chip edge-hud__chip--btn" data-on={grid ? "" : undefined}>Grid {grid ? "on" : "off"}</button>
+        </div>
+        {toast ? <p className="edge-hud__toast">{toast}</p> : null}
       </div>
 
-      {/* nudge pad + main action */}
-      <div className="flex items-center gap-2 border-t border-white/15 px-2 py-2">
-        <div className="grid grid-cols-3 grid-rows-2 gap-1" aria-label="Nudge the crosshair one pixel" role="group">
+      {/* ── bottom HUD: nudge pad + main action ── */}
+      <div className="edge-hud__action">
+        <div className="edge-hud__pad" aria-label="Nudge the crosshair one pixel" role="group">
           {([["↑", 0, -1, "Nudge up", "col-start-2"], ["←", -1, 0, "Nudge left", "col-start-1 row-start-2"], ["↓", 0, 1, "Nudge down", "col-start-2 row-start-2"], ["→", 1, 0, "Nudge right", "col-start-3 row-start-2"]] as const).map(([g, dx, dy, label, pos]) => (
             <button
               key={label}
               type="button"
               aria-label={label}
-              className={"flex h-[44px] w-[44px] items-center justify-center  border border-white/25 bg-white/10 text-[18px] active:bg-white/30 " + pos}
+              className={"edge-hud__padbtn " + pos}
               onPointerDown={(e) => { e.preventDefault(); startHold(dx, dy); }}
               onPointerUp={stopHold}
               onPointerLeave={stopHold}
@@ -337,18 +351,17 @@ export function MobileGame(p: Props) {
             >{g}</button>
           ))}
         </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div className="edge-hud__cta">
           {editing ? (
-            <div className="flex gap-1">
-              <button type="button" onClick={() => removePick(editing)} className={btn + " flex-1 rounded-full border border-ink/20 text-[14px] font-medium"}>Delete pick {editingN}</button>
-              <button type="button" onClick={() => setEditing(null)} className={btn + " flex-1 rounded-full border border-ink/20 text-[14px] font-medium"}>Cancel</button>
+            <div className="edge-hud__editrow">
+              <button type="button" onClick={() => removePick(editing)} className={btn + " edge-hud__edit"}>Delete pick {editingN}</button>
+              <button type="button" onClick={() => setEditing(null)} className={btn + " edge-hud__edit"}>Cancel</button>
             </div>
           ) : null}
-          <button type="button" onClick={mainAction} disabled={mainDisabled} data-main className="min-h-[52px] w-full rounded-full bg-ink px-4 font-display text-[17px] font-semibold tracking-[-0.01em] text-bone transition-opacity disabled:opacity-40">
+          <button type="button" onClick={mainAction} disabled={mainDisabled} data-main className="edge-hud__main">
             {mainLabel}
           </button>
-          <p className="mt-1 text-center text-[11px] leading-[14px] text-taupe tabular">Closest pick to the judged centre wins · scored in px</p>
-          <p className="mt-1 text-center text-[11px] leading-[14px] text-taupe">18+ · SA residents · <Link href="/responsible-play" className="underline">Play responsibly</Link></p>
+          <p className="edge-hud__fine">Closest pick to the judged centre wins · scored in px</p>
         </div>
       </div>
 

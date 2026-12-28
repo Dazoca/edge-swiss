@@ -3411,3 +3411,81 @@ html body .edge-judge-input__submit:disabled { opacity: .4; cursor: default; }
 html body .edge-judge-input__err { color: var(--persimmon, #e8552b); font-size: 14px; }
 html body .edge-judge-input__done { color: var(--ok, #2f7d4f); font-size: 14px; }
 
+
+
+/* ───────── Mobile game HUD (2026-12-28) ─────────
+   The mobile play screen was a bare stage with small grey text. This is a proper HUD:
+   a progress ring in the top bar, a floating hint pill, a chip row for coords and grid,
+   and a solid action bar with the nudge pad and one clear primary button. */
+html body .edge-hud__top {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 10px; border-bottom: 1px solid var(--rule);
+  background: var(--bone, #f3f0e8);
+}
+html body .edge-hud__ring { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; flex: none; margin-right: 4px; }
+html body .edge-hud__ring svg { position: absolute; inset: 0; color: var(--ink, #171614); }
+html body .edge-hud__ringnum { position: relative; font-family: var(--font-display); font-size: 14px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+html body .edge-hud__ringcap { font-size: 10px; font-weight: 500; color: var(--ink-muted, #6b665d); }
+
+html body .edge-hud__hint {
+  pointer-events: none;
+  position: absolute; inset-inline: 12px; top: 10px;
+  text-align: center; font-size: 13px; line-height: 1.25;
+  color: #f3f0e8; text-shadow: 0 1px 3px rgba(0,0,0,.9);
+  background: rgba(16,16,16,.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border-radius: 999px; padding: 7px 14px;
+}
+
+html body .edge-hud__chips {
+  position: absolute; inset-inline: 10px; bottom: 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  pointer-events: none;
+}
+html body .edge-hud__chip {
+  pointer-events: auto;
+  font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums;
+  color: #f3f0e8; background: rgba(16,16,16,.62);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(243,240,232,.16);
+  padding: 6px 10px; border-radius: 999px;
+}
+html body .edge-hud__chip--btn { cursor: pointer; }
+html body .edge-hud__chip--btn[data-on] { background: #e8552b; border-color: #e8552b; color: #fff; }
+
+html body .edge-hud__toast {
+  pointer-events: none;
+  position: absolute; inset-inline: 24px; top: 56px;
+  border-radius: 999px; background: var(--ink, #171614); color: var(--bone, #f3f0e8);
+  padding: 10px 16px; text-align: center; font-size: 14px; font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+}
+
+html body .edge-hud__action {
+  display: flex; align-items: stretch; gap: 8px;
+  padding: 8px 10px; border-top: 1px solid rgba(243,240,232,.15);
+  background: var(--bone, #f3f0e8);
+}
+html body .edge-hud__pad { display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 44px); gap: 4px; }
+html body .edge-hud__padbtn {
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--rule, #d8d1c3); background: var(--paper-raised, #e8e3d7);
+  font-size: 18px; color: var(--ink, #171614); border-radius: 10px;
+  user-select: none; -webkit-user-select: none;
+}
+html body .edge-hud__padbtn:active { background: var(--ink, #171614); color: var(--bone, #f3f0e8); }
+
+html body .edge-hud__cta { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+html body .edge-hud__editrow { display: flex; gap: 6px; }
+html body .edge-hud__edit {
+  flex: 1; min-height: 40px; border-radius: 999px; border: 1px solid var(--ink, #171614);
+  font-size: 13px; font-weight: 500; color: var(--ink, #171614); background: transparent;
+}
+html body .edge-hud__main {
+  min-height: 54px; width: 100%; border-radius: 999px; border: 0;
+  background: var(--ink, #171614); color: var(--bone, #f3f0e8);
+  font-family: var(--font-display); font-size: 17px; font-weight: 600; letter-spacing: -0.01em;
+  padding: 0 16px; cursor: pointer; transition: opacity 160ms ease;
+}
+html body .edge-hud__main:disabled { opacity: .4; cursor: default; }
+html body .edge-hud__fine { text-align: center; font-size: 10.5px; line-height: 1.25; color: var(--taupe, #6b665d); }
+
