@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { headers } from "next/headers";
 import "./globals.css";
 import "../../styles/game.css";
 import { ScrollFX } from "@/components/motion/ScrollFX";
@@ -48,14 +47,11 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#111111", width: "device-width", initialScale: 1 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  // The white-label skin is chosen by hostname in the middleware and forwarded as a request
-  // header. "jol" gets the Jol look; every other host keeps the Edge Swiss site.
-  const skin = (await headers()).get("x-edge-skin") === "jol" ? "jol" : "edge";
   return (
-    <html lang="en-ZA" data-theme="paper" data-skin={skin} suppressHydrationWarning>
+    <html lang="en-ZA" data-theme="paper" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
