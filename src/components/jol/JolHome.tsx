@@ -78,7 +78,7 @@ export async function JolHome() {
             <JolStack />
             {featured?.photo ? <img src={featured.photo} alt={featured.prizeName} /> : null}
           </div>
-          <div className="jol-sec__grid" style={{ display: "grid", gap: "26px" }}>
+          <div className="jol-pickcol">
             <h2 className="jol-mid">What would you play for?</h2>
             <p className="jol-lead">
               Now showing: <b>{featured?.prizeName}</b>. Take the prize, or 80% of its value in cash.
