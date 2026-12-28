@@ -39,6 +39,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   const brand = await getBrand();
+
+  // The Jol host gets the Jol artboard rebuild of the home page (a separate layout entirely).
+  if (brand.skin === "jol") {
+    const { JolHome } = await import("@/components/jol/JolHome");
+    return <JolHome />;
+  }
+
   const [rows, tiers] = await Promise.all([playRows(), discountTiers()]);
   const { source, period: live } = await catalogue();
   if (!live || rows.length === 0) {
