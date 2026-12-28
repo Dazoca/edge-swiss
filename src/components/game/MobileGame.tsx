@@ -63,6 +63,11 @@ export function MobileGame(p: Props) {
   const srcLevel = useRef<1280 | 2560 | "full">(1280);
   const [grid, setGrid] = useState(false);
   const [sheet, setSheet] = useState(false);
+  const [tools, setTools] = useState(false);
+  const [tool, setTool] = useState<"pick" | "line">("pick");
+  const [lines, setLines] = useState<{ id: string; a: Pt; b: Pt }[]>([]);
+  const lineStart = useRef<Pt | null>(null);
+  const [lineTo, setLineTo] = useState<Pt | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const [live, setLive] = useState("");
   const [toast, setToast] = useState<string | null>(null);
@@ -147,9 +152,20 @@ export function MobileGame(p: Props) {
 
   const onDown = (e: React.PointerEvent) => {
     try { (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId); } catch { /* not an active pointer */ }
+    // Line tool: the first tap plants the anchor, the second finishes the line.
+    if (tool === "line") {
+      const z = pz.current; if (!z) return;
+      const c = z.crosshair();
+      if (!lineStart.current) { lineStart.current = c; setLineTo(c); }
+      else { setLines((l) => [...l.slice(-3), { id: "l" + Date.now(), a: lineStart.current as Pt, b: c }]); lineStart.current = null; setLineTo(null); }
+      return;
+    }
     pz.current?.down(e.pointerId, local(e));
   };
-  const onMove = (e: React.PointerEvent) => { if (pz.current) { pz.current.move(e.pointerId, local(e)); schedule(); } };
+  const onMove = (e: React.PointerEvent) => {
+    if (tool === "line") { const z = pz.current; if (z && lineStart.current) { setLineTo(z.crosshair()); schedule(); } return; }
+    if (pz.current) { pz.current.move(e.pointerId, local(e)); schedule(); }
+  };
   const onUp = (e: React.PointerEvent) => {
     // A tap never places a pick; a double-tap zooms around the crosshair.
     pz.current?.up(e.pointerId, e.timeStamp);
@@ -236,25 +252,20 @@ export function MobileGame(p: Props) {
       className="edge-game fixed inset-0 z-[100] flex flex-col bg-bone text-ink"
       style={{ height: "100dvh", paddingTop: "env(safe-area-inset-top)", paddingLeft: "env(safe-area-inset-left)", paddingRight: "env(safe-area-inset-right)" }}
     >
-      {/* top bar */}
+      {/* top bar — minimal: close, prize, picks count. Everything else lives in Tools. */}
       <div className="edge-hud__top">
         <button type="button" onClick={p.onClose} className={btn + " rounded-full text-ink"} aria-label="Close game"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
         <div className="min-w-0 flex-1">
           <p className="truncate font-display text-[17px] font-medium leading-tight tracking-[-0.02em]">{p.prizeName}</p>
           <p className="mt-0.5 text-[12px] leading-tight text-taupe tabular" aria-label={"Closes in " + compactCountdown(p.closesAt, now)}>Closes in {compactCountdown(p.closesAt, now)}</p>
         </div>
-        {/* progress ring: picks placed of cap */}
-        <span className="edge-hud__ring" aria-label={picks.length + " of " + cap + " picks placed"} data-progress>
-          <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
-            <circle cx="19" cy="19" r="15.5" fill="none" stroke="currentColor" strokeOpacity=".16" strokeWidth="4" />
-            <circle cx="19" cy="19" r="15.5" fill="none" stroke="#e8552b" strokeWidth="4"
-              strokeDasharray={2 * Math.PI * 15.5}
-              strokeDashoffset={2 * Math.PI * 15.5 * (1 - Math.min(1, picks.length / Math.max(1, cap)))}
-              strokeLinecap="round" transform="rotate(-90 19 19)"
-              style={{ transition: "stroke-dashoffset 320ms ease" }} />
-          </svg>
-          <span className="edge-hud__ringnum tabular">{picks.length}<span className="edge-hud__ringcap">/{cap}</span></span>
+        <span className="edge-hud__count tabular" aria-label={picks.length + " of " + cap + " picks placed"} data-progress>
+          <b>{picks.length}</b> / {cap}
         </span>
+        <button type="button" onClick={() => setTools((t) => !t)} aria-expanded={tools} aria-controls="stb-tools" className={btn + " edge-hud__toolsbtn"} data-on={tools ? "" : undefined}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+          <span className="sr-only">Tools</span>
+        </button>
       </div>
 
       {/* photo stage */}
@@ -324,33 +335,56 @@ export function MobileGame(p: Props) {
         </div>
 
         {/* ── HUD: hint pill at the top, coords + grid in a bottom chip row ── */}
-        <p className="edge-hud__hint">{editing ? "Line up pick " + editingN + ", then move it here." : PLAY.mobileHint}</p>
+        <p className="edge-hud__hint">{tool === "line" ? (lineStart.current ? "Tap to finish the line" : "Tap to start a line") : editing ? "Line up pick " + editingN + ", then move it here." : PLAY.mobileHint}</p>
+        {/* drawn measuring lines (line tool) */}
+        {(lines.length > 0 || (lineStart.current && lineTo)) ? (
+          <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+            {[...lines, ...(lineStart.current && lineTo ? [{ id: "live", a: lineStart.current, b: lineTo }] : [])].map((ln) => {
+              const z = pz.current; if (!z) return null;
+              const a = toScreen(ln.a, z.t), b2 = toScreen(ln.b, z.t);
+              return <line key={ln.id} x1={a.x} y1={a.y} x2={b2.x} y2={b2.y} stroke="#d4f04c" strokeWidth="2" strokeDasharray={ln.id === "live" ? "6 4" : undefined} vectorEffect="non-scaling-stroke" />;
+            })}
+          </svg>
+        ) : null}
         <div className="edge-hud__chips">
           <span ref={coordsRef} className="edge-hud__chip edge-hud__chip--coords" data-coords>X – / Y –</span>
-          <button type="button" onClick={() => setGrid((g) => !g)} aria-pressed={grid}
-            className="edge-hud__chip edge-hud__chip--btn" data-on={grid ? "" : undefined}>Grid {grid ? "on" : "off"}</button>
         </div>
         {toast ? <p className="edge-hud__toast">{toast}</p> : null}
       </div>
 
-      {/* ── bottom HUD: nudge pad + main action ── */}
-      <div className="edge-hud__action">
-        <div className="edge-hud__pad" aria-label="Nudge the crosshair one pixel" role="group">
-          {([["↑", 0, -1, "Nudge up", "col-start-2"], ["←", -1, 0, "Nudge left", "col-start-1 row-start-2"], ["↓", 0, 1, "Nudge down", "col-start-2 row-start-2"], ["→", 1, 0, "Nudge right", "col-start-3 row-start-2"]] as const).map(([g, dx, dy, label, pos]) => (
-            <button
-              key={label}
-              type="button"
-              aria-label={label}
-              className={"edge-hud__padbtn " + pos}
-              onPointerDown={(e) => { e.preventDefault(); startHold(dx, dy); }}
-              onPointerUp={stopHold}
-              onPointerLeave={stopHold}
-              onPointerCancel={stopHold}
-              onClick={(e) => { if (e.detail === 0) nudge(dx, dy); }}
-              onContextMenu={(e) => e.preventDefault()}
-            >{g}</button>
-          ))}
+      {/* ── tools sheet: grid, nudge pad, line tool — tucked away so the photo is the game ── */}
+      {tools ? (
+        <div id="stb-tools" className="edge-hud__tools">
+          <div className="edge-hud__toolsrow">
+            <button type="button" onClick={() => setTool("pick")} aria-pressed={tool === "pick"} className="edge-hud__tool" data-on={tool === "pick" ? "" : undefined}>Pick</button>
+            <button type="button" onClick={() => setTool("line")} aria-pressed={tool === "line"} className="edge-hud__tool" data-on={tool === "line" ? "" : undefined}>Line</button>
+            <button type="button" onClick={() => setGrid((g) => !g)} aria-pressed={grid} className="edge-hud__tool" data-on={grid ? "" : undefined}>Grid {grid ? "on" : "off"}</button>
+            {lines.length ? <button type="button" onClick={() => { setLines([]); lineStart.current = null; setLineTo(null); }} className="edge-hud__tool">Clear lines</button> : null}
+          </div>
+          <div className="edge-hud__toolsrow edge-hud__toolsrow--pad">
+            <span className="edge-hud__toolsk">Nudge 1 px</span>
+            <div className="edge-hud__pad" aria-label="Nudge the crosshair one pixel" role="group">
+              {([["↑", 0, -1, "Nudge up", "col-start-2"], ["←", -1, 0, "Nudge left", "col-start-1 row-start-2"], ["↓", 0, 1, "Nudge down", "col-start-2 row-start-2"], ["→", 1, 0, "Nudge right", "col-start-3 row-start-2"]] as const).map(([g, dx, dy, label, pos]) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-label={label}
+                  className={"edge-hud__padbtn " + pos}
+                  onPointerDown={(e) => { e.preventDefault(); startHold(dx, dy); }}
+                  onPointerUp={stopHold}
+                  onPointerLeave={stopHold}
+                  onPointerCancel={stopHold}
+                  onClick={(e) => { if (e.detail === 0) nudge(dx, dy); }}
+                  onContextMenu={(e) => e.preventDefault()}
+                >{g}</button>
+              ))}
+            </div>
+          </div>
         </div>
+      ) : null}
+
+      {/* ── slim action bar: just the one button ── */}
+      <div className="edge-hud__action edge-hud__action--slim">
         <div className="edge-hud__cta">
           {editing ? (
             <div className="edge-hud__editrow">
@@ -361,7 +395,6 @@ export function MobileGame(p: Props) {
           <button type="button" onClick={mainAction} disabled={mainDisabled} data-main className="edge-hud__main">
             {mainLabel}
           </button>
-          <p className="edge-hud__fine">Closest pick to the judged centre wins · scored in px</p>
         </div>
       </div>
 
