@@ -161,19 +161,72 @@ export async function judgingView(db: SupabaseClient, id: string): Promise<impor
   const prizeName = (id: string | null | undefined) => (id ? prizes.find((p) => p.id === id)?.name ?? "Unknown prize" : null);
   const complete = marks.length === JUDGES_PER_COMPETITION;
   const r = result as null | Record<string, any>;
+
+  // Player names for the top picks: results.ranking.top holds ticket ids, so look the
+  // tickets up and join their user's name and email.
+  const topIds: string[] = (r?.ranking?.top ?? []).map((t: { id: string }) => t.id);
+  const names = await playerNamesFor(db, topIds);
+  const top = (r?.ranking?.top ?? []).map((t: Record<string, unknown>) => ({
+    id: t.id as string, number: t.number as string, x: t.x as number, y: t.y as number,
+    distance: t.distance as number, rank: t.rank as number, lockedAt: (t.lockedAt as string | null) ?? null,
+    prizeId: (t.prizeId as string | null) ?? null, prizeName: prizeName(t.prizeId as string | null),
+    ...names.get(t.id as string) ?? { playerName: null, playerEmail: null },
+  })) as import("./judging-types").JudgingPick[];
+
+  // The aggregate: the mean of the five marks, and how tight the panel is (mean spread).
+  const valid = marks.filter((m) => Number.isFinite(m.x) && Number.isFinite(m.y));
+  const aggregate = complete && valid.length === JUDGES_PER_COMPETITION
+    ? (() => {
+        const x = valid.reduce((s, m) => s + m.x, 0) / valid.length;
+        const y = valid.reduce((s, m) => s + m.y, 0) / valid.length;
+        const spread = valid.reduce((s, m) => s + Math.hypot(m.x - x, m.y - y), 0) / valid.length;
+        return { x, y, spread };
+      })()
+    : null;
+  const closest = r?.winning_ticket_id ? top.find((t) => t.id === r.winning_ticket_id) ?? null : null;
+
   return {
     competition: { id: comp.id, number: comp.number, title: comp.title, slug: comp.slug, status: comp.status, closesAt: comp.closes_at },
     image: img ? { src: publicImageUrl(img.public_image_path), width: img.width_px, height: img.height_px, sha256: img.sha256_public, focus: img.mobile_focus_x != null && img.mobile_focus_y != null ? { x: img.mobile_focus_x, y: img.mobile_focus_y } : null } : null,
     marks: marks.map((m) => ({ slot: m.judge_slot, name: m.judge_name, markedAt: m.marked_at, ...(complete ? { x: m.x, y: m.y } : {}) })),
     ticketCount: tickets.count ?? 0,
     prizes,
+    aggregate,
+    closest,
     result: r ? {
       prizeId: r.prize_id ?? null, prizeName: prizeName(r.prize_id),
       status: r.status, judgedX: Number(r.judged_x), judgedY: Number(r.judged_y), ticketCount: r.ticket_count ?? 0,
       distance: r.distance_px === null ? null : Number(r.distance_px), winningTicketId: r.winning_ticket_id, tieBreakStage: r.tie_break_stage,
       needsPanelVote: !!r.ranking?.needsPanelVote, excluded: r.ranking?.excluded ?? 0,
-      top: (r.ranking?.top ?? []).map((t: any) => ({ id: t.id, number: t.number, x: t.x, y: t.y, distance: t.distance, rank: t.rank, lockedAt: t.lockedAt, prizeId: t.prizeId ?? null, prizeName: prizeName(t.prizeId) })),
+      top,
       computedAt: r.computed_at, confirmedAt: r.confirmed_at, rankingSha256: r.ranking_sha256,
     } : null,
   };
+}
+
+/**
+ * Map ticket id → the owning member's display name and email. Tickets carry user_id, and
+ * users/static profile rows hold first_name / last_name / email. Falls back to the auth
+ * email when the profile row is missing.
+ */
+async function playerNamesFor(db: SupabaseClient, ticketIds: string[]): Promise<Map<string, { playerName: string | null; playerEmail: string | null }>> {
+  const out = new Map<string, { playerName: string | null; playerEmail: string | null }>();
+  if (ticketIds.length === 0) return out;
+  const { data: tk } = await db.from("tickets").select("id, user_id").in("id", ticketIds);
+  const userIds = Array.from(new Set((tk ?? []).map((t: { user_id: string }) => t.user_id).filter(Boolean)));
+  if (userIds.length === 0) return out;
+  const { data: us } = await db.from("users").select("id, first_name, last_name, email").in("id", userIds);
+  const byUser = new Map<string, { playerName: string | null; playerEmail: string | null }>();
+  for (const u of (us ?? []) as { id: string; first_name: string | null; last_name: string | null; email: string | null }[]) {
+    const first = (u.first_name ?? "").trim();
+    const last = (u.last_name ?? "").trim();
+    // "Bertha M." — first name plus last initial, the convention the admin uses.
+    const label = first ? `${first}${last ? ` ${last[0].toUpperCase()}.` : ""}` : last || null;
+    byUser.set(u.id, { playerName: label, playerEmail: u.email });
+  }
+  for (const t of (tk ?? []) as { id: string; user_id: string }[]) {
+    const m = byUser.get(t.user_id);
+    if (m) out.set(t.id, m);
+  }
+  return out;
 }

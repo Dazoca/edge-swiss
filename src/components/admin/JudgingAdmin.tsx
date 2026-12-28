@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { JudgeCanvas, type Overlay } from "@/components/admin/JudgeCanvas";
+import { AdminJudgeAggregate, AdminJudgeMarks, AdminJudgeStrip } from "@/components/admin/AdminJudgePanels";
 import type { JudgingView } from "@/lib/admin/judging-types";
 
 async function post(url: string, body: unknown) {
@@ -113,6 +114,11 @@ export function JudgingAdmin({ view }: { view: JudgingView }) {
     <div className="space-y-10">
       {msg ? <p className={`border px-4 py-3 text-[14px] ${msg.ok ? "border-ink" : "border-signal text-signal"}`}>{msg.text}</p> : null}
 
+      {/* ── The state of the judging, in one strip. Makes the "where are we" question a glance. */}
+      <AdminJudgeStrip view={view} />
+
+      {/* ── The aggregation: what the five marks add up to, and the closest pick. */}
+      {complete ? <AdminJudgeAggregate view={view} confirmed={confirmed} /> : null}
       <section>
         <h2 className="font-display text-[28px] font-medium tracking-[-0.02em] mb-3">Prizes in this period</h2>
         <p className="text-[14px] text-ink-muted mb-3">One image, one judging, one ranking across every prize. The closest ticket wins the prize it was bought for.</p>
@@ -198,10 +204,12 @@ export function JudgingAdmin({ view }: { view: JudgingView }) {
 
           {result?.top.length ? (
             <table className="mt-6 w-full text-[14px]">
-              <thead><tr className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted text-left border-b border-rule"><th className="py-2">Rank</th><th>Ticket</th><th>Pick</th><th>Prize</th><th>Distance</th><th>Locked</th></tr></thead>
+              <thead><tr className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted text-left border-b border-rule"><th className="py-2">Rank</th><th>Ticket</th><th>Player</th><th>Pick</th><th>Prize</th><th>Distance</th><th>Locked</th></tr></thead>
               <tbody>{result.top.map((t) => (
                 <tr key={t.id} className={`border-b border-rule ${t.id === result.winningTicketId ? "font-semibold text-signal" : ""}`}>
-                  <td className="py-2 font-mono">{t.rank}</td><td className="font-mono">N°{t.number}</td><td className="font-mono">X {t.x} / Y {t.y}</td>
+                  <td className="py-2 font-mono">{t.rank}</td><td className="font-mono">N°{t.number}</td>
+                  <td>{t.playerName ?? "—"}</td>
+                  <td className="font-mono">X {t.x} / Y {t.y}</td>
                   <td>{t.prizeName ?? "—"}</td><td className="font-mono">{fmt(t.distance)} px</td><td className="font-mono text-[12px] text-ink-muted">{t.lockedAt ? new Date(t.lockedAt).toLocaleString("en-GB") : "—"}</td>
                 </tr>))}</tbody>
             </table>
@@ -223,6 +231,9 @@ export function JudgingAdmin({ view }: { view: JudgingView }) {
           </div>
         </section>
       ) : null}
+
+      {/* ── Each judge's mark against the aggregate: an outlier is obvious at a glance. */}
+      <AdminJudgeMarks view={view} />
     </div>
   );
 }

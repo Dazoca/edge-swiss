@@ -3345,3 +3345,39 @@ html body .edge-admin__section:hover { background: #fff; }
 html body .edge-admin__sectiontitle { font-family: var(--font-display); font-size: 21px; font-weight: 500; letter-spacing: -0.02em; }
 html body .edge-admin__sectionhint { font-size: 13px; color: var(--ink-muted); }
 
+
+
+/* ───────── Admin judging: the state, the aggregate, the closest pick (2026-12-28) ─────────
+   The judging page had the maths but not the answer: who won. A status strip states where
+   the round is; an aggregate panel states the judged point and the closest pick (with the
+   member's name); and a per-judge table shows an outlier mark at a glance. */
+html body .edge-judge-strip {
+  display: flex; flex-direction: column; gap: 10px;
+  border: 1px solid var(--rule); background: var(--paper-raised, #eeebe2);
+  padding: 14px 16px;
+}
+html body .edge-judge-strip__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }
+html body .edge-judge-strip__label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+html body .edge-judge-strip__title { font-size: 15px; font-weight: 500; }
+html body .edge-judge-strip__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; }
+@media (min-width: 760px) { html body .edge-judge-strip__facts { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+html body .edge-judge-strip__fact { display: flex; flex-direction: column; gap: 2px; border-left: 2px solid var(--rule); padding-left: 10px; }
+html body .edge-judge-strip__fact dt { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); }
+html body .edge-judge-strip__fact dd { font-family: var(--font-display); font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+html body .edge-judge-strip__fact[data-tone="ok"] { border-left-color: var(--ok, #2f7d4f); }
+html body .edge-judge-strip__fact[data-tone="warn"] { border-left-color: var(--persimmon, #e8552b); }
+
+html body .edge-judge-agg {
+  display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule);
+}
+@media (min-width: 760px) { html body .edge-judge-agg { grid-template-columns: 1fr 1fr; } }
+html body .edge-judge-agg__col { display: flex; flex-direction: column; gap: 3px; padding: 16px 18px; background: var(--paper, #f3f0e8); }
+html body .edge-judge-agg__col--winner { background: var(--paper-raised, #eeebe2); }
+html body .edge-judge-agg__k { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); }
+html body .edge-judge-agg__v { font-family: var(--font-display); font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+html body .edge-judge-agg__v--mute { color: var(--ink-muted); }
+html body .edge-judge-agg__sub { font-size: 13px; color: var(--ink); }
+html body .edge-judge-agg__note { font-size: 13px; color: var(--ink-muted); }
+html body .edge-judge-agg__warn { font-size: 13px; color: var(--persimmon, #e8552b); }
+

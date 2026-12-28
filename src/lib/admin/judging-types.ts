@@ -1,5 +1,5 @@
 export type JudgingMark = { slot: number; name: string | null; markedAt: string; x?: number; y?: number };
-export type JudgingPick = { id: string; number: string; x: number; y: number; distance: number; rank: number; lockedAt: string | null; prizeId: string | null; prizeName: string | null };
+export type JudgingPick = { id: string; number: string; x: number; y: number; distance: number; rank: number; lockedAt: string | null; prizeId: string | null; prizeName: string | null; /** Who the ticket belongs to: "Bertha M." */ playerName: string | null; playerEmail: string | null };
 export type JudgingResult = {
   /** The prize won: the winning ticket's prize. */
   prizeId: string | null; prizeName: string | null;
@@ -14,4 +14,8 @@ export type JudgingView = {
   /** The prizes in this period, with ticket price and ticket count. */
   prizes: { id: string; slug: string; name: string; priceCents: number; tickets: number }[];
   result: JudgingResult | null;
+  /** The aggregated judge point once all 5 marks are in (the mean), else null. */
+  aggregate: { x: number; y: number; /** Mean distance of the five marks from their own mean (how tight the panel is). */ spread: number } | null;
+  /** The winning ticket — the closest pick to the aggregate — and who it belongs to. */
+  closest: JudgingPick | null;
 };
