@@ -3210,3 +3210,41 @@ html body .edge-drawer__emptytitle { font-family: var(--font-display); font-size
   html body .edge-drawer__panel, html body .edge-drawer__scrim { transition: none; }
 }
 
+
+
+/* ───────── Masthead: solid (2026-12-28) ─────────
+   The nav is one solid bone bar now — no transparency over the hero, no glass blur,
+   no adaptive ink flip. It reads the same at scroll 0 and at scroll 2000. */
+html body header[data-masthead] {
+  background: var(--bone, #f3f0e8) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid var(--rule, #d8d1c3) !important;
+  box-shadow: none !important;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+html body header[data-masthead][data-scrolled],
+html body header[data-masthead][data-scrolled][data-nav="light"],
+html body header[data-masthead][data-scrolled][data-nav="dark"] {
+  background: var(--bone, #f3f0e8) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid var(--rule, #d8d1c3) !important;
+}
+html body header[data-masthead]::after { display: none !important; }
+/* the adaptive dark-ink overrides no longer apply */
+html body header[data-masthead][data-nav="dark"] a[href="/"],
+html body header[data-masthead][data-nav="dark"] a[href="/how-it-works"],
+html body header[data-masthead][data-nav="dark"] a[href="/winners"],
+html body header[data-masthead][data-nav="dark"] [data-account-link] { color: var(--ink, #171614) !important; }
+html body header[data-masthead][data-nav="dark"] [data-account-link] { opacity: 1 !important; }
+html body header[data-masthead][data-nav="dark"] .edge-logo rect:not(:nth-child(5)) { fill: #141414 !important; }
+html body header[data-masthead][data-nav="dark"] .edge-logo rect:nth-child(5) { fill: #1f3a2e !important; }
+html body header[data-masthead][data-nav="dark"] .edge-basket-pill[class*="border-ink/25"] {
+  border-color: rgba(23,22,20,.25) !important; color: var(--ink, #171614) !important; background: transparent !important;
+}
+html body header[data-masthead][data-scrolled][data-nav="dark"] .edge-basket-pill[class*="bg-ink"] {
+  border-color: var(--ink, #171614) !important; background: var(--ink, #171614) !important; color: var(--bone, #f3f0e8) !important;
+}
+html body header[data-masthead][data-nav="dark"] .edge-account-pill { color: var(--ink, #171614) !important; }
+
