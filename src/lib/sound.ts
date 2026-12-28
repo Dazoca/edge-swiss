@@ -1,4 +1,4 @@
-/** Interface sound. Off unless the visitor turns it on in the footer. */
+/** Interface sound. On by default; a visitor can turn it off in the footer. */
 const KEY = "edge-sound";
 let ctx: AudioContext | null = null;
 const subs = new Set<() => void>();
@@ -6,7 +6,9 @@ const subs = new Set<() => void>();
 export const sound = {
   on(): boolean {
     try {
-      return window.localStorage.getItem(KEY) === "1";
+      const v = window.localStorage.getItem(KEY);
+      // Default on: a first visit hears the game; the footer toggle turns it off for good.
+      return v === null ? true : v === "1";
     } catch {
       return false;
     }

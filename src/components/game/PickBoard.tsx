@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { fitScale, pickAt, toScreen, type Pt, type Size, type Transform } from "@/lib/stb/coords";
+import { tick } from "@/lib/sound";
 
 /**
  * One-pick board for practice and the daily challenge. Uses the same master-pixel coordinates as the
@@ -35,6 +36,7 @@ export function PickBoard({ image, m, disabled, onLock, lockLabel = "Lock pick" 
     const xy = { x: e.clientX - r.left, y: e.clientY - r.top };
     setPending(pickAt(xy, t, m));
     setHover(xy);
+    tick("snap");
   }
   function track(e: React.PointerEvent<HTMLDivElement>) {
     if (e.pointerType === "touch") return; // touch has no hover; the crosshair follows the tap
@@ -44,6 +46,7 @@ export function PickBoard({ image, m, disabled, onLock, lockLabel = "Lock pick" 
   function lock() {
     if (!pending || locked) return;
     setLocked(pending);
+    tick("lock");
     if (typeof navigator !== "undefined") navigator.vibrate?.(10);
     window.setTimeout(() => onLock(pending), 650); // let the pin land first
   }

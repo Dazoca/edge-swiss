@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CountUp } from "@/components/motion/CountUp";
+import { Confetti } from "@/components/motion/Confetti";
 import { tick } from "@/lib/sound";
 
 export type RevealData = {
@@ -58,6 +59,8 @@ export function ResultReveal({ data, autoPlay = true, className = "" }: { data: 
 
   return (
     <div className={`eg-reveal ${className}`} data-step={step} key={run}>
+      {/* a bullseye/big score gets a burst; a near miss stays quiet */}
+      {step >= 4 && (data.accuracy ?? 0) >= 70 ? <Confetti active /> : null}
       <div className="eg-reveal__stage" aria-hidden="true">
         {data.image && (
           // eslint-disable-next-line @next/next/no-img-element
