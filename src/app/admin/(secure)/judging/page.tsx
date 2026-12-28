@@ -1,4 +1,4 @@
-import { AdminWho } from "@/components/admin/AdminWho";
+import { AdminShell } from "@/components/admin/AdminShell";
 import Link from "next/link";
 import { supabaseService } from "@/lib/supabase-server";
 import { JUDGING_STATUSES } from "@/lib/admin/judging";
@@ -25,16 +25,8 @@ export default async function JudgingListPage() {
   const th = "font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted text-left border-b border-rule";
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
-      <header className="border-b border-rule px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Link href="/admin" className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted hover:text-ink">← Admin</Link>
-          <span className="text-rule">|</span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink">Judging</span>
-        </div>
-        <AdminWho />
-      </header>
-      <main className="max-w-5xl mx-auto px-6 py-12">
+    <AdminShell section="judging">
+        <div>
         <h1 className="font-display text-[56px] font-medium leading-[0.92] tracking-[-0.045em] mb-2">Judging</h1>
         <p className="text-ink-muted mb-10 text-[15px]">One judging per competition period: five judges mark its single game image, their mean is the judged point, and the closest ticket across all the period's prizes is the provisional winner (of the prize it was bought for) until the owner confirms.</p>
 
@@ -64,7 +56,7 @@ export default async function JudgingListPage() {
               <td className="text-right"><Link href={`/admin/judging/${c.id}`} className="font-mono text-[11px] uppercase tracking-[0.08em] hover:underline">Manage →</Link></td>
             </tr>); })}</tbody>
         </table>
-      </main>
-    </div>
+      </div>
+      </AdminShell>
   );
 }

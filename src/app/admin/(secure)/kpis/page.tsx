@@ -1,4 +1,4 @@
-import { AdminWho } from "@/components/admin/AdminWho";
+import { AdminShell } from "@/components/admin/AdminShell";
 import Link from "next/link";
 import { supabaseService } from "@/lib/supabase-server";
 import { KPI_RANGES, daysLeft, loadKpis, parseKpiQuery, pctChange, safeDiv, zar } from "@/lib/admin/kpis";
@@ -41,16 +41,8 @@ export default async function KpisPage({ searchParams }: { searchParams: Promise
   const now = Date.now();
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
-      <header className="border-b border-rule px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Link href="/admin" className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted hover:text-ink">← Admin</Link>
-          <span className="text-rule">|</span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink">KPIs</span>
-        </div>
-        <AdminWho />
-      </header>
-      <main className="max-w-6xl mx-auto px-6 py-12">
+    <AdminShell section="kpis">
+        <div>
         <h1 className="font-display text-[48px] font-medium leading-[0.92] tracking-[-0.045em] mb-2">KPIs</h1>
         <p className="text-ink-muted text-[14px] mb-8">{q.from} → {q.to} (SAST, inclusive). Compared with the previous {int(k.daily.length)} days.</p>
 
@@ -138,7 +130,7 @@ export default async function KpisPage({ searchParams }: { searchParams: Promise
             </div>
           )}
         </section>
-      </main>
-    </div>
+      </div>
+      </AdminShell>
   );
 }

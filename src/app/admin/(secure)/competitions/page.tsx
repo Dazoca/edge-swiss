@@ -1,4 +1,4 @@
-import { AdminWho } from "@/components/admin/AdminWho";
+import { AdminShell } from "@/components/admin/AdminShell";
 import Link from "next/link";
 import { supabaseService } from "@/lib/supabase-server";
 import { CompetitionsManager, type AdminCompetition, type AdminPrize } from "@/components/admin/CompetitionsManager";
@@ -49,14 +49,8 @@ export default async function AdminCompetitionsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
-      <header className="border-b border-rule px-6 py-4 flex items-center gap-3">
-        <Link href="/admin" className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted hover:text-ink">← Admin</Link>
-        <span className="text-rule">|</span>
-        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink">Competition periods</span>
-        <span className="ml-auto"><AdminWho /></span>
-      </header>
-      <main className="max-w-6xl mx-auto px-6 py-10">
+    <AdminShell section="competitions">
+        <div>
         {loadError ? (
           <p className="font-mono text-[12px] text-signal">Could not load competition periods: {loadError}</p>
         ) : (
@@ -65,7 +59,7 @@ export default async function AdminCompetitionsPage() {
             <DiscountTiersPanel periods={tierPeriods} />
           </>
         )}
-      </main>
-    </div>
+      </div>
+      </AdminShell>
   );
 }

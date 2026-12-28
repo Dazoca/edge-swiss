@@ -1,4 +1,4 @@
-import { AdminWho } from "@/components/admin/AdminWho";
+import { AdminShell } from "@/components/admin/AdminShell";
 import Link from "next/link";
 import { supabaseService } from "@/lib/supabase-server";
 import { runDiagnostics, type DiagCheck } from "@/lib/admin/diagnostics";
@@ -41,16 +41,8 @@ export default async function DiagnosticsPage({ searchParams }: { searchParams: 
   const qs = (patch: Record<string, string>) => { const u = new URLSearchParams({ ...(days !== 3 ? { days: String(days) } : {}), ...(action ? { action } : {}), ...patch }); const x = u.toString(); return x ? `?${x}` : ""; };
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
-      <header className="border-b border-rule px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Link href="/admin" className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted hover:text-ink">← Admin</Link>
-          <span className="text-rule">|</span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink">Diagnostics</span>
-        </div>
-        <AdminWho />
-      </header>
-      <main className="max-w-6xl mx-auto px-6 py-12">
+    <AdminShell section="diagnostics">
+        <div>
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
             <h1 className="font-display text-[48px] font-medium leading-[0.92] tracking-[-0.045em] mb-2">Diagnostics</h1>
@@ -159,7 +151,7 @@ export default async function DiagnosticsPage({ searchParams }: { searchParams: 
             )}
           </>}
         </section>
-      </main>
-    </div>
+      </div>
+      </AdminShell>
   );
 }

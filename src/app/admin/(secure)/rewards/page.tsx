@@ -1,4 +1,4 @@
-import { AdminWho } from "@/components/admin/AdminWho";
+import { AdminShell } from "@/components/admin/AdminShell";
 import Link from "next/link";
 import { supabaseService } from "@/lib/supabase-server";
 import { fromDb } from "@/lib/rewards";
@@ -21,16 +21,8 @@ export default async function RewardsAdminPage({ searchParams }: { searchParams:
   const settings = fromDb(s);
   const { email } = await searchParams;
   return (
-    <div className="min-h-screen bg-paper text-ink">
-      <header className="border-b border-rule px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Link href="/admin" className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted hover:text-ink">← Admin</Link>
-          <span className="text-rule">|</span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink">Rewards</span>
-        </div>
-        <AdminWho />
-      </header>
-      <main className="max-w-5xl mx-auto px-6 py-12">
+    <AdminShell section="rewards">
+        <div>
         <h1 className="font-display text-[48px] font-medium leading-[0.92] tracking-[-0.045em] mb-2">Rewards</h1>
         <p className="text-ink-muted mb-8 text-[15px]">Points with a rand value, used as a discount on tickets. The database applies these settings; changes take effect immediately for new awards.</p>
         <div className="grid grid-cols-3 gap-4 mb-10">
@@ -46,7 +38,7 @@ export default async function RewardsAdminPage({ searchParams }: { searchParams:
           ))}
         </div>
         <RewardsAdmin initial={settings} initialEmail={email ?? ""} />
-      </main>
-    </div>
+      </div>
+      </AdminShell>
   );
 }

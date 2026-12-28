@@ -1,4 +1,4 @@
-import { AdminWho } from "@/components/admin/AdminWho";
+import { AdminShell } from "@/components/admin/AdminShell";
 import Link from "next/link";
 import { supabaseService } from "@/lib/supabase-server";
 import { USER_PAGE_SIZES, listUsers, parseUserQuery, userQueryString, type UserQuery } from "@/lib/admin/users";
@@ -28,16 +28,8 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
     </label>
   );
   return (
-    <div className="min-h-screen bg-paper text-ink">
-      <header className="border-b border-rule px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Link href="/admin" className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted hover:text-ink">← Admin</Link>
-          <span className="text-rule">|</span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink">Users</span>
-        </div>
-        <AdminWho />
-      </header>
-      <main className="max-w-6xl mx-auto px-6 py-12">
+    <AdminShell section="users">
+        <div>
         <h1 className="font-display text-[48px] font-medium leading-[0.92] tracking-[-0.045em] mb-8">Users</h1>
         <div className="grid grid-cols-2 gap-4 mb-10 sm:grid-cols-4">
           {[["Total", counts.total, ""], ["Verified", counts.verified, "?verified=yes"], ["Suspended", counts.suspended, "?suspended=yes"], ["Last 7 days", counts.last7, ""]].map(([l, v, h]) => (
@@ -95,7 +87,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
           <span className="text-ink-muted">Page {q.page} of {pages}</span>
           {q.page < pages ? <Link href={`/admin/users${userQueryString(q, { page: q.page + 1 })}`}>Next →</Link> : <span />}
         </div>
-      </main>
-    </div>
+      </div>
+      </AdminShell>
   );
 }
