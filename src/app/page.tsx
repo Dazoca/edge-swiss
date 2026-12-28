@@ -46,6 +46,7 @@ export default async function Home() {
   }
   const liveCount = rows.filter((r) => r.live).length;
   const featured = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)];
+  const lead = featured[0];
   return (
     <div className="min-h-screen" data-catalogue={source}>
       <JsonLd data={graph(organizationLd(), websiteLd())} />
@@ -75,9 +76,10 @@ export default async function Home() {
         </div>
 
         <div className="hidden md:block">
-          {/* Headline on bone, film full-width below: the original composition. The hero
-              says one thing in display type, and the film carries the picture at full size. */}
-          <div className="page pb-12 pt-10">
+          {/* The hero as the page's first colour event: the headline sits on a cobalt field
+              (white display type), the film below stays calm. Under the headline: what the
+              game is, the way in, and the prize on the cover. */}
+          <div className="page field-cobalt pb-12 pt-10">
             <p className="label flex flex-wrap gap-x-6">
               <span>{live.number}</span>
               <span className="inline-flex items-center gap-2"><span className="edge-live-dot" aria-hidden="true" />Live</span>
@@ -90,11 +92,15 @@ export default async function Home() {
               <span className="ln"><span className="edge-h1-cash">or take the cash</span></span>
             </h1>
 
-            {/* the round — on the right, opposite the headline */}
-            <div className="edge-hero-foot mt-8">
+            {/* the way in, the round, and what the game is — one row */}
+            <div className="edge-hero-foot mt-8 flex-wrap items-center gap-x-8 gap-y-5">
+              <a href="#prizes" className="edge-hero-cta">
+                Pick a prize →
+              </a>
               <div className="hero-countdown" data-hero-countdown>
                 <Countdown to={live.closesAt} variant="blocks" />
               </div>
+              <p className="edge-hero-lead">Mark where the ball was. Closest pick wins.</p>
             </div>
           </div>
 
@@ -102,6 +108,11 @@ export default async function Home() {
             <div className="edge-hero-figure__media">
               <HeroVideo src="/video/hero-desktop.mp4" poster="/video/hero-desktop-poster.jpg" className="h-full w-full object-cover" />
             </div>
+            <figcaption className="edge-hero-cap">
+              <span className="edge-hero-cap__k">The prize on the cover</span>
+              <span className="edge-hero-cap__n">{lead.prizeName}</span>
+              <span className="edge-hero-cap__v">Worth {rand(lead.valueCents).replace(".00", "")} · from {rand(lead.priceCents).replace(".00", "")}</span>
+            </figcaption>
           </figure>
         </div>
       </section>
