@@ -1,6 +1,13 @@
-/* Edge Swiss service worker: web push + an offline app shell. */
-const VERSION = "edge-swiss-v1";
+/* Edge Swiss service worker: web push + an offline app shell + cached prize imagery. */
+const VERSION = "edge-swiss-v2";
 const SHELL_URLS = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
+
+/* Prize photos are cached at runtime (they are heavy, so we never precache them). */
+const IMAGE_CACHE = "edge-swiss-images";
+const IMAGE_MAX = 60;
+
+/* iOS standalone splash screens (see app/splash/route.ts). */
+const SPLASH_CHROME = "#0d0d0e";
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
@@ -15,19 +22,56 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)));
+    await Promise.all(
+      keys
+        .filter((k) => k !== VERSION && k !== IMAGE_CACHE)
+        .map((k) => caches.delete(k)),
+    );
     await self.clients.claim();
   })());
 });
 
+/** Trim the image cache to the most recent IMAGE_MAX entries. */
+async function trimImageCache() {
+  const cache = await caches.open(IMAGE_CACHE);
+  const keys = await cache.keys();
+  if (keys.length <= IMAGE_MAX) return;
+  for (const req of keys.slice(0, keys.length - IMAGE_MAX)) await cache.delete(req);
+}
+
+/** Cache-first for prize imagery: once a photo is seen it works offline. */
+async function cachedImage(req) {
+  const cache = await caches.open(IMAGE_CACHE);
+  const hit = await cache.match(req);
+  if (hit) return hit;
+  try {
+    const res = await fetch(req);
+    if (res && res.ok) {
+      cache.put(req, res.clone()).then(trimImageCache).catch(() => {});
+    }
+    return res;
+  } catch (_) {
+    return new Response("", { status: 504, statusText: "Offline" });
+  }
+}
+
 /* Navigations: network first, fall back to the cached shell when offline.
-   Everything else: network first with a cache fallback for GETs. */
+   Prize imagery: cache first. Everything else: network first with a cache fallback. */
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/_next/data/")) return;
+
+  // Prize photos + the Next image optimiser output for them.
+  if (
+    url.pathname.startsWith("/prizes/") ||
+    (url.pathname === "/_next/image" && url.searchParams.get("url")?.startsWith("/prizes/"))
+  ) {
+    e.respondWith(cachedImage(req));
+    return;
+  }
 
   e.respondWith((async () => {
     try {
