@@ -120,5 +120,9 @@
    The match, picture only — the home hero as its own scene.
    No words, logo or buttons: one canvas, one screen tall.
    ───────────────────────────────────────────────────────────────────────── */
-.jol-match { position: relative; height: 100vh; height: 100svh; min-height: 420px; overflow: hidden; isolation: isolate; background: #07060a; }
+/* Full-bleed: the picture runs from the very top of the page, behind the masthead.
+   The negative margin cancels the sticky header's own flow height (81px on the
+   desktop breakpoint, 57px in the compact bar) so the canvas starts at y=0. */
+.jol-match { position: relative; height: 100vh; height: 100svh; min-height: 420px; overflow: hidden; isolation: isolate; background: #07060a; margin-top: -81px; }
+@media (max-width: 767px) { .jol-match { margin-top: -57px; } }
 .jol-match canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
