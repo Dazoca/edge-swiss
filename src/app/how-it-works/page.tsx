@@ -198,7 +198,7 @@ export default function HowItWorksPage() {
               ))}
             </ol>
 
-            <div className="col-span-4 mt-10 grid grid-cols-3 gap-6 md:col-span-6 lg:col-span-12">
+            <div className="col-span-4 mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3 md:col-span-6 lg:col-span-12">
               {[["Judges per panel", "5"], ["Target turnaround", "48h"], ["Oversight", "Attorney"]].map(([label, value]) => (
                 <div key={label}>
                   <p className="tabular font-display text-[34px] font-medium leading-none md:text-[44px]" style={{ color: "#f2f1ed" }}>{value}</p>
