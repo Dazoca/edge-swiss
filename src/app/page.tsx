@@ -9,7 +9,6 @@ import { Footer } from "@/components/raster/Footer";
 import { OpensSoon } from "@/components/raster/OpensSoon";
 import { Lines } from "@/components/motion/Lines";
 import { Pitch } from "@/components/graphics/Pitch";
-import { HeroVideo } from "@/components/home/HeroVideo";
 import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { HeroCrosshair } from "@/components/home/HeroCrosshair";
@@ -50,12 +49,13 @@ export default async function Home() {
     <div className="min-h-screen" data-catalogue={source}>
       <JsonLd data={graph(organizationLd(), websiteLd())} />
       <Masthead current="/" />
-      {/* {01} Issue cover — mobile: video behind, headline and CTA over the dark lower third.
-          Desktop: headline above, 16:9 video below full-bleed. */}
+      {/* {01} Issue cover — mobile: poster still behind, headline and CTA over the dark lower third.
+          Desktop: headline above, 16:9 still below full-bleed. */}
       <section className="edge-snap relative flex min-h-[calc(100svh-56px)] flex-col overflow-hidden md:min-h-0 md:overflow-visible">
         <div className="flex flex-1 flex-col md:hidden">
           <div className="absolute inset-0">
-            <HeroVideo src="/video/hero-mobile.mp4" poster="/video/hero-mobile-poster.jpg" className="h-full w-full object-cover" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/video/hero-mobile-poster.jpg" alt="" aria-hidden="true" className="h-full w-full object-cover" />
             <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(23,22,20,.92) 0%, rgba(23,22,20,.78) 38%, rgba(23,22,20,.35) 62%, rgba(23,22,20,.1) 100%)" }} />
           </div>
           <div className="relative mt-auto px-5 pt-24" style={{ paddingBottom: "calc(88px + env(safe-area-inset-bottom))" }}>
@@ -100,7 +100,8 @@ export default async function Home() {
 
           <figure className="edge-hero-figure relative m-0 h-[82vh] w-full overflow-hidden field-ink">
             <div className="edge-hero-figure__media">
-              <HeroVideo src="/video/hero-desktop.mp4" poster="/video/hero-desktop-poster.jpg" className="h-full w-full object-cover" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/video/hero-desktop-poster.jpg" alt="" aria-hidden="true" className="h-full w-full object-cover" />
             </div>
           </figure>
         </div>

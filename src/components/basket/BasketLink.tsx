@@ -16,7 +16,7 @@ export function BasketLink({ prices = {}, tiers = [], className = "" }: { prices
   const n = ticketCount(b);
   const subtotal = Object.entries(b.items).reduce((a, [slug, q]) => a + q * (prices[slug] ?? 0), 0);
   const total = priceOrder(tiers, n, subtotal).totalCents;
-  const cls = `edge-basket-pill tabular inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-[14px] font-medium leading-none tracking-[-0.01em] transition-colors ${n > 0 ? "border-ink bg-ink text-bone" : "border-ink/25 text-ink hover:border-ink"} ${className}`;
+  const cls = `edge-basket-pill tabular inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-[14px] font-medium leading-none tracking-[-0.01em] transition-colors ${n > 0 ? "border-[var(--green)] bg-[var(--green)] text-[var(--on-cobalt)]" : "border-[var(--green)] bg-[var(--green)] text-[var(--on-cobalt)] hover:opacity-90"} ${className}`;
   const inner = (
     <>
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.75h-11z" /><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" /></svg>
