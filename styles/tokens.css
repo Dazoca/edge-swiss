@@ -1,12 +1,12 @@
 /* Edge Swiss — design.md v2 (mobile first, 2026-12-24). Eight colours; token names kept from Raster. */
 :root, [data-theme="paper"] {
-  --bone: #f3f0e8;   /* Page ground, text on dark fields. 60-70% of a screen. */
-  --stone: #e8e3d8;  /* Bands, image placeholders, prize photo set. */
-  --green: #1f3a2e;  /* The one feature field (final call to action). */
-  --sage: #a9bba3;   /* Second headline line and labels on green. */
-  --taupe: #6b665d;  /* Secondary text, labels, prices. */
-  --persimmon: #1f3d2b; /* The accent. Large text and marks only. */
-  --rule: #d8d1c3;
+  --bone: #0d0d0e;   /* Page ground (near black), text on dark fields. */
+  --stone: #1a1a1c;  /* Bands, image placeholders, prize photo set. */
+  --green: #2f4bff;  /* The feature field (final call to action) — cobalt. */
+  --sage: #a9c1ff;   /* Second headline line and labels on cobalt. */
+  --taupe: #a3a29d;  /* Secondary text, labels, prices. */
+  --persimmon: #5b7cfa; /* The accent — cobalt. Large text and marks only. */
+  --rule: #2e2e31;
   --scrim: rgba(23,22,20,0.55);
   --frame: var(--ink);
   --on-frame: var(--bone);
@@ -14,9 +14,9 @@
   --paper: var(--bone);
   --paper-raised: var(--stone);
   --paper-sunk: var(--stone);
-  --ink: #171614;
+  --ink: #f2f1ed;
   --ink-muted: var(--taupe);
-  --ink-faint: #8b867c;
+  --ink-faint: #75746f;
   --action: var(--ink);
   --action-ink: var(--ink);
   --on-action: var(--bone);
@@ -31,7 +31,7 @@
   --on-heat: var(--ink);
   --lime: var(--sage);
   --win: var(--sage);
-  --rule-faint: #e4ded2;
+  --rule-faint: #1e1e20;
   /* v2 type, mobile first */
   --fs-display-xl: clamp(56px, 15vw, 176px);
   --fs-display-l: clamp(44px, 11.5vw, 128px);
@@ -74,9 +74,9 @@
   }
 }
 [data-theme="graphite"] {
-  --paper: #111111;
-  --paper-raised: #1b1b1b;
-  --paper-sunk: #272727;
+  --paper: #0d0d0e;
+  --paper-raised: #1a1a1c;
+  --paper-sunk: #232326;
   --frame: #000000;
   --on-frame: #f2f1ed;
   --ink: #f2f1ed;
@@ -85,14 +85,18 @@
   --rule: #333333;
   --scrim: rgba(0,0,0,0.6);
   --rule-strong: var(--ink);
-  --signal: #7a8cff;
-  --signal-ink: #7a8cff;
-  --on-signal: #0a0a0a;
+  --signal: #5b7cfa;
+  --signal-ink: #a9c1ff;
+  --on-signal: #ffffff;
   --ok: #5fb386;
-  --lime: #d4f04c;
-  --cobalt: #6b80ff;
-  --on-cobalt: #0a0a0a;
-  --rule-faint: #1e1e1e;
+  --lime: #5b7cfa;
+  --cobalt: #2f4bff;
+  --on-cobalt: #f2f1ed;
+  --rule-faint: #1e1e20;
+  --green: #2f4bff;
+  --sage: #a9c1ff;
+  --persimmon: #5b7cfa;
+  --taupe: #a3a29d;
 }
 :root {
   --space-1: 4px; /* Icon to label, tight stacks of metadata. */

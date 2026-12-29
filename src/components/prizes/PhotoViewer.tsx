@@ -117,7 +117,7 @@ export function PhotoGallery({ photos, alt }: { photos: string[]; alt: string })
           type="button"
           onClick={() => open(i)}
           aria-label={`Open photo ${i + 1} of ${photos.length} full screen`}
-          className="group/tile relative block aspect-[4/3] cursor-zoom-in overflow-hidden border border-rule bg-[#e6e5e0] text-left transition-colors hover:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f4bff]"
+          className="group/tile relative block aspect-[4/3] cursor-zoom-in overflow-hidden border border-rule bg-paper-sunk text-left transition-colors hover:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f4bff]"
         >
           <Image src={src} alt={`${alt} — photo ${i + 1}`} fill sizes="(min-width: 768px) 33vw, 50vw" className="object-cover transition-transform duration-500 group-hover/tile:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover/tile:scale-100" />
           <span className="pointer-events-none absolute left-2 top-2 bg-[#0a0a0a]/75 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#f2f1ed]">{pad(i + 1)}</span>

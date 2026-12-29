@@ -172,7 +172,7 @@ export default function HowItWorksPage() {
           <div className="grid-12 py-16 md:py-24">
             <p className="label col-span-4 md:col-span-6 lg:col-span-12" style={{ color: "var(--sage)" }}>The panel decides</p>
 
-            <h2 className="display-l col-span-4 mt-4 md:col-span-6 lg:col-span-8" style={{ color: "var(--bone)" }}>
+            <h2 className="display-l col-span-4 mt-4 md:col-span-6 lg:col-span-8" style={{ color: "#f2f1ed" }}>
               Five experts.
               <br />
               <span className="accent" style={{ color: "var(--sage)" }}>One mark.</span>
@@ -191,7 +191,7 @@ export default function HowItWorksPage() {
                 <li key={s2.n} className="grid grid-cols-[64px_1fr] gap-4 border-t py-6 md:grid-cols-[96px_1fr] lg:grid-cols-[140px_1fr]" style={{ borderColor: "rgba(243,240,232,.18)" }}>
                   <span className="tabular font-display text-[36px] font-normal leading-none md:text-[48px]" style={{ color: "var(--sage)" }}>{s2.n}</span>
                   <div>
-                    <h3 className="font-display text-[22px] font-medium leading-tight md:text-[26px]" style={{ color: "var(--bone)" }}>{s2.title}</h3>
+                    <h3 className="font-display text-[22px] font-medium leading-tight md:text-[26px]" style={{ color: "#f2f1ed" }}>{s2.title}</h3>
                     <p className="mt-2 max-w-[62ch] text-[15px] leading-[1.55]" style={{ color: "rgba(243,240,232,.7)" }}>{s2.body}</p>
                   </div>
                 </li>
@@ -201,7 +201,7 @@ export default function HowItWorksPage() {
             <div className="col-span-4 mt-10 grid grid-cols-3 gap-6 md:col-span-6 lg:col-span-12">
               {[["Judges per panel", "5"], ["Target turnaround", "48h"], ["Oversight", "Attorney"]].map(([label, value]) => (
                 <div key={label}>
-                  <p className="tabular font-display text-[34px] font-medium leading-none md:text-[44px]" style={{ color: "var(--bone)" }}>{value}</p>
+                  <p className="tabular font-display text-[34px] font-medium leading-none md:text-[44px]" style={{ color: "#f2f1ed" }}>{value}</p>
                   <p className="label mt-2" style={{ color: "rgba(243,240,232,.6)" }}>{label}</p>
                 </div>
               ))}

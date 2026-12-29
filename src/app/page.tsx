@@ -62,7 +62,7 @@ export default async function Home() {
             <p className="label" style={{ color: "rgba(243,240,232,.8)" }}>
               Issue {live.number.replace(/^N°/, "")} · <span className="edge-live-dot" aria-hidden="true" /> <span className="edge-live-word">Live</span>
             </p>
-            <h1 className="display-xl mt-4" style={{ color: "var(--bone)" }}>
+            <h1 className="display-xl mt-4" style={{ color: "#f2f1ed" }}>
               Spot the ball.
               <br />
               Win the <span className="accent" style={{ color: "var(--sage)" }}>prize</span>
@@ -161,7 +161,7 @@ export default async function Home() {
         <div className="grid-12 items-end gap-y-8 px-5 py-24 md:px-12 lg:py-40">
           <div className="col-span-4 md:col-span-6 lg:col-span-8">
             <p className="label" style={{ color: "var(--sage)" }}>{`${liveCount} prizes live now`}</p>
-            <h2 className="display-l mt-4" style={{ color: "var(--bone)" }}>
+            <h2 className="display-l mt-4" style={{ color: "#f2f1ed" }}>
               One ticket.
               <br />
               <span style={{ color: "var(--sage)" }}>One pick.</span>
