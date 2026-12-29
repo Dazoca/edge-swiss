@@ -67,7 +67,7 @@
 
 /* per-scene headline type */
 .x-h0 { left: -.02em; bottom: .06em; color: var(--pin); font-size: min(calc((100vw - 380px) / 5.4), 22vh); line-height: .9; }
-.x-s0 { right: 84px; top: 96px; bottom: auto; width: 250px; }
+.x-s0 { right: 84px; top: 210px; bottom: auto; width: 250px; }
 .x-rw { left: 232px; bottom: 62px; }
 .x-s4 { left: 36px; bottom: 40px; }
 .x-h5 { left: 36px; bottom: .1em; font-size: min(8.7vw, 140px); line-height: .95; }
@@ -79,7 +79,7 @@
 .x-sc .x-e8 { right: 84px; bottom: 36px; --w: 170px; font: 400 32px/.95 "Edge Dot", sans-serif; }
 @media (max-width: 760px) {
   .x-h0 { font-size: 15vw; bottom: 4.6em; line-height: .88; }
-  .x-s0 { left: 18px; right: auto; top: 132px; bottom: auto; width: 270px; }
+  .x-s0 { left: 18px; right: auto; top: 150px; bottom: auto; width: 270px; }
   .x-rw { left: 178px; bottom: 42px; }
   .x-s4 { left: 18px; bottom: 26px; max-width: 15ch !important; }
   .x-h5 { left: 18px; bottom: 104px; font-size: 19vw; white-space: normal; width: 4.4em; line-height: .88; }
@@ -92,16 +92,18 @@
 }
 @media (max-width: 760px) { .x { --g: 18px; font-size: 17px; } .x-nav nav { gap: 0; } .x-nav nav a:not(:first-child) { display: none; } .x-nav { padding: 14px var(--g); } }
 
-/* the countdown, in the hero */
-.x-countdown { position: absolute; z-index: 5; left: var(--g); top: 96px; display: flex; align-items: baseline; gap: 10px; color: var(--pin, #ffd02e); font-family: "Edge Dot", sans-serif; letter-spacing: -.02em; pointer-events: none; }
-.x-countdown .x-cd-num { font-size: clamp(38px, 5.4vw, 72px); line-height: .85; display: inline-flex; align-items: baseline; gap: 6px; }
-.x-countdown .x-cd-num small { font-family: Onest, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0; opacity: .9; }
-.x-countdown .x-cd-unit { font-family: Onest, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: 0; opacity: .85; }
-.x-countdown .x-cd-label { font-family: Onest, sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0; opacity: .75; }
+/* the countdown, in the hero — big and cobalt */
+/* the countdown, in the hero — big and cobalt, on a dark scrim so the labels read over the dots */
+.x-countdown { position: absolute; z-index: 5; left: var(--g); top: 84px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; color: var(--green, #2f4bff); font-family: "Edge Dot", sans-serif; letter-spacing: -.02em; pointer-events: none; padding: 12px 20px 14px; border-radius: 16px; background: rgba(7, 6, 10, .78); }
+.x-countdown .x-cd-num { font-size: clamp(64px, 9vw, 132px); line-height: .82; display: inline-flex; align-items: baseline; gap: 12px; color: var(--green, #2f4bff); }
+.x-countdown .x-cd-num small { font-family: "Edge Dot", sans-serif; font-size: clamp(28px, 3.4vw, 52px); font-weight: 400; letter-spacing: -.02em; opacity: 1; color: var(--green, #2f4bff); }
+.x-countdown .x-cd-unit { font-family: "Edge Dot", sans-serif; font-size: clamp(30px, 4.4vw, 64px); font-weight: 400; letter-spacing: -.02em; opacity: 1; color: var(--green, #2f4bff); }
+.x-countdown .x-cd-label { font-family: Onest, sans-serif; font-size: clamp(15px, 1.6vw, 24px); font-weight: 700; letter-spacing: 0; opacity: 1; text-transform: uppercase; color: var(--green, #2f4bff); }
 @media (max-width: 760px) {
-  .x-countdown { bottom: auto; top: 84px; left: var(--g); flex-wrap: wrap; gap: 8px; }
-  .x-countdown .x-cd-num { font-size: 34px; }
-  .x-countdown .x-cd-unit { font-size: 15px; }
+  .x-countdown { bottom: auto; top: 40px; left: var(--g); right: var(--g); flex-wrap: wrap; gap: 10px; }
+  .x-countdown .x-cd-num { font-size: clamp(56px, 16vw, 84px); }
+  .x-countdown .x-cd-num small { font-size: 18px; }
+  .x-countdown .x-cd-unit { font-size: clamp(28px, 8vw, 44px); }
   .x-countdown .x-cd-label { font-size: 13px; }
 }
 

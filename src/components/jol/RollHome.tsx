@@ -86,7 +86,7 @@ const FS = `precision mediump float;varying vec4 c;uniform float px;void main(){
 
 type Packed = { o: Float32Array; c: Uint8Array };
 
-export function RollHome() {
+export function RollHome({ closesAt }: { closesAt: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -135,7 +135,7 @@ export function RollHome() {
             <h1 className="x-d big x-h0" aria-label="Spot the ball, win the prize">
               Spot the ball.<br />Win the prize.
             </h1>
-            <Countdown closesAt="2027-01-15T18:00:00+02:00" />
+            <Countdown closesAt={closesAt} />
             <p className="sm x-s0" data-say="1" role="status">
               The ball is gone. Tap where it was.
             </p>

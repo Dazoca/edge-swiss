@@ -51,7 +51,7 @@ export default async function Home() {
       <Masthead current="/" />
       {/* {01} The Jol scroll hero: the dots become a match, the prizes, the pins
           and the wordmark as you scroll. */}
-      <RollHome />
+      <RollHome closesAt={live.closesAt} />
 
       {/* {02} Prize list */}
       <section className="edge-snap page" id="prizes">
