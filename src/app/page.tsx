@@ -11,7 +11,7 @@ import { Pitch } from "@/components/graphics/Pitch";
 import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { HeroCrosshair } from "@/components/home/HeroCrosshair";
-import { RollHome } from "@/components/jol/RollHome";
+import { MatchPicture } from "@/components/jol/MatchPicture";
 import { playRows, discountTiers } from "@/lib/data/rows";
 import { QuickAddHost } from "@/components/prizes/QuickAdd";
 import { catalogue } from "@/lib/data";
@@ -49,9 +49,9 @@ export default async function Home() {
     <div className="min-h-screen" data-catalogue={source}>
       <JsonLd data={graph(organizationLd(), websiteLd())} />
       <Masthead current="/" />
-      {/* {01} The Jol scroll hero: the dots become a match, the prizes, the pins
-          and the wordmark as you scroll. */}
-      <RollHome closesAt={live.closesAt} />
+      {/* {01} The match, picture only: a dot-matrix stadium that follows the pointer.
+          No headline, no timer — one scene tall, the page scrolls normally below. */}
+      <MatchPicture />
 
       {/* {02} Prize list */}
       <section className="edge-snap page" id="prizes">
