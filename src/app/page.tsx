@@ -4,7 +4,6 @@ import { PrizeGrid, PrizeGridStatic } from "@/components/raster/PrizeGrid";
 import { Masthead } from "@/components/raster/Masthead";
 import { Button, TextLink } from "@/components/raster/Button";
 import { MetaLabel } from "@/components/raster/MetaLabel";
-import { Countdown } from "@/components/raster/Countdown";
 import { Footer } from "@/components/raster/Footer";
 import { OpensSoon } from "@/components/raster/OpensSoon";
 import { Lines } from "@/components/motion/Lines";
@@ -12,6 +11,7 @@ import { Pitch } from "@/components/graphics/Pitch";
 import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
 import { PrizeCard } from "@/components/prizes/PrizeCard";
 import { HeroCrosshair } from "@/components/home/HeroCrosshair";
+import { RollHome } from "@/components/jol/RollHome";
 import { playRows, discountTiers } from "@/lib/data/rows";
 import { QuickAddHost } from "@/components/prizes/QuickAdd";
 import { catalogue } from "@/lib/data";
@@ -48,64 +48,9 @@ export default async function Home() {
   return (
     <div className="min-h-screen" data-catalogue={source}>
       <JsonLd data={graph(organizationLd(), websiteLd())} />
-      <Masthead current="/" />
-      {/* {01} Issue cover — mobile: poster still behind, headline and CTA over the dark lower third.
-          Desktop: headline above, 16:9 still below full-bleed. */}
-      <section className="edge-snap relative flex min-h-[calc(100svh-56px)] flex-col overflow-hidden md:min-h-0 md:overflow-visible">
-        <div className="flex flex-1 flex-col md:hidden">
-          <div className="absolute inset-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/video/hero-mobile-poster.jpg" alt="" aria-hidden="true" className="h-full w-full object-cover" />
-            <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(23,22,20,.92) 0%, rgba(23,22,20,.78) 38%, rgba(23,22,20,.35) 62%, rgba(23,22,20,.1) 100%)" }} />
-          </div>
-          <div className="relative mt-auto px-5 pt-24" style={{ paddingBottom: "calc(88px + env(safe-area-inset-bottom))" }}>
-            <p className="label" style={{ color: "rgba(243,240,232,.8)" }}>
-              Issue {live.number.replace(/^N°/, "")} · <span className="edge-live-dot" aria-hidden="true" /> <span className="edge-live-word">Live</span>
-            </p>
-            <h1 className="display-xl mt-4" style={{ color: "#f2f1ed" }}>
-              Spot the ball.
-              <br />
-              Win the <span className="accent" style={{ color: "var(--sage)" }}>prize</span>
-              <span className="edge-h1-cash">or take the cash</span>
-            </h1>
-            <div className="mt-7 hero-countdown" data-hero-countdown>
-              <Countdown to={live.closesAt} variant="blocks" />
-            </div>
-          </div>
-        </div>
-
-        <div className="hidden md:block">
-          {/* Headline on bone, film full-width below: the original composition. The hero
-              says one thing in display type, and the film carries the picture at full size. */}
-          <div className="page pb-12 pt-10">
-            <p className="label flex flex-wrap gap-x-6">
-              <span>{live.number}</span>
-              <span className="inline-flex items-center gap-2"><span className="edge-live-dot" aria-hidden="true" />Live</span>
-            </p>
-            {/* The headline rises out of a mask, line by line — the same rise the page titles
-                use, so it starts on load without waiting for JS. */}
-            <h1 className="display-xl mt-6 edge-hero-title lines-load">
-              <span className="ln"><span>Spot the ball.</span></span>
-              <span className="ln"><span>Win the <span className="accent">prize</span></span></span>
-              <span className="ln"><span className="edge-h1-cash">or take the cash</span></span>
-            </h1>
-
-            {/* the round — on the right, opposite the headline */}
-            <div className="edge-hero-foot mt-8">
-              <div className="hero-countdown" data-hero-countdown>
-                <Countdown to={live.closesAt} variant="blocks" />
-              </div>
-            </div>
-          </div>
-
-          <figure className="edge-hero-figure relative m-0 h-[82vh] w-full overflow-hidden field-ink">
-            <div className="edge-hero-figure__media">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/video/hero-desktop-poster.jpg" alt="" aria-hidden="true" className="h-full w-full object-cover" />
-            </div>
-          </figure>
-        </div>
-      </section>
+      {/* {01} The Jol scroll hero carries its own wordmark and nav, so the site
+          masthead is not shown on the home page. */}
+      <RollHome />
 
       {/* {02} Prize list */}
       <section className="edge-snap page" id="prizes">
