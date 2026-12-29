@@ -96,8 +96,14 @@ export function MatchPicture() {
       return true;
     }
     if (gl && !setup()) gl = null;
+    /* On a phone the perspective shader's zoom keys off the fitted picture width,
+       which the height fit pushes to ~3.5 screens — only a sliver of the stadium
+       reaches the glass. The flat dot render fills the screen properly and reads
+       well at that size, so narrow screens take that path (with a touch lens). */
+    const narrow = match.clientWidth < 760;
+    if (gl && narrow) gl = null;
     if (!gl) {
-      // older devices get a flat picture
+      // older devices and phones get a flat picture
       const c = canvas.cloneNode(true) as HTMLCanvasElement;
       canvas.replaceWith(c); canvas = c;
       flat = c.getContext("2d");
@@ -113,11 +119,17 @@ export function MatchPicture() {
       canvas.width = W * D; canvas.height = H * D;
       const full = true, wide = W >= 760, top = full ? 0 : wide ? 64 : 52, fadeFrom = wide ? .56 : .5;
       let w = W, h = W / PHOTO;
-      if (h < H) { h = H; w = H * PHOTO; }
+      // the perspective path fits by height (the desktop composition). The flat path
+      // runs a little wider than the screen and repeats down the hero, so the stadium
+      // stays whole without the dots reading as a blown-up crop.
+      if (!flat && h < H) { h = H; w = H * PHOTO; }
+      if (flat) { w = W * 1.35; h = w / PHOTO; }
       view = { x: Math.min(0, Math.max(W - w, W / 2 - w / 2)), y: top, w, h };
       centre = [view.x + CENTRE[0] * w, view.y + CENTRE[1] * h];
 
-      const count = gl ? (wide ? 44000 : 25000) : (wide ? 9000 : 6000);
+      // the flat picture tiles down the hero, so it wants a finer grid than the old
+      // 6000 — otherwise the dots read as a blown-up crop instead of the stadium
+      const count = gl ? (wide ? 44000 : 25000) : (wide ? 26000 : 38000);
       const side = gl ? Math.max(W * .22, w * .13) : 0; // the stadium is wider than the screen, so there is no gap when it turns
       const over = gl && full ? H * .16 : 0;
       const area = gl ? ((W + 2 * side) * (H + 2 * over) + W * H * .2) * (full ? 1 : .8) : W * H;
@@ -125,11 +137,19 @@ export function MatchPicture() {
       const fade = (y: number) => full ? 1 : y < top * .9 ? 0 : (1 - smooth((y / H - fadeFrom) / .24)) * clamp((y - top * .9) / (top * .55));
       const mirror = (u: number) => u < 0 ? -u : u > 1 ? 2 - u : u;
       const list: number[] = [], front: number[] = [];
+      /* the flat picture repeats down the hero (mirrored, so the seam does not show);
+         the perspective path uses one continuous field instead */
+      const wrapV = (v: number) => {
+        const t = ((v % 2) + 2) % 2;
+        return t > 1 ? 2 - t : t;
+      };
       const grid = (x0: number, x1: number, each: (x: number, y: number, u: number, v: number) => void) => {
         let row = 0;
         for (let y = -over; y <= H + over; y += gap * .866, row++)
-          for (let x = x0 + (row % 2 ? gap / 2 : 0); x <= x1; x += gap)
-            each(x, y, (x - view.x) / w, (y - view.y) / h);
+          for (let x = x0 + (row % 2 ? gap / 2 : 0); x <= x1; x += gap) {
+            const rawV = (y - view.y) / h;
+            each(x, y, (x - view.x) / w, flat ? wrapV(rawV) : rawV);
+          }
       };
       const radius = (light: number) => gap * .62 * Math.sqrt(light);
 
@@ -152,11 +172,8 @@ export function MatchPicture() {
         g.viewport(0, 0, canvas.width, canvas.height);
         g.bufferData(g.ARRAY_BUFFER, all, g.STATIC_DRAW);
       } else if (flat) {
-        flat.setTransform(D, 0, 0, D, 0, 0); flat.clearRect(0, 0, W, H);
-        flat.fillStyle = "#fff"; flat.beginPath();
-        for (let i = 0; i < all.length; i += 4)
-          if (all[i + 2] > .3) { flat.moveTo(all[i] + all[i + 2], all[i + 1]); flat.arc(all[i], all[i + 1], all[i + 2], 0, 6.2832); }
-        flat.fill();
+        flatDots = all;
+        drawFlat();
       }
       draw();
     }
@@ -166,6 +183,38 @@ export function MatchPicture() {
     let aim: [number, number] = [0, 0];
     let turn: [number, number] = [0, 0];
     let time = 0, last = 0, frame = 0, seen = true;
+    let flatDots: Float32Array | null = null;
+
+    /* the flat render with the same lens the shader uses: a soft magnification
+       under the finger (or pointer), so the picture answers the touch */
+    function drawFlat() {
+      if (!flat || !flatDots) return;
+      flat.setTransform(D, 0, 0, D, 0, 0);
+      flat.clearRect(0, 0, W, H);
+      flat.fillStyle = "#fff";
+      flat.beginPath();
+      const mx = mouse[0], my = mouse[1], mr = mouse[2];
+      const touch = mr > 0;
+      for (let i = 0; i < flatDots.length; i += 4) {
+        const x = flatDots[i], y = flatDots[i + 1], r0 = flatDots[i + 2];
+        if (r0 <= .3) continue;
+        let px = x, py = y, r = r0;
+        if (touch) {
+          const dx = x - mx, dy = y - my;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          if (d < mr) {
+            const e = 1 - d / mr;
+            const k = e * e * (3 - 2 * e);
+            px += dx * k * .42;
+            py += dy * k * .42;
+            r *= 1 + k * .6;
+          }
+        }
+        flat.moveTo(px + r, py);
+        flat.arc(px, py, r, 0, 6.2832);
+      }
+      flat.fill();
+    }
 
     function draw() {
       if (!gl || !W || gl.isContextLost()) return;
@@ -195,16 +244,30 @@ export function MatchPicture() {
       if (gl && !frame && seen && !document.hidden && !still.matches) frame = requestAnimationFrame(loop);
     };
 
-    /* follow the mouse, also when something sits on top of the picture */
+    /* follow the mouse — and a finger: touch gets the same lens, plus a small
+       haptic tick when it lands, so the picture answers the hand */
     const onMove = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
       const b = match!.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
-      mouse = [x, y, W >= 760 ? 150 : 80];
-      aim = [(.5 - x / W) * .5, (y / H - .5) * .08];
+      const touch = e.pointerType === "touch";
+      mouse = [x, y, touch ? 110 : (W >= 760 ? 150 : 80)];
+      if (!touch) aim = [(.5 - x / W) * .5, (y / H - .5) * .08];
+      if (flat) drawFlat();
     };
-    const onLeave = () => { mouse = [-999, -999, 0]; aim = [0, 0]; };
+    const onLeave = () => { mouse = [-999, -999, 0]; aim = [0, 0]; if (flat) drawFlat(); };
+    const onUp = (e: PointerEvent) => { if (e.pointerType === "touch") { mouse = [-999, -999, 0]; if (flat) drawFlat(); } };
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== "touch") return;
+      const b = match!.getBoundingClientRect();
+      mouse = [e.clientX - b.left, e.clientY - b.top, 110];
+      if (navigator.vibrate) navigator.vibrate(8);
+      else (navigator as { hapticFeedback?: () => void }).hapticFeedback?.();
+      if (flat) drawFlat();
+    };
     match.addEventListener("pointermove", onMove);
     match.addEventListener("pointerleave", onLeave);
+    match.addEventListener("pointerdown", onDown);
+    match.addEventListener("pointerup", onUp);
+    match.addEventListener("pointercancel", onUp);
 
     /* ---------- start, and rest when nobody is looking ---------- */
     const ro = new ResizeObserver(() => { if (match.clientWidth !== W || match.clientHeight !== H) build(); });
@@ -226,6 +289,9 @@ export function MatchPicture() {
       if (frame) cancelAnimationFrame(frame);
       ro.disconnect(); io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
+      match.removeEventListener("pointerdown", onDown);
+      match.removeEventListener("pointerup", onUp);
+      match.removeEventListener("pointercancel", onUp);
       still.removeEventListener("change", onStill);
       match.removeEventListener("pointermove", onMove);
       match.removeEventListener("pointerleave", onLeave);
