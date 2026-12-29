@@ -1,7 +1,56 @@
-/* Edge Swiss service worker: web push only (no offline caching). */
-self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+/* Edge Swiss service worker: web push + an offline app shell. */
+const VERSION = "edge-swiss-v1";
+const SHELL_URLS = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
+self.addEventListener("install", (e) => {
+  e.waitUntil((async () => {
+    try {
+      const cache = await caches.open(VERSION);
+      await cache.addAll(SHELL_URLS);
+    } catch (_) { /* the shell is best-effort; a failed precache must not block the worker */ }
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+
+/* Navigations: network first, fall back to the cached shell when offline.
+   Everything else: network first with a cache fallback for GETs. */
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/_next/data/")) return;
+
+  e.respondWith((async () => {
+    try {
+      const res = await fetch(req);
+      if (res && res.ok && req.mode === "navigate") {
+        const cache = await caches.open(VERSION);
+        cache.put("/", res.clone()).catch(() => {});
+      }
+      return res;
+    } catch (_) {
+      const cache = await caches.open(VERSION);
+      if (req.mode === "navigate") {
+        const shell = await cache.match("/");
+        if (shell) return shell;
+      }
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      return new Response("", { status: 504, statusText: "Offline" });
+    }
+  })());
+});
+
+/* ── Web push ── */
 self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data ? e.data.text() : "" }; }

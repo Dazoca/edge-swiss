@@ -9,6 +9,8 @@ import { LogoEgg } from "@/components/motion/LogoEgg";
 import { RefCapture } from "@/components/auth/RefCapture";
 import { Notifiers } from "@/components/notify/Notifiers";
 import { BasketDrawerHost } from "@/components/basket/BasketDrawerHost";
+import { PwaRegister } from "@/components/pwa/PwaRegister";
+import { InstallPrompt } from "@/components/pwa/InstallPrompt";
 import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, IS_INDEXABLE_ENV } from "@/lib/seo";
 
 const gsc = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
@@ -43,9 +45,28 @@ export const metadata: Metadata = {
     ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }
     : { index: false, follow: false },
   verification: gsc ? { google: gsc } : undefined,
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Edge Swiss",
+  },
+  formatDetection: { telephone: false },
+  other: {
+    "mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-status-bar-style": "black-translucent",
+    "apple-mobile-web-app-title": "Edge Swiss",
+  },
 };
 
-export const viewport: Viewport = { themeColor: "#111111", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = {
+  themeColor: "#0d0d0e",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+
 
 export default function RootLayout({
   children,
@@ -63,6 +84,8 @@ export default function RootLayout({
         <BasketDrawerHost />
         <MobileTabBar />
         <Notifiers />
+        <PwaRegister />
+        <InstallPrompt />
         <Wipe />
         <Cursor />
       </body>

@@ -3599,3 +3599,23 @@ html body [data-theme="charcoal-test"] .edge-pgrid > * { background: var(--paper
 html body [data-theme="charcoal-test"] .edge-prail > li { background: var(--paper-raised) !important; }
 html body [data-theme="charcoal-test"] .edge-pgrid { background: var(--rule) !important; }
 
+
+/* ───────── PWA / installed app (2026-12-29) ─────────
+   Added to home screen: the app runs full screen under the status bar and above the
+   home indicator. The masthead already pads by env(safe-area-inset-top); this makes
+   the page ground reach the edges and keeps the tab bar clear of the home indicator. */
+@media (display-mode: standalone) {
+  html { background: var(--bone); }
+  html body { overscroll-behavior-y: none; }
+  html body .edge-tabbar, html body nav[aria-label="Primary"] {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  /* the phone kicker: no browser chrome to absorb the notch */
+  html body header[data-masthead] { padding-top: env(safe-area-inset-top, 0px); }
+}
+/* ios status bar is translucent on a dark app: keep the masthead bar reading as one surface */
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: standalone) {
+    html body header[data-masthead] { background: var(--bone) !important; }
+  }
+}
