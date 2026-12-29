@@ -39,6 +39,8 @@
 .x-stage { position: absolute; inset: 0; height: 100%; overflow: hidden; isolation: isolate; background: #07060a; }
 .x-stage > .bg { position: absolute; inset: 0; z-index: 0; }
 .x-stage > .bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 62% 74% at 50% 46%, rgb(255 255 255 / var(--gl, .34)), rgb(255 255 255 / 0) 70%); }
+/* a soft fade at the top and bottom so the cobalt timer and headline read over the dots */
+.x-stage::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(to bottom, rgba(7, 6, 10, .92) 0%, rgba(7, 6, 10, .62) 14%, rgba(7, 6, 10, .18) 28%, rgba(7, 6, 10, 0) 42%, rgba(7, 6, 10, 0) 54%, rgba(7, 6, 10, .55) 78%, rgba(7, 6, 10, .9) 100%); }
 .x-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
 .x-sc { position: absolute; inset: 0; color: var(--o, #fff); visibility: hidden; pointer-events: none; }
 .x-sc.on { visibility: visible; }
@@ -66,8 +68,8 @@
 @media (max-width: 760px) { .x-prog { right: 4px; } .x-sc .sm { font-size: 18px; } .x-rb { font-size: 38px; } }
 
 /* per-scene headline type */
-.x-h0 { left: -.02em; bottom: .06em; color: var(--pin); font-size: min(calc((100vw - 380px) / 5.4), 22vh); line-height: .9; }
-.x-s0 { right: 84px; top: 210px; bottom: auto; width: 250px; }
+.x-h0 { left: -.02em; bottom: .06em; color: var(--green, #2f4bff); font-size: min(calc((100vw - 380px) / 5.4), 22vh); line-height: .9; text-shadow: 0 4px 22px rgba(7, 6, 10, .85); }
+.x-s0 { right: 84px; top: 150px; bottom: auto; width: 250px; }
 .x-rw { left: 232px; bottom: 62px; }
 .x-s4 { left: 36px; bottom: 40px; }
 .x-h5 { left: 36px; bottom: .1em; font-size: min(8.7vw, 140px); line-height: .95; }
@@ -79,7 +81,7 @@
 .x-sc .x-e8 { right: 84px; bottom: 36px; --w: 170px; font: 400 32px/.95 "Edge Dot", sans-serif; }
 @media (max-width: 760px) {
   .x-h0 { font-size: 15vw; bottom: 4.6em; line-height: .88; }
-  .x-s0 { left: 18px; right: auto; top: 150px; bottom: auto; width: 270px; }
+  .x-s0 { left: 18px; right: auto; top: 100px; bottom: auto; width: 270px; }
   .x-rw { left: 178px; bottom: 42px; }
   .x-s4 { left: 18px; bottom: 26px; max-width: 15ch !important; }
   .x-h5 { left: 18px; bottom: 104px; font-size: 19vw; white-space: normal; width: 4.4em; line-height: .88; }
@@ -94,17 +96,16 @@
 
 /* the countdown, in the hero — big and cobalt */
 /* the countdown, in the hero — big and cobalt, on a dark scrim so the labels read over the dots */
-.x-countdown { position: absolute; z-index: 5; left: var(--g); top: 84px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; color: var(--green, #2f4bff); font-family: "Edge Dot", sans-serif; letter-spacing: -.02em; pointer-events: none; padding: 12px 20px 14px; border-radius: 16px; background: rgba(7, 6, 10, .78); }
-.x-countdown .x-cd-num { font-size: clamp(64px, 9vw, 132px); line-height: .82; display: inline-flex; align-items: baseline; gap: 12px; color: var(--green, #2f4bff); }
-.x-countdown .x-cd-num small { font-family: "Edge Dot", sans-serif; font-size: clamp(28px, 3.4vw, 52px); font-weight: 400; letter-spacing: -.02em; opacity: 1; color: var(--green, #2f4bff); }
-.x-countdown .x-cd-unit { font-family: "Edge Dot", sans-serif; font-size: clamp(30px, 4.4vw, 64px); font-weight: 400; letter-spacing: -.02em; opacity: 1; color: var(--green, #2f4bff); }
-.x-countdown .x-cd-label { font-family: Onest, sans-serif; font-size: clamp(15px, 1.6vw, 24px); font-weight: 700; letter-spacing: 0; opacity: 1; text-transform: uppercase; color: var(--green, #2f4bff); }
+.x-countdown { position: absolute; z-index: 5; left: var(--g); top: 96px; display: flex; align-items: baseline; gap: 8px; color: var(--green, #2f4bff); font-family: Onest, sans-serif; letter-spacing: 0; pointer-events: none; text-shadow: 0 2px 10px rgba(7, 6, 10, .9); }
+.x-countdown .x-cd-num { font-family: Onest, sans-serif; font-size: clamp(28px, 3.4vw, 44px); font-weight: 700; line-height: 1; display: inline-flex; align-items: baseline; gap: 6px; color: var(--green, #2f4bff); }
+.x-countdown .x-cd-num small { font-family: Onest, sans-serif; font-size: 0.7em; font-weight: 600; letter-spacing: 0; opacity: 1; color: var(--green, #2f4bff); }
+.x-countdown .x-cd-unit { font-family: Onest, sans-serif; font-size: clamp(28px, 3.4vw, 44px); font-weight: 700; letter-spacing: 0; opacity: 1; color: var(--green, #2f4bff); }
+.x-countdown .x-cd-label { font-family: Onest, sans-serif; font-size: clamp(14px, 1.5vw, 18px); font-weight: 600; letter-spacing: 0; opacity: 1; color: var(--green, #2f4bff); }
 @media (max-width: 760px) {
-  .x-countdown { bottom: auto; top: 40px; left: var(--g); right: var(--g); flex-wrap: wrap; gap: 10px; }
-  .x-countdown .x-cd-num { font-size: clamp(56px, 16vw, 84px); }
-  .x-countdown .x-cd-num small { font-size: 18px; }
-  .x-countdown .x-cd-unit { font-size: clamp(28px, 8vw, 44px); }
-  .x-countdown .x-cd-label { font-size: 13px; }
+  .x-countdown { top: 62px; left: var(--g); right: var(--g); flex-wrap: wrap; gap: 6px; }
+  .x-countdown .x-cd-num { font-size: 26px; }
+  .x-countdown .x-cd-unit { font-size: 26px; }
+  .x-countdown .x-cd-label { font-size: 12px; }
 }
 
 /* the prize cut-out card corners */
