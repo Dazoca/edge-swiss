@@ -5,12 +5,11 @@ import { useEffect, useRef, type ReactNode } from "react";
 type Step = { n: string; title: string; body: string; tag: string };
 type Rule = { label: string; value: string };
 
-/** Colour of the ink on each scene, and of the scene itself, in order. */
+/** Colour of the ink on each scene, in order. */
 const BONE = "#f2f1ed";
 const NIGHT = "#0d0d0e";
 const COBALT = "#2f4bff";
 const INK = [BONE, BONE, NIGHT, BONE, BONE, BONE, NIGHT, BONE];
-const GROUND = [NIGHT, COBALT, BONE, NIGHT, COBALT, NIGHT, BONE, NIGHT];
 const TONE = ["hz-cobalt", "hz-paper", "hz-night", "hz-cobalt", "hz-night", "hz-paper"];
 
 const cross = (x: number, y: number, r: number) => `M${x - r} ${y}h${2 * r}M${x} ${y - r}v${2 * r}`;
@@ -104,13 +103,11 @@ export function HowZoom({ lead, steps, rules, children }: { lead: string; steps:
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const root = ref.current, header = document.querySelector<HTMLElement>("header[data-masthead]");
+    const root = ref.current;
     if (!root) return;
     const stage = root.querySelector<HTMLElement>(".hz-stage")!, nav = root.querySelector<HTMLElement>(".hz-steps")!, canvas = root.querySelector<HTMLCanvasElement>(".hz-photo canvas")!;
     const scenes = Array.from(root.querySelectorAll<HTMLElement>(".hz-sc")), buttons = Array.from(nav.querySelectorAll<HTMLElement>("button")), LAST = scenes.length - 1;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const paint = (i: number) => { header?.style.setProperty("--hz-ink", INK[i]); header?.style.setProperty("--hz-bg", GROUND[i]); };
-    const past = (on: boolean) => { if (on) header?.setAttribute("data-hz-past", ""); else header?.removeAttribute("data-hz-past"); };
 
     type Open = { x: number; y: number; r: number; k: number; fx: number; fy: number };
     type Leg = { start: number; hold: number; go: number };
@@ -159,9 +156,8 @@ export function HowZoom({ lead, steps, rules, children }: { lead: string; steps:
         scenes[i + 1].style.transform = `translate(${cx - (W / 2) * n}px,${cy - (H / 2) * n}px) scale(${n})`;
         scenes[i + 1].style.clipPath = `circle(${R}px at 50% 50%)`;
       } else { scenes[LAST].style.transform = "none"; scenes[LAST].style.clipPath = "none"; }
-      /* what is behind the header, and behind the step numbers */
+      /* what is behind the step numbers */
       const behind = (x: number, y: number) => (q && Math.hypot(cx - x, cy - y) < q.r * k ? i + 1 : i);
-      paint(behind(W * 0.2, 36));
       const active = t > 0.6 ? i + 1 : i;
       nav.style.color = INK[behind(W * 0.12, H - 36)];
       nav.toggleAttribute("data-off", active < 1 || active > steps.length);
@@ -174,14 +170,10 @@ export function HowZoom({ lead, steps, rules, children }: { lead: string; steps:
       last = now;
       p = Math.abs(gap) < 0.0006 ? target : p + gap * (1 - Math.exp(-dt * 9));
       frame();
-      if (header?.hasAttribute("data-hz-past")) paint(LAST);
       if (p !== target) raf = requestAnimationFrame(loop);
     };
     const onScroll = () => {
-      const gone = root.querySelector<HTMLElement>(".hz-long")!.getBoundingClientRect().bottom < H - 4 && !still.matches;
-      past(gone || (still.matches && root.getBoundingClientRect().bottom < 60));
-      if (gone) paint(LAST);
-      if (still.matches) { let n = 0; scenes.forEach((s, j) => { if (s.getBoundingClientRect().top <= 36) n = j; }); paint(n); return; }
+      if (still.matches) return;
       target = Math.min(length, scrolled());
       if (!raf) raf = requestAnimationFrame(loop);
     };
@@ -217,7 +209,6 @@ export function HowZoom({ lead, steps, rules, children }: { lead: string; steps:
       window.removeEventListener("scroll", onScroll);
       root.removeEventListener("click", onClick);
       still.removeEventListener("change", build);
-      header?.removeAttribute("data-hz-past"); header?.style.removeProperty("--hz-ink"); header?.style.removeProperty("--hz-bg");
     };
   }, [steps.length]);
 

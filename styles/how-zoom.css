@@ -105,13 +105,3 @@
   .hz-rules .k { margin-bottom: 14px; }
   .hz-rules dd { font-size: 16px; }
 }
-
-/* The header sits on top of the zoom and takes the colour of whatever is behind it.
-   --hz-ink and --hz-bg are set by HowZoom; data-hz-past gives the bar a solid ground below the zoom. */
-html body:has(.hz) header[data-masthead]:not(#_) { background: transparent !important; border-bottom-color: transparent !important; box-shadow: none !important; }
-html body:has(.hz) header[data-masthead][data-hz-past]:not(#_) { background: #0d0d0e !important; border-bottom-color: #2e2e31 !important; }
-html body:has(.hz) header[data-masthead]:not(#_) :is(a, .edge-account-pill, [data-account-link]) { color: var(--hz-ink, #f2f1ed) !important; opacity: 1 !important; }
-html body:has(.hz) header[data-masthead]:not(#_) .edge-logo rect { fill: var(--hz-ink, #f2f1ed) !important; }
-html body:has(.hz) header[data-masthead]:not(#_) .edge-navpill { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-color: color-mix(in srgb, var(--hz-ink, #f2f1ed) 35%, transparent) !important; }
-html body:has(.hz) header[data-masthead]:not(#_) .edge-account-pill { background: transparent !important; border-color: color-mix(in srgb, var(--hz-ink, #f2f1ed) 55%, transparent) !important; }
-html body:has(.hz) header[data-masthead]:not(#_) .edge-basket-pill { background: var(--hz-ink, #f2f1ed) !important; border-color: var(--hz-ink, #f2f1ed) !important; color: var(--hz-bg, #0d0d0e) !important; }

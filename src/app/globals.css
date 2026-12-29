@@ -1134,7 +1134,7 @@ html body .hero-countdown { margin-bottom: 4px; }
   html body .edge-pgrid .edge-pc__meta { font-size: 13px; margin-top: 4px; }
   html body .edge-pgrid .edge-pc__plus { opacity: 0; transition: opacity 180ms, transform 180ms; }
   html body .edge-pgrid > *:hover .edge-pc__plus { opacity: 1; }
-  html body .edge-pgrid > *:hover { background: #fbf9f3 !important; }
+  html body .edge-pgrid > *:hover { background: var(--paper-raised) !important; }
   html body .edge-pgrid .edge-pc:hover .edge-pc__img img { transform: none; }
   html body .edge-pgrid .edge-pc__flag { top: 10px; left: 10px; }
 }
@@ -1160,7 +1160,7 @@ html body .hero-countdown { margin-bottom: 4px; }
   html body .edge-prail .edge-pc__meta { font-size: 13px; margin-top: 4px; }
   html body .edge-prail .edge-pc__plus { opacity: 0; transition: opacity 180ms; }
   html body .edge-prail > li:hover .edge-pc__plus { opacity: 1; }
-  html body .edge-prail > li:hover { background: #fbf9f3; }
+  html body .edge-prail > li:hover { background: var(--paper-raised); }
   html body .edge-prail .edge-pc:hover .edge-pc__img img { transform: none; }
 }
 /* Hermès-style lead tile on the prizes page: first prize spans 2 cols x 2 rows (desktop) */
@@ -3675,3 +3675,17 @@ html body header[data-masthead][data-hero][data-nav="hero"] .edge-account-pill {
 html body header[data-masthead][data-hero] .edge-account-pill { border-color: rgba(243, 240, 232, .45) !important; background: transparent !important; }
 html body header[data-masthead][data-hero] .edge-logo rect:not(:nth-child(5)) { fill: #f3f0e8 !important; }
 html body header[data-masthead][data-hero] .edge-basket-pill { border-color: var(--green) !important; background: var(--green) !important; color: var(--on-cobalt) !important; }
+
+/* ───────── Masthead: one solid black bar on every page (2026-12-29) ─────────
+   It never changes with the scroll or with what is behind it. The :not(#_) lifts this
+   above the older adaptive rules, so this block is the only place that sets its colours. */
+html body header[data-masthead]:not(#_) { background: #0d0d0e !important; border-bottom: 1px solid #2e2e31 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html body header[data-masthead]:not(#_) :is(a, .edge-account-pill, [data-account-link]) { color: #f2f1ed !important; opacity: 1 !important; }
+html body header[data-masthead]:not(#_) .edge-logo rect:not(:nth-child(5)) { fill: #f2f1ed !important; }
+html body header[data-masthead]:not(#_) .edge-logo rect:nth-child(5) { fill: #5b7cfa !important; }
+html body header[data-masthead]:not(#_) .edge-navpill { background: transparent !important; border-color: rgba(242, 241, 237, .24) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html body header[data-masthead]:not(#_) .edge-account-pill { background: transparent !important; border-color: rgba(242, 241, 237, .45) !important; }
+html body header[data-masthead]:not(#_) .edge-basket-pill { background: #2f4bff !important; border-color: #2f4bff !important; color: #f2f1ed !important; }
+
+/* Prize cards on hover: a step lighter than the page, so every word stays readable */
+html body .edge-pc:hover .edge-pc__no { color: var(--ink); }
