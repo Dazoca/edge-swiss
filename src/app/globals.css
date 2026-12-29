@@ -89,6 +89,7 @@ body {
 /* Raster components */
 @import "../../styles/raster-bundle.css";
 @import "../../styles/jol-hero.css";
+@import "../../styles/how-zoom.css";
 
 /* Page margins and 12/6/4 grid */
 .page { padding-inline: 20px; }
