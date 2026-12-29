@@ -16,7 +16,9 @@ export function Countdown({ closesAt }: { closesAt: string }) {
     return () => clearInterval(id);
   }, []);
 
-  const ms = (now ?? target) < target ? target - (now ?? target) : 0;
+  // Until mounted the clock is unknown, so show an em dash rather than a wrong 0.
+  const ready = now !== null;
+  const ms = ready && now! < target ? target - now! : 0;
   const days = Math.floor(ms / 86400000);
   const hours = Math.floor((ms % 86400000) / 3600000);
   const mins = Math.floor((ms % 3600000) / 60000);
@@ -24,12 +26,10 @@ export function Countdown({ closesAt }: { closesAt: string }) {
   return (
     <p className="x-countdown" aria-live="off">
       <span className="x-cd-num">
-        {days}
+        {ready ? days : "–"}
         <small>days</small>
       </span>
-      <span className="x-cd-unit">
-        {hours}h {mins}m
-      </span>
+      <span className="x-cd-unit">{ready ? `${hours}h ${mins}m` : "–"}</span>
       <span className="x-cd-label">until pins close</span>
     </p>
   );
