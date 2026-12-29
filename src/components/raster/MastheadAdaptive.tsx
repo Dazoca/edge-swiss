@@ -94,6 +94,8 @@ export function MastheadAdaptive() {
       }
       if (lum === null) lum = colourLum();
       if (lum === null) lum = 1;
+      // the full-bleed picture owns the bar's ink while it is behind the header
+      if (el.hasAttribute("data-hero")) return;
       el.setAttribute("data-nav", lum < 0.5 ? "dark" : "light");
     };
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MastheadScroll } from "./MastheadScroll";
 import { MastheadAdaptive } from "./MastheadAdaptive";
+import { MastheadHero } from "./MastheadHero";
 import { Logo } from "./Logo";
 import { BasketLink } from "@/components/basket/BasketLink";
 import { discountTiers, priceMap } from "@/lib/data/rows";
@@ -14,7 +15,7 @@ const NAV: { label: string; href: string }[] = [
   { label: "Events", href: "/events" },
 ];
 
-export async function Masthead({ current }: { current?: string }) {
+export async function Masthead({ current, hero }: { current?: string; hero?: boolean }) {
   const link = (item: { label: string; href: string }) => {
     const active = current === item.href;
     return (
@@ -32,12 +33,14 @@ export async function Masthead({ current }: { current?: string }) {
   return (
     <header
       data-masthead
+      data-hero={hero ? "" : undefined}
       className="sticky top-0 z-20"
       style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
     >
       <HeaderHeight />
       <MastheadScroll />
       <MastheadAdaptive />
+      <MastheadHero />
       {/* Phone: wordmark left, basket right. */}
       <div className="page flex h-[56px] items-center justify-between gap-x-2 md:hidden">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Edge Swiss home">

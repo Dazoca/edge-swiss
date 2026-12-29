@@ -48,7 +48,7 @@ export default async function Home() {
   return (
     <div className="min-h-screen" data-catalogue={source}>
       <JsonLd data={graph(organizationLd(), websiteLd())} />
-      <Masthead current="/" />
+      <Masthead current="/" hero />
       {/* {01} The match, picture only: a dot-matrix stadium that follows the pointer.
           No headline, no timer — one scene tall, the page scrolls normally below. */}
       <MatchPicture />

@@ -3219,20 +3219,21 @@ html body .edge-drawer__emptytitle { font-family: var(--font-display); font-size
    The nav is one solid bone bar now — no transparency over the hero, no glass blur,
    no adaptive ink flip. It reads the same at scroll 0 and at scroll 2000. */
 html body header[data-masthead] {
-  background: var(--bone, #f3f0e8) !important;
+  /* --bone is dark in this build; the bar itself is a light bone */
+  background: #f3f0e8 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border-bottom: 1px solid var(--rule, #d8d1c3) !important;
+  border-bottom: 1px solid #d8d1c3 !important;
   box-shadow: none !important;
   transition: background-color 200ms ease, border-color 200ms ease;
 }
 html body header[data-masthead][data-scrolled],
 html body header[data-masthead][data-scrolled][data-nav="light"],
 html body header[data-masthead][data-scrolled][data-nav="dark"] {
-  background: var(--bone, #f3f0e8) !important;
+  background: #f3f0e8 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border-bottom: 1px solid var(--rule, #d8d1c3) !important;
+  border-bottom: 1px solid #d8d1c3 !important;
 }
 html body header[data-masthead]::after { display: none !important; }
 /* the adaptive dark-ink overrides no longer apply */
@@ -3649,3 +3650,27 @@ html body header[data-masthead][data-scrolled][data-nav="light"] .edge-navpill {
   background: rgba(243, 240, 232, .86);
 }
 html body header[data-masthead] .edge-navpill > nav { margin-right: 4px; }
+
+/* Over the full-bleed hero the bar must not be a slab: clear fill so the picture
+   runs behind the pill, and no bottom rule. The pill already carries its own glass.
+   #root-free specificity bump via :is() so the later "solid bone" rule cannot win. */
+html body header[data-masthead]:is([data-hero]),
+html body header[data-masthead]:is([data-hero][data-scrolled]),
+html body header[data-masthead]:is([data-hero])[data-nav],
+html body header[data-masthead]:is([data-hero][data-scrolled])[data-nav] {
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
+/* Over the full-bleed hero the bar's data-nav is "hero" (set by MastheadHero), so the
+   flat-nav dark/light ink rules cannot match at all. Here the ink is a light bone —
+   spelt out, because the theme's --bone token is dark in this build. */
+html body header[data-masthead][data-hero][data-nav="hero"] a,
+html body header[data-masthead][data-hero][data-nav="hero"] a[href="/"],
+html body header[data-masthead][data-hero][data-nav="hero"] a[href="/how-it-works"],
+html body header[data-masthead][data-hero][data-nav="hero"] a[href="/winners"],
+html body header[data-masthead][data-hero][data-nav="hero"] [data-account-link],
+html body header[data-masthead][data-hero][data-nav="hero"] .edge-account-pill { color: #f3f0e8 !important; opacity: 1 !important; }
+html body header[data-masthead][data-hero] .edge-account-pill { border-color: rgba(243, 240, 232, .45) !important; background: transparent !important; }
+html body header[data-masthead][data-hero] .edge-logo rect:not(:nth-child(5)) { fill: #f3f0e8 !important; }
+html body header[data-masthead][data-hero] .edge-basket-pill { border-color: var(--green) !important; background: var(--green) !important; color: var(--on-cobalt) !important; }
