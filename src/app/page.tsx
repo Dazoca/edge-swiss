@@ -1,22 +1,15 @@
 import Link from "next/link";
-import { Suspense } from "react";
-import { PrizeGrid, PrizeGridStatic } from "@/components/raster/PrizeGrid";
 import { Masthead } from "@/components/raster/Masthead";
-import { Button, TextLink } from "@/components/raster/Button";
-import { MetaLabel } from "@/components/raster/MetaLabel";
+import { Button } from "@/components/raster/Button";
 import { Footer } from "@/components/raster/Footer";
 import { OpensSoon } from "@/components/raster/OpensSoon";
-import { Lines } from "@/components/motion/Lines";
-import { Pitch } from "@/components/graphics/Pitch";
-import { StepIcon, type StepIconName } from "@/components/graphics/StepIcon";
-import { PrizeCard } from "@/components/prizes/PrizeCard";
-import { HeroCrosshair } from "@/components/home/HeroCrosshair";
-import { MatchPicture } from "@/components/jol/MatchPicture";
+import { FindBall } from "@/components/home/FindBall";
+import { HomePrize, homePrizes } from "@/components/home/HomePrize";
 import { playRows, discountTiers } from "@/lib/data/rows";
 import { QuickAddHost } from "@/components/prizes/QuickAdd";
 import { catalogue } from "@/lib/data";
 import { HOW_STEPS, HOME } from "@/lib/copy";
-import { rand, randShort } from "@/lib/utils";
+import { rand } from "@/lib/utils";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { graph, organizationLd, websiteLd, DEFAULT_DESCRIPTION } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -44,31 +37,29 @@ export default async function Home() {
     );
   }
   const liveCount = rows.filter((r) => r.live).length;
-  const featured = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)];
+  const shown = homePrizes(rows);
+  const from = rand(Math.min(...rows.map((r) => r.priceCents))).replace(".00", "");
   return (
     <div className="min-h-screen" data-catalogue={source}>
       <JsonLd data={graph(organizationLd(), websiteLd())} />
       <Masthead current="/" />
-      {/* {01} The match, picture only: a dot-matrix stadium that follows the pointer.
-          No headline, no timer — one scene tall, the page scrolls normally below. */}
-      <MatchPicture />
-
-      {/* {02} Prize list */}
-      <section className="edge-snap page" id="prizes">
-        <div className="grid-12 py-10 lg:py-24">
-          <div className="col-span-4 flex items-baseline justify-between md:col-span-6 lg:col-span-12">
-            <p className="label text-ink">The prizes</p>
-            <Link href="/#prizes" className="label underline decoration-1 underline-offset-4">All prizes ↓</Link>
+      {/* {01} Find the ball (practice, free). The ball then opens on the first four prizes. */}
+      <FindBall>
+        <div className="fb-shop">
+          <div className="fb-head">
+            <h2>Choose your prize. <em>Closest pick wins it.</em></h2>
+            <p className="fb-mono">{`${liveCount} prizes · from ${from}`}</p>
           </div>
-
-          <div className="col-span-4 mt-6 md:col-span-6 lg:col-span-12">
-            <Suspense fallback={<PrizeGridStatic rows={featured} bare />}>
-              <PrizeGrid rows={featured} bare />
-            </Suspense>
-          </div>
-          <QuickAddHost tiers={tiers} />
+          <div className="fb-row">{shown.slice(0, 4).map((r) => <HomePrize key={r.slug} row={r} eager />)}</div>
         </div>
+      </FindBall>
+
+      {/* {02} Four more, then the full list on its own page. */}
+      <section className="fb fb-rest" aria-label="More prizes">
+        {shown.length > 4 ? <div className="fb-row">{shown.slice(4).map((r) => <HomePrize key={r.slug} row={r} />)}</div> : null}
+        <Link href="/prizes" className="fb-btn fb-btn--bone">{`See all ${rows.length} prizes →`}</Link>
       </section>
+      <QuickAddHost tiers={tiers} />
 
       {/* {03} How it works */}
       <section className="page">

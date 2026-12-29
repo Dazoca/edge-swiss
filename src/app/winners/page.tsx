@@ -5,8 +5,7 @@ import { Footer } from "@/components/raster/Footer";
 import { Button } from "@/components/raster/Button";
 import Link from "next/link";
 import { ResultDetail } from "@/components/results/ResultDetail";
-import { latestResult, publishedResults } from "@/lib/data/results";
-import { PAST_WINNERS, pastWinnerSlug } from "@/lib/mock/past-winners";
+import { publishedResults } from "@/lib/data/results";
 import { playRows } from "@/lib/data/rows";
 import { WinnersWall, type WallCard } from "@/components/winners/WinnersWall";
 
@@ -14,74 +13,35 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Winners",
-  description: "Meet every Edge Swiss winner. See the winning pick, the judges position, the distance in pixels and the full ranking for each past prize.",
+  description: "Every published Edge Swiss result: the winning pick, the judges position, the distance in pixels and the full ranking.",
   alternates: { canonical: "/winners" },
-  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: "Winners · Edge Swiss", description: "Meet every Edge Swiss winner. See the winning pick, the judges position, the distance in pixels and the full ranking for each past prize.", url: "/winners", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: "Winners · Edge Swiss", description: "Every published Edge Swiss result: the winning pick, the judges position, the distance in pixels and the full ranking.", url: "/winners", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
 
-// Fixture archive, shown only until the first real result is published.
-const PAST_RESULTS = [
-  { number: "N°041", prize: "Volkswagen Golf R",        winner: "Ticket N°000418", distancePx: 3.2,  players: 41,  published: "2026-11-30" },
-  { number: "N°040", prize: "Toyota GR86",              winner: "Ticket N°001204", distancePx: 5.8,  players: 38,  published: "2026-10-31" },
-  { number: "N°039", prize: "Rolex Datejust 36",        winner: "Ticket N°000077", distancePx: 2.1,  players: 29,  published: "2026-09-30" },
-  { number: "N°038", prize: "Toyota Hilux Legend",      winner: "Ticket N°002891", distancePx: 8.4,  players: 55,  published: "2026-08-31" },
-  { number: "N°037", prize: "Apple Pro Setup",          winner: "Ticket N°000334", distancePx: 4.7,  players: 72,  published: "2026-07-31" },
-  { number: "N°036", prize: "Maldives — Velaa Island",  winner: "Ticket N°000912", distancePx: 6.3,  players: 44,  published: "2026-06-30" },
-];
-
-/** Archive prizes are no longer in the live catalogue, so their photos are matched by name here. */
-const ARCHIVE_PHOTO: Record<string, string> = {
-  "vw polo gti": "/prizes/polo-gti.jpg",
-  "rolex submariner": "/prizes/rolex-submariner.jpg",
-  "r250 000 cash": "/prizes/cash-100k.jpg",
-  "apple setup pro": "/prizes/apple-pro-setup.jpg",
-  "maldives, seven nights": "/prizes/maldives-velaa.jpg",
-  "1oz krugerrand": "/prizes/krugerrand-10oz.jpg",
-  "volkswagen golf r": "/prizes/polo-gti.jpg",
-  "toyota gr86": "/prizes/hilux.jpg",
-  "rolex datejust 36": "/prizes/rolex-submariner.jpg",
-  "toyota hilux legend": "/prizes/hilux.jpg",
-  "apple pro setup": "/prizes/apple-pro-setup.jpg",
-  "maldives — velaa island": "/prizes/maldives-velaa.jpg",
-};
-
-/** Find a prize photo for a prize name: the archive map first (exact), then the live catalogue. */
+/** Find a prize photo for a prize name in the live catalogue. */
 function photoFor(prizeName: string, rows: Awaited<ReturnType<typeof playRows>>) {
   const key = prizeName.toLowerCase().trim();
-  const mapped = ARCHIVE_PHOTO[key];
-  if (mapped) return mapped;
   const first = key.split(/[,\s]/)[0];
   return rows.find((row) => row.photo && row.prizeSlug.toLowerCase().includes(first))?.photo;
 }
 
 export default async function WinnersPage() {
-  const [r, published, rows] = await Promise.all([latestResult(), publishedResults(), playRows()]);
+  const [published, rows] = await Promise.all([publishedResults(), playRows()]);
+  const latest = published[0];
+  if (!latest) return <NoWinnersYet prizes={rows.filter((row) => row.live).length} />;
 
-  // The wall: published results first, then the fixture archive. Both are the same card.
-  const wall: WallCard[] = published.length
-    ? published.map((p) => ({
-        id: p.number,
-        name: p.story?.displayName ?? p.winner,
-        town: p.story?.town,
-        prize: p.prizeName,
-        image: p.story?.photos[0] ?? photoFor(p.prizeName, rows),
-        competition: p.number,
-        date: p.published,
-        distancePx: p.distancePx,
-        href: p.href,
-      }))
-    : PAST_WINNERS.map((w) => ({
-        id: w.id,
-        name: w.name,
-        town: w.town,
-        prize: w.prize,
-        image: w.prizeImage ?? photoFor(w.prize, rows) ?? rows.find((row) => row.prizeSlug === w.prizeSlug && row.photo)?.photo,
-        competition: w.competition,
-        date: w.date,
-        distancePx: w.distancePx,
-        href: `/winners/${pastWinnerSlug(w)}`,
-      }));
+  const wall: WallCard[] = published.map((p) => ({
+    id: p.number,
+    name: p.story?.displayName ?? p.winner,
+    town: p.story?.town,
+    prize: p.prizeName,
+    image: p.story?.photos[0] ?? photoFor(p.prizeName, rows),
+    competition: p.number,
+    date: p.published,
+    distancePx: p.distancePx,
+    href: p.href,
+  }));
 
   return (
     <div className="min-h-screen">
@@ -109,7 +69,7 @@ export default async function WinnersPage() {
       <WinnersWall cards={wall} />
 
       {/* ── Latest result: the full evidence sits below the wall. ── */}
-      <ResultDetail r={r} />
+      <ResultDetail r={latest} />
 
       {/* ── Judging: a short trust line, the detail lives on each result page. ── */}
       <section className="page">
@@ -128,6 +88,59 @@ export default async function WinnersPage() {
         </div>
       </section>
 
+      <Footer />
+    </div>
+  );
+}
+
+const PUBLISHED = [
+  { title: "The winner", body: "First name, last initial and town, and only if they say yes to being shown." },
+  { title: "The distance", body: "The winning pick, the judges' position, and the pixels between them." },
+  { title: "The full ranking", body: "Every ticket and its distance. Ticket numbers only, no names." },
+];
+
+/** Shown until the first real result is published. Never filled with sample people. */
+function NoWinnersYet({ prizes }: { prizes: number }) {
+  return (
+    <div className="min-h-screen">
+      <Masthead current="/winners" />
+      <AutoRevealMember />
+      <section className="page">
+        <div className="grid-12 pb-14 pt-8 lg:pb-24">
+          <p className="label col-span-4 text-ink md:col-span-6 lg:col-span-12">Winners</p>
+          <h1 className="display-l col-span-4 mt-4 md:col-span-6 lg:col-span-8">
+            No winners yet.
+            <br />
+            <span className="accent">Be the first.</span>
+          </h1>
+          <div className="col-span-4 mt-6 md:col-span-6 lg:col-span-4 lg:flex lg:flex-col lg:justify-end">
+            <p className="max-w-[42ch] text-[16px] leading-[1.55] text-taupe">
+              Our first result has not been judged. When it is, it goes on this page.
+            </p>
+            {prizes > 0 ? (
+              <div className="mt-6">
+                <Button href="/prizes" variant="signal">{`See the ${prizes} prizes →`}</Button>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </section>
+      <section className="page border-t border-rule">
+        <div className="grid-12 py-12 lg:py-20">
+          <MetaLabel className="col-span-4 text-ink md:col-span-6 lg:col-span-12">What we publish</MetaLabel>
+          <ol className="col-span-4 mt-6 grid gap-x-8 md:col-span-6 md:grid-cols-3 lg:col-span-12">
+            {PUBLISHED.map((x) => (
+              <li key={x.title} className="border-t border-rule py-6">
+                <h2 className="font-display text-[24px] font-medium leading-[1.1] tracking-[-0.02em] text-ink">{x.title}</h2>
+                <p className="mt-2 max-w-[36ch] text-[16px] leading-[1.55] text-taupe">{x.body}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="col-span-4 mt-6 md:col-span-6 lg:col-span-12">
+            <Button href="/how-it-works#judging" variant="ghost">How judging works →</Button>
+          </div>
+        </div>
+      </section>
       <Footer />
     </div>
   );

@@ -82,7 +82,7 @@ export default async function DarkHomePreview() {
         <div className="grid-12 py-10 lg:py-24">
           <div className="col-span-4 flex items-baseline justify-between md:col-span-6 lg:col-span-12">
             <p className="label">The prizes</p>
-            <Link href="/#prizes" className="label underline decoration-1 underline-offset-4">All prizes ↓</Link>
+            <Link href="/prizes" className="label underline decoration-1 underline-offset-4">All prizes ↓</Link>
           </div>
           <div className="col-span-4 mt-6 md:col-span-6 lg:col-span-12">
             <Suspense fallback={<PrizeGridStatic rows={featured} bare />}>

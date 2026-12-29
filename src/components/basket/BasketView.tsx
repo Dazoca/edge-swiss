@@ -67,7 +67,7 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
               <div className="edge-basket__empty">
                 <svg aria-hidden width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="miter"><path d="M4.5 8.75h15l-1.4 11.5H5.9z" /><path d="M8.75 8.75V7a3.25 3.25 0 0 1 6.5 0v1.75" /></svg>
                 <p className="edge-basket__emptytitle">Your basket is empty</p>
-                <Link href="/#prizes" className="edge-basket__emptycta">Continue shopping</Link>
+                <Link href="/prizes" className="edge-basket__emptycta">Continue shopping</Link>
                 <p className="mt-6 max-w-[34ch] text-center text-[14px] leading-[1.5] text-taupe">{CART.emptyLead}</p>
                 <TextLink href="/account/entries" className="mt-4">View your entries →</TextLink>
               </div>
@@ -108,7 +108,7 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
                 </ul>
 
                 <div className="edge-basket__more">
-                  <TextLink href="/#prizes">Add another prize →</TextLink>
+                  <TextLink href="/prizes">Add another prize →</TextLink>
                 </div>
               </>
             )}

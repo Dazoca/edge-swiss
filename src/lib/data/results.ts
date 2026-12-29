@@ -1,11 +1,10 @@
 import "server-only";
 import { supabaseService } from "@/lib/supabase-server";
 import { publicImageUrl } from "@/lib/admin/judging";
-import { RECENT_RESULT } from "@/lib/data/store";
 
 type Pt = { x: number; y: number };
 
-/** A result as shown on the public site. Built from the DB (published only) or from the fixture. */
+/** A result as shown on the public site. Built from the DB (published only). */
 export type PublicResult = {
   source: "database" | "fixture";
   slug: string | null;
@@ -36,19 +35,6 @@ export type PublicResult = {
   story: { displayName: string; town: string; headline: string; text: string; photos: string[] } | null;
   /** Handover video for the winner page (optional). */
   video: { url: string; poster?: string; caption?: string } | null;
-};
-
-export const FIXTURE_RESULT: PublicResult = {
-  ...RECENT_RESULT,
-  source: "fixture",
-  slug: null,
-  href: "/winners",
-  number: RECENT_RESULT.competition.split(" · ")[0],
-  prizeName: RECENT_RESULT.competition.split(" · ")[1],
-  ticket: RECENT_RESULT.winner.replace("Ticket ", ""),
-  imageSrc: null,
-  story: null,
-  video: null,
 };
 
 const TIE: Record<string, string> = { none: "None", lock_time: "Earlier pick lock", panel_vote: "Panel vote" };
@@ -139,4 +125,3 @@ async function safe(slug?: string) {
 export const publishedResults = () => safe();
 export const publishedResult = async (slug: string) => (await safe(slug))[0] ?? null;
 /** Latest published result, or the fixture when none exist. */
-export const latestResult = async () => (await safe())[0] ?? FIXTURE_RESULT;

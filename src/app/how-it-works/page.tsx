@@ -88,7 +88,7 @@ export default function HowItWorksPage() {
         </p>
         <div>
           <Button href="#judging" variant="ghost">How judging works ↓</Button>
-          <Button href="/#prizes" variant="signal">See the prizes →</Button>
+          <Button href="/prizes" variant="signal">See the prizes →</Button>
         </div>
       </HowZoom>
 

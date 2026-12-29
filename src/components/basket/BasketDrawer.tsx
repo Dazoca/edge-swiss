@@ -112,7 +112,7 @@ export function BasketDrawer({ rows, tiers = [] }: { rows: DrawerRow[]; tiers?: 
           <div className="edge-drawer__empty">
             <p className="edge-drawer__emptytitle">Your basket is empty</p>
             <p className="mt-3 max-w-[34ch] text-[14px] leading-[1.5] text-taupe">{CART.emptyLead}</p>
-            <div className="mt-6"><Button href="/#prizes" variant="ink" size="md">See the prizes →</Button></div>
+            <div className="mt-6"><Button href="/prizes" variant="ink" size="md">See the prizes →</Button></div>
             <TextLink href="/account/entries" className="mt-4">View your entries →</TextLink>
           </div>
         ) : (

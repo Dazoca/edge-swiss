@@ -100,7 +100,7 @@ export default async function EventsPage() {
                 Nothing to show yet. Activity appears here as tickets are bought and the daily challenge is played.
               </p>
               <div className="mt-8">
-                <Button href="/#prizes" variant="ink">See the prizes</Button>
+                <Button href="/prizes" variant="ink">See the prizes</Button>
               </div>
             </div>
           )}
