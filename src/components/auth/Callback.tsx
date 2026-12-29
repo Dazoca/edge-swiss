@@ -9,6 +9,7 @@ import { takeNext } from "@/lib/next";
 import { AUTH } from "@/lib/copy";
 import { isBannedError, markSuspended } from "@/lib/member";
 import { attachReferral } from "@/lib/referral";
+import { offerHandoff, storeHandoff } from "@/lib/handoff";
 
 /** Finishes sign-in: an email link arrives with token_hash, Google arrives with code. */
 export function Callback() {
@@ -45,6 +46,12 @@ export function Callback() {
         if (row?.suspended_at) { markSuspended(); await sb.auth.signOut(); setBanned(true); return setFailed(true); }
       }
       if (ok) await attachReferral();
+      // Signing in from a link that opened in the browser: leave a one-time code so the
+      // installed app can pick up this session when the player opens it.
+      if (ok) {
+        const code = await offerHandoff().catch(() => null);
+        if (code) storeHandoff(code);
+      }
       if (ok) router.replace(takeNext() ?? "/account");
       else setFailed(true);
     })();
