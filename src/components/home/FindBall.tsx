@@ -319,11 +319,11 @@ export function FindBall({ children }: { children: ReactNode }) {
             </div>
             <div className="fb-say" aria-live="polite">
               {miss === null ? (
-                <h1 key="ask"><span>Find the ball.</span><em>Win the prize.</em></h1>
+                <h1 key="ask"><span>Find the ball</span><em>Win the prize</em></h1>
               ) : (
                 <h1 key="told" className="fb-swap">
                   <span>{miss === 0 ? "Exactly" : `${miss} ${miss === 1 ? "pixel" : "pixels"}`}</span>
-                  <em>{miss === 0 ? "on the ball." : "from the ball."}</em>
+                  <em>{miss === 0 ? "on the ball" : "from the ball"}</em>
                 </h1>
               )}
               {miss === null ? (

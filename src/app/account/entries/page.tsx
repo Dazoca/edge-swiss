@@ -2,7 +2,7 @@ import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Stepper } from "@/components/raster/Stepper";
 import { Button } from "@/components/raster/Button";
-import { Countdown } from "@/components/raster/Countdown";
+import { TimeLeft } from "@/components/raster/TimeLeft";
 import { Footer } from "@/components/raster/Footer";
 import { Lines } from "@/components/motion/Lines";
 import { MyTickets } from "@/components/checkout/MyTickets";
@@ -38,10 +38,7 @@ export default async function EntriesPage() {
       <section className="page field-ink">
         <div className="grid-12 py-12">
           <div className="col-span-4 md:col-span-6 lg:col-span-5">
-            <MetaLabel>{c.number} · closes in</MetaLabel>
-            <div className="mt-3">
-              <Countdown to={c.closesAt} tone="lime" size="lg" />
-            </div>
+            <p className="h-l"><TimeLeft to={c.closesAt} /></p>
           </div>
           <div className="col-span-4 mt-10 md:col-span-6 lg:col-span-6 lg:col-start-7 lg:mt-0 lg:self-end" data-sr>
             <Stepper steps={["Entered", "Open", "Judging", "Result"]} current={1} />

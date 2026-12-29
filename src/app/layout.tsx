@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "../../styles/game.css";
+import "../../styles/site.css";
 import { ScrollFX } from "@/components/motion/ScrollFX";
 import { MobileTabBar } from "@/components/raster/MobileTabBar";
 import { Cursor } from "@/components/motion/Cursor";

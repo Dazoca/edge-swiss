@@ -56,7 +56,7 @@ export function pickWelcome(i: WelcomeInput): WelcomeMessage {
   const playedToday = i.dailyDays.includes(i.today);
   if (i.dailyAvailable && !playedToday) {
     const s = dailyStreakFrom(i.dailyDays, i.today);
-    return { kind: "daily", title: "Today's daily challenge is ready", body: s > 0 ? hi + " Keep your " + s + "-day streak going. One free pick." : hi + " One free pick. How close can you get?", href: "/daily", cta: "Play today's daily" };
+    return { kind: "daily", title: "Today's daily challenge is ready", body: s > 0 ? hi + " Keep your " + s + "-day streak going. One free pick." : hi + " One free pick. How close can you get?", href: "/free-play#daily", cta: "Play today's daily" };
   }
   // 3. A round they entered closes within 48h with picks unplaced
   if (i.closing && i.closing.unplaced > 0) {

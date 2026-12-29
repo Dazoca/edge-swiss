@@ -127,7 +127,7 @@ export function SpotTheBall({
       picks.forEach((p, i) => {
         const s = toScreen(p);
         const isSel = p.id === selected;
-        ctx.strokeStyle = isSel ? "#1f3d2b" : "#f3f0e8";
+        ctx.strokeStyle = isSel ? "#b44dff" : "#f3f0e8";
         ctx.lineWidth = isSel ? 2 : 1;
         ctx.beginPath();
         ctx.moveTo(s.x - 10, s.y);
@@ -180,7 +180,7 @@ export function SpotTheBall({
         lctx.fillStyle = "#141414";
         lctx.fillRect(0, 0, lc.width, lc.height);
         lctx.drawImage(canvas, (c.x - S / Z / 2) * dpr, (c.y - S / Z / 2) * dpr, (S / Z) * dpr, (S / Z) * dpr, 0, 0, lc.width, lc.height);
-        lctx.strokeStyle = "#1f3d2b";
+        lctx.strokeStyle = "#b44dff";
         lctx.lineWidth = dpr;
         lctx.beginPath();
         lctx.moveTo(lc.width / 2, 0);

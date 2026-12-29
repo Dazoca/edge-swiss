@@ -78,7 +78,7 @@ export function PickBoard({ image, m, disabled, onLock, lockLabel = "Lock pick" 
           <div className="pointer-events-none absolute left-0 top-0" style={{ transform: `translate(${s.x}px, ${s.y}px)` }} aria-hidden="true">
             {locked ? (
               <>
-                <span className="eg-pindrop absolute -left-[13px] -top-[13px] block h-[26px] w-[26px] rounded-full border-2 border-black bg-[#e8552b]" />
+                <span className="eg-pindrop absolute -left-[13px] -top-[13px] block h-[26px] w-[26px] rounded-full border-2 border-black bg-[#b44dff]" />
                 <span className="eg-pinring" />
               </>
             ) : (

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Countdown } from "@/components/raster/Countdown";
+import { TimeLeft } from "@/components/raster/TimeLeft";
 
 /**
  * The one thing on the account page that points forward: the live round and how long is
@@ -20,7 +20,7 @@ export function AccountLiveStrip({ closesAt, number }: { closesAt: string; numbe
         </div>
 
         <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-          <div className="hidden sm:block"><Countdown to={closesAt} variant="rule" size="sm" /></div>
+          <TimeLeft to={closesAt} />
           <Link
             href="/prizes"
             className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-ink bg-ink px-6 text-[15px] font-medium text-bone transition-colors hover:border-[var(--signal)] hover:bg-[var(--signal)] hover:text-on-signal"

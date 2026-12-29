@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { PrizeGrid, PrizeGridStatic } from "@/components/raster/PrizeGrid";
+import { PrizeWall, PrizeWallStatic } from "@/components/prizes/PrizeWall";
+import { PressTitle } from "@/components/motion/PressTitle";
 import { Masthead } from "@/components/raster/Masthead";
 import { Footer } from "@/components/raster/Footer";
 import { OpensSoon } from "@/components/raster/OpensSoon";
@@ -27,24 +28,13 @@ export default async function PrizesPage() {
     <div className="min-h-screen">
       <Masthead current="/prizes" />
       {open ? (
-        <section className="page" id="prizes">
-          <div className="grid-12 pb-10 pt-8 lg:pb-24">
-            <div className="col-span-4 md:col-span-6 lg:col-span-12">
-              <p className="label text-ink">Prizes</p>
-              <h1 className="display-l mt-4">
-                Choose your prize.
-                <br />
-                <span className="accent">Closest pick wins it.</span>
-              </h1>
-            </div>
-            <div className="col-span-4 mt-6 md:col-span-6 lg:col-span-12">
-              <Suspense fallback={<PrizeGridStatic rows={list} bare />}>
-                <PrizeGrid rows={list} bare />
-              </Suspense>
-            </div>
-            <QuickAddHost tiers={tiers} />
-          </div>
-        </section>
+        <main className="pw-page">
+          <PressTitle lines={[{ text: "Choose" }, { text: "your prize", accent: true }]} />
+          <Suspense fallback={<PrizeWallStatic rows={list} />}>
+            <PrizeWall rows={list} />
+          </Suspense>
+          <QuickAddHost tiers={tiers} />
+        </main>
       ) : (
         <OpensSoon />
       )}

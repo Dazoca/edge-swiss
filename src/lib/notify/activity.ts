@@ -19,7 +19,7 @@ export const HIDE_KEY = "edge-activity-hidden";
 
 /** Paths where no pop-ups/cards may appear (game views, money flow, admin). */
 export function quietPath(path: string): boolean {
-  return /^\/(cart|basket|checkout|admin|daily|practice|play\/|auth|join|verify)/.test(path) || path === "/play/";
+  return /^\/(cart|basket|checkout|admin|daily|practice|free-play|play\/|auth|join|verify)/.test(path) || path === "/play/";
 }
 
 /** "Thandi M." / "Thandi" / "A player". Never a surname, never anything email-like. */

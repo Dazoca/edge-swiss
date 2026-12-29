@@ -829,7 +829,7 @@ html body .edge-ruler, html body .edge-progress { display: none !important; }
 @media (min-width: 1024px) { .edge-prize-title { font-size: clamp(48px, 4.4vw, 72px); } }
 
 /* design.md v2: lime and cobalt retired. Any remaining accent references resolve to persimmon. */
-:root { --lime: #e8552b; --cobalt: #e8552b; }
+:root { --lime: #b44dff; --cobalt: #b44dff; }
 .field-ink { --signal: #7fa98c; --signal-ink: #7fa98c; }
 .edge-loupe { border: 1px solid #f2eee4 !important; box-shadow: 0 8px 24px rgba(0,0,0,.45) !important; }
 
@@ -2231,7 +2231,7 @@ html body[data-theme="graphite"]::after { mix-blend-mode: screen; opacity: .06; 
 /* ── 1. Prize category colour: a 4px edge on the card, plus the index number ───── */
 /* One accent per category, drawn from the brand palette. The edge is the only
    colour a prize card carries, so the grid gets rhythm without noise. */
-.edge-pc[data-cat="car"]     { --cat: var(--persimmon, #1f3d2b); }
+.edge-pc[data-cat="car"]     { --cat: var(--persimmon, #b44dff); }
 .edge-pc[data-cat="watch"]   { --cat: #6b665d; }
 .edge-pc[data-cat="gold"]    { --cat: #c9971f; }
 .edge-pc[data-cat="cash"]    { --cat: var(--green, #1f3a2e); }
@@ -2272,7 +2272,7 @@ html body .edge-countdown--urgent [role="timer"] span[aria-hidden] {
 /* The winners page gets the one full-colour moment on the site: a lime band behind
    the strip, so the rest of the page reads calmer by contrast. */
 html body .field-lime-full {
-  background: #d4f04c !important;
+  background: #b44dff !important;
   color: #0a0a0a !important;
 }
 html body .field-lime-full .edge-label,
@@ -2305,7 +2305,7 @@ html body .edge-egg-chip {
   transform: translateX(-50%);
   z-index: 9999;
   background: #0a0a0a;
-  color: #d4f04c;
+  color: #b44dff;
   font: 500 11px/1 var(--font-mono, monospace);
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -2373,7 +2373,7 @@ html body .edge-archive .win-px { font-variant-numeric: tabular-nums; }
    gets the only "landing" moment on the site. */
 @keyframes edge-land {
   0%   { opacity: 1; }
-  35%  { opacity: .55; color: var(--persimmon, #1f3d2b); }
+  35%  { opacity: .55; color: var(--persimmon, #b44dff); }
   100% { opacity: 1; }
 }
 html body .edge-windist [data-countup][data-ready] > span[aria-hidden] {
@@ -2905,7 +2905,7 @@ html body .edge-last-winner--overlay {
   background: linear-gradient(to top, rgba(15,14,13,.82), rgba(15,14,13,0));
   z-index: 2;
 }
-html body .edge-last-winner--overlay .edge-last-winner__dot { background: var(--lime, #d4f04c); }
+html body .edge-last-winner--overlay .edge-last-winner__dot { background: var(--lime, #b44dff); }
 
 /* the countdown shrinks into the action row instead of owning a corner */
 html body .hero-countdown .grid { gap: 1.25rem; }
@@ -3335,7 +3335,7 @@ html body .edge-admin__todo:hover { background: #fff; }
 html body .edge-admin__todotitle { font-size: 15px; font-weight: 600; }
 html body .edge-admin__tododetail { grid-column: 1; font-size: 13px; color: var(--ink-muted); }
 html body .edge-admin__todogo { grid-row: 1 / 3; grid-column: 2; font-size: 16px; color: var(--ink-muted); }
-html body .edge-admin__todo[data-tone="warn"] { border-left: 3px solid #e8552b; }
+html body .edge-admin__todo[data-tone="warn"] { border-left: 3px solid #b44dff; }
 html body .edge-admin__todo[data-tone="ok"] { border-left: 3px solid var(--ok, #2f7d4f); }
 
 /* trend */
@@ -3371,7 +3371,7 @@ html body .edge-judge-strip__fact { display: flex; flex-direction: column; gap: 
 html body .edge-judge-strip__fact dt { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); }
 html body .edge-judge-strip__fact dd { font-family: var(--font-display); font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
 html body .edge-judge-strip__fact[data-tone="ok"] { border-left-color: var(--ok, #2f7d4f); }
-html body .edge-judge-strip__fact[data-tone="warn"] { border-left-color: var(--persimmon, #e8552b); }
+html body .edge-judge-strip__fact[data-tone="warn"] { border-left-color: var(--persimmon, #b44dff); }
 
 html body .edge-judge-agg {
   display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--rule);
@@ -3385,7 +3385,7 @@ html body .edge-judge-agg__v { font-family: var(--font-display); font-size: clam
 html body .edge-judge-agg__v--mute { color: var(--ink-muted); }
 html body .edge-judge-agg__sub { font-size: 13px; color: var(--ink); }
 html body .edge-judge-agg__note { font-size: 13px; color: var(--ink-muted); }
-html body .edge-judge-agg__warn { font-size: 13px; color: var(--persimmon, #e8552b); }
+html body .edge-judge-agg__warn { font-size: 13px; color: var(--persimmon, #b44dff); }
 
 
 
@@ -3408,13 +3408,13 @@ html body .edge-judge-input__field { height: 40px; width: 100%; border: 2px soli
 html body .edge-judge-input__hint { font-size: 14px; color: var(--ink-muted); }
 html body .edge-judge-input__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 html body .edge-judge-input__submit {
-  border: 2px solid var(--persimmon, #e8552b); background: var(--persimmon, #e8552b);
+  border: 2px solid var(--persimmon, #b44dff); background: var(--persimmon, #b44dff);
   color: var(--paper, #f3f0e8); padding: 12px 20px;
   font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em;
   cursor: pointer;
 }
 html body .edge-judge-input__submit:disabled { opacity: .4; cursor: default; }
-html body .edge-judge-input__err { color: var(--persimmon, #e8552b); font-size: 14px; }
+html body .edge-judge-input__err { color: var(--persimmon, #b44dff); font-size: 14px; }
 html body .edge-judge-input__done { color: var(--ok, #2f7d4f); font-size: 14px; }
 
 
@@ -3456,7 +3456,7 @@ html body .edge-hud__chip {
   padding: 6px 10px; border-radius: 999px;
 }
 html body .edge-hud__chip--btn { cursor: pointer; }
-html body .edge-hud__chip--btn[data-on] { background: #e8552b; border-color: #e8552b; color: #fff; }
+html body .edge-hud__chip--btn[data-on] { background: #b44dff; border-color: #b44dff; color: #fff; }
 
 html body .edge-hud__toast {
   pointer-events: none;
@@ -3506,7 +3506,7 @@ html body .edge-hud__count {
   padding: 6px 10px; border: 1px solid rgba(23,22,20,.15); border-radius: 999px;
   margin-right: 2px;
 }
-html body .edge-hud__count b { color: var(--persimmon, #e8552b); font-weight: 700; }
+html body .edge-hud__count b { color: var(--persimmon, #b44dff); font-weight: 700; }
 
 html body .edge-hud__toolsbtn {
   border: 1px solid var(--rule, #d8d1c3); border-radius: 10px;
@@ -3554,9 +3554,9 @@ html body [data-theme="charcoal-test"] {
   --green: #1b2334;       /* the feature field becomes a deep blue-charcoal */
   --sage: #8fb2ff;        /* the second headline line -> light cobalt */
   --persimmon: #6b8cff;   /* the accent -> cobalt */
-  --cobalt: #5b7cfa;      /* the stronger accent */
-  --lime: #5b7cfa;
-  --signal: #5b7cfa;
+  --cobalt: #8fd3ff;      /* the stronger accent */
+  --lime: #8fd3ff;
+  --signal: #8fd3ff;
   --signal-ink: #8fb2ff;
   --on-signal: #0b0b0c;
   --paper: var(--bone);
@@ -3572,7 +3572,7 @@ html body [data-theme="charcoal-test"] {
 }
 /* the grain: on a dark ground it lightens instead of darkening (screen blend) */
 html body:has([data-theme="charcoal-test"])::after { mix-blend-mode: screen; opacity: .05; }
-html body [data-theme="charcoal-test"] ::selection { background: #5b7cfa; color: #fff; }
+html body [data-theme="charcoal-test"] ::selection { background: #8fd3ff; color: #fff; }
 
 /* the bone-on-ink buttons flip: ink is now white, so a "bone" button is white on charcoal */
 html body [data-theme="charcoal-test"] .edge-btn[class*="bg-ink"],
@@ -3683,7 +3683,7 @@ html body header[data-masthead][data-hero] .edge-basket-pill { border-color: var
 html body header[data-masthead]:not(#_) { background: #0d0d0e !important; border-bottom: 1px solid #2e2e31 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 html body header[data-masthead]:not(#_) :is(a, .edge-account-pill, [data-account-link]) { color: #f2f1ed !important; opacity: 1 !important; }
 html body header[data-masthead]:not(#_) .edge-logo rect:not(:nth-child(5)) { fill: #f2f1ed !important; }
-html body header[data-masthead]:not(#_) .edge-logo rect:nth-child(5) { fill: #5b7cfa !important; }
+html body header[data-masthead]:not(#_) .edge-logo rect:nth-child(5) { fill: #8fd3ff !important; }
 html body header[data-masthead]:not(#_) .edge-navpill { background: transparent !important; border-color: rgba(242, 241, 237, .24) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 html body header[data-masthead]:not(#_) .edge-account-pill { background: transparent !important; border-color: rgba(242, 241, 237, .45) !important; }
 html body header[data-masthead]:not(#_) .edge-basket-pill { background: #2f4bff !important; border-color: #2f4bff !important; color: #f2f1ed !important; }

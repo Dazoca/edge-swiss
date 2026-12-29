@@ -18,7 +18,7 @@ export async function PlayShell({ focus, stage }: { focus?: string; stage?: "pla
         <div className="flex h-14 items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3" aria-label="Edge Swiss home">
             <Logo className="h-6 w-6 text-ink" />
-            <span className="whitespace-nowrap font-display text-[20px] font-semibold tracking-[-0.04em]">Edge Swiss</span>
+            <span className="hidden whitespace-nowrap sm:inline font-display text-[20px] font-semibold tracking-[-0.04em]">Edge Swiss</span>
           </Link>
           <div className="flex items-center gap-2">
             <Link href="/prizes" className="mr-2 hidden text-[15px] text-taupe transition-colors hover:text-ink sm:inline">Prizes</Link>

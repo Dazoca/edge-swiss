@@ -10,9 +10,9 @@ import { JOIN } from "@/lib/copy";
 export const metadata = { title: "Join free", robots: { index: false, follow: false } };
 
 const POINTS = [
-  { n: "01", title: "Free to join", body: "No purchase, no ticket, no payment of any kind." },
-  { n: "02", title: "Entered every month", body: "Members go into the monthly draw automatically." },
-  { n: "03", title: "One link, no password", body: "We email a sign-in link. The same link signs you in next time." },
+  { n: "1", title: "Play free every day", body: "One new photo a day, one pick, and your distance straight away." },
+  { n: "2", title: "Play for prizes", body: "Buy a ticket for the prize you want and mark where the ball was." },
+  { n: "3", title: "No password", body: "We email you a sign-in link. The same link works next time." },
 ];
 
 export default async function JoinPage() {

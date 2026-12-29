@@ -1,3 +1,4 @@
+import { PressTitle } from "@/components/motion/PressTitle";
 import Link from "next/link";
 import { Masthead } from "@/components/raster/Masthead";
 import { Footer } from "@/components/raster/Footer";
@@ -12,11 +13,7 @@ export default function NotFound() {
       <section className="page">
         <div className="grid-12 pb-24 pt-12 md:pt-20">
           <p className="label col-span-4 md:col-span-6 lg:col-span-12">Page not found</p>
-          <h1 className="display-l col-span-4 mt-4 md:col-span-6 lg:col-span-8">
-            The ball
-            <br />
-            <span className="accent">is not here.</span>
-          </h1>
+          <PressTitle className="col-span-4 mt-4 md:col-span-6 lg:col-span-12" lines={[{ text: "The ball is" }, { text: "not here", accent: true }]} />
           <p className="col-span-4 mt-5 max-w-[40ch] text-[16px] leading-[1.55] text-taupe md:col-span-6">
             This page does not exist, or it has moved.
           </p>

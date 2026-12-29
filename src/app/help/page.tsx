@@ -18,7 +18,7 @@ export const metadata = {
 
 export default function HelpPage() {
   return (
-    <TextPage current="/help" label="Help" title="Questions, answered." lead={<>Short answers to what people ask most. Still stuck? Email <a href={`mailto:${SUPPORT_EMAIL}`} className="underline">{SUPPORT_EMAIL}</a>.</>}>
+    <TextPage search current="/help" label="Help" title="Questions, answered" lead={<>Short answers to what people ask most. Still stuck? Email <a href={`mailto:${SUPPORT_EMAIL}`} className="underline">{SUPPORT_EMAIL}</a>.</>}>
       <JsonLd data={graph(faqLd(FAQ))} />
       <h2>Playing</h2>
       <Q q="How do I play?">

@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     // Checkout happens inside the game.
     return [
+      // Practice and the daily challenge are one page now.
+      { source: "/practice", destination: "/free-play", permanent: false },
+      { source: "/daily", destination: "/free-play#daily", permanent: false },
       { source: "/checkout", destination: "/play", permanent: false },
       // "Results" was renamed to "Winners"; keep old links working.
       { source: "/results", destination: "/winners", permanent: true },

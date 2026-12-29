@@ -5,7 +5,7 @@
   --green: #2f4bff;  /* The feature field (final call to action) — cobalt. */
   --sage: #a9c1ff;   /* Second headline line and labels on cobalt. */
   --taupe: #a3a29d;  /* Secondary text, labels, prices. */
-  --persimmon: #5b7cfa; /* The accent — cobalt. Large text and marks only. */
+  --persimmon: #8fd3ff; /* The accent — cobalt. Large text and marks only. */
   --rule: #2e2e31;
   --scrim: rgba(23,22,20,0.55);
   --frame: var(--ink);
@@ -85,17 +85,17 @@
   --rule: #333333;
   --scrim: rgba(0,0,0,0.6);
   --rule-strong: var(--ink);
-  --signal: #5b7cfa;
+  --signal: #8fd3ff;
   --signal-ink: #a9c1ff;
   --on-signal: #ffffff;
   --ok: #5fb386;
-  --lime: #5b7cfa;
+  --lime: #8fd3ff;
   --cobalt: #2f4bff;
   --on-cobalt: #f2f1ed;
   --rule-faint: #1e1e20;
   --green: #2f4bff;
   --sage: #a9c1ff;
-  --persimmon: #5b7cfa;
+  --persimmon: #8fd3ff;
   --taupe: #a3a29d;
 }
 :root {

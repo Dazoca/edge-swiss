@@ -8,9 +8,10 @@ import { HeaderHeight } from "./HeaderHeight";
 import { MobileMenu } from "./MobileMenu";
 
 const NAV: { label: string; href: string }[] = [
+  { label: "Prizes", href: "/prizes" },
+  { label: "Free play", href: "/free-play" },
   { label: "How it works", href: "/how-it-works" },
   { label: "Winners", href: "/winners" },
-  { label: "Events", href: "/events" },
 ];
 
 export async function Masthead({ current }: { current?: string }) {

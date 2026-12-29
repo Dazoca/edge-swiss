@@ -61,10 +61,9 @@ export function DailyGame() {
   if (!ready) return <div className="aspect-[3/2] w-full animate-pulse bg-paper-sunk" aria-hidden />;
   if (!member) {
     return (
-      <div className="field-lilac p-6 md:p-10">
-        <h2 className="font-display text-[28px] font-bold tracking-[-0.02em]">Sign in to play today’s photo</h2>
-        <p className="mt-3 max-w-[52ch] text-[16px] text-ink-muted">One free pick a day, scored instantly, with a daily leaderboard and streak. No purchase needed. You can <Link href="/practice" className="underline">practise</Link> without an account.</p>
-        <Link href="/account" className="mt-6 inline-flex min-h-[48px] items-center bg-ink px-6 text-[16px] font-medium tracking-[-0.01em] text-bone">Sign in →</Link>
+      <div className="fp-join">
+        <p>One new photo a day, the same for everyone. You get one pick, your distance straight away, and a place on the day&rsquo;s leaderboard.</p>
+        <Link href="/join?next=/free-play" className="fb-btn">Join free to play today →</Link>
       </div>
     );
   }
@@ -75,7 +74,7 @@ export function DailyGame() {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12" data-daily={reveal ? "played" : "open"}>
       <div className="lg:col-span-8">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
-          <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-ink-muted">Daily · {today.day} · Photo from {today.number}</p>
+          <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-ink-muted">Daily, {today.day}</p>
           <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-ink-muted" data-daily-streak>Streak {game?.dailyStreak ?? 0} {game?.dailyStreak === 1 ? "day" : "days"}</p>
         </div>
         {reveal ? (
@@ -94,7 +93,7 @@ export function DailyGame() {
         <ol className="mt-4 divide-y divide-rule" data-leaderboard>
           {(board?.top ?? []).map((r) => (
             <li key={`${r.rank}-${r.name}`} className={`flex items-baseline justify-between gap-3 py-2 ${r.me ? "font-semibold" : ""}`}>
-              <span className="flex items-baseline gap-3"><span className="w-6 font-mono text-[12px] tabular text-ink-muted">{r.rank}</span>{r.name}{r.me && <span className="bg-[#e8552b] px-1.5 font-mono text-[10px] uppercase text-[#0a0a0a]">You</span>}</span>
+              <span className="flex items-baseline gap-3"><span className="w-6 font-mono text-[12px] tabular text-ink-muted">{r.rank}</span>{r.name}{r.me && <span className="bg-[#b44dff] px-1.5 font-mono text-[10px] uppercase text-[#0a0a0a]">You</span>}</span>
               <span className="font-mono text-[13px] tabular">{Number(r.distance).toFixed(1)} px</span>
             </li>
           ))}

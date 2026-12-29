@@ -1,3 +1,5 @@
+import { PressTitle } from "@/components/motion/PressTitle";
+import { EXAMPLE_PICKS, Target } from "@/components/results/Target";
 import { AutoRevealMember } from "@/components/game/GameBits";
 import { Masthead } from "@/components/raster/Masthead";
 import { MetaLabel } from "@/components/raster/MetaLabel";
@@ -52,11 +54,7 @@ export default async function WinnersPage() {
       <section className="page border-b border-rule">
         <div className="grid-12 pb-10 pt-8">
           <p className="label col-span-4 text-ink md:col-span-6 lg:col-span-12">Winners</p>
-          <h1 className="display-l col-span-4 mt-4 md:col-span-6 lg:col-span-8">
-            Closest pick.
-            <br />
-            <span className="accent">Real prize.</span>
-          </h1>
+          <PressTitle className="col-span-4 mt-4 md:col-span-6 lg:col-span-8" lines={[{ text: "Closest pick" }, { text: "Real prize", accent: true }]} />
           <div className="col-span-4 mt-5 md:col-span-6 lg:col-span-4 lg:flex lg:items-end">
             <p className="max-w-[42ch] text-[16px] leading-[1.55] text-taupe">
               Every prize we have given away, who won it, and how close they were. Read the winning pick, the panel's position and the distance in pixels.
@@ -67,6 +65,14 @@ export default async function WinnersPage() {
 
       {/* ── The wall: six faces of the competition, photo-led. ── */}
       <WinnersWall cards={wall} />
+
+      {/* ── How close the best tickets came ── */}
+      {latest.ranking.length > 1 ? (
+        <section className="wn">
+          <div><h2 className="h-l">How close they came</h2><p className="wn-lead">{`The ${latest.ranking.length} closest tickets in ${latest.number}. The distance is exact. The direction is only there to spread the dots.`}</p></div>
+          <figure><Target rings={[]} picks={latest.ranking.map((r, i) => ({ px: r.distancePx, me: i === 0, label: i === 0 ? `Winner, ${r.distancePx} px` : undefined }))} title={`The ${latest.ranking.length} closest tickets by distance from the ball`} /></figure>
+        </section>
+      ) : null}
 
       {/* ── Latest result: the full evidence sits below the wall. ── */}
       <ResultDetail r={latest} />
@@ -105,40 +111,26 @@ function NoWinnersYet({ prizes }: { prizes: number }) {
     <div className="min-h-screen">
       <Masthead current="/winners" />
       <AutoRevealMember />
-      <section className="page">
-        <div className="grid-12 pb-14 pt-8 lg:pb-24">
-          <p className="label col-span-4 text-ink md:col-span-6 lg:col-span-12">Winners</p>
-          <h1 className="display-l col-span-4 mt-4 md:col-span-6 lg:col-span-8">
-            No winners yet.
-            <br />
-            <span className="accent">Be the first.</span>
-          </h1>
-          <div className="col-span-4 mt-6 md:col-span-6 lg:col-span-4 lg:flex lg:flex-col lg:justify-end">
-            <p className="max-w-[42ch] text-[16px] leading-[1.55] text-taupe">
-              Our first result has not been judged. When it is, it goes on this page.
-            </p>
-            {prizes > 0 ? (
-              <div className="mt-6">
-                <Button href="/prizes" variant="signal">{`See the ${prizes} prizes →`}</Button>
-              </div>
-            ) : null}
-          </div>
+      <main className="wn">
+        <div>
+          <PressTitle lines={[{ text: "No winners" }, { text: "yet", accent: true }]} />
+          <p className="wn-lead">Our first result has not been judged. When it is, it goes here, and you can see how close the best tickets came.</p>
+          {prizes > 0 ? <Link href="/prizes" data-ball="blue" className="fb-btn">{`See the ${prizes} prizes →`}</Link> : null}
         </div>
-      </section>
+        <figure><Target picks={EXAMPLE_PICKS} title="Example target: the ball in the middle, rings at 10, 50 and 150 pixels, and picks as dots" /><figcaption>Example only. Not a real result.</figcaption></figure>
+      </main>
       <section className="page border-t border-rule">
         <div className="grid-12 py-12 lg:py-20">
-          <MetaLabel className="col-span-4 text-ink md:col-span-6 lg:col-span-12">What we publish</MetaLabel>
-          <ol className="col-span-4 mt-6 grid gap-x-8 md:col-span-6 md:grid-cols-3 lg:col-span-12">
+          <h2 className="h-l col-span-4 md:col-span-6 lg:col-span-12">What we publish</h2>
+          <ol className="col-span-4 mt-8 grid gap-x-8 md:col-span-6 md:grid-cols-3 lg:col-span-12">
             {PUBLISHED.map((x) => (
               <li key={x.title} className="border-t border-rule py-6">
-                <h2 className="font-display text-[24px] font-medium leading-[1.1] tracking-[-0.02em] text-ink">{x.title}</h2>
+                <h3 className="font-display text-[24px] font-bold leading-[1.1] tracking-[-0.02em] text-ink">{x.title}</h3>
                 <p className="mt-2 max-w-[36ch] text-[16px] leading-[1.55] text-taupe">{x.body}</p>
               </li>
             ))}
           </ol>
-          <div className="col-span-4 mt-6 md:col-span-6 lg:col-span-12">
-            <Button href="/how-it-works#judging" variant="ghost">How judging works →</Button>
-          </div>
+          <div className="col-span-4 mt-4 md:col-span-6 lg:col-span-12"><Link className="fb-link" href="/how-it-works#judging">How judging works →</Link></div>
         </div>
       </section>
       <Footer />

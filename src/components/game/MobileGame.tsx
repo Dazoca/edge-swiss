@@ -314,7 +314,7 @@ export function MobileGame(p: Props) {
             className="pointer-events-none absolute left-0 top-0"
             aria-hidden="true"
           >
-            <span className={"absolute -left-[13px] -top-[13px] flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 font-mono text-[12px] font-bold " + (pk.id === editing ? "border-[#1f3d2b] bg-[#1f3d2b] text-white" : "border-bone bg-ink text-bone") + (pk.id === justLocked ? " eg-pindrop" : "")}>{i + 1}</span>
+            <span className={"absolute -left-[13px] -top-[13px] flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 font-mono text-[12px] font-bold " + (pk.id === editing ? "border-[#b44dff] bg-[#b44dff] text-white" : "border-bone bg-ink text-bone") + (pk.id === justLocked ? " eg-pindrop" : "")}>{i + 1}</span>
             {pk.id === justLocked ? <span className="eg-pinring" aria-hidden="true" /> : null}
           </div>
         ))}
@@ -342,7 +342,7 @@ export function MobileGame(p: Props) {
             {[...lines, ...(lineStart.current && lineTo ? [{ id: "live", a: lineStart.current, b: lineTo }] : [])].map((ln) => {
               const z = pz.current; if (!z) return null;
               const a = toScreen(ln.a, z.t), b2 = toScreen(ln.b, z.t);
-              return <line key={ln.id} x1={a.x} y1={a.y} x2={b2.x} y2={b2.y} stroke="#d4f04c" strokeWidth="2" strokeDasharray={ln.id === "live" ? "6 4" : undefined} vectorEffect="non-scaling-stroke" />;
+              return <line key={ln.id} x1={a.x} y1={a.y} x2={b2.x} y2={b2.y} stroke="#b44dff" strokeWidth="2" strokeDasharray={ln.id === "live" ? "6 4" : undefined} vectorEffect="non-scaling-stroke" />;
             })}
           </svg>
         ) : null}
@@ -417,7 +417,7 @@ export function MobileGame(p: Props) {
             {Array.from({ length: cap }, (_, i) => {
               const pk = picks[i];
               return pk ? (
-                <span key={pk.id} role="listitem" className="shrink-0"><button type="button" onClick={() => focusPick(pk.id)} aria-label={"Pick " + (i + 1) + " at X " + pk.x + ", Y " + pk.y + ". Move or delete."} className={"flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full font-mono text-[14px] font-bold " + (pk.id === editing ? "bg-[#1f3d2b] text-white" : "bg-ink text-bone")}>{i + 1}</button></span>
+                <span key={pk.id} role="listitem" className="shrink-0"><button type="button" onClick={() => focusPick(pk.id)} aria-label={"Pick " + (i + 1) + " at X " + pk.x + ", Y " + pk.y + ". Move or delete."} className={"flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full font-mono text-[14px] font-bold " + (pk.id === editing ? "bg-[#b44dff] text-white" : "bg-ink text-bone")}>{i + 1}</button></span>
               ) : (
                 <span key={"e" + i} role="listitem" aria-label={"Pick " + (i + 1) + " not placed"} className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-dashed border-ink/25 font-mono text-[14px] text-ink/40">{i + 1}</span>
               );

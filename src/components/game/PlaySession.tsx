@@ -24,6 +24,20 @@ import { DiscountRows } from "@/components/basket/Discount";
 import { PointsRow, usePointsChoice } from "@/components/basket/PointsToggle";
 import { redeem } from "@/lib/rewards";
 
+/** Before you can play: the match photo itself, with what to do next on top of it. */
+function PlayPreview({ row, title, gate, children }: { row?: PlayRow; title: string; gate?: boolean; children: React.ReactNode }) {
+  const f = row?.mobileFocus;
+  return (
+    <div className="pp" data-gate={gate ? "" : undefined}>
+      {row ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={variantSrc(row.image, 1280)} alt="The match photo for this competition, with the ball removed" style={f ? { objectPosition: `${(f.x / row.imageWidth) * 100}% ${(f.y / row.imageHeight) * 100}%` } : undefined} />
+      ) : null}
+      <div className="pp-say"><h2>{title}</h2>{children}</div>
+    </div>
+  );
+}
+
 /** The game for everything in the basket: place one pick per ticket, then pay here. */
 export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: PlayRow[]; tiers?: DiscountTier[]; focus?: string; initialStage?: "place" | "pay" }) {
   const b = useBasket();
@@ -82,47 +96,29 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
   const wanted = focus ? rows.find((r) => r.slug === focus && r.live) : undefined;
   const wantedMissing = wanted && !(b.items[wanted.slug] > 0) ? wanted : undefined;
 
+  const preview = wanted ?? lines[0] ?? rows.find((r) => r.live);
   if (lines.length === 0) {
     return (
-      <div className="flex flex-wrap items-end gap-x-6 gap-y-10 border-t-2 border-ink py-12">
-        <div className="min-w-0 flex-[6_1_360px]">
-        <h2 className="h-l">
-          {wantedMissing ? PLAY.needTicket : PLAY.emptyTitle}
-          {wantedMissing ? null : <span className="text-signal-ink"> {PLAY.emptyTurn}</span>}
-        </h2>
-        <p className="mt-6 max-w-[48ch] text-[17px] leading-[26px] text-ink-muted">
-          {wantedMissing ? `Add a ${wantedMissing.prizeName} ticket to your basket to place a pick. ${rand(wantedMissing.priceCents)} a ticket.` : PLAY.emptyLead}
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-6">
-          {wantedMissing ? (
-            <AddToBasket slug={wantedMissing.slug}>
-              <TextLink href="/prizes">See all prizes →</TextLink>
-            </AddToBasket>
-          ) : (
-            <Button href="/prizes" variant="signal">See the prizes →</Button>
-          )}
+      <PlayPreview row={preview} title={wantedMissing ? "You need a ticket to play" : "Where was the ball?"}>
+        <p>{wantedMissing ? `This is the photo you play on. Add a ${wantedMissing.prizeName} ticket to place a pick, ${rand(wantedMissing.priceCents)} each.` : "This is the photo you play on. Choose a prize and add a ticket to place your pick."}</p>
+        <div className="pp-links">
+          {wantedMissing ? <AddToBasket slug={wantedMissing.slug}><TextLink href="/prizes">See all prizes →</TextLink></AddToBasket> : <Button href="/prizes" variant="signal">Choose a prize →</Button>}
+          <TextLink href="/free-play">Try a free go →</TextLink>
         </div>
-        </div>
-      </div>
+      </PlayPreview>
     );
   }
 
   if (!member) {
     const n = lines.reduce((a, r) => a + (b.items[r.slug] ?? 0), 0);
     return (
-      <div className="flex flex-wrap items-end gap-x-6 gap-y-10 border-t border-rule py-12" data-gate>
-        <div className="min-w-0 flex-[6_1_360px]">
-          <h2 className="h-l">
-            {PLAY.gateTitle}
-            <span className="text-ink-faint"> {PLAY.gateTurn}</span>
-          </h2>
-          <p className="mt-6 max-w-[48ch] text-[17px] leading-[26px] text-ink-muted">{PLAY.gateLead}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-6">
-            <Button href="/join?next=/play" variant="signal">{PLAY.gateCta}</Button>
-            <TextLink href="/cart">{`Basket · ${n} ${n === 1 ? "ticket" : "tickets"} →`}</TextLink>
-          </div>
+      <PlayPreview row={preview} title="Where was the ball?" gate>
+        <p>{`This is your photo. You have ${n} ${n === 1 ? "pick" : "picks"} to place. Join free with your email and your basket will be waiting.`}</p>
+        <div className="pp-links">
+          <Button href="/join?next=/play" variant="signal">{PLAY.gateCta}</Button>
+          <TextLink href="/cart">{`Basket, ${n} ${n === 1 ? "ticket" : "tickets"} →`}</TextLink>
         </div>
-      </div>
+      </PlayPreview>
     );
   }
 
@@ -420,7 +416,7 @@ export function PlaySession({ rows, tiers = [], focus, initialStage }: { rows: P
               </div>
 
               <label className="mt-5 flex items-start gap-3 text-[13px] leading-[18px]">
-                <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#1f3d2b]" />
+                <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#b44dff]" />
                 <span>{CHECKOUT.confirm}</span>
               </label>
 

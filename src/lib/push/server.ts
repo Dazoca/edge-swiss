@@ -117,5 +117,5 @@ export async function notifyDaily(db: SupabaseClient) {
   const done = new Set((played ?? []).map((p) => p.user_id as string));
   const { data: ok } = await db.from("users").select("id").in("id", ids.filter((i) => !done.has(i))).eq("is_excluded", false).is("suspended_at", null).is("anonymised_at", null);
   return notifyUsers(db, (ok ?? []).map((u) => u.id as string), "daily", today,
-    { title: "Today's daily challenge is ready", body: "One free pick. How close can you get?", url: "/daily" });
+    { title: "Today's daily challenge is ready", body: "One free pick. How close can you get?", url: "/free-play#daily" });
 }

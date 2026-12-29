@@ -81,12 +81,12 @@ export const JUDGING = {
 
 export const JOIN = {
   label: "Free membership",
-  title: "Join the members'",
-  turn: "monthly draw",
+  title: "Join free",
+  turn: "and play",
   lead:
-    "Free to join. Members enter the monthly draw automatically. No purchase, no ticket, no payment of any kind.",
+    "It costs nothing to join, and you never have to buy a ticket.",
   note:
-    "The members' draw is a free promotional competition. It is separate from the paid skill competitions. Winning a paid competition needs a correctly judged pick, not chance.",
+    "Members are also entered in a free monthly draw. It is a promotional competition, separate from the paid skill competitions. Winning a paid competition needs a correctly judged pick, not chance.",
 } as const;
 
 export const AUTH = {

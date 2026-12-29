@@ -21,8 +21,12 @@ export function BuyBar({
   const inBasket = useBasket().items[slug] ?? 0;
 
   useEffect(() => {
-    // design.md v2: the action bar is on screen as soon as the prize page loads; it never scrolls away.
-    setShow(true);
+    // The first screen has its own ticket button, so the bar comes in once that has scrolled away.
+    const first = document.querySelector(".wd");
+    if (!first) { setShow(true); return; }
+    const io = new IntersectionObserver((e) => setShow(!e[0].isIntersecting && e[0].boundingClientRect.top < 0));
+    io.observe(first);
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
@@ -49,7 +53,7 @@ export function BuyBar({
         show ? "translate-y-0" : "translate-y-full"
       }`}
       style={{
-        position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 45,
+        visibility: show ? "visible" : "hidden", position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 45,
         background: "var(--bone)", borderTop: "1px solid var(--rule)",
         paddingBottom: "env(safe-area-inset-bottom, 0px)",
       }}

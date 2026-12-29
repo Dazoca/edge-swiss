@@ -32,7 +32,7 @@ export function ViewPhotosButton() {
       type="button"
       onClick={() => open(0)}
       aria-label={`View photos, ${count} total`}
-      className="edge-press absolute right-3 top-10 z-[5] inline-flex min-h-[36px] items-center gap-2 border border-[#f2f1ed]/70 bg-[#0a0a0a]/80 px-3 font-mono text-[11px] uppercase tracking-[0.08em] text-[#f2f1ed] backdrop-blur-sm transition-colors hover:bg-[#f2f1ed] hover:text-[#0a0a0a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#d4f04c]"
+      className="edge-press absolute right-3 top-10 z-[5] inline-flex min-h-[36px] items-center gap-2 border border-[#f2f1ed]/70 bg-[#0a0a0a]/80 px-3 font-mono text-[11px] uppercase tracking-[0.08em] text-[#f2f1ed] backdrop-blur-sm transition-colors hover:bg-[#f2f1ed] hover:text-[#0a0a0a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#b44dff]"
     >
       <span aria-hidden="true">⌖</span> View photos · 1/{count}
     </button>
@@ -208,7 +208,7 @@ function Viewer({ photos, label, alt, index, setIndex, onClose }: { photos: stri
     else if (Math.abs(dx) > T && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
   };
 
-  const ctl = "edge-press inline-flex h-11 w-11 items-center justify-center border border-[#f2f1ed]/40 font-mono text-[15px] text-[#f2f1ed] transition-colors hover:border-[#7a8cff] hover:text-[#7a8cff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#d4f04c] disabled:opacity-30";
+  const ctl = "edge-press inline-flex h-11 w-11 items-center justify-center border border-[#f2f1ed]/40 font-mono text-[15px] text-[#f2f1ed] transition-colors hover:border-[#7a8cff] hover:text-[#7a8cff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#b44dff] disabled:opacity-30";
   const dragging = drag.x !== 0 || drag.y !== 0;
   const tx = reduce ? 0 : drag.y > Math.abs(drag.x) ? 0 : drag.x;
   const ty = reduce ? 0 : drag.y > Math.abs(drag.x) ? Math.max(0, drag.y) : 0;

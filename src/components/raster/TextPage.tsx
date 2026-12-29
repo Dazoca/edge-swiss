@@ -1,17 +1,21 @@
 import { Masthead } from "@/components/raster/Masthead";
-import { MetaLabel } from "@/components/raster/MetaLabel";
 import { Footer } from "@/components/raster/Footer";
+import { PressTitle } from "@/components/motion/PressTitle";
+import { wrapTitle } from "@/lib/worlds";
+import { ReadingTools } from "./ReadingTools";
 
-/** Plain reading page: help, responsible play, rules. */
-export function TextPage({ label, title, lead, current, children }: { label: string; title: string; lead?: React.ReactNode; current?: string; children: React.ReactNode }) {
+/** Reading page: help, rules, privacy and responsible play. The headings are listed beside the text. */
+export function TextPage({ title, lead, current, search, children }: { label: string; title: string; lead?: React.ReactNode; current?: string; search?: boolean; children: React.ReactNode }) {
   return (
     <div className="min-h-screen">
       <Masthead current={current} />
-      <main className="page pb-20">
-        <div className="border-b border-rule pt-6 pb-2"><MetaLabel className="text-ink">{label}</MetaLabel></div>
-        <h1 className="h-xl mt-8 max-w-[18ch]">{title}</h1>
-        {lead ? <p className="mt-6 max-w-[60ch] text-[17px] leading-[26px] text-ink-muted">{lead}</p> : null}
-        <div className="edge-prose mt-12 max-w-[68ch]">{children}</div>
+      <main className="tp">
+        <PressTitle lines={wrapTitle(title.replace(/\.$/, "")).map((text) => ({ text }))} />
+        {lead ? <p className="tp-lead">{lead}</p> : null}
+        <div className="tp-grid">
+          <ReadingTools search={search} />
+          <div className="edge-prose">{children}</div>
+        </div>
       </main>
       <Footer />
     </div>

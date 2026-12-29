@@ -12,6 +12,7 @@ import { useRewards } from "@/lib/use-rewards";
 import { useGame } from "@/lib/use-game";
 import { AutoReveal, GameTiles, LevelMeter, LevelUpWatcher } from "@/components/game/GameBits";
 import { AccuracyTrend, Activity, BestPick, PlayerCard, ReferralPanel, WalletCard } from "@/components/account/RewardsSections";
+import { MyTarget } from "@/components/account/MyTarget";
 import { AccountFrontDoor } from "@/components/account/AccountFrontDoor";
 import { AccountEmpty } from "@/components/account/AccountEmpty";
 import { WalletPlaceholder } from "@/components/account/WalletPlaceholder";
@@ -107,6 +108,7 @@ export function AccountPanel({ settingsOnly = false }: { settingsOnly?: boolean 
               <>
                 <WalletCard r={rewards} holder={holder} className="lg:col-span-4" />
                 <BestPick r={rewards} className="lg:col-span-7" />
+                <MyTarget r={rewards} />
                 <AccuracyTrend r={rewards} className="lg:col-span-5" />
                 <Activity r={rewards} className="lg:col-span-7" />
                 <ReferralPanel r={rewards} className="lg:col-span-5" />

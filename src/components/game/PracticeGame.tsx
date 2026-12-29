@@ -12,12 +12,9 @@ import { gameImageUrl } from "./GameBits";
 
 type Round = { competition_id: string; number: string; title: string | null; image: string; w: number; h: number };
 
-// Only used when no judged rounds exist yet: a seeded demo centre on a stock photo. Never a live round's answer.
-const DEMO: Round = { competition_id: "demo", number: "Demo", title: "Demo photo", image: "/game/n042-master.jpg", w: DEFAULT_MASTER.width, h: DEFAULT_MASTER.height };
-function seededCentre(seed: number): Pt {
-  const r = (n: number) => { const x = Math.sin(seed * 9301 + n * 49297) * 233280; return x - Math.floor(x); };
-  return { x: Math.round(DEMO.w * (0.3 + r(1) * 0.4)), y: Math.round(DEMO.h * (0.3 + r(2) * 0.4)) };
-}
+// Our own practice picture. Its ball was at CENTRE, so this answer is real, and it never belongs to a paid round.
+const OWN: Round = { competition_id: "own", number: "", title: null, image: "/game/practice-match.webp", w: 2400, h: 1500 };
+const OWN_CENTRE: Pt = { x: Math.round(0.4388 * 2400), y: Math.round(0.1817 * 1500) };
 
 export function PracticeGame() {
   const { member } = useMember();
@@ -31,22 +28,24 @@ export function PracticeGame() {
     const sb = supabase();
     if (!sb) { setPool([]); return; }
     sb.rpc("practice_rounds").then(({ data }) => {
-      const p = (data as Round[] | null) ?? [];
+      // Rounds marked MOCK are placeholders, not match photos.
+      const p = ((data as Round[] | null) ?? []).filter((r) => !/mock/i.test(`${r.number} ${r.title ?? ""}`));
       setPool(p);
       setIdx(p.length ? Math.floor(Math.random() * p.length) : 0);
     });
   }, []);
 
-  const cur = pool && pool.length ? pool[idx % pool.length] : pool ? DEMO : null;
+  const cur = pool && pool.length ? pool[idx % pool.length] : pool ? OWN : null;
 
   const onLock = useCallback(async (p: Pt) => {
-    if (!cur) return;
+    const own = cur?.competition_id === "own";
+  if (!cur) return;
     setErr(null);
     let centre: Pt; let d: number; let acc: number;
-    if (cur.competition_id === "demo") {
-      centre = seededCentre(round + 1);
+    if (cur.competition_id === "own") {
+      centre = OWN_CENTRE;
       d = distance(p, centre);
-      acc = accuracyPercent(d, 800);
+      acc = accuracyPercent(d, 600);
     } else {
       const sb = supabase();
       const { data, error } = await sb!.rpc("practice_play", { p_comp: cur.competition_id, p_x: p.x, p_y: p.y });
@@ -54,8 +53,8 @@ export function PracticeGame() {
       const r = data as { jx: number; jy: number; distance: number; accuracy: number };
       centre = { x: Number(r.jx), y: Number(r.jy) }; d = Number(r.distance); acc = Number(r.accuracy);
     }
-    setReveal({ image: gameImageUrl(cur.image), w: cur.w, h: cur.h, pick: p, centre, distance: d, accuracy: acc, label: `Practice · ${cur.number}` });
-  }, [cur, round]);
+    setReveal({ image: gameImageUrl(cur.image), w: cur.w, h: cur.h, pick: p, centre, distance: d, accuracy: acc, label: "Practice" });
+  }, [cur]);
 
   function next() {
     setReveal(null);
@@ -63,24 +62,18 @@ export function PracticeGame() {
     if (pool && pool.length > 1) setIdx((i) => (i + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length);
   }
 
+  const own = cur?.competition_id === "own";
   if (!cur) return <div className="aspect-[3/2] w-full animate-pulse bg-paper-sunk motion-reduce:animate-none" aria-hidden />;
 
   return (
     <div data-practice={reveal ? "revealed" : "picking"}>
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
-        <p className="text-[14px] leading-snug text-taupe">
-          {cur.competition_id === "demo" ? "Demo photo · seeded practice centre" : `Judged round ${cur.number}`} · One pick · Instant result
-        </p>
-        <p className="text-[14px] leading-snug text-taupe">
-          {member ? "Practice XP saved to your level (max 5 a day)" : <><Link href="/account" className="underline">Sign in</Link> to save practice XP</>}
-        </p>
-      </div>
+      {own ? null : <p className="mb-4 text-[15px] text-taupe">{member ? "Practice counts towards your level, up to 5 a day." : <><Link href="/join" className="underline">Join free</Link> to count practice towards your level.</>}</p>}
       {reveal ? (
-        <div className="field-ink max-w-[1040px] p-4 md:p-8">
+        <div className="fp-result">
           <ResultReveal key={round} data={reveal} />
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <button type="button" onClick={next} data-next className="inline-flex min-h-[48px] items-center bg-ink px-6 text-[16px] font-medium tracking-[-0.01em] text-bone hover:opacity-90">Try another →</button>
-            <Link href="/daily" className="inline-flex min-h-[48px] items-center border border-current px-6 font-mono text-[13px] font-semibold uppercase tracking-[0.06em]">Daily challenge</Link>
+            <Link href="/prizes" data-ball="blue" className="fb-btn">Now play for real →</Link>
+            {own ? null : <button type="button" onClick={next} data-next className="fb-link">Try another photo</button>}
           </div>
         </div>
       ) : (
