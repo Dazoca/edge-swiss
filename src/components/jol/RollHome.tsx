@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { Countdown } from "./Countdown";
-import { BasketLink } from "@/components/basket/BasketLink";
 
 /**
  * The scrolling home — the prototype's 3-follow-the-ball.js (roll), ported
@@ -169,16 +168,6 @@ export function RollHome() {
             <a className="x-dot sm x-e8" href="/prizes" style={{ ["--b" as string]: "#ffffff", ["--c" as string]: "#0b090e" }}>See the<br />prizes</a>
           </div>
           <a className="x-rb mute" href="/prizes" draggable={false}><span /></a>
-          <header className="x-nav">
-            <a className="x-d x-mark" href="/" aria-label="Edge Swiss home"><span aria-hidden="true">edge swıss</span><i /></a>
-            <nav aria-label="Main">
-              <a href="/prizes">Prizes</a>
-              <a href="/how-it-works">How it works</a>
-              <a href="/winners">Winners</a>
-              <a href="/account">Account</a>
-            </nav>
-            <BasketLink className="x-basket-link" />
-          </header>
           <div className="x-prog" role="group" aria-label="Jump to" />
         </div>
       </div>

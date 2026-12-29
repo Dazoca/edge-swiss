@@ -48,8 +48,9 @@ export default async function Home() {
   return (
     <div className="min-h-screen" data-catalogue={source}>
       <JsonLd data={graph(organizationLd(), websiteLd())} />
-      {/* {01} The Jol scroll hero carries its own wordmark and nav, so the site
-          masthead is not shown on the home page. */}
+      <Masthead current="/" />
+      {/* {01} The Jol scroll hero: the dots become a match, the prizes, the pins
+          and the wordmark as you scroll. */}
       <RollHome />
 
       {/* {02} Prize list */}
