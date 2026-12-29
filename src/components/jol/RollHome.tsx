@@ -132,10 +132,12 @@ export function RollHome() {
           <i className="x-win" aria-hidden="true" />
           <b className="x-gp" hidden />
           <div className="x-sc front" data-i="0">
-            <h1 className="x-d big x-h0" aria-label="Find it">Fınd ıt</h1>
+            <h1 className="x-d big x-h0" aria-label="Spot the ball, win the prize">
+              Spot the ball.<br />Win the prize.
+            </h1>
             <Countdown closesAt="2027-01-15T18:00:00+02:00" />
             <p className="sm x-s0" data-say="1" role="status">
-              The ball is gone. Tap where it was, or scroll and follow it.
+              The ball is gone. Tap where it was.
             </p>
           </div>
           <div className="x-sc front" data-i="1">
@@ -535,7 +537,8 @@ function start(
 
     buildRest();
     buildBuffers();
-    host.style.height = H * (1 + LEN) + "px";
+    // One screen tall: this is a hero, not a scroll-through. The page below scrolls normally.
+    host.style.height = H + "px";
     last = -1;
     frame();
   }
@@ -775,7 +778,6 @@ function start(
     // no WebGL — leave it to the simple home
     return;
   }
-  const scrollEl = scroller ?? st;
   const ptrAt = (e: PointerEvent) => {
     const b = stage.getBoundingClientRect();
     const k = b.width / W || 1;
@@ -795,14 +797,7 @@ function start(
     mouse[2] = 0;
     kick();
   });
-  scrollEl.addEventListener(
-    "scroll",
-    () => {
-      tp = scrollEl.scrollTop / H;
-      kick();
-    },
-    { passive: true },
-  );
+  // Pinned to scene 0: the hero is a single still moment, the page does the scrolling.
   new IntersectionObserver((e) => {
     seen = e[0]!.isIntersecting;
     kick();

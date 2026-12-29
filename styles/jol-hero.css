@@ -32,10 +32,11 @@
 @media (hover: hover) { .x-nav nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; } }
 
 /* the scrolling stage */
-.x-roll { height: 100vh; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
-.x-roll::-webkit-scrollbar { display: none; }
-.x-len { position: relative; }
-.x-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; isolation: isolate; background: #07060a; }
+/* One screen tall, not a scroll container: the page scrolls, the hero stays put.
+   100vh minus the sticky masthead so the whole hero is inside the fold. */
+.x-roll { height: calc(100svh - 72px); overflow: hidden; }
+.x-len { position: relative; height: 100%; }
+.x-stage { position: absolute; inset: 0; height: 100%; overflow: hidden; isolation: isolate; background: #07060a; }
 .x-stage > .bg { position: absolute; inset: 0; z-index: 0; }
 .x-stage > .bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 62% 74% at 50% 46%, rgb(255 255 255 / var(--gl, .34)), rgb(255 255 255 / 0) 70%); }
 .x-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
@@ -65,8 +66,8 @@
 @media (max-width: 760px) { .x-prog { right: 4px; } .x-sc .sm { font-size: 18px; } .x-rb { font-size: 38px; } }
 
 /* per-scene headline type */
-.x-h0 { left: -.02em; bottom: -.2em; color: var(--pin); font-size: min(calc((100vw - 380px) / 2.76), 64vh); }
-.x-s0 { right: 84px; bottom: 36px; width: 250px; }
+.x-h0 { left: -.02em; bottom: .06em; color: var(--pin); font-size: min(calc((100vw - 380px) / 5.4), 22vh); line-height: .9; }
+.x-s0 { right: 84px; top: 96px; bottom: auto; width: 250px; }
 .x-rw { left: 232px; bottom: 62px; }
 .x-s4 { left: 36px; bottom: 40px; }
 .x-h5 { left: 36px; bottom: .1em; font-size: min(8.7vw, 140px); line-height: .95; }
@@ -77,8 +78,8 @@
 .x-s8 { left: 36px; bottom: 40px; max-width: 30ch !important; }
 .x-sc .x-e8 { right: 84px; bottom: 36px; --w: 170px; font: 400 32px/.95 "Edge Dot", sans-serif; }
 @media (max-width: 760px) {
-  .x-h0 { font-size: 32vw; bottom: -.02em; }
-  .x-s0 { left: 18px; right: auto; bottom: calc(32vw + 4px); width: 270px; }
+  .x-h0 { font-size: 15vw; bottom: 4.6em; line-height: .88; }
+  .x-s0 { left: 18px; right: auto; top: 132px; bottom: auto; width: 270px; }
   .x-rw { left: 178px; bottom: 42px; }
   .x-s4 { left: 18px; bottom: 26px; max-width: 15ch !important; }
   .x-h5 { left: 18px; bottom: 104px; font-size: 19vw; white-space: normal; width: 4.4em; line-height: .88; }
