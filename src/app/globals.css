@@ -3622,3 +3622,30 @@ html body [data-theme="charcoal-test"] .edge-pgrid { background: var(--rule) !im
     html body header[data-masthead] { background: var(--bone) !important; }
   }
 }
+
+/* ───────── Masthead: pill-shaped nav, left aligned (2026-12-29) ─────────
+   The links and pills sit in one capsule beside the wordmark, held a few px off
+   the top edge. It is transparent on the hero (the picture reads through) and
+   takes on the glass once the page scrolls. */
+html body header[data-masthead] .edge-navpill {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 240, 232, .22);
+  background: rgba(10, 9, 14, .42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+html body header[data-masthead][data-nav="light"] .edge-navpill {
+  border-color: rgba(20, 20, 20, .14);
+  background: rgba(243, 240, 232, .72);
+}
+html body header[data-masthead][data-scrolled] .edge-navpill {
+  background: rgba(10, 9, 14, .55);
+}
+html body header[data-masthead][data-scrolled][data-nav="light"] .edge-navpill {
+  background: rgba(243, 240, 232, .86);
+}
+html body header[data-masthead] .edge-navpill > nav { margin-right: 4px; }
