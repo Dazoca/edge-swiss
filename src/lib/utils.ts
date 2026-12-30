@@ -16,3 +16,6 @@ export function randShort(cents: number): string {
 export function num(n: number): string {
   return n.toLocaleString("en-US");
 }
+
+/** Rand without the cents when they are zero: R480,000, but R25.50. */
+export const money = (cents: number) => rand(cents).replace(".00", "");

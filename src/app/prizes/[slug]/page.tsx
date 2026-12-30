@@ -1,15 +1,19 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Masthead } from "@/components/raster/Masthead";
-import { BuyBar } from "@/components/raster/BuyBar";
-import { PhotoViewerProvider, PrizePhotos, PrizeGalleryColumns } from "@/components/prizes/PhotoViewer";
-import { prizeField, uploadedImages } from "@/lib/brand";
+import { PhotoViewerProvider } from "@/components/prizes/PhotoViewer";
+import { PrizeArt } from "@/components/prizes/PrizeArt";
+import { PrizeOrder, TicketBar, TicketPanel } from "@/components/prizes/PrizeOrder";
+import { PrizeStory } from "@/components/prizes/PrizeStory";
+import { TimeLeft } from "@/components/raster/TimeLeft";
+import { uploadedImages } from "@/lib/brand";
 import { Footer } from "@/components/raster/Footer";
 import { listOffers, getPrize, getOffer } from "@/lib/data";
 import { discountTiers, playRows } from "@/lib/data/rows";
 import { PrizeWorld } from "@/components/prizes/PrizeWorld";
-import { worldOf } from "@/lib/worlds";
-import { rand, randShort } from "@/lib/utils";
+import { shortName } from "@/lib/home-prizes";
+import { nameLines, worldAt } from "@/lib/worlds";
+import { money, randShort } from "@/lib/utils";
 import { PlayResponsibly } from "@/components/trust/PlayResponsibly";
 import { PaymentTrust } from "@/components/trust/PaymentTrust";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -92,86 +96,66 @@ export default async function PrizePage({
   const photos = uploadedImages(prize.images);
   const name = `${prize.brand} ${prize.model}`;
   const [tiers, rows] = await Promise.all([discountTiers(), playRows()]);
-  const world = worldOf([...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)], competition.slug);
+  const list = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)], place = Math.max(0, list.findIndex((r) => r.slug === competition.slug));
+  const world = worldAt(place);
+  const open = list.filter((r) => r.live), after = list.length > 1 ? list.slice(place + 1).find((r) => r.live) ?? open[0] : undefined;
+  const next = after && after.slug !== competition.slug ? after : undefined, nextWorld = next ? worldAt(list.indexOf(next)) : world;
+  const nextLines = next ? nameLines(shortName(next)) : [];
+  const about = (prize.description ?? "").trim(), cash = prize.cashAlternativeCents, choice = cash > 0 && cash < prize.rrpCents;
   const tz = { timeZone: "Africa/Johannesburg" } as const;
-  const closesLabel = `Closes ${new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, ...tz }).format(new Date(competition.closesAt)).replace(",", " ·")}`;
   const closesLong = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hour12: false, ...tz }).format(new Date(competition.closesAt)).replace(" at ", ", ");
 
   return (
-    <PhotoViewerProvider photos={photos} label={competition.number} alt={`${prize.brand} ${prize.model}`}>
+    <PhotoViewerProvider photos={photos} alt={name}>
+    <PrizeOrder slug={competition.slug} priceCents={competition.ticketPriceCents} tiers={tiers}>
     <div className="min-h-screen">
       {(() => { const ld = prizeLd(prize, competition); return ld ? <JsonLd data={ld} /> : null; })()}
       <Masthead current="/prizes" />
-      {live ? (
-        <div><BuyBar slug={competition.slug} priceCents={competition.ticketPriceCents} closesAt={competition.closesAt} name={name} tiers={tiers} closesLabel={closesLabel} /></div>
-      ) : null}
 
       <main className="min-w-0">
-        <PrizeWorld
-          slug={competition.slug}
-          brand={prize.brand}
-          model={prize.model}
-          photo={photos[0]}
-          world={world}
-          valueCents={prize.rrpCents}
-          priceCents={competition.ticketPriceCents}
-          closes={closesLong}
-          live={live}
-          tiers={tiers}
-        />
+        <PrizeWorld brand={prize.brand} model={prize.model} photo={photos[0]} photos={photos.length} about={about.length > 0} world={world} valueCents={prize.rrpCents} closes={closesLong} live={live} />
 
-        {photos.length > 1 ? (
-          <section aria-label="Photos">
-            <div className="lg:hidden"><PrizePhotos photos={photos} alt={name} /></div>
-            <div className="hidden lg:block"><PrizeGalleryColumns photos={photos} alt={name} /></div>
-          </section>
-        ) : null}
+        {photos.length > 0 || about ? <PrizeStory photos={photos} about={about} name={name} world={world} /> : null}
 
-        <section className="page">
-          <div className="pb-16 pt-6 lg:pb-24 lg:pt-12">
-            <div className="lg:mx-auto lg:max-w-[860px]">
-              {live ? null : (
-                <p className="mt-2 text-[16px] text-taupe">Tickets open soon. Until then, try a <Link href="/free-play" className="text-ink underline underline-offset-4">free go →</Link></p>
-              )}
-
-              <dl className="edge-facts mt-10">
-                <div><dt>Prize value</dt><dd className="tabular">{rand(prize.rrpCents)}</dd></div>
-                <div><dt>Cash alternative</dt><dd className="tabular">{rand(prize.cashAlternativeCents)}</dd></div>
-                <div><dt>Ticket price</dt><dd className="tabular">{rand(competition.ticketPriceCents)}</dd></div>
-                <div><dt>Closes</dt><dd className="tabular">{closesLong}</dd></div>
-                <div><dt>Judged by</dt><dd>Five independent experts</dd></div>
-                {competition.ticketsSold > 0 ? <div><dt>Tickets sold</dt><dd className="tabular">{competition.ticketsSold.toLocaleString("en-ZA")}</dd></div> : null}
-              </dl>
-
-              {prize.description ? (
-                <div className="mt-12">
-                  <p className="label">The prize</p>
-                  <p className="mt-3 max-w-[60ch] text-[16px] leading-[1.6] text-ink">{prize.description}</p>
-                </div>
-              ) : null}
-
-              <div className="mt-12">
-                <p className="label">How it is judged</p>
-                <p className="mt-3 max-w-[60ch] text-[16px] leading-[1.6] text-taupe">
-                  When the competition closes, five football experts each mark where they believe the ball sat.
-                  An independent attorney signs off the consensus. The pick closest to that mark wins.
-                </p>
-                <Link href="/judging" className="mt-4 inline-block text-[15px] text-ink underline decoration-1 underline-offset-4">
-                  Read the judging process →
-                </Link>
-              </div>
-
-              <div className="mt-12 pb-12 lg:pb-0">
-                {live ? <PlayResponsibly /> : null}
-                <PaymentTrust className="mt-4" />
-              </div>
-            </div>
-          </div>
+        <section className="pc" aria-label="How it is won">
+          {choice ? (
+            <>
+              <h2 className="ph"><span>Keep it, or</span> <span>take <em className="tabular">{money(cash)}</em></span></h2>
+              <p>If you win, you choose: the prize, or the cash.</p>
+            </>
+          ) : <h2 className="ph"><span>The closest</span> <span>pick wins</span></h2>}
+          <dl>
+            <div><dt>Closes</dt><dd>{closesLong}<small><TimeLeft to={competition.closesAt} />{competition.ticketsSold > 0 ? `, ${competition.ticketsSold.toLocaleString("en-ZA")} ${competition.ticketsSold === 1 ? "ticket" : "tickets"} sold` : ""}</small></dd></div>
+            <div><dt>Judged by</dt><dd>Five independent experts<small>Each one marks where they believe the ball was. An attorney signs off the result. <Link href="/judging">Read how judging works</Link></small></dd></div>
+            <div><dt>Who wins</dt><dd>The closest pick<small>One ticket is one pick on the match photo.</small></dd></div>
+          </dl>
         </section>
+
+        {live ? (
+          <TicketPanel world={world}>
+            <PlayResponsibly />
+            <PaymentTrust />
+          </TicketPanel>
+        ) : (
+          <section className="pt pt--soon" data-world={world}>
+            <h2 className="ph"><span>Tickets open</span> <span>soon</span></h2>
+            <Link href="/free-play" className="wd-go">Try a free go</Link>
+          </section>
+        )}
+
+        {next ? (
+          <Link className="pn" data-world={nextWorld} data-ball={nextWorld} href={`/prizes/${next.prizeSlug}`} aria-label={`Next prize: ${next.prizeName}`}>
+            <span className="pn-tag">Next prize</span>
+            <span className="pn-name" style={{ ["--c" as string]: Math.max(...nextLines.map((l) => l.length), 8) }}>{nextLines.map((l) => <span key={l}>{l}</span>)}</span>
+            <span className="pn-art"><PrizeArt photo={next.photo} alt="" word="" sizes="(min-width: 900px) 58vw, 92vw" /></span>
+          </Link>
+        ) : null}
 
         <Footer />
       </main>
+      {live ? <TicketBar photo={photos[0]} name={name} /> : null}
     </div>
+    </PrizeOrder>
     </PhotoViewerProvider>
   );
 }
