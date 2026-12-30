@@ -136,7 +136,7 @@ export function FindBall({ children, clock }: { children: ReactNode; clock?: Rea
       const n = gl ? (wide ? 38000 : 20000) : wide ? 9000 : 5000, side = gl ? Math.max(W * 0.22, w * 0.1) : 0;
       const gap = Math.sqrt((gl ? ((W + 2 * side) * H + W * H * 0.25) * 0.74 : W * H * 0.8) / (n * 0.866));
       /* the picture ends just behind the headline */
-      const f0 = Math.min(wide ? 0.5 : 0.38, say.offsetTop / H - 0.13), f1 = wide ? 0.26 : 0.22;
+      const f0 = Math.min(wide ? 0.5 : 0.62, say.offsetTop / H - 0.13), f1 = wide ? 0.26 : 0.22;
       const fade = (y: number) => 1 - smooth((y / H - f0) / f1);
       const deep = (u: number, v: number) => depth[Math.min(149, (v * 150) | 0) * 240 + Math.min(239, (u * 240) | 0)];
       const A: number[] = [], B: number[] = [];
@@ -331,7 +331,7 @@ export function FindBall({ children, clock }: { children: ReactNode; clock?: Rea
               <div className="fb-end">
                 {clock}
               {miss === null ? (
-                <div key="ask-side" className="fb-side">
+                <div key="ask-side" className="fb-side fb-ask">
                   <p className="fb-mono">Free go · nothing to pay</p>
                   <p>The ball is gone from this photo. Tap where you think it was.</p>
                   <div className="fb-act"><a className="fb-link" href="#prizes" data-go>Skip to the prizes ↓</a></div>

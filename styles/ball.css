@@ -78,3 +78,7 @@ html[data-theme] .score:not(#_) { font-family: "Edge Score", Archivo, Arial, san
   .hc { padding: 18px 22px 20px; border-radius: 28px; background: var(--blue); } .hc i { color: var(--bone-ink); }
 }
 @media (min-width: 768px) and (min-aspect-ratio: 1/1) and (max-height: 760px) { .fb-end .fb-side .fb-mono { display: none; } .fb-end .fb-act { margin-top: 10px; } }
+/* phones: the photo, the headline and the clock. The headline is the instruction; after a tap only the button is added. */
+@media (max-width: 767.98px) { .fb-ask, .fb-end .fb-side p { display: none; } .fb-end .fb-act { margin-top: 4px; } .fb-end .fb-btn { width: 100%; }
+  .fb-say:has(.fb-swap) { isolation: isolate; } .fb-say:has(.fb-swap)::before { content: ""; position: absolute; z-index: -1; inset: -70px calc(var(--fb-g) * -1) -140px; background: linear-gradient(#0d0d0e00, #0d0d0e 76px); animation: hc-fade 420ms ease both; } @keyframes hc-fade { from { opacity: 0; } }
+}
