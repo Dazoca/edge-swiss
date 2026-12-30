@@ -70,7 +70,7 @@ function program(gl: WebGLRenderingContext) {
  * This is practice on a decorative picture. It never touches a paid competition photo.
  * Without JavaScript, or with reduced motion, it is a hero followed by a prize section.
  */
-export function FindBall({ children }: { children: ReactNode }) {
+export function FindBall({ children, clock }: { children: ReactNode; clock?: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   const [miss, setMiss] = useState<number | null>(null);
 
@@ -328,6 +328,8 @@ export function FindBall({ children }: { children: ReactNode }) {
                   <em>{miss === 0 ? "on the ball" : "from the ball"}</em>
                 </h1>
               )}
+              <div className="fb-end">
+                {clock}
               {miss === null ? (
                 <div key="ask-side" className="fb-side">
                   <p className="fb-mono">Free go · nothing to pay</p>
@@ -341,6 +343,7 @@ export function FindBall({ children }: { children: ReactNode }) {
                   <div className="fb-act"><a className="fb-btn" href="#prizes" data-go>Choose your prize ↓</a></div>
                 </div>
               )}
+              </div>
             </div>
           </div>
           <div className="fb-ball" tabIndex={-1}>{children}</div>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Masthead } from "@/components/raster/Masthead";
 import { Footer } from "@/components/raster/Footer";
 import { OpensSoon } from "@/components/raster/OpensSoon";
+import { HeroClock } from "@/components/home/HeroClock";
 import { FindBall } from "@/components/home/FindBall";
 import { homePrizes } from "@/lib/home-prizes";
 import { PrizeTile } from "@/components/prizes/PrizeTile";
@@ -11,6 +12,7 @@ import { playRows, type PlayRow } from "@/lib/data/rows";
 import { HowCards } from "@/components/how/HowCards";
 import { catalogue } from "@/lib/data";
 import { rand } from "@/lib/utils";
+import { roundName } from "@/lib/account";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { graph, organizationLd, websiteLd, DEFAULT_DESCRIPTION } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -37,6 +39,7 @@ export default async function Home() {
       </div>
     );
   }
+  const closes = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Africa/Johannesburg" }).format(new Date(live.closesAt)).replace(" at ", ", ");
   const liveCount = rows.filter((r) => r.live).length;
   const shown = homePrizes(rows), all = rows.length;
   const from = rand(Math.min(...rows.map((r) => r.priceCents))).replace(".00", "");
@@ -46,7 +49,7 @@ export default async function Home() {
       <JsonLd data={graph(organizationLd(), websiteLd())} />
       <Masthead current="/" />
       {/* {01} Find the ball (practice, free). The ball then opens on the first four prizes. */}
-      <FindBall>
+      <FindBall clock={live.status === "live" ? <HeroClock to={live.closesAt} round={roundName(live.number)} when={closes} /> : null}>
         <div className="fb-shop">
           <div className="fb-head">
             <h2>Choose your prize. <em>Closest pick wins it.</em></h2>
