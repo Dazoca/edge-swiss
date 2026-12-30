@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Edge Swiss — Spot the Ball prize competitions",
-  "short_name": "Edge Swiss",
+  "name": "Edge — Spot the Ball prize competitions",
+  "short_name": "Edge",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

@@ -4,7 +4,7 @@ import { supabaseService } from "@/lib/supabase-server";
 import { KPI_RANGES, daysLeft, loadKpis, parseKpiQuery, pctChange, safeDiv, zar } from "@/lib/admin/kpis";
 import { TrendChart } from "@/components/admin/TrendChart";
 
-export const metadata = { title: "KPIs — Edge Swiss Admin", robots: { index: false } };
+export const metadata = { title: "KPIs — Edge Admin", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 const lab = "font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted";

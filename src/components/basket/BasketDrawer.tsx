@@ -8,6 +8,7 @@ import Link from "next/link";
 import { basket, useBasket, useHydrated, ticketCount } from "@/lib/basket";
 import { useMember } from "@/lib/member";
 import { BasketTicket, DiscountBalls } from "./BasketTicket";
+import { Deals, lastAdded } from "./Deals";
 import { PointsRow, usePointsRedemption } from "./PointsToggle";
 import { pct, priceOrder, type DiscountTier } from "@/lib/discount";
 import { money } from "@/lib/utils";
@@ -115,6 +116,7 @@ export function BasketDrawer({ rows, tiers = [] }: { rows: DrawerRow[]; tiers?: 
             <div className="dw-list">
               <ul className="bk-list">{lines.map(({ slug, row }) => <BasketTicket key={slug} small slug={slug} prizeSlug={row.prizeSlug} name={row.prizeName} photo={row.photo} priceCents={row.priceCents} world={row.world} onLeave={close} />)}</ul>
               <DiscountBalls tiers={tiers} priced={priced} />
+              <Deals rows={rows} tiers={tiers} slug={lastAdded(b.items)} />
             </div>
             <div className="dw-end">
               {member ? <PointsRow afterBulkCents={priced.totalCents} /> : null}

@@ -7,7 +7,7 @@ import { JudgingAdmin } from "@/components/admin/JudgingAdmin";
 import { winnerView } from "@/lib/admin/winners";
 import { WinnerPanel } from "@/components/admin/WinnerPanel";
 
-export const metadata = { title: "Judging — Edge Swiss Admin", robots: { index: false } };
+export const metadata = { title: "Judging — Edge Admin", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 // TODO(auth): admin auth deferred by owner. "Confirm winner" must be owner-only once auth exists.

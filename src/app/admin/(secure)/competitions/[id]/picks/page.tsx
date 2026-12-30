@@ -5,7 +5,7 @@ import { supabaseService } from "@/lib/supabase-server";
 import { parseQuery, picksData, picksPage } from "@/lib/admin/picks";
 import { PicksAdmin } from "@/components/admin/PicksAdmin";
 
-export const metadata = { title: "Player coordinates — Edge Swiss Admin", robots: { index: false } };
+export const metadata = { title: "Player coordinates — Edge Admin", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 // TODO(auth): admin auth deferred by owner. Contains player emails; gate before launch.

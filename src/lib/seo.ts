@@ -5,23 +5,23 @@ import type { Metadata } from "next";
  * domain arrives (e.g. https://www.edgeswiss.co.za); canonicals, OG URLs, robots.txt and the sitemap follow.
  */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://edge-swiss.vercel.app").replace(/\/+$/, "");
-export const SITE_NAME = "Edge Swiss";
+export const SITE_NAME = "Edge";
 export const SITE_TAGLINE = "Spot the Ball prize competitions in South Africa";
 export const DEFAULT_DESCRIPTION =
-  "Spot the ball and win a car, a watch, gold or cash. Edge Swiss runs skill competitions for adults in South Africa, judged by an expert panel. Tickets from R10.";
+  "Spot the ball and win a car, a watch, gold or cash. Edge runs skill competitions for adults in South Africa, judged by an expert panel. Tickets from R10.";
 
 /** Only the production deployment may be indexed; previews and branch URLs are noindex. */
 export const IS_INDEXABLE_ENV = (process.env.VERCEL_ENV ?? "production") === "production";
 
 export const absoluteUrl = (path = "/") => (/^https?:\/\//.test(path) ? path : `${SITE_URL}${path.startsWith("/") ? "" : "/"}${path}`);
 
-/** Metadata for an indexable public page: title (template adds "· Edge Swiss"), description, canonical, OG/Twitter. */
+/** Metadata for an indexable public page: title (template adds "· Edge"), description, canonical, OG/Twitter. */
 export function pageMeta(path: string, title: string, description: string, extra: Metadata = {}): Metadata {
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: `${title} · ${SITE_NAME}`, description, url: path, siteName: SITE_NAME, locale: "en_ZA", type: "website" },
+    openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge · Spot the Ball prize competitions in South Africa" }],  title: `${title} · ${SITE_NAME}`, description, url: path, siteName: SITE_NAME, locale: "en_ZA", type: "website" },
     twitter: { card: "summary_large_image", title: `${title} · ${SITE_NAME}`, description },
     ...extra,
   };

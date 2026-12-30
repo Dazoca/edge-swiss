@@ -6,7 +6,7 @@ import { catalogue } from "@/lib/data";
 import { supabaseService } from "@/lib/supabase-server";
 import { loadKpis, pctChange, parseKpiQuery, sastToday, zar } from "@/lib/admin/kpis";
 
-export const metadata = { title: "Admin — Edge Swiss", robots: { index: false } };
+export const metadata = { title: "Admin — Edge", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 const int = (n: number) => new Intl.NumberFormat("en-ZA").format(n);

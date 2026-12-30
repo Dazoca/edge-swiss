@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description,
     alternates: { canonical: `/prizes/${slug}` },
     openGraph: {
-      title: `${title} · Edge Swiss`,
+      title: `${title} · Edge`,
       description,
       url: `/prizes/${slug}`,
       siteName: SITE_NAME,
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: "website",
       images: [{ url: `/prizes/${slug}/opengraph-image`, width: 1200, height: 630, alt: `${prize.brand} ${prize.model} — ${randShort(prize.rrpCents)} prize` }],
     },
-    twitter: { card: "summary_large_image", title: `${title} · Edge Swiss`, description, images: [`/prizes/${slug}/opengraph-image`] },
+    twitter: { card: "summary_large_image", title: `${title} · Edge`, description, images: [`/prizes/${slug}/opengraph-image`] },
   };
 }
 

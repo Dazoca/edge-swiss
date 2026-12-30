@@ -15,9 +15,9 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Winners",
-  description: "Every published Edge Swiss result: the winning pick, the judges position, the distance in pixels and the full ranking.",
+  description: "Every published Edge result: the winning pick, the judges position, the distance in pixels and the full ranking.",
   alternates: { canonical: "/winners" },
-  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: "Winners · Edge Swiss", description: "Every published Edge Swiss result: the winning pick, the judges position, the distance in pixels and the full ranking.", url: "/winners", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge · Spot the Ball prize competitions in South Africa" }],  title: "Winners · Edge", description: "Every published Edge result: the winning pick, the judges position, the distance in pixels and the full ranking.", url: "/winners", siteName: "Edge", locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
 

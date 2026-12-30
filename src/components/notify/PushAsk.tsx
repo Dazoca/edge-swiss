@@ -53,7 +53,7 @@ export function PushAsk({ quiet }: { quiet: boolean }) {
       <p id="push-ask-title" className="text-[16px] font-semibold">Get notified when results are out?</p>
       {state === "on" ? <p className="mt-1 text-[14px] text-ink-muted">Done. We&apos;ll only send results, the daily challenge and closing reminders.</p>
         : state === "denied" ? <p className="mt-1 text-[14px] text-ink-muted">Notifications are blocked in your browser. You can change this later in Account.</p>
-        : ios ? <p className="mt-1 text-[14px] text-ink-muted">On iPhone, first tap Share → <b>Add to Home Screen</b>, then open Edge Swiss from your home screen and turn notifications on in Account.</p>
+        : ios ? <p className="mt-1 text-[14px] text-ink-muted">On iPhone, first tap Share → <b>Add to Home Screen</b>, then open Edge from your home screen and turn notifications on in Account.</p>
         : <p className="mt-1 text-[14px] text-ink-muted">Results, the daily challenge and closing reminders only. Max one a day. Turn off any time.</p>}
       <div className="mt-3 flex gap-2">
         {state === "ask" && !ios ? <button type="button" onClick={yes} className="inline-flex min-h-[40px] items-center bg-ink px-4 text-[16px] font-medium tracking-[-0.01em] text-bone hover:opacity-90">Yes, notify me</button> : null}

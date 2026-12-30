@@ -26,7 +26,7 @@ export async function GET() {
           <rect x="76" y="36" width="20" height="60" fill="#eafff9" />
           <circle cx="48" cy="48" r="13" fill="#d4ff4a" />
         </svg>
-        <div style={{ marginTop: 28, fontSize: 40, fontWeight: 700, letterSpacing: -1.5 }}>Edge Swiss</div>
+        <div style={{ marginTop: 28, fontSize: 40, fontWeight: 700, letterSpacing: -1.5 }}>Edge</div>
         <div style={{ marginTop: 12, fontSize: 22, letterSpacing: 3, textTransform: "uppercase", color: "#a3a29d" }}>
           Spot the ball
         </div>

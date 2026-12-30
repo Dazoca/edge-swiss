@@ -9,13 +9,13 @@ const LINKS = [
   ["Rules", "/terms"], ["Privacy", "/legal/privacy"], ["Cookies", "/legal/cookies"], ["PAIA", "/legal/paia"],
 ] as const;
 
-/** The end of every page: plain links, then the name as wide as the screen with the ball as the dot of the i. */
+/** The end of every page: plain links, then the name as wide as the screen and the ball. */
 export function Footer() {
   const company = [COMPANY_NAME, COMPANY_REG, ADDRESS].filter((x) => !isPlaceholder(x)).join(", ");
   return (
     <footer className="ft">
       <ul className="ft-links">{LINKS.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
-      <Link href="/" className="ft-name" aria-label="Edge Swiss home"><span aria-hidden="true">Edge Sw<i>ı<u /></i>ss</span></Link>
+      <Link href="/" className="ft-name" aria-label="Edge home"><span aria-hidden="true">Edge<u /></span></Link>
       <div className="ft-small">
         <p>{FOOTER.legal}</p>
         <p>Help: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a><br />© 2026 {company}</p>

@@ -40,7 +40,7 @@ export function NotificationSettings() {
     <div data-testid="notification-settings">
       <Switch label="On this phone or computer" testid="push-toggle" on={push === "on"} onClick={toggle} disabled={busy || push === "loading" || push === "ios" || push === "blocked" || push === "unsupported"}>
         Results, the free photo and closing times. One a day at most, plus results.
-        {push === "ios" ? <b>On iPhone, tap Share, then Add to Home Screen. Open Edge Swiss from there and turn this on.</b> : null}
+        {push === "ios" ? <b>On iPhone, tap Share, then Add to Home Screen. Open Edge from there and turn this on.</b> : null}
         {push === "blocked" ? <b>Your browser is blocking these. Allow notifications for this site first.</b> : null}
         {push === "unsupported" ? <b>This browser cannot show them.</b> : null}
       </Switch>

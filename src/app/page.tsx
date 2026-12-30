@@ -20,11 +20,11 @@ import type { Metadata } from "next";
 const HOME_TITLE = "Spot the Ball prize competitions in South Africa";
 export const metadata: Metadata = {
   // The layout title template does not apply to the same segment, so the suffix is explicit here.
-  title: `${HOME_TITLE} · Edge Swiss`,
+  title: `${HOME_TITLE} · Edge`,
   description: DEFAULT_DESCRIPTION,
   alternates: { canonical: "/" },
-  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: `${HOME_TITLE} · Edge Swiss`, description: DEFAULT_DESCRIPTION, url: "/", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
-  twitter: { card: "summary_large_image", title: `${HOME_TITLE} · Edge Swiss`, description: DEFAULT_DESCRIPTION },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge · Spot the Ball prize competitions in South Africa" }],  title: `${HOME_TITLE} · Edge`, description: DEFAULT_DESCRIPTION, url: "/", siteName: "Edge", locale: "en_ZA", type: "website" },
+  twitter: { card: "summary_large_image", title: `${HOME_TITLE} · Edge`, description: DEFAULT_DESCRIPTION },
 };
 
 export default async function Home() {

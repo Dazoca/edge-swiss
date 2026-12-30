@@ -5,7 +5,7 @@ import { supabaseService } from "@/lib/supabase-server";
 import { judgingView } from "@/lib/admin/judging";
 import { JudgeGame } from "@/components/admin/JudgeGame";
 
-export const metadata = { title: "Judge — Edge Swiss", robots: { index: false } };
+export const metadata = { title: "Judge — Edge", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 // TODO(auth): judges should sign in; for now a judge picks a slot and types their name.

@@ -1,5 +1,5 @@
 /**
- * Edge Swiss voice: earnest, direct, active. Short sentences.
+ * Edge voice: earnest, direct, active. Short sentences.
  * Verbs on buttons, nouns in navigation. No hype, no exclamation marks,
  * no emoji, no betting words. Money as R1,250.00, big numbers as R300,000.
  */
@@ -67,7 +67,7 @@ export const HOW_IT_WORKS = {
   title: "Skill, not luck.",
   turn: "A straight line.",
   lead:
-    "Edge Swiss is a skill competition. The paid competitions have no draw and no random number. Whatever the prize, the winner is the person whose pick lands closest to where the judges say the ball was.",
+    "Edge is a skill competition. The paid competitions have no draw and no random number. Whatever the prize, the winner is the person whose pick lands closest to where the judges say the ball was.",
   tableTitle: "The rules in one table",
 } as const;
 

@@ -1,5 +1,6 @@
 import { playRows, discountTiers } from "@/lib/data/rows";
 import { worldOf } from "@/lib/worlds";
+import { DealBar } from "./Deals";
 import { BasketDrawer, type DrawerRow } from "./BasketDrawer";
 
 /**
@@ -21,5 +22,5 @@ export async function BasketDrawerHost() {
       world: worldOf(rows, r.slug),
     }));
   if (live.length === 0) return null;
-  return <BasketDrawer rows={live} tiers={tiers} />;
+  return <><BasketDrawer rows={live} tiers={tiers} /><DealBar rows={live} tiers={tiers} /></>;
 }

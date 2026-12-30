@@ -5,7 +5,7 @@ import { supabaseService } from "@/lib/supabase-server";
 import { userDetail } from "@/lib/admin/users";
 import { UserActions } from "@/components/admin/UserActions";
 
-export const metadata = { title: "User — Edge Swiss Admin", robots: { index: false } };
+export const metadata = { title: "User — Edge Admin", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 const fmt = (s: string | null | undefined, time = false) =>

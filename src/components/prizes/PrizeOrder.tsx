@@ -4,6 +4,7 @@ import { Roll } from "@/components/motion/Roll";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { basket, useBasket, useHydrated } from "@/lib/basket";
+import { added } from "@/components/basket/Deals";
 import { openBasketDrawer } from "@/components/basket/BasketDrawer";
 import { activeTiers, pct, priceOrder, type DiscountTier } from "@/lib/discount";
 import type { World } from "@/lib/worlds";
@@ -37,7 +38,7 @@ export function TicketStep() {
 export function TicketButton() {
   const { slug, priceCents, tiers, qty } = useOrder();
   return (
-    <button type="button" className="wd-go" onClick={() => { basket.add(slug, qty); openBasketDrawer(); }}>
+    <button type="button" className="wd-go" onClick={() => { basket.add(slug, qty); added(slug); openBasketDrawer(); }}>
       {`Add ${tickets(qty)}, `}<Roll value={money(priceOrder(tiers, qty, qty * priceCents).totalCents)} />
     </button>
   );

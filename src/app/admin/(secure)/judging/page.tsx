@@ -3,7 +3,7 @@ import Link from "next/link";
 import { supabaseService } from "@/lib/supabase-server";
 import { JUDGING_STATUSES } from "@/lib/admin/judging";
 
-export const metadata = { title: "Judging — Edge Swiss Admin", robots: { index: false } };
+export const metadata = { title: "Judging — Edge Admin", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 // Admin only: gated by middleware.ts and requireAdmin() / the (secure) layout.

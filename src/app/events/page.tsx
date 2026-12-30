@@ -9,14 +9,14 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Events",
-  description: "What is happening on Edge Swiss right now — entries, daily challenge results and ticket milestones, as they land.",
+  description: "What is happening on Edge right now — entries, daily challenge results and ticket milestones, as they land.",
   alternates: { canonical: "/events" },
   openGraph: {
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],
-    title: "Events · Edge Swiss",
-    description: "What is happening on Edge Swiss right now — entries, daily challenge results and ticket milestones, as they land.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge · Spot the Ball prize competitions in South Africa" }],
+    title: "Events · Edge",
+    description: "What is happening on Edge right now — entries, daily challenge results and ticket milestones, as they land.",
     url: "/events",
-    siteName: "Edge Swiss",
+    siteName: "Edge",
     locale: "en_ZA",
     type: "website",
   },

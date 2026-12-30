@@ -170,7 +170,7 @@ function ThemePanel({ theme }: { theme: (typeof themeBlocks)[number] }) {
 
       <div className="mt-12 grid gap-6 md:grid-cols-[auto_1fr]">
         <div className="h-64">
-          <VerticalType>Edge Swiss</VerticalType>
+          <VerticalType>Edge</VerticalType>
         </div>
         <div>
           <Ticker
@@ -188,7 +188,7 @@ function ThemePanel({ theme }: { theme: (typeof themeBlocks)[number] }) {
       <div className="mt-12 flex items-center gap-4">
         <Logo className="h-12 w-12 text-ink" />
         <span className="font-display text-[28px] font-semibold tracking-[-0.05em]">
-          Edge Swiss
+          Edge
         </span>
       </div>
 
@@ -222,7 +222,7 @@ export default function DesignPage() {
             <span className="block text-ink-faint">two themes</span>
           </h1>
           <p className="mt-6 max-w-[62ch] text-[16px] leading-6 text-ink-muted">
-            Every component in the Edge Swiss set, rendered on paper and on graphite.
+            Every component in the Edge set, rendered on paper and on graphite.
             Tokens come from <code>styles/tokens.css</code>; the map into Tailwind
             lives in <code>src/app/globals.css</code>.
           </p>

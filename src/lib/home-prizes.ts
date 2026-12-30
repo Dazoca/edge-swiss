@@ -14,4 +14,4 @@ export function leadFirst(rows: PlayRow[]): PlayRow[] {
   return [...rows].sort((a, b) => rank(a) - rank(b));
 }
 export const homePrizes = (rows: PlayRow[]) => rows.filter((r) => r.live).slice(0, LEAD.length);
-export const shortName = (r: PlayRow) => SHORT[r.prizeSlug] ?? r.prizeName;
+export const shortName = (r: { prizeSlug: string; prizeName: string }) => SHORT[r.prizeSlug] ?? r.prizeName;

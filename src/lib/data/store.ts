@@ -176,7 +176,7 @@ export const PRIZES: Prize[] = [
   // ── Cash ──────────────────────────────────────────────────────────
   {
     slug: "cash-r100k",
-    brand: "Edge Swiss",
+    brand: "Edge",
     model: "R100,000 Cash",
     bodyType: "Cash prize",
     category: "cash",

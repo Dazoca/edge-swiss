@@ -3,7 +3,7 @@ import Link from "next/link";
 import { supabaseService } from "@/lib/supabase-server";
 import { USER_PAGE_SIZES, listUsers, parseUserQuery, userQueryString, type UserQuery } from "@/lib/admin/users";
 
-export const metadata = { title: "Users — Edge Swiss Admin", robots: { index: false } };
+export const metadata = { title: "Users — Edge Admin", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 const fmt = (s: string) => new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "Africa/Johannesburg" }).format(new Date(s));

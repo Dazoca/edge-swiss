@@ -3,7 +3,7 @@ export function Logo({ className, duotone = true }: { className?: string; duoton
   return (
     <svg
       viewBox="0 0 96 96"
-      aria-label="Edge Swiss"
+      aria-label="Edge"
       className={className}
       role="img"
     >

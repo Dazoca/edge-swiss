@@ -4,7 +4,7 @@ import { supabaseService } from "@/lib/supabase-server";
 import { fromDb } from "@/lib/rewards";
 import { RewardsAdmin } from "@/components/admin/RewardsAdmin";
 
-export const metadata = { title: "Rewards — Edge Swiss Admin", robots: { index: false } };
+export const metadata = { title: "Rewards — Edge Admin", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 // TODO(auth): admin auth deferred by owner (same as the rest of /admin). Gate before launch.

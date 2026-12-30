@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
   if (admin instanceof Response) return admin;
   if (!pushConfigured()) return NextResponse.json({ error: "Push not configured (VAPID keys missing)" }, { status: 500 });
   const db = supabaseService();
-  const r = await notifyUsers(db, [admin.id], "test", String(Date.now()), { title: "Edge Swiss test notification", body: "Push is working on this device.", url: "/admin" });
+  const r = await notifyUsers(db, [admin.id], "test", String(Date.now()), { title: "Edge test notification", body: "Push is working on this device.", url: "/admin" });
   if (r.noSubscription) return NextResponse.json({ error: "No push subscription for your account. Turn on notifications in /account on this device first.", ...r }, { status: 409 });
   return NextResponse.json({ ok: r.sent > 0, ...r });
 }

@@ -24,7 +24,7 @@ const gsc = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Edge Swiss · Spot the Ball prize competitions in South Africa",
+    default: "Edge · Spot the Ball prize competitions in South Africa",
     template: `%s · ${SITE_NAME}`,
   },
   description: DEFAULT_DESCRIPTION,
@@ -32,17 +32,17 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Edge Swiss · Spot the Ball prize competitions",
+    title: "Edge · Spot the Ball prize competitions",
     description: DEFAULT_DESCRIPTION,
     url: "/",
     siteName: SITE_NAME,
     locale: "en_ZA",
     type: "website",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge · Spot the Ball prize competitions in South Africa" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Edge Swiss · Spot the Ball prize competitions",
+    title: "Edge · Spot the Ball prize competitions",
     description: DEFAULT_DESCRIPTION,
     creator: "@edgeswiss",
     images: ["/opengraph-image"],
@@ -54,14 +54,14 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Edge Swiss",
+    title: "Edge",
   },
   formatDetection: { telephone: false },
   other: {
     "mobile-web-app-capable": "yes",
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "black-translucent",
-    "apple-mobile-web-app-title": "Edge Swiss",
+    "apple-mobile-web-app-title": "Edge",
   },
 };
 

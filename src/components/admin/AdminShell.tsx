@@ -25,7 +25,7 @@ export function AdminShell({ section, children }: { section: AdminSection; child
       <div className="edge-admin__grid">
         <aside className="edge-admin__side">
           <div className="edge-admin__brand">
-            <Link href="/admin" className="edge-admin__logo">Edge Swiss</Link>
+            <Link href="/admin" className="edge-admin__logo">Edge</Link>
             <span className="edge-admin__tag">Back office</span>
           </div>
           <nav aria-label="Admin sections" className="edge-admin__nav">

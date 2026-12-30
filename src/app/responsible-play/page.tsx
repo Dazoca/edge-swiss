@@ -4,15 +4,15 @@ import { SUPPORT_EMAIL, HELPLINE } from "@/lib/site-config";
 
 export const metadata = {
   title: "Responsible play",
-  description: "Edge Swiss is for adults aged 18 and over in South Africa. Set spending limits, take breaks, self-exclude, or call the free 0800 006 008 helpline.",
+  description: "Edge is for adults aged 18 and over in South Africa. Set spending limits, take breaks, self-exclude, or call the free 0800 006 008 helpline.",
   alternates: { canonical: "/responsible-play" },
-  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }],  title: "Responsible play · Edge Swiss", description: "Edge Swiss is for adults aged 18 and over in South Africa. Set limits, take breaks and get help.", url: "/responsible-play", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge · Spot the Ball prize competitions in South Africa" }],  title: "Responsible play · Edge", description: "Edge is for adults aged 18 and over in South Africa. Set limits, take breaks and get help.", url: "/responsible-play", siteName: "Edge", locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
 
 export default function ResponsiblePlayPage() {
   return (
-    <TextPage current="/responsible-play" label="Responsible play" title="Play for fun. Spend what you can afford." lead="Edge Swiss is a competition of skill, not luck. But a ticket still costs money, so keep it a game.">
+    <TextPage current="/responsible-play" label="Responsible play" title="Play for fun. Spend what you can afford." lead="Edge is a competition of skill, not luck. But a ticket still costs money, so keep it a game.">
       <h2>18+ only</h2>
       <p>You must be 18 or older and live in South Africa to enter. Under-18s are not allowed to play. We check ID before any prize is handed over, and we void entries from anyone under 18.</p>
 
@@ -31,7 +31,7 @@ export default function ResponsiblePlayPage() {
       <ul>
         <li>set a monthly spending limit,</li>
         <li>pause your account for a set time, or</li>
-        <li>exclude yourself from Edge Swiss. We will close your account and stop all marketing to you.</li>
+        <li>exclude yourself from Edge. We will close your account and stop all marketing to you.</li>
       </ul>
       <p>We act on these requests within two working days.</p>
 
@@ -42,7 +42,7 @@ export default function ResponsiblePlayPage() {
         <a href={HELPLINE.url} rel="noopener noreferrer" target="_blank">responsiblegambling.org.za</a>, which is run with the South African Responsible Gambling Foundation.
       </p>
       <p>
-        Questions about how Edge Swiss works? See <Link href="/help">Help</Link> or the <Link href="/terms">rules</Link>.
+        Questions about how Edge works? See <Link href="/help">Help</Link> or the <Link href="/terms">rules</Link>.
       </p>
     </TextPage>
   );

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { basket, useBasket, useHydrated } from "@/lib/basket";
+import { added } from "@/components/basket/Deals";
 import { flyTicket } from "@/lib/fly";
 import type { PlayRow } from "@/lib/data/rows";
 import { rand } from "@/lib/utils";
@@ -16,7 +17,7 @@ export function AddBar({ row, name }: { row: PlayRow; name: string }) {
     box.current?.querySelector<HTMLElement>(`[data-k="${focus.current}"]`)?.focus({ preventScroll: true });
     focus.current = "";
   }, [n]);
-  const add = (e: React.MouseEvent<HTMLButtonElement>) => { if (!n) focus.current = "+"; flyTicket(e.currentTarget); basket.add(row.slug); };
+  const add = (e: React.MouseEvent<HTMLButtonElement>) => { if (!n) focus.current = "+"; flyTicket(e.currentTarget); basket.add(row.slug); added(row.slug); };
   const less = () => { if (n === 1) focus.current = "add"; basket.setQty(row.slug, n - 1); };
   return (
     <div ref={box} className="kd-buy">

@@ -203,7 +203,7 @@ function Invite({ r, span }: { r: MyRewards; span: number }) {
   return (
     <Card span={span} tone="aq" title="Invite a friend" note={`You get ${count(r.settings.referralReferrerPoints)} points and they get ${count(r.settings.referralReferredPoints)}, after their first paid order.`}>
       <p className="ax-code">{r.referral.code}</p>
-      <div className="ax-rw ax-sp"><button type="button" className="ax-btn" onClick={copy}>{done || "Copy the link"}</button>{share ? <button type="button" className="ax-lk" onClick={() => void navigator.share({ title: "Edge Swiss", text: `Spot the ball on Edge Swiss. We both get points with my code, ${r.referral.code}.`, url: link() }).catch(() => null)}>Share</button> : null}{n ? <span><b>{count(n)}</b> {n === 1 ? "friend" : "friends"} joined</span> : null}</div>
+      <div className="ax-rw ax-sp"><button type="button" className="ax-btn" onClick={copy}>{done || "Copy the link"}</button>{share ? <button type="button" className="ax-lk" onClick={() => void navigator.share({ title: "Edge", text: `Spot the ball on Edge. We both get points with my code, ${r.referral.code}.`, url: link() }).catch(() => null)}>Share</button> : null}{n ? <span><b>{count(n)}</b> {n === 1 ? "friend" : "friends"} joined</span> : null}</div>
       <span className="sr-only" role="status">{done ? "Link copied" : ""}</span>
     </Card>
   );

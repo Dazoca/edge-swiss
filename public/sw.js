@@ -1,5 +1,5 @@
-/* Edge Swiss service worker: web push + an offline app shell + cached prize imagery. */
-const VERSION = "edge-swiss-v4";
+/* Edge service worker: web push + an offline app shell + cached prize imagery. */
+const VERSION = "edge-swiss-v5";
 const SHELL_URLS = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 /* Prize photos are cached at runtime (they are heavy, so we never precache them). */
@@ -108,7 +108,7 @@ self.addEventListener("fetch", (e) => {
 self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data ? e.data.text() : "" }; }
-  const title = d.title || "Edge Swiss";
+  const title = d.title || "Edge";
   e.waitUntil(self.registration.showNotification(title, {
     body: d.body || "",
     icon: d.icon || "/icon-192.png",

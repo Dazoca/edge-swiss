@@ -25,7 +25,7 @@ export async function Masthead({ current }: { current?: string }) {
       <MastheadScroll />
       {/* Phone: logo left, basket and menu right. */}
       <div className="page flex h-[56px] items-center justify-between gap-x-2 md:hidden">
-        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Edge Swiss home">
+        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Edge home">
           <Logo className="edge-logo h-6 w-6 shrink-0" />
         </Link>
         <div className="flex items-center gap-2">
@@ -36,7 +36,7 @@ export async function Masthead({ current }: { current?: string }) {
 
       {/* Desktop: one pill, left aligned under the logo, a few px off the top. */}
       <div className="page relative hidden md:flex md:items-center md:gap-5 md:py-3">
-        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Edge Swiss home">
+        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Edge home">
           <Logo className="edge-logo h-8 w-8 shrink-0" />
         </Link>
 

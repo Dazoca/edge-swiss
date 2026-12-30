@@ -29,7 +29,7 @@ export function Wipe() {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       if ((e.target as Element).closest?.("button")) return;
-      const a = (e.target as Element).closest?.<HTMLAnchorElement>("a[data-ball], .tb a, .mn a, .ft a, header nav a, header a[aria-label='Edge Swiss home']"), o = el.current, href = a?.getAttribute("href");
+      const a = (e.target as Element).closest?.<HTMLAnchorElement>("a[data-ball], .tb a, .mn a, .ft a, header nav a, header a[aria-label='Edge home']"), o = el.current, href = a?.getAttribute("href");
       const main = !!a && !a.dataset.ball;
       if (main && (!href?.startsWith("/") || /^\/(play|cart|checkout)/.test(href) || a?.target)) return;
       if (!a || !o || !href || busy.current || href === window.location.pathname) return;

@@ -8,13 +8,13 @@ import { OpensSoon } from "@/components/raster/OpensSoon";
 import { playRows } from "@/lib/data/rows";
 import { catalogue } from "@/lib/data";
 
-const description = "Every Edge Swiss prize in one list. Filter by ticket price or type, pick the prize you want, then mark where the ball was. Closest pick wins.";
+const description = "Every Edge prize in one list. Filter by ticket price or type, pick the prize you want, then mark where the ball was. Closest pick wins.";
 
 export const metadata: Metadata = {
   title: "Prizes",
   description,
   alternates: { canonical: "/prizes" },
-  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }], title: "Prizes · Edge Swiss", description, url: "/prizes", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge · Spot the Ball prize competitions in South Africa" }], title: "Prizes · Edge", description, url: "/prizes", siteName: "Edge", locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
 

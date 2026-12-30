@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Free play",
   description,
   alternates: { canonical: "/free-play" },
-  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge Swiss · Spot the Ball prize competitions in South Africa" }], title: "Free play · Edge Swiss", description, url: "/free-play", siteName: "Edge Swiss", locale: "en_ZA", type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Edge · Spot the Ball prize competitions in South Africa" }], title: "Free play · Edge", description, url: "/free-play", siteName: "Edge", locale: "en_ZA", type: "website" },
   twitter: { card: "summary_large_image" },
 };
 

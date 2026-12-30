@@ -88,7 +88,7 @@ export function InstallPrompt() {
       data-testid="install-ask"
       className="fixed bottom-4 left-1/2 z-[70] w-[calc(100%-2rem)] max-w-[380px] -translate-x-1/2 border border-ink bg-paper p-4 shadow-[6px_6px_0_0_rgba(0,0,0,0.9)] md:left-auto md:right-4 md:translate-x-0"
     >
-      <p id="install-ask-title" className="text-[16px] font-semibold">Add Edge Swiss to your home screen?</p>
+      <p id="install-ask-title" className="text-[16px] font-semibold">Add Edge to your home screen?</p>
       {ios ? (
         <p className="mt-1 text-[14px] text-ink-muted">
           Tap <b>Share</b> then <b>Add to Home Screen</b>. It opens full screen and notifies you when results are out.

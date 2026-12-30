@@ -3,7 +3,7 @@ export type ShareResult = { distance: number; title: string; free?: boolean };
 const W = 1080, H = 1350, SCORE = '"Edge Score", Archivo, Arial, sans-serif', TEXT = "Archivo, Arial, sans-serif";
 
 /** The words that go with the picture. Plain facts only: how far the pick was, never a win or a chance of one. */
-export const shareText = (r: ShareResult) => `My pick was ${r.distance.toFixed(1)} px from the ball on Edge Swiss${r.free ? ", on a free go" : ""}.`;
+export const shareText = (r: ShareResult) => `My pick was ${r.distance.toFixed(1)} px from the ball on Edge${r.free ? ", on a free go" : ""}.`;
 
 /** Draws the result as a picture for WhatsApp or Instagram. It shows the distance, never the match photo or where the ball was. */
 export async function drawCard(r: ShareResult): Promise<Blob | null> {
@@ -31,7 +31,7 @@ export async function drawCard(r: ShareResult): Promise<Blob | null> {
   k.font = `700 40px ${TEXT}`; k.fillText(r.title, 76, 110);
   /* logo and small print */
   k.save(); k.translate(76, 1150); k.scale(1.05, 1.05); for (const [x, y, w, h] of [[0, 0, 60, 20], [0, 0, 20, 60], [36, 76, 60, 20], [76, 36, 20, 60]]) k.fillRect(x, y, w, h); k.beginPath(); k.arc(48, 48, 12, 0, 7); k.fillStyle = near ? "#0d0d0e" : "#d4ff4a"; k.fill(); k.restore();
-  k.fillStyle = ink; k.font = `800 56px ${TEXT}`; k.fillText("Edge Swiss", 212, 1196); k.font = `600 32px ${TEXT}`; k.fillText("Where was the ball? edge-swiss.vercel.app", 214, 1246);
+  k.fillStyle = ink; k.font = `800 56px ${TEXT}`; k.fillText("Edge", 212, 1196); k.font = `600 32px ${TEXT}`; k.fillText("Where was the ball? edge-swiss.vercel.app", 214, 1246);
   k.font = `500 26px ${TEXT}`; k.fillText("18+ only. South African residents. Play responsibly.", 76, 1310);
   return new Promise((res) => c.toBlob(res, "image/png"));
 }

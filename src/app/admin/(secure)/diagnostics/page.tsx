@@ -3,7 +3,7 @@ import Link from "next/link";
 import { supabaseService } from "@/lib/supabase-server";
 import { runDiagnostics, type DiagCheck } from "@/lib/admin/diagnostics";
 
-export const metadata = { title: "Diagnostics — Edge Swiss Admin", robots: { index: false } };
+export const metadata = { title: "Diagnostics — Edge Admin", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 const lab = "font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted";

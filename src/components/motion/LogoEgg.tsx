@@ -10,7 +10,7 @@ import { useEffect } from "react";
 export function LogoEgg() {
   useEffect(() => {
     // There are two logo links (phone and desktop, one hidden by CSS): bind both.
-    const links = Array.from(document.querySelectorAll<HTMLElement>("header a[aria-label='Edge Swiss home']"));
+    const links = Array.from(document.querySelectorAll<HTMLElement>("header a[aria-label='Edge home']"));
     if (!links.length) return;
     let taps: number[] = [];
     let timer = 0;

@@ -12,9 +12,9 @@ export async function PlayShell({ focus, stage }: { focus?: string; stage?: "pla
       {/* A slim header for the screens around the game (sign in, no ticket, check and pay). The game covers it. */}
       <header className="page sticky top-0 z-40 border-b border-rule bg-bone md:hidden">
         <div className="flex h-14 items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-3" aria-label="Edge Swiss home">
+          <Link href="/" className="flex items-center gap-3" aria-label="Edge home">
             <Logo className="h-6 w-6 text-ink" />
-            <span className="hidden whitespace-nowrap sm:inline font-display text-[20px] font-semibold tracking-[-0.04em]">Edge Swiss</span>
+            <span className="hidden whitespace-nowrap sm:inline font-display text-[20px] font-semibold tracking-[-0.04em]">Edge</span>
           </Link>
           <div className="flex items-center gap-2">
             <Link href="/prizes" className="mr-2 hidden text-[15px] text-taupe transition-colors hover:text-ink sm:inline">Prizes</Link>

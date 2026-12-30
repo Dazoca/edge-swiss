@@ -10,7 +10,7 @@ import { useEffect } from "react";
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     // Keep the error visible in the console for debugging, but stop it from bubbling.
-    console.error("Edge Swiss client error:", error);
+    console.error("Edge client error:", error);
   }, [error]);
 
   return (

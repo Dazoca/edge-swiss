@@ -4,7 +4,7 @@
  * isPlaceholder() keeps them visibly marked on the site until then.
  */
 export const SUPPORT_EMAIL = "support@edgeswiss.co.za";
-export const COMPANY_NAME = "Edge Swiss";
+export const COMPANY_NAME = "Edge";
 export const COMPANY_REG = "[Reg. no. pending]";
 export const ADDRESS = "[Address pending]";
 
