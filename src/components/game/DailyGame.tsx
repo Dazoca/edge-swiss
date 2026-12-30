@@ -78,7 +78,7 @@ export function DailyGame() {
           <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-ink-muted" data-daily-streak>Streak {game?.dailyStreak ?? 0} {game?.dailyStreak === 1 ? "day" : "days"}</p>
         </div>
         {reveal ? (
-          <div className="field-ink p-4 md:p-8">
+          <div className="fp-result">
             <ResultReveal key={fresh ? "fresh" : "seen"} data={reveal} />
             <p className="mt-5 font-mono text-[12px] uppercase tracking-[0.06em] text-ink-muted">One pick a day. A new photo at midnight (SAST).</p>
           </div>
@@ -109,6 +109,6 @@ export function DailyGame() {
 function toReveal(t: Today, pick: Pt, r: { jx: number; jy: number; distance: number; accuracy: number; points: number }): RevealData {
   return {
     image: gameImageUrl(t.image), w: t.w, h: t.h, pick, centre: { x: Number(r.jx), y: Number(r.jy) },
-    distance: Number(r.distance), accuracy: Number(r.accuracy), points: r.points > 0 ? r.points : null, label: `Daily challenge · ${t.day}`,
+    distance: Number(r.distance), accuracy: Number(r.accuracy), points: r.points > 0 ? r.points : null, label: "Photo of the day", free: true,
   };
 }

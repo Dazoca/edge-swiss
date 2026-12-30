@@ -1,5 +1,6 @@
 "use client";
 
+import { Roll } from "@/components/motion/Roll";
 import { useEffect } from "react";
 import Link from "next/link";
 import { TextLink } from "@/components/raster/Button";
@@ -61,7 +62,7 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
 
           <aside className="bk-sum">
             <p>To pay</p>
-            <b className="bk-total tabular">{money(payable)}</b>
+            <b className="bk-total score"><Roll value={money(payable)} /></b>
             <SumRows priced={priced} />
             {member ? <PointsRow afterBulkCents={total} className="mt-2 border-t border-rule pt-2" /> : null}
             <Link href={href} className="fb-btn bk-go">{go}</Link>
@@ -70,7 +71,7 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
             <PaymentTrust className="mt-8" />
             <PlayResponsibly className="mt-3" />
           </aside>
-          <div className="stick"><b className="tabular">{money(payable)}</b><Link href={href} className="fb-btn">{go}</Link></div>
+          <div className="stick"><b className="tabular"><Roll value={money(payable)} /></b><Link href={href} className="fb-btn">{go}</Link></div>
         </div>
       )}
     </main>

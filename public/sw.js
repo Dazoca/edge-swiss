@@ -1,5 +1,5 @@
 /* Edge Swiss service worker: web push + an offline app shell + cached prize imagery. */
-const VERSION = "edge-swiss-v3";
+const VERSION = "edge-swiss-v4";
 const SHELL_URLS = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 /* Prize photos are cached at runtime (they are heavy, so we never precache them). */

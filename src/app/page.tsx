@@ -62,7 +62,7 @@ export default async function Home() {
           {shown[4] ? tile(shown[4], shown[5] ? "wide" : "wide kd-9") : null}
           {shown[3] ? <div className="kd-phone">{tile(shown[3], "tall pl")}</div> : null}
           {shown[5] ? tile(shown[5], "std pr") : null}
-          <Link href="/prizes" className="kd-all" data-ball="night" aria-label={`See all ${all} prizes`}><span><b className="tabular">{all}</b>See all prizes</span></Link>
+          <Link href="/prizes" className="kd-all" data-ball="night" aria-label={`See all ${all} prizes`}><span><b className="score">{all}</b>See all prizes</span></Link>
         </div>
       </section>
 

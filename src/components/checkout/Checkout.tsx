@@ -1,5 +1,6 @@
 "use client";
 
+import { Roll } from "@/components/motion/Roll";
 import Link from "next/link";
 import { useState } from "react";
 import { SumRows } from "@/components/basket/BasketTicket";
@@ -50,7 +51,7 @@ export function Checkout({ lines, priced, totalCents, left, busy, error, onPlay,
         </div>
         <div className="bk-sum">
           <p>To pay</p>
-          <b className="bk-total tabular">{money(totalCents)}</b>
+          <b className="bk-total score"><Roll value={money(totalCents)} /></b>
           <SumRows priced={priced} />
           <PointsRow afterBulkCents={priced.totalCents} className="mt-2 border-t border-rule pt-2" />
           <h2 className="co-h" id="co-how">How do you want to pay?</h2>
@@ -64,7 +65,7 @@ export function Checkout({ lines, priced, totalCents, left, busy, error, onPlay,
           <PaymentTrust className="mt-8" />
           <PlayResponsibly className="mt-3" />
         </div>
-        <div className="stick"><b className="tabular">{money(totalCents)}</b><button type="button" className="fb-btn" disabled={off} onClick={onPay}>{busy ? "Starting payment" : left ? `${picksLeft} left to place` : agree ? "Pay now" : "Tick the box to pay"}</button></div>
+        <div className="stick"><b className="tabular"><Roll value={money(totalCents)} /></b><button type="button" className="fb-btn" disabled={off} onClick={onPay}>{busy ? "Starting payment" : left ? `${picksLeft} left to place` : agree ? "Pay now" : "Tick the box to pay"}</button></div>
       </div>
     </div>
   );

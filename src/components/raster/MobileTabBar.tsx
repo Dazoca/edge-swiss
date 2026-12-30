@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useBasket, ticketCount } from "@/lib/basket";
@@ -26,6 +27,16 @@ export function MobileTabBar() {
     { label: "Account", href: "/account", active: pathname.startsWith("/account") || pathname.startsWith("/join") },
   ];
 
+  /* the ball sits under the tab you are on, and hops when you change */
+  const ball = useRef<HTMLElement>(null), was = useRef(-1), now = tabs.findIndex((t) => t.active);
+  useEffect(() => {
+    const el = ball.current, from = was.current;
+    was.current = now;
+    if (!el || from < 0 || now < 0 || from === now || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const w = el.parentElement!.clientWidth / 5, d = (from - now) * w;
+    el.animate([{ transform: `translate(${d}px, 0)` }, { transform: `translate(${d / 2}px, -${Math.min(34, 16 + Math.abs(d) / 12)}px)`, offset: 0.5 }, { transform: "translate(0, 0) scale(1.35, .7)", offset: 0.86 }, { transform: "translate(0, 0)" }], { duration: 460, easing: "cubic-bezier(.45,.05,.4,1)" });
+  }, [now]);
+
   // Hidden on the game screen, in checkout, and on a prize page (the sticky action bar replaces it).
   if (pathname.startsWith("/play/") || pathname.startsWith("/checkout") || /^\/prizes\/[^/]+/.test(pathname)) return null;
 
@@ -41,6 +52,7 @@ export function MobileTabBar() {
             </Link>
           </li>
         ))}
+        {now >= 0 ? <i ref={ball} className="tb-ball" aria-hidden="true" style={{ left: `${(now + 0.5) * 20}%` }} /> : null}
       </ul>
     </nav>
   );

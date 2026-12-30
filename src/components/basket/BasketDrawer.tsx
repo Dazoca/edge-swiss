@@ -1,5 +1,6 @@
 "use client";
 
+import { Roll } from "@/components/motion/Roll";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
@@ -117,7 +118,7 @@ export function BasketDrawer({ rows, tiers = [] }: { rows: DrawerRow[]; tiers?: 
             </div>
             <div className="dw-end">
               {member ? <PointsRow afterBulkCents={priced.totalCents} /> : null}
-              <div className="dw-sum"><span>{`${tickets} ${tickets === 1 ? "ticket" : "tickets"}`}{priced.tier ? `, ${pct(priced.tier.percent)} off` : ""}</span><b className="tabular">{money(payable)}</b></div>
+              <div className="dw-sum"><span>{`${tickets} ${tickets === 1 ? "ticket" : "tickets"}`}{priced.tier ? `, ${pct(priced.tier.percent)} off` : ""}</span><b className="score"><Roll value={money(payable)} /></b></div>
               <button type="button" className="fb-btn" onClick={goPlay}>{!left ? "Check and pay" : left < tickets ? `Place ${left} more ${left === 1 ? "pick" : "picks"}` : "Place your picks"}</button>
               {needsAccount ? <p>{CART.needAccount}</p> : null}
               <Link href="/cart" className="fb-link" onClick={close}>See the full basket</Link>

@@ -590,17 +590,12 @@ html.js .edge-pitch[data-in="true"] .edge-pitch__late { opacity: 1; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html.edge-cur, html.edge-cur * { cursor: none !important; }
   .edge-cursor { display: block; position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 2147483647; pointer-events: none; will-change: transform; }
-  .edge-cursor i { position: absolute; left: -4px; top: -4px; width: 9px; height: 9px; background: var(--heat); box-shadow: 0 0 0 1px #0a0a0a; transition: left 140ms var(--ease), top 140ms var(--ease), width 140ms var(--ease), height 140ms var(--ease), opacity 100ms linear; }
-  .edge-cursor i::after { content: "↗"; position: absolute; left: 6px; bottom: 2px; color: var(--heat); -webkit-text-stroke: 0.5px #0a0a0a; font: 500 22px/1 var(--font-sans, Inter, sans-serif); opacity: 0; transition: opacity 100ms linear; }
+  .edge-cursor i { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: #d4ff4a; border: 2px solid #0d0d0e; transition: left 180ms cubic-bezier(.2,1.5,.4,1), top 180ms cubic-bezier(.2,1.5,.4,1), width 180ms cubic-bezier(.2,1.5,.4,1), height 180ms cubic-bezier(.2,1.5,.4,1), background-color 120ms, border-radius 120ms, opacity 100ms; }
   .edge-cursor[data-mode="off"] i { opacity: 0; }
-  .edge-cursor[data-mode="link"] i { left: -2px; top: -2px; width: 5px; height: 5px; }
-  .edge-cursor[data-mode="link"] i::after { opacity: 1; }
-  .edge-cursor[data-mode="text"] i { left: 0; top: -11px; width: 1px; height: 23px; }
-  .edge-cursor[data-mode="cross"] i {
-    left: -15px; top: -15px; width: 31px; height: 31px;
-    background: linear-gradient(#fff, #fff) center / 100% 1px no-repeat, linear-gradient(#fff, #fff) center / 1px 100% no-repeat;
-  }
-  .edge-cursor[data-down="true"] i { opacity: 0.5; }
+  .edge-cursor[data-mode="link"] i { left: -19px; top: -19px; width: 38px; height: 38px; border: 4px solid #d4ff4a; background: transparent; box-shadow: 0 0 0 2px #0d0d0e, inset 0 0 0 2px #0d0d0e; }
+  .edge-cursor[data-mode="text"] i { left: -2px; top: -13px; width: 5px; height: 26px; border-width: 1px; border-radius: 3px; }
+  .edge-cursor[data-down="true"] i { scale: 1.2 .72; }
+  html.edge-cur.edge-cur-own, html.edge-cur.edge-cur-own * { cursor: revert !important; }
 }
 
 /* Page wipe */
@@ -3680,7 +3675,7 @@ html body header[data-masthead][data-hero] .edge-basket-pill { border-color: var
 html body header[data-masthead]:not(#_) { background: #0d0d0e !important; border-bottom: 1px solid #2b2b2e !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 html body header[data-masthead]:not(#_) :is(a, .edge-account-pill, [data-account-link]) { color: #eafff9 !important; opacity: 1 !important; }
 html body header[data-masthead]:not(#_) .edge-logo rect:not(:nth-child(5)) { fill: #eafff9 !important; }
-html body header[data-masthead]:not(#_) .edge-logo rect:nth-child(5) { fill: #1ff0c8 !important; }
+html body header[data-masthead]:not(#_) .edge-logo circle { fill: #d4ff4a !important; }
 html body header[data-masthead]:not(#_) .edge-navpill { background: transparent !important; border-color: rgba(234, 255, 249, .24) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 html body header[data-masthead]:not(#_) .edge-account-pill { background: transparent !important; border-color: rgba(234, 255, 249, .45) !important; }
 html body header[data-masthead]:not(#_) .edge-basket-pill { background: #1ff0c8 !important; border-color: #1ff0c8 !important; color: #0d0d0e !important; font-weight: 700; }

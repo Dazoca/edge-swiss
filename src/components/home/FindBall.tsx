@@ -324,7 +324,7 @@ export function FindBall({ children }: { children: ReactNode }) {
                 <h1 key="ask"><span>Find the ball</span><em>Win the prize</em></h1>
               ) : (
                 <h1 key="told" className="fb-swap">
-                  <span>{miss === 0 ? "Exactly" : `${miss} ${miss === 1 ? "pixel" : "pixels"}`}</span>
+                  <span>{miss === 0 ? "Exactly" : <><b className="score">{miss}</b> {miss === 1 ? "pixel" : "pixels"}</>}</span>
                   <em>{miss === 0 ? "on the ball" : "from the ball"}</em>
                 </h1>
               )}

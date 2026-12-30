@@ -53,7 +53,7 @@ export function PracticeGame() {
       const r = data as { jx: number; jy: number; distance: number; accuracy: number };
       centre = { x: Number(r.jx), y: Number(r.jy) }; d = Number(r.distance); acc = Number(r.accuracy);
     }
-    setReveal({ image: gameImageUrl(cur.image), w: cur.w, h: cur.h, pick: p, centre, distance: d, accuracy: acc, label: "Practice" });
+    setReveal({ image: gameImageUrl(cur.image), w: cur.w, h: cur.h, pick: p, centre, distance: d, accuracy: acc, label: "A free go", free: true });
   }, [cur]);
 
   function next() {

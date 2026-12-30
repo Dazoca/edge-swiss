@@ -4,9 +4,12 @@ import "../../styles/game.css";
 import "../../styles/site.css";
 import "../../styles/cards.css";
 import "../../styles/account.css";
+import "../../styles/ball.css";
 import { ScrollFX } from "@/components/motion/ScrollFX";
 import { MobileTabBar } from "@/components/raster/MobileTabBar";
 import { Cursor } from "@/components/motion/Cursor";
+import { BallDrop } from "@/components/motion/BallDrop";
+import { DotIn } from "@/components/motion/DotIn";
 import { Wipe } from "@/components/motion/Wipe";
 import { LogoEgg } from "@/components/motion/LogoEgg";
 import { RefCapture } from "@/components/auth/RefCapture";
@@ -77,6 +80,7 @@ export default function RootLayout({
   return (
     <html lang="en-ZA" data-theme="paper" suppressHydrationWarning>
       <head>
+        <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         {/* iOS home-screen launch images: one dark splash served for every device size. */}
         <link rel="apple-touch-startup-image" href="/splash" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
@@ -99,6 +103,8 @@ export default function RootLayout({
         <InstallPrompt />
         <Wipe />
         <Cursor />
+        <BallDrop />
+        <DotIn />
       </body>
     </html>
   );

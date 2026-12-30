@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { CountUp } from "@/components/motion/CountUp";
 import { TimeLeft } from "@/components/raster/TimeLeft";
 import { PrizeArt } from "@/components/prizes/PrizeArt";
+import { ShareButton } from "@/components/results/ShareButton";
 import { ResultRevealDialog } from "@/components/results/ResultRevealDialog";
 import { gameImageUrl, LevelUpWatcher } from "@/components/game/GameBits";
 import { columnFloor, judgedRounds, milestone, overallAccuracy, playWeek, pointsFromRound, pointsHistory, roundName } from "@/lib/account";
@@ -62,7 +63,7 @@ export function Overview({ rows, round, google }: { rows: PlayRow[]; round: Open
         {showResult && result.latest ? <Result l={result.latest} r={rewards} open={result.seen} onOpen={() => { setOpened(true); result.open(); }} onPhoto={() => setPhoto("latest")} /> : null}
 
         <section className="ax-c ax-aq ax-w12 ax-pc" aria-label="Your player card">
-          <div className="ax-hd"><p>{fresh ? "Welcome" : "Welcome back"}</p>{stats.length ? <dl>{stats.map(([v, k]) => <div key={k}><dt>{k}</dt><dd className="tabular">{v}</dd></div>)}</dl> : null}</div>
+          <div className="ax-hd"><p>{fresh ? "Welcome" : "Welcome back"}</p>{stats.length ? <dl>{stats.map(([v, k]) => <div key={k}><dt>{k}</dt><dd className="score">{v}</dd></div>)}</dl> : null}</div>
           <h1 style={{ ["--l" as string]: Math.max(5, name.length) }}>{name}</h1>
           <LevelDots value={level?.progress ?? 0} label={level?.next ? `Progress to ${level.next.name}` : "Your level"} />
           <div className="ax-lv"><span>{level?.name ?? "Rookie"}</span><span className="tabular">{level && !level.next ? "Top level" : level && level.xp > 0 ? `${level.toNext} XP to ${level.next!.name}` : "Play to fill the dots"}</span></div>
@@ -89,7 +90,7 @@ export function Overview({ rows, round, google }: { rows: PlayRow[]; round: Open
 
         {!fresh ? <Daily g={game} span={third} /> : null}
         {rewards?.referral.code ? <Invite r={rewards} span={fresh ? 7 : third} /> : null}
-        {third === 4 ? <Card span={4} title="Rounds in a row" className="ax-last"><p className="ax-huge tabular">{streak}</p><DotRow n={Math.min(streak, 12)} /><p className="ax-sp">Playing rounds in a row earns extra points.</p></Card> : null}
+        {third === 4 ? <Card span={4} title="Rounds in a row" className="ax-last"><p className="ax-huge score">{streak}</p><DotRow n={Math.min(streak, 12)} /><p className="ax-sp">Playing rounds in a row earns extra points.</p></Card> : null}
 
         {!fresh && rewards ? <History r={rewards} /> : null}
         <Details name={[profile?.first_name, profile?.last_name].filter(Boolean).join(" ")} email={member.email ?? ""} span={rewards ? 5 : 6} />
@@ -108,9 +109,9 @@ function Result({ l, r, open, onOpen, onPhoto }: { l: Latest; r: MyRewards | nul
         {open ? (
           <>
             <p className="ax-k">{round}, your closest pick</p>
-            <p className="ax-big tabular"><CountUp value={l.distance} decimals={1} /> px</p>
+            <p className="ax-big score"><CountUp value={l.distance} decimals={1} /> px</p>
             <p className="ax-lead" role="status">from the ball.{rank ? ` That is inside the closest ${rank.top_percent}% of players in this round.` : ""}{pts > 0 ? ` You earned ${count(pts)} points.` : ""}</p>
-            <div className="ax-rw">{l.image ? <button type="button" className="ax-btn ax-lm" onClick={onPhoto}>See it on the photo</button> : null}<Link href="/winners" className="ax-lk">Full result</Link></div>
+            <div className="ax-rw">{l.image ? <button type="button" className="ax-btn ax-lm" onClick={onPhoto}>See it on the photo</button> : null}<ShareButton result={{ distance: l.distance, title: `${round}, my closest pick` }} /><Link href="/winners" className="ax-lk">Full result</Link></div>
           </>
         ) : (
           <>
@@ -160,7 +161,7 @@ function Points({ r }: { r: MyRewards }) {
   const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
   return (
     <Card span={5} tone="li" className="ax-wa" title="Points" aside={<p className="tabular">{count(bal)} points</p>}>
-      <p className="ax-big tabular" style={{ ["--n" as string]: rand(value).length }}>{value < 100_000 ? <>R<CountUp value={value / 100} decimals={2} /></> : rand(value)}</p>
+      <p className="ax-big score" style={{ ["--n" as string]: rand(value).length }}>{value < 100_000 ? <>R<CountUp value={value / 100} decimals={2} /></> : rand(value)}</p>
       <p>{bal ? `to spend on your next tickets. Points cover up to ${s.redeemMaxPercent}% of a basket.` : "Every ticket you play earns points to spend on your next one."}</p>
       <div className="ax-bar" aria-hidden="true">{Array.from({ length: 20 }, (_, i) => <i key={i} data-on={i < on ? "" : undefined} />)}</div>
       <p><b className="tabular">{count(more)}</b> more points makes it {cents(m.to)}</p>
@@ -173,7 +174,7 @@ function Points({ r }: { r: MyRewards }) {
 function Accuracy({ rounds, acc }: { rounds: MyRewards["stats"]["rounds"]; acc: number | null }) {
   const last = rounds.slice(-5), done = last.filter((x) => x.judged && x.avg_accuracy != null), floor = columnFloor(done.map((x) => x.avg_accuracy!)), top = Math.max(0, ...done.map((x) => x.avg_accuracy!)), N = 50;
   return (
-    <Card span={7} title="Accuracy" note="Your average in each round" aside={acc != null ? <p className="ax-num tabular">{acc.toFixed(1)}%</p> : null}>
+    <Card span={7} title="Accuracy" note="Your average in each round" aside={acc != null ? <p className="ax-num score">{acc.toFixed(1)}%</p> : null}>
       <ul className="ax-ac">
         {last.map((x) => {
           const v = x.judged ? x.avg_accuracy : null, on = v == null ? 0 : Math.max(1, Math.round(((v - floor) / (100 - floor)) * N));
