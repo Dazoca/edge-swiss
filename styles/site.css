@@ -57,13 +57,13 @@ html[data-theme] :focus-visible { outline-color: var(--sky); }
 .fb h1, .fb h2 { font-family: Archivo, Arial, sans-serif !important; font-weight: 800 !important; text-transform: uppercase; letter-spacing: -.035em !important; line-height: .86 !important; }
 .fb h1 em, .fb h2 em { font-family: inherit !important; font-style: normal !important; font-weight: inherit !important; font-size: 1em !important; letter-spacing: inherit !important; line-height: inherit !important; }
 .fb { --fb-soft: var(--sky); font-family: Archivo, Arial, sans-serif; }
-.fb h1 { font-size: min(11.1vw, 9.4vh); }
+.fb h1 { font-size: min(11.1vw, 9.4svh); }
 .fb h2 em { color: var(--sky); }
 .fb .fb-mono { text-transform: none; letter-spacing: 0; font-size: 14px !important; font-weight: 600; }
 .fb-dot { background: var(--ball); }
 .fb-ring { border-color: var(--spark); } .fb-ring::after, .fb-ring b { background: var(--spark); color: var(--night); }
 .fb-pin { border-color: var(--spark); } .fb-pic line { stroke: var(--spark); }
-.fb h2 { font-size: min(7.6vw, 7vh); }
+.fb h2 { font-size: min(7.6vw, 7svh); }
 .fb-shop { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 768px) { .fb h1 { font-size: min(7.9vw, 17vh); } .fb h2 { font-size: min(5vw, 10vh); } }
 @media (min-width: 768px) and (max-aspect-ratio: 1/1) { .fb h1 { font-size: min(11vw, 12vh); } }

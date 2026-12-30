@@ -10,6 +10,14 @@
 .fb-stage { position: relative; background: var(--fb-night); }
 .fb-hero { position: relative; height: var(--fb-h); min-height: 440px; overflow: hidden; isolation: isolate; background: var(--fb-night); }
 .fb.is-zoom .fb-stage { position: sticky; top: var(--hdr-h, 57px); height: var(--fb-h); min-height: 440px; overflow: hidden; }
+@media (max-width: 767.98px) {
+  /* as tall as the screen ever gets, so the picture runs behind the tab bar; --low keeps words and cards above it */
+  .fb.is-zoom { --fb-h: calc(100vh - var(--hdr-h, 57px)); --low: calc(var(--toolbar) + var(--chrome-b)); }
+  @supports (height: 100lvh) { .fb.is-zoom { --fb-h: calc(100lvh - var(--hdr-h, 57px)); } }
+  .fb.is-zoom .fb-say { bottom: calc(18px + var(--low)); }
+  html body .fb.is-zoom .fb-shop { padding-bottom: calc(10px + var(--low)); }
+  .fb.is-zoom + .fb-rest { position: relative; margin-top: calc(-1 * (var(--toolbar) + var(--chrome-b))); }
+}
 .fb.is-zoom .fb-hero { position: absolute; inset: 0; height: auto; min-height: 0; }
 .fb[data-aim] .fb-pic, .fb[data-aim] .fb-pic * { cursor: none !important; }
 .fb-pic, .fb-pic canvas, .fb-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }

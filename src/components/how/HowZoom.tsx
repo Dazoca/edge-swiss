@@ -236,7 +236,7 @@ export function HowZoom({ lead, steps, rules, children }: { lead: string; steps:
                   <p>{s.body}</p>
                   <span className="hz-tag hz-mono">{s.tag}</span>
                 </div>
-                {ART[i]}
+                <div className="hz-pic">{ART[i]}</div>
               </div>
             </div>
           ))}

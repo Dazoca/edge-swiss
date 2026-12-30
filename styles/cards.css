@@ -1,7 +1,11 @@
 /* ───────── Prize cards, dots and the phone menu (2026-12-30) ─────────
    Card sizes come from lib/card-layout.ts. A card reads its colours from [data-world] in site.css:
    --w card, --t words, --b and --bt button, --d dots. */
-:root { --r: 30px; --kg: 14px; }
+:root { --r: 30px; --kg: 14px; --chrome-b: 0px;
+  /* how much taller a phone screen gets when the browser hides its toolbar: at most, and right now */
+  --toolbar: 0px; --toolbar-now: 0px; }
+@supports (height: 100lvh) { :root { --toolbar: calc(100lvh - 100svh); --toolbar-now: calc(100lvh - 100dvh); } }
+@media (max-width: 767.98px) { :root { --chrome-b: calc(80px + env(safe-area-inset-bottom, 0px)); } }
 @media (max-width: 759.98px) { :root { --r: 24px; --kg: 10px; } }
 .dots { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; color: var(--d); pointer-events: none; }
 
@@ -70,7 +74,7 @@
 @media (min-width: 760px) and (max-height: 700px) { .kd-shop .std .kd-txt p { display: none; } .kd-shop .big h3 { font-size: clamp(26px, 6.4cqw, 46px); } }
 @media (min-width: 760px) and (max-width: 1279.98px) { .kd-shop .big .kd-art { bottom: 46%; } }
 @media (max-width: 759.98px) { .kd-shop :is(.std, .tall) .kd-txt { bottom: 66px; } }
-@media (max-width: 759.98px) and (max-height: 690px) { .kd-shop :is(.std, .tall) .kd-txt { bottom: 56px; } .kd-shop :is(.std, .tall) .kd-txt p { display: none; } .kd-shop .kd:is(.std, .tall) h3 { font-size: 17px; } }
+@media (max-width: 759.98px) { @container (max-height: 215px) { .kd-shop .kd:is(.std, .tall) .kd-txt { bottom: 56px; } .kd-shop .kd:is(.std, .tall) .kd-txt p { display: none; } .kd-shop .kd:is(.std, .tall) h3 { font-size: 17px; } } }
 
 /* ── all prizes ── */
 .pw-page { padding: 26px var(--page-x) 72px; } .pw { margin-top: 30px; }
@@ -103,7 +107,7 @@ html body .mn a:not(#_) { border: 0; box-shadow: none; text-decoration: none; ba
 .mn :focus-visible { outline: 3px solid var(--night); outline-offset: 3px; }
 
 /* ── phone tab bar ── */
-.tb { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(rgb(13 13 14 / 0), var(--night) 45%); pointer-events: none; }
+.tb { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
 html body nav.tb:not(#_) { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
 .tb ul { list-style: none; margin: 0; padding: 0 6px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 66px; border-radius: 33px; background: var(--stone); pointer-events: auto; box-shadow: 0 8px 26px rgb(0 0 0 / .4); }
 .tb a { position: relative; height: 100%; display: grid; place-content: center; justify-items: center; gap: 5px; color: var(--bone-ink); text-decoration: none; font: 600 11.5px/1 Archivo, Arial, sans-serif; white-space: nowrap; } .tb a[aria-current] { color: var(--sky); }
