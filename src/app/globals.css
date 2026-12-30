@@ -238,13 +238,13 @@ a:hover .edge-img img {
 
 /* Colour fields. Each one re-maps the ink/paper/rule tokens, so every Raster
    component placed inside reads correctly without its own dark or colour variant. */
-.field-ink    { --paper:#0a0a0a; --paper-raised:#161616; --paper-sunk:#1f1f1f; --ink:#f2f1ed; --ink-muted:#a3a29d; --ink-faint:#6f6e6a; --rule:#333333; --rule-faint:#1e1e1e; --signal: #2f4bff; --signal-ink:#7a8cff; --mark:#f2f1ed; }
+.field-ink    { --paper:#0a0a0a; --paper-raised:#161616; --paper-sunk:#1f1f1f; --ink:#eafff9; --ink-muted:#95b8b6; --ink-faint:#6f6e6a; --rule:#333333; --rule-faint:#1e1e1e; --signal: #1547ff; --signal-ink:#7a8cff; --mark:#eafff9; }
 /* Decorative fields retired: every prize/section field is ink. Blue = action only. */
-.field-cobalt { --paper:#2f4bff; --paper-raised:#3d57ff; --paper-sunk:#2540e6; --ink:#f2f1ed; --ink-muted:#e4e7ff; --ink-faint:rgba(242,241,237,.7); --rule:rgba(242,241,237,.35); --rule-faint:rgba(242,241,237,.14); --signal:#f2f1ed; --on-signal:#0a0a0a; --signal-ink:#f2f1ed; --action:#f2f1ed; --on-action:#0a0a0a; --action-ink:#f2f1ed; --cobalt:#f2f1ed; --mark:#f2f1ed; }
+.field-cobalt { --paper:#1547ff; --paper-raised:#3d57ff; --paper-sunk:#2540e6; --ink:#eafff9; --ink-muted:#e4e7ff; --ink-faint:rgba(234,255,249,.7); --rule:rgba(234,255,249,.35); --rule-faint:rgba(234,255,249,.14); --signal:#eafff9; --on-signal:#0a0a0a; --signal-ink:#eafff9; --action:#eafff9; --on-action:#0a0a0a; --action-ink:#eafff9; --cobalt:#eafff9; --mark:#eafff9; }
 /* Lilac: big calm blocks + every photo-less prize tile. Blue buttons stay blue on it. Lime/signal tones fold into lilac. */
 .field-lilac, .field-lime, .field-signal { --paper:#c9b8ff; --paper-raised:#d6c9ff; --paper-sunk:#b9a6f5; --ink:#0a0a0a; --ink-muted:#3b3552; --ink-faint:rgba(10,10,10,.55); --rule:rgba(10,10,10,.28); --rule-faint:rgba(10,10,10,.12); --signal-ink:#1d33d6; --action-ink:#1d33d6; --mark:#0a0a0a; }
-.edge-pc--feature .field-lilac { --paper:#2f4bff; --paper-sunk:#2540e6; --ink:#f2f1ed; --ink-muted:#e4e7ff; --rule:rgba(242,241,237,.35); --mark:#f2f1ed; }
-.field-cobalt .rs-ticker__item::after { background:#f2f1ed; }
+.edge-pc--feature .field-lilac { --paper:#1547ff; --paper-sunk:#2540e6; --ink:#eafff9; --ink-muted:#e4e7ff; --rule:rgba(234,255,249,.35); --mark:#eafff9; }
+.field-cobalt .rs-ticker__item::after { background:#eafff9; }
 /* Heat: orange = live / urgency only (countdown bands, ticker). Ink type on it, 5.3:1. */
 .field-heat { --paper:#e8442a; --paper-raised:#ef5a41; --paper-sunk:#d63a21; --ink:#0a0a0a; --ink-muted:#2a0f08; --ink-faint:rgba(10,10,10,.6); --rule:rgba(10,10,10,.3); --rule-faint:rgba(10,10,10,.12); --mark:#0a0a0a; }
 .field-ink, .field-cobalt, .field-lilac, .field-lime, .field-signal, .field-heat {
@@ -300,11 +300,11 @@ html.js [data-sr="bar"][data-in="true"] { transform: scaleX(1); }
 .edge-link::after { background: currentColor; }
 
 /* Uploaded prize photo: full colour, contained on a light neutral backing (works for white-background product shots and full-bleed photos) */
-.edge-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 6%; background: #f2f1ed; filter: none; mix-blend-mode: normal; }
+.edge-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 6%; background: #eafff9; filter: none; mix-blend-mode: normal; }
 .has-photo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; pointer-events: none; background: linear-gradient(to top, rgba(10,10,10,0.55), rgba(10,10,10,0)); }
 .has-photo > span, .has-photo .edge-field__word { z-index: 2; }
-.edge-field.has-photo .edge-field__word, .edge-pcard__ph.has-photo > span { color: #f2f1ed; }
-.edge-field.has-photo .edge-field__bot { z-index: 3; color: #f2f1ed; }
+.edge-field.has-photo .edge-field__word, .edge-pcard__ph.has-photo > span { color: #eafff9; }
+.edge-field.has-photo .edge-field__bot { z-index: 3; color: #eafff9; }
 .edge-pcard__ph.has-photo { align-items: flex-end; justify-content: flex-start; }
 .edge-pcard__ph.has-photo > span { position: relative; margin: 0 0 5cqw 5cqw; }
 
@@ -415,8 +415,8 @@ html { scroll-padding-top: 120px; }
 .edge-pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; }
 .edge-pcard { border: 1px solid var(--paper); transition: background-color 150ms, color 150ms, border-color 150ms; }
 @media (hover: hover) {
-.edge-pcard:hover { --paper: #0a0a0a; --ink: #ffffff; --ink-muted: #a3a29d; --mark: #f2f1ed; border-color: #0a0a0a; }
-.edge-pcard.field-ink:hover { --paper: var(--action); --mark: #f2f1ed; border-color: var(--action); }
+.edge-pcard:hover { --paper: #0a0a0a; --ink: #ffffff; --ink-muted: #95b8b6; --mark: #eafff9; border-color: #0a0a0a; }
+.edge-pcard.field-ink:hover { --paper: var(--action); --mark: #eafff9; border-color: var(--action); }
 }
 .edge-pcard__ph {
   position: relative; width: 100%; overflow: hidden; container-type: inline-size;
@@ -468,13 +468,10 @@ html.js .edge-hero-fig[data-sr][data-in="true"] .edge-hero-fig__word { transform
 
 /* ================= Ticket to basket ================= */
 .edge-fly {
-  position: fixed; left: 0; top: 0; z-index: 90; width: 56px; height: 32px; pointer-events: none;
-  display: flex; align-items: center; padding-left: 9px;
-  background: var(--lime); color: #0a0a0a; border: 1px solid #0a0a0a;
-  font: 500 12px/1 var(--font-mono); letter-spacing: 0.04em;
+  position: fixed; left: 0; top: 0; z-index: 90; width: 40px; height: 40px; border-radius: 50%; pointer-events: none;
+  display: grid; place-items: center; background: #d4ff4a; color: #071a1f; font: 800 15px/1 Archivo, Arial, sans-serif;
   will-change: transform, opacity;
 }
-.edge-fly::after { content: ""; position: absolute; top: 0; bottom: 0; right: 14px; border-left: 1px dashed #0a0a0a; }
 [data-basket-target][data-bump="true"] { animation: edge-bump 460ms var(--ease); }
 @keyframes edge-bump { 0% { transform: scale(1); } 30% { transform: scale(1.09); } 100% { transform: scale(1); } }
 .edge-roll { display: inline-block; overflow: hidden; vertical-align: bottom; }
@@ -759,7 +756,7 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 @media (min-width: 768px) { .edge-pc__btns { margin: 0 14px 14px; } .edge-pc__btns .edge-pc__cta, .edge-pc__view { min-height: 48px; font-size: 13px; } }
 .edge-qa { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-end; justify-content: center; }
 .edge-qa__overlay { position: absolute; inset: 0; background: rgba(10,10,10,.6); animation: edge-qa-fade 180ms ease-out; }
-.edge-qa__panel { position: relative; width: 100%; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; background: #f2f1ed; color: #0a0a0a; padding: 0 16px; border-top: 1px solid #0a0a0a; animation: edge-qa-up 260ms cubic-bezier(.2,.8,.2,1); }
+.edge-qa__panel { position: relative; width: 100%; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; background: #eafff9; color: #0a0a0a; padding: 0 16px; border-top: 1px solid #0a0a0a; animation: edge-qa-up 260ms cubic-bezier(.2,.8,.2,1); }
 .edge-qa__handle { display: flex; align-items: center; justify-content: center; width: 100%; height: 44px; margin: 0; background: none; border: 0; cursor: grab; touch-action: none; }
 .edge-qa__handle span { display: block; width: 44px; height: 4px; background: #0a0a0a; opacity: .3; }
 .edge-qa__handle:focus-visible span { opacity: 1; }
@@ -767,28 +764,28 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-qa__hero { position: relative; margin: 0 -16px; height: 168px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--paper); color: var(--mark, var(--ink)); }
 .edge-qa__hero img { object-fit: cover; }
 .edge-qa__hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,.35), transparent 45%); pointer-events: none; }
-.edge-qa__word { font-family: var(--font-poster); text-transform: uppercase; color: #f2f1ed; font-size: 72px; line-height: .85; letter-spacing: -.02em; }
+.edge-qa__word { font-family: var(--font-poster); text-transform: uppercase; color: #eafff9; font-size: 72px; line-height: .85; letter-spacing: -.02em; }
 .edge-qa__hero.field-lilac .edge-qa__word { color: #0a0a0a; }
 .edge-qa__hero.field-lilac::after { display: none; }
 .edge-qa__reg { position: absolute; width: 18px; height: 18px; z-index: 1; pointer-events: none; }
-.edge-qa__reg::before, .edge-qa__reg::after { content: ""; position: absolute; background: #f2f1ed; }
+.edge-qa__reg::before, .edge-qa__reg::after { content: ""; position: absolute; background: #eafff9; }
 .edge-qa__reg::before { left: 50%; top: 0; bottom: 0; width: 1px; } .edge-qa__reg::after { top: 50%; left: 0; right: 0; height: 1px; }
 .edge-qa__reg--tl { left: 10px; bottom: 10px; } .edge-qa__reg--br { right: 10px; bottom: 10px; }
 .edge-qa__chips { position: absolute; left: 12px; top: 12px; z-index: 1; display: flex; gap: 6px; flex-wrap: wrap; }
 .edge-qa__live, .edge-qa__cd { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; font-size: 10px; }
 .edge-qa__live { background: var(--heat); color: var(--on-heat); }
 .edge-qa__live i { width: 6px; height: 6px; border-radius: 50%; background: var(--on-heat); animation: edge-qa-blink 1.2s infinite; }
-.edge-qa__cd { background: #0a0a0a; color: #f2f1ed; }
-.edge-qa__x { position: absolute; right: 8px; top: 8px; z-index: 2; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: #f2f1ed; color: #0a0a0a; }
-.edge-qa__x:hover { background: #0a0a0a; color: #f2f1ed; }
+.edge-qa__cd { background: #0a0a0a; color: #eafff9; }
+.edge-qa__x { position: absolute; right: 8px; top: 8px; z-index: 2; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: #eafff9; color: #0a0a0a; }
+.edge-qa__x:hover { background: #0a0a0a; color: #eafff9; }
 .edge-qa__head { padding: 14px 0 4px; border-bottom: 1px solid #0a0a0a; background-image: repeating-linear-gradient(90deg, #0a0a0a 0 1px, transparent 1px 8px); background-size: 100% 5px; background-repeat: no-repeat; background-position: bottom; padding-bottom: 14px; }
 .edge-qa__title { margin-top: 4px; font-family: var(--font-display, inherit); font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -.035em; }
 .edge-qa__worth { margin-top: 8px; font-size: 14px; } .edge-qa__worth b { font-size: 22px; font-weight: 700; color: var(--ink); letter-spacing: -.02em; }
 .edge-qa__opts { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.edge-qa__opt { position: relative; min-height: 44px; padding: 12px; text-align: left; border: 1px solid #0a0a0a; background: #f2f1ed; transition: transform 120ms, box-shadow 150ms, background-color 150ms, color 150ms; }
+.edge-qa__opt { position: relative; min-height: 44px; padding: 12px; text-align: left; border: 1px solid #0a0a0a; background: #eafff9; transition: transform 120ms, box-shadow 150ms, background-color 150ms, color 150ms; }
 .edge-qa__opt:hover { box-shadow: 4px 4px 0 #0a0a0a; transform: translate(-2px,-2px); }
 .edge-qa__opt:active { transform: translate(1px,1px) scale(.98); box-shadow: none; }
-.edge-qa__opt.is-on { background: #0a0a0a; color: #f2f1ed; box-shadow: 4px 4px 0 var(--action); outline: 2px solid var(--action); outline-offset: -2px; }
+.edge-qa__opt.is-on { background: #0a0a0a; color: #eafff9; box-shadow: 4px 4px 0 var(--action); outline: 2px solid var(--action); outline-offset: -2px; }
 .edge-qa__n { display: block; font-size: 52px; font-weight: 700; line-height: .9; letter-spacing: -.05em; }
 .edge-qa__check { position: absolute; right: 8px; bottom: 8px; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; background: var(--action); color: var(--on-action); font-size: 13px; }
 .edge-qa__best { position: absolute; right: -1px; top: -1px; background: #0a0a0a; color: var(--win); padding: 3px 7px; font-size: 9px; }
@@ -802,7 +799,7 @@ html.js .edge-reveal[data-play="true"] [data-rv="mline"] line { stroke-dashoffse
 .edge-qa__tick em { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px; font-style: normal; font-size: 10px; }
 .edge-qa__tick.is-hit em { background: var(--win); padding: 0 3px; }
 .edge-qa__tick:last-child { margin-left: -2px; }
-.edge-qa__dock { position: sticky; bottom: 0; z-index: 3; margin: 16px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #f2f1ed; border-top: 1px solid #0a0a0a; }
+.edge-qa__dock { position: sticky; bottom: 0; z-index: 3; margin: 16px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #eafff9; border-top: 1px solid #0a0a0a; }
 .edge-qa__save { margin-top: 6px; text-align: center; color: #0a0a0a; } .edge-qa__save b { background: var(--win); padding: 0 4px; }
 /* design.md v2 · prize page photos */
 .edge-photos { overflow: hidden; background: #e2dbcb; }
@@ -829,7 +826,7 @@ html body .edge-ruler, html body .edge-progress { display: none !important; }
 @media (min-width: 1024px) { .edge-prize-title { font-size: clamp(48px, 4.4vw, 72px); } }
 
 /* design.md v2: lime and cobalt retired. Any remaining accent references resolve to persimmon. */
-:root { --lime: #8fd3ff; --cobalt: #2f4bff; }
+:root { --lime: #1ff0c8; --cobalt: #1547ff; }
 .field-ink { --signal: #7fa98c; --signal-ink: #7fa98c; }
 .edge-loupe { border: 1px solid #f2eee4 !important; box-shadow: 0 8px 24px rgba(0,0,0,.45) !important; }
 
@@ -871,7 +868,7 @@ html body .edge-pgrid > * { min-width: 0 !important; grid-column: auto !importan
 .edge-pgrid .edge-pc__plus, .edge-prail .edge-pc__plus { width: 40px !important; height: 40px !important; right: 10px !important; bottom: 10px !important; }
 
 /* restored: ticket sheet + bundles (lost in 6d370b9) */
-.edge-seeall { display: flex; width: 100%; min-height: 52px; align-items: center; justify-content: center; gap: 8px; background: #0a0a0a; color: #f2f1ed; border: 1px solid #0a0a0a; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; transition: background-color 150ms; }
+.edge-seeall { display: flex; width: 100%; min-height: 52px; align-items: center; justify-content: center; gap: 8px; background: #0a0a0a; color: #eafff9; border: 1px solid #0a0a0a; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; transition: background-color 150ms; }
 .edge-seeall:hover { background: var(--action); border-color: var(--action); color: var(--on-action); }
 @media (min-width: 640px) { .edge-seeall { width: auto; padding: 0 40px; } }
 .edge-seeall--sm { min-height: 44px; width: auto; padding: 0 16px; font-size: 12px; background: transparent; color: var(--ink); border-color: var(--ink); }
@@ -901,17 +898,17 @@ html body .edge-pgrid > * { min-width: 0 !important; grid-column: auto !importan
 /* bigger home prize cards on phone */
 @media (max-width: 767.98px) { html body .edge-prail { grid-auto-columns: calc(100% - var(--page-x) * 2 - 16px); gap: 10px; } html body .edge-prail .edge-pc__img { aspect-ratio: 4 / 5; } html body .edge-prail .edge-pc__name { font-size: 24px; line-height: 1.15; } }
 /* audit 2026-12-24: retire lilac/lime/signal fields -> raised cream; quiet winner row */
-html body .field-lilac, html body .field-lime, html body .field-signal, html body .edge-pc--feature .field-lilac { --paper:#141416; --paper-raised:#1f1f22; --paper-sunk:#0d0d0e; --ink:#f2f1ed; --ink-muted:#a3a29d; --ink-faint:rgba(242,241,237,.5); --rule:#2e2e31; --mark:#f2f1ed; background-color:#141416; color:#f2f1ed; }
-html body .bg-heat, html body .bg-signal { background-color: #141416 !important; color: #f2f1ed !important; }
+html body .field-lilac, html body .field-lime, html body .field-signal, html body .edge-pc--feature .field-lilac { --paper:#0b242b; --paper-raised:#10303a; --paper-sunk:#071a1f; --ink:#eafff9; --ink-muted:#95b8b6; --ink-faint:rgba(234,255,249,.5); --rule:#1b4450; --mark:#eafff9; background-color:#0b242b; color:#eafff9; }
+html body .bg-heat, html body .bg-signal { background-color: #0b242b !important; color: #eafff9 !important; }
 /* premium prize card (2026-12-24) */
 html body .edge-pc { border: 0 !important; background: transparent !important; box-shadow: none !important; }
-html body .edge-pc__img, html body .edge-pgrid > * .edge-pc__img, html body .edge-prail .edge-pc__img { aspect-ratio: 4 / 5 !important; background: #1a1a1c; }
+html body .edge-pc__img, html body .edge-pgrid > * .edge-pc__img, html body .edge-prail .edge-pc__img { aspect-ratio: 4 / 5 !important; background: #10303a; }
 html body .edge-pc__img img { transition: transform 1400ms cubic-bezier(.2,.7,.2,1); }
 html body .edge-pc:hover .edge-pc__img img { transform: scale(1.03); }
 html body .edge-pc__tag { display: none !important; }
-.edge-pc__flag { position: absolute; left: 12px; top: 12px; z-index: 2; padding: 6px 11px; border-radius: 999px; background: rgba(243,240,232,.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 12px; font-weight: 500; color: #141414; }
+.edge-pc__flag { position: absolute; left: 12px; top: 12px; z-index: 2; padding: 6px 11px; border-radius: 999px; background: rgba(234,255,249,.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 12px; font-weight: 500; color: #141414; }
 .edge-pc__flag.is-hot { background: var(--persimmon); color: #fff; }
-html body .edge-pc__plus { position: absolute; right: 12px; bottom: 12px; z-index: 2; width: 40px; height: 40px; border-radius: 999px; border: 0; display: grid; place-items: center; background: rgba(243,240,232,.9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #141414; font-size: 20px; font-weight: 300; line-height: 1; box-shadow: 0 1px 2px rgba(20,20,20,.08); transition: transform 150ms, background 150ms; }
+html body .edge-pc__plus { position: absolute; right: 12px; bottom: 12px; z-index: 2; width: 40px; height: 40px; border-radius: 999px; border: 0; display: grid; place-items: center; background: rgba(234,255,249,.9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #141414; font-size: 20px; font-weight: 300; line-height: 1; box-shadow: 0 1px 2px rgba(20,20,20,.08); transition: transform 150ms, background 150ms; }
 html body .edge-pc__plus:hover { background: var(--ink); color: var(--paper); }
 html body .edge-pc__plus:active { transform: scale(.94); }
 html body .edge-pc__body { padding: 14px 0 0 !important; display: flex; flex-direction: column; gap: 0; border: 0 !important; }
@@ -1005,7 +1002,7 @@ h1 .accent, h2 .accent { font-size: 1.06em; letter-spacing: -0.02em; }
 
 /* 6. ink button sheen on hover */
 .edge-btn, a[href="#prizes"], .edge-game [data-main], [data-lock] { position: relative; overflow: hidden; }
-.edge-btn::after, .edge-game [data-main]::after, [data-lock]::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; transform: skewX(-18deg); background: linear-gradient(90deg, transparent, rgba(243,240,232,.18), transparent); opacity: 0; }
+.edge-btn::after, .edge-game [data-main]::after, [data-lock]::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; transform: skewX(-18deg); background: linear-gradient(90deg, transparent, rgba(234,255,249,.18), transparent); opacity: 0; }
 @media (hover: hover) {
   .edge-btn:hover::after, .edge-game [data-main]:hover::after, [data-lock]:hover::after { animation: edgeSheen .85s cubic-bezier(.2,.7,.2,1) forwards; opacity: 1; }
 }
@@ -1091,9 +1088,9 @@ section + section > .grid-12 > .col-span-4 + .col-span-4 { border-top: 0; }
 /* Hero countdown, on the dark film */
 @media (max-width: 767.98px) {
   html body .hero-countdown [role="timer"] { grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  html body .hero-countdown [role="timer"] > div { border-top: 1px solid rgba(243,240,232,.35) !important; padding-top: 10px !important; }
+  html body .hero-countdown [role="timer"] > div { border-top: 1px solid rgba(234,255,249,.35) !important; padding-top: 10px !important; }
   html body .hero-countdown [role="timer"] span[aria-hidden]:first-child { color: var(--bone) !important; font-size: 34px !important; }
-  html body .hero-countdown [role="timer"] .label { color: rgba(243,240,232,.62) !important; }
+  html body .hero-countdown [role="timer"] .label { color: rgba(234,255,249,.62) !important; }
 }
 html body .hero-countdown { margin-bottom: 4px; }
 /* Payment panel on cream (v2): quiet sheet, ink primary, persimmon accent line */
@@ -1211,11 +1208,11 @@ html body .hero-countdown { margin-bottom: 4px; }
 }
 /* ───────── Dark footer with a cobalt rule + bare nav ───────── */
 html body footer { background: #0a0a0b !important; color: var(--ink) !important; border-top: 2px solid var(--green) !important; }
-html body footer a, html body footer p, html body footer span, html body footer .label { color: rgba(242,241,237,.68) !important; }
+html body footer a, html body footer p, html body footer span, html body footer .label { color: rgba(234,255,249,.68) !important; }
 html body footer a:hover { color: var(--ink) !important; }
-html body footer .border-t, html body footer .border-rule { border-color: rgba(242,241,237,.16) !important; }
+html body footer .border-t, html body footer .border-rule { border-color: rgba(234,255,249,.16) !important; }
 html body footer svg { color: var(--ink) !important; }
-html body footer button { color: rgba(242,241,237,.68) !important; }
+html body footer button { color: rgba(234,255,249,.68) !important; }
 /* nav bar: no rule, no fill, transparent over the page */
 html body header[data-masthead] { background: transparent !important; border-bottom: 0 !important; box-shadow: none !important; }
 html body header[data-masthead]::after { display: none !important; }
@@ -1391,7 +1388,7 @@ html body .edge-stage button[aria-pressed="true"] { background: var(--bone, #f3f
    bottom edge. Anything pinned to the bottom must clear both, or its button sits under
    the tab bar on real iPhones. */
 @media (max-width: 767.98px) {
-  :root { --chrome-b: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  :root { --chrome-b: calc(80px + env(safe-area-inset-bottom, 0px)); }
   /* Root stays full-bleed so the scrim covers the whole screen; the sheet itself
      stops at the tab bar and the scrim continues underneath it. */
   /* The tab bar is hidden while the sheet is open, so the sheet runs to the very
@@ -1416,7 +1413,7 @@ body:has(.edge-sheet-root) nav[aria-label="Primary"] { visibility: hidden; }
 .edge-pc__no {
   position: absolute; left: 12px; top: 12px; z-index: 2;
   font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em;
-  color: rgba(243,240,232,.92); text-shadow: 0 1px 6px rgba(20,20,20,.45);
+  color: rgba(234,255,249,.92); text-shadow: 0 1px 6px rgba(20,20,20,.45);
 }
 .edge-pc__flag { top: 10px; left: 10px; }
 .edge-pc__no + .edge-pc__flag { left: auto; right: 10px; top: 10px; }
@@ -1546,7 +1543,7 @@ html body .edge-pc__kind { letter-spacing: .06em; text-transform: uppercase; fon
 .edge-basket__lines { list-style: none; margin: 0; padding: 0; }
 .edge-bline { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
 @media (min-width: 768px) { .edge-bline { grid-template-columns: 132px minmax(0, 1fr); gap: 24px; padding: 26px 0; } }
-.edge-bline__img { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #1a1a1c; }
+.edge-bline__img { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #10303a; }
 .edge-bline__body { display: flex; flex-direction: column; min-width: 0; }
 .edge-bline__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .edge-bline__remove { font-family: var(--font-text, inherit); font-size: 13px; color: var(--taupe); background: none; border: 0; padding: 0; cursor: pointer; transition: color 150ms; }
@@ -1685,7 +1682,7 @@ html body header[data-masthead][data-nav="dark"] a[href="/"],
 html body header[data-masthead][data-nav="dark"] .edge-logo,
 html body header[data-masthead][data-nav="dark"] [data-account-link]{color:var(--bone,#f3f0e8) !important;}
 html body header[data-masthead][data-nav="dark"] [data-account-link]{opacity:.85;}
-html body header[data-masthead][data-nav="dark"] .edge-basket-pill[class*="border-ink/25"]{border-color:rgba(243,240,232,.45) !important;color:var(--bone,#f3f0e8) !important;background:transparent !important;}
+html body header[data-masthead][data-nav="dark"] .edge-basket-pill[class*="border-ink/25"]{border-color:rgba(234,255,249,.45) !important;color:var(--bone,#f3f0e8) !important;background:transparent !important;}
 html body header[data-masthead][data-nav="dark"] .edge-basket-pill[class*="bg-ink"]{border-color:var(--bone,#f3f0e8) !important;background:var(--bone,#f3f0e8) !important;color:var(--ink) !important;}
 
 
@@ -2231,11 +2228,11 @@ html body[data-theme="graphite"]::after { mix-blend-mode: screen; opacity: .06; 
 /* ── 1. Prize category colour: a 4px edge on the card, plus the index number ───── */
 /* One accent per category, drawn from the brand palette. The edge is the only
    colour a prize card carries, so the grid gets rhythm without noise. */
-.edge-pc[data-cat="car"]     { --cat: var(--persimmon, #8fd3ff); }
+.edge-pc[data-cat="car"]     { --cat: var(--persimmon, #1ff0c8); }
 .edge-pc[data-cat="watch"]   { --cat: #6b665d; }
 .edge-pc[data-cat="gold"]    { --cat: #c9971f; }
 .edge-pc[data-cat="cash"]    { --cat: var(--green, #1f3a2e); }
-.edge-pc[data-cat="tech"]    { --cat: #2f4bff; }
+.edge-pc[data-cat="tech"]    { --cat: #1547ff; }
 .edge-pc[data-cat="travel"]  { --cat: #8a7bc4; }
 .edge-pc[data-cat="luxury"]  { --cat: #b07c4f; }
 .edge-pc[data-cat="art"]     { --cat: #e8442a; }
@@ -2272,7 +2269,7 @@ html body .edge-countdown--urgent [role="timer"] span[aria-hidden] {
 /* The winners page gets the one full-colour moment on the site: a lime band behind
    the strip, so the rest of the page reads calmer by contrast. */
 html body .field-lime-full {
-  background: #8fd3ff !important;
+  background: #1ff0c8 !important;
   color: #0a0a0a !important;
 }
 html body .field-lime-full .edge-label,
@@ -2305,7 +2302,7 @@ html body .edge-egg-chip {
   transform: translateX(-50%);
   z-index: 9999;
   background: #0a0a0a;
-  color: #8fd3ff;
+  color: #1ff0c8;
   font: 500 11px/1 var(--font-mono, monospace);
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -2373,7 +2370,7 @@ html body .edge-archive .win-px { font-variant-numeric: tabular-nums; }
    gets the only "landing" moment on the site. */
 @keyframes edge-land {
   0%   { opacity: 1; }
-  35%  { opacity: .55; color: var(--persimmon, #8fd3ff); }
+  35%  { opacity: .55; color: var(--persimmon, #1ff0c8); }
   100% { opacity: 1; }
 }
 html body .edge-windist [data-countup][data-ready] > span[aria-hidden] {
@@ -2619,7 +2616,7 @@ html body .edge-story-photo {
 }
 html body .edge-story-photo:hover { transform: scale(1.02); }
 /* the video band keeps its controls usable on the bone ground */
-html body .field-ink video { background: #000; border: 1px solid rgba(243,240,232,.18); }
+html body .field-ink video { background: #000; border: 1px solid rgba(234,255,249,.18); }
 @media (prefers-reduced-motion: reduce) {
   html body .edge-story-lead, html body .edge-story-photo { transition: none; }
   html body .edge-story-photo:hover { transform: none; }
@@ -2905,7 +2902,7 @@ html body .edge-last-winner--overlay {
   background: linear-gradient(to top, rgba(15,14,13,.82), rgba(15,14,13,0));
   z-index: 2;
 }
-html body .edge-last-winner--overlay .edge-last-winner__dot { background: var(--lime, #8fd3ff); }
+html body .edge-last-winner--overlay .edge-last-winner__dot { background: var(--lime, #1ff0c8); }
 
 /* the countdown shrinks into the action row instead of owning a corner */
 html body .hero-countdown .grid { gap: 1.25rem; }
@@ -2940,7 +2937,7 @@ html body .edge-hero-bleed__scrim {
 }
 /* the headline over the film: a soft shadow so it holds on a pale frame */
 html body .edge-hero-bleed .edge-hero-title { text-shadow: 0 2px 30px rgba(15,14,13,.45); }
-html body .edge-hero-bleed .edge-h1-cash { color: rgba(243,240,232,.86); }
+html body .edge-hero-bleed .edge-h1-cash { color: rgba(234,255,249,.86); }
 
 /* the proof line here is a block in the action row, not an overlay caption */
 html body .edge-hero-bleed .edge-last-winner--overlay {
@@ -3004,7 +3001,7 @@ html body header[data-masthead][data-scrolled] { backdrop-filter: blur(14px) !im
 html body header[data-masthead][data-nav="dark"] .edge-logo rect:not(:nth-child(5)) { fill: var(--ink) !important; }
 html body header[data-masthead][data-nav="dark"] .edge-logo rect:nth-child(5) { fill: var(--sage, #a9bba3) !important; }
 html body header[data-masthead][data-nav="dark"] a[href="/how-it-works"],
-html body header[data-masthead][data-nav="dark"] a[href="/winners"] { color: rgba(243,240,232,.82) !important; }
+html body header[data-masthead][data-nav="dark"] a[href="/winners"] { color: rgba(234,255,249,.82) !important; }
 html body header[data-masthead][data-nav="dark"] a[href="/how-it-works"]:hover,
 html body header[data-masthead][data-nav="dark"] a[href="/winners"]:hover { color: #f3f0e8 !important; }
 
@@ -3038,7 +3035,7 @@ html body .edge-hero-bleed__count [class*="uppercase"] { opacity: .68; font-size
 html body .edge-hero-bleed .edge-hero-title { font-size: clamp(56px, 7.2vw, 126px); text-shadow: 0 2px 34px rgba(15,14,13,.5); }
 html body .edge-hero-bleed .edge-last-winner--overlay {
   position: static; inset: auto; background: none; padding: 0;
-  color: rgba(243,240,232,.86);
+  color: rgba(234,255,249,.86);
 }
 html body .edge-hero-bleed .edge-last-winner--overlay .edge-last-winner__dot { background: var(--sage, #a9bba3); }
 
@@ -3247,7 +3244,7 @@ html body header[data-masthead][data-nav="dark"] [data-account-link] { opacity: 
 html body header[data-masthead][data-nav="dark"] .edge-logo rect:not(:nth-child(5)) { fill: var(--ink) !important; }
 html body header[data-masthead][data-nav="dark"] .edge-logo rect:nth-child(5) { fill: var(--green) !important; }
 html body header[data-masthead][data-nav="dark"] .edge-basket-pill[class*="border-ink/25"] {
-  border-color: rgba(242,241,237,.28) !important; color: var(--ink) !important; background: transparent !important;
+  border-color: rgba(234,255,249,.28) !important; color: var(--ink) !important; background: transparent !important;
 }
 html body header[data-masthead][data-scrolled][data-nav="dark"] .edge-basket-pill[class*="bg-ink"] {
   border-color: var(--ink) !important; background: var(--ink) !important; color: var(--paper) !important;
@@ -3335,7 +3332,7 @@ html body .edge-admin__todo:hover { background: #fff; }
 html body .edge-admin__todotitle { font-size: 15px; font-weight: 600; }
 html body .edge-admin__tododetail { grid-column: 1; font-size: 13px; color: var(--ink-muted); }
 html body .edge-admin__todogo { grid-row: 1 / 3; grid-column: 2; font-size: 16px; color: var(--ink-muted); }
-html body .edge-admin__todo[data-tone="warn"] { border-left: 3px solid #8fd3ff; }
+html body .edge-admin__todo[data-tone="warn"] { border-left: 3px solid #1ff0c8; }
 html body .edge-admin__todo[data-tone="ok"] { border-left: 3px solid var(--ok, #2f7d4f); }
 
 /* trend */
@@ -3371,7 +3368,7 @@ html body .edge-judge-strip__fact { display: flex; flex-direction: column; gap: 
 html body .edge-judge-strip__fact dt { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); }
 html body .edge-judge-strip__fact dd { font-family: var(--font-display); font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
 html body .edge-judge-strip__fact[data-tone="ok"] { border-left-color: var(--ok, #2f7d4f); }
-html body .edge-judge-strip__fact[data-tone="warn"] { border-left-color: var(--persimmon, #8fd3ff); }
+html body .edge-judge-strip__fact[data-tone="warn"] { border-left-color: var(--persimmon, #1ff0c8); }
 
 html body .edge-judge-agg {
   display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--rule);
@@ -3385,7 +3382,7 @@ html body .edge-judge-agg__v { font-family: var(--font-display); font-size: clam
 html body .edge-judge-agg__v--mute { color: var(--ink-muted); }
 html body .edge-judge-agg__sub { font-size: 13px; color: var(--ink); }
 html body .edge-judge-agg__note { font-size: 13px; color: var(--ink-muted); }
-html body .edge-judge-agg__warn { font-size: 13px; color: var(--persimmon, #8fd3ff); }
+html body .edge-judge-agg__warn { font-size: 13px; color: var(--persimmon, #1ff0c8); }
 
 
 
@@ -3408,13 +3405,13 @@ html body .edge-judge-input__field { height: 40px; width: 100%; border: 2px soli
 html body .edge-judge-input__hint { font-size: 14px; color: var(--ink-muted); }
 html body .edge-judge-input__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 html body .edge-judge-input__submit {
-  border: 2px solid var(--persimmon, #8fd3ff); background: var(--persimmon, #8fd3ff);
+  border: 2px solid var(--persimmon, #1ff0c8); background: var(--persimmon, #1ff0c8);
   color: var(--paper, #f3f0e8); padding: 12px 20px;
   font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em;
   cursor: pointer;
 }
 html body .edge-judge-input__submit:disabled { opacity: .4; cursor: default; }
-html body .edge-judge-input__err { color: var(--persimmon, #8fd3ff); font-size: 14px; }
+html body .edge-judge-input__err { color: var(--persimmon, #1ff0c8); font-size: 14px; }
 html body .edge-judge-input__done { color: var(--ok, #2f7d4f); font-size: 14px; }
 
 
@@ -3452,11 +3449,11 @@ html body .edge-hud__chip {
   font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums;
   color: #f3f0e8; background: rgba(16,16,16,.62);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgba(243,240,232,.16);
+  border: 1px solid rgba(234,255,249,.16);
   padding: 6px 10px; border-radius: 999px;
 }
 html body .edge-hud__chip--btn { cursor: pointer; }
-html body .edge-hud__chip--btn[data-on] { background: #8fd3ff; border-color: #8fd3ff; color: #fff; }
+html body .edge-hud__chip--btn[data-on] { background: #1ff0c8; border-color: #1ff0c8; color: #fff; }
 
 html body .edge-hud__toast {
   pointer-events: none;
@@ -3468,7 +3465,7 @@ html body .edge-hud__toast {
 
 html body .edge-hud__action {
   display: flex; align-items: stretch; gap: 8px;
-  padding: 8px 10px; border-top: 1px solid rgba(243,240,232,.15);
+  padding: 8px 10px; border-top: 1px solid rgba(234,255,249,.15);
   background: var(--bone, #f3f0e8);
 }
 html body .edge-hud__pad { display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 44px); gap: 4px; }
@@ -3506,7 +3503,7 @@ html body .edge-hud__count {
   padding: 6px 10px; border: 1px solid rgba(23,22,20,.15); border-radius: 999px;
   margin-right: 2px;
 }
-html body .edge-hud__count b { color: var(--persimmon, #8fd3ff); font-weight: 700; }
+html body .edge-hud__count b { color: var(--persimmon, #1ff0c8); font-weight: 700; }
 
 html body .edge-hud__toolsbtn {
   border: 1px solid var(--rule, #d8d1c3); border-radius: 10px;
@@ -3544,25 +3541,25 @@ html body .edge-hud__action--slim .edge-hud__fine { display: none; }
 html body [data-theme="charcoal-test"] {
   --bone: #1c1c1d;        /* the charcoal ground (was: page bone) */
   --stone: #262628;       /* raised surfaces */
-  --ink: #f2f1ed;         /* primary text: white */
-  --ink-muted: #a3a29d;   /* light grey secondary */
-  --ink-faint: #75746f;
-  --taupe: #a3a29d;
+  --ink: #eafff9;         /* primary text: white */
+  --ink-muted: #95b8b6;   /* light grey secondary */
+  --ink-faint: #6f9391;
+  --taupe: #95b8b6;
   --rule: #343436;
   --rule-faint: #262628;
   --rule-strong: var(--ink);
   --green: #1b2334;       /* the feature field becomes a deep blue-charcoal */
   --sage: #8fb2ff;        /* the second headline line -> light cobalt */
   --persimmon: #6b8cff;   /* the accent -> cobalt */
-  --cobalt: #8fd3ff;      /* the stronger accent */
-  --lime: #8fd3ff;
-  --signal: #8fd3ff;
+  --cobalt: #1ff0c8;      /* the stronger accent */
+  --lime: #1ff0c8;
+  --signal: #1ff0c8;
   --signal-ink: #8fb2ff;
   --on-signal: #0b0b0c;
   --paper: var(--bone);
   --paper-raised: var(--stone);
-  --paper-sunk: #2a2a2c;
-  --frame: #0d0d0e;
+  --paper-sunk: #17404c;
+  --frame: #071a1f;
   --on-frame: var(--ink);
   --scrim: rgba(0, 0, 0, .6);
   --ok: #6fbf8f;
@@ -3572,7 +3569,7 @@ html body [data-theme="charcoal-test"] {
 }
 /* the grain: on a dark ground it lightens instead of darkening (screen blend) */
 html body:has([data-theme="charcoal-test"])::after { mix-blend-mode: screen; opacity: .05; }
-html body [data-theme="charcoal-test"] ::selection { background: #8fd3ff; color: #fff; }
+html body [data-theme="charcoal-test"] ::selection { background: #1ff0c8; color: #fff; }
 
 /* the bone-on-ink buttons flip: ink is now white, so a "bone" button is white on charcoal */
 html body [data-theme="charcoal-test"] .edge-btn[class*="bg-ink"],
@@ -3586,10 +3583,10 @@ html body [data-theme="charcoal-test"] .edge-pc__name,
 html body [data-theme="charcoal-test"] .edge-pc__worth { color: var(--ink) !important; }
 html body [data-theme="charcoal-test"] .edge-pc__kind,
 html body [data-theme="charcoal-test"] .edge-pc__meta { color: var(--ink-muted) !important; }
-html body [data-theme="charcoal-test"] .edge-pc__img { background: #2a2a2c !important; }
+html body [data-theme="charcoal-test"] .edge-pc__img { background: #17404c !important; }
 /* the "+" add button and the flag stay frosted white chips on the photo */
 html body [data-theme="charcoal-test"] .edge-pc__plus,
-html body [data-theme="charcoal-test"] .edge-pc__flag { background: rgba(242,241,237,.92); color: #141414; }
+html body [data-theme="charcoal-test"] .edge-pc__flag { background: rgba(234,255,249,.92); color: #141414; }
 /* the price filter pills and other control chrome use ink; make sure they read on charcoal */
 html body [data-theme="charcoal-test"] .edge-pgrid ~ * .border-ink,
 html body [data-theme="charcoal-test"] button[class*="border-ink"],
@@ -3680,13 +3677,13 @@ html body header[data-masthead][data-hero] .edge-basket-pill { border-color: var
 /* ───────── Masthead: one solid black bar on every page (2026-12-29) ─────────
    It never changes with the scroll or with what is behind it. The :not(#_) lifts this
    above the older adaptive rules, so this block is the only place that sets its colours. */
-html body header[data-masthead]:not(#_) { background: #0d0d0e !important; border-bottom: 1px solid #2e2e31 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-html body header[data-masthead]:not(#_) :is(a, .edge-account-pill, [data-account-link]) { color: #f2f1ed !important; opacity: 1 !important; }
-html body header[data-masthead]:not(#_) .edge-logo rect:not(:nth-child(5)) { fill: #f2f1ed !important; }
-html body header[data-masthead]:not(#_) .edge-logo rect:nth-child(5) { fill: #8fd3ff !important; }
-html body header[data-masthead]:not(#_) .edge-navpill { background: transparent !important; border-color: rgba(242, 241, 237, .24) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-html body header[data-masthead]:not(#_) .edge-account-pill { background: transparent !important; border-color: rgba(242, 241, 237, .45) !important; }
-html body header[data-masthead]:not(#_) .edge-basket-pill { background: #2f4bff !important; border-color: #2f4bff !important; color: #f2f1ed !important; }
+html body header[data-masthead]:not(#_) { background: #071a1f !important; border-bottom: 1px solid #1b4450 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html body header[data-masthead]:not(#_) :is(a, .edge-account-pill, [data-account-link]) { color: #eafff9 !important; opacity: 1 !important; }
+html body header[data-masthead]:not(#_) .edge-logo rect:not(:nth-child(5)) { fill: #eafff9 !important; }
+html body header[data-masthead]:not(#_) .edge-logo rect:nth-child(5) { fill: #1ff0c8 !important; }
+html body header[data-masthead]:not(#_) .edge-navpill { background: transparent !important; border-color: rgba(234, 255, 249, .24) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html body header[data-masthead]:not(#_) .edge-account-pill { background: transparent !important; border-color: rgba(234, 255, 249, .45) !important; }
+html body header[data-masthead]:not(#_) .edge-basket-pill { background: #1ff0c8 !important; border-color: #1ff0c8 !important; color: #071a1f !important; font-weight: 700; }
 
 /* Prize cards on hover: a step lighter than the page, so every word stays readable */
 html body .edge-pc:hover .edge-pc__no { color: var(--ink); }

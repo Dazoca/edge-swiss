@@ -24,7 +24,7 @@ export function AccountEmpty({ pending = false }: { pending?: boolean }) {
     <section className="page edge-acct-empty" aria-labelledby="acct-empty-h">
       <div className="grid-12 py-14">
         <div className="col-span-4 md:col-span-6 lg:col-span-12">
-          <MetaLabel className="text-[rgba(243,240,232,.6)]">{pending ? "Locked in, awaiting judging" : "Nothing on the card yet"}</MetaLabel>
+          <MetaLabel className="text-[rgba(234,255,249,.6)]">{pending ? "Locked in, awaiting judging" : "Nothing on the card yet"}</MetaLabel>
           <h2 id="acct-empty-h" className="mt-4 max-w-[18ch] font-display text-[34px] font-semibold leading-[0.95] tracking-[-0.04em] text-bone md:text-[52px]">
             {pending ? "Your picks are in. " : "Play one round, "}
             <span className="font-normal italic text-[var(--sage)]">{pending ? "Now the judges." : "and this fills up."}</span>
@@ -33,10 +33,10 @@ export function AccountEmpty({ pending = false }: { pending?: boolean }) {
 
         <ol className="col-span-4 mt-10 grid grid-cols-1 gap-8 md:col-span-6 md:grid-cols-3 lg:col-span-12">
           {willFill.map((w) => (
-            <li key={w.k} className="border-t border-[rgba(243,240,232,.18)] pt-4">
+            <li key={w.k} className="border-t border-[rgba(234,255,249,.18)] pt-4">
               <span className="tabular font-mono text-[11px] tracking-[0.08em] text-[var(--sage)]">{w.k}</span>
               <p className="mt-2 text-[17px] font-semibold leading-tight text-bone">{w.t}</p>
-              <p className="mt-1 max-w-[34ch] text-[14px] leading-[1.55] text-[rgba(243,240,232,.65)]">{w.d}</p>
+              <p className="mt-1 max-w-[34ch] text-[14px] leading-[1.55] text-[rgba(234,255,249,.65)]">{w.d}</p>
             </li>
           ))}
         </ol>
@@ -47,7 +47,7 @@ export function AccountEmpty({ pending = false }: { pending?: boolean }) {
           ) : (
             <Button href="/prizes" variant="signal">See the prizes →</Button>
           )}
-          <Link href="/how-it-works" className="text-[14px] text-[rgba(243,240,232,.7)] underline underline-offset-4 hover:text-bone">
+          <Link href="/how-it-works" className="text-[14px] text-[rgba(234,255,249,.7)] underline underline-offset-4 hover:text-bone">
             How a round works
           </Link>
         </div>

@@ -5,8 +5,7 @@ import { PressTitle } from "@/components/motion/PressTitle";
 import { Masthead } from "@/components/raster/Masthead";
 import { Footer } from "@/components/raster/Footer";
 import { OpensSoon } from "@/components/raster/OpensSoon";
-import { QuickAddHost } from "@/components/prizes/QuickAdd";
-import { playRows, discountTiers } from "@/lib/data/rows";
+import { playRows } from "@/lib/data/rows";
 import { catalogue } from "@/lib/data";
 
 const description = "Every Edge Swiss prize in one list. Filter by ticket price or type, pick the prize you want, then mark where the ball was. Closest pick wins.";
@@ -19,21 +18,19 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-/** Every prize on offer, with filters. The home page shows the first eight. */
+/** Every prize on offer, with filters. The home page shows the first six. */
 export default async function PrizesPage() {
-  const [rows, tiers, { period }] = await Promise.all([playRows(), discountTiers(), catalogue()]);
+  const [rows, { period }] = await Promise.all([playRows(), catalogue()]);
   const open = period && rows.length > 0;
-  const list = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)];
   return (
     <div className="min-h-screen">
       <Masthead current="/prizes" />
       {open ? (
         <main className="pw-page">
           <PressTitle lines={[{ text: "Choose" }, { text: "your prize", accent: true }]} />
-          <Suspense fallback={<PrizeWallStatic rows={list} />}>
-            <PrizeWall rows={list} />
+          <Suspense fallback={<PrizeWallStatic rows={rows} />}>
+            <PrizeWall rows={rows} />
           </Suspense>
-          <QuickAddHost tiers={tiers} />
         </main>
       ) : (
         <OpensSoon />

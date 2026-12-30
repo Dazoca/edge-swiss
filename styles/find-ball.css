@@ -1,7 +1,7 @@
 /* ───────── Home hero: find the ball, then the ball opens on the prizes (2026-12-29) ─────────
    Component: components/home/FindBall.tsx. Without JavaScript, or with reduced motion, it is
-   a one-screen hero followed by a normal blue prize section. */
-.fb { --fb-night: #0d0d0e; --fb-ink: #f2f1ed; --fb-blue: #2f4bff; --fb-soft: #8fd3ff; --fb-g: 20px; --fb-h: calc(100svh - var(--hdr-h, 57px) - var(--chrome-b, 0px)); position: relative; color: var(--fb-ink); font-family: Archivo, Arial, sans-serif; }
+   a one-screen hero followed by a normal prize section. */
+.fb { --fb-night: #071a1f; --fb-ink: #eafff9; --fb-blue: #1547ff; --fb-soft: #1ff0c8; --fb-g: 20px; --fb-h: calc(100svh - var(--hdr-h, 57px) - var(--chrome-b, 0px)); position: relative; color: var(--fb-ink); font-family: Archivo, Arial, sans-serif; }
 .fb p, .fb h1, .fb h2 { margin: 0; }
 .fb .fb-mono { font: 500 12px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
 .fb h1 em, .fb h2 em { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: -.03em; }
@@ -32,26 +32,26 @@
 .fb h1 { font-family: Archivo, Arial, sans-serif; font-weight: 500; letter-spacing: -.05em; font-size: min(15.4vw, 9.6vh); line-height: .94; color: var(--fb-ink); }
 .fb h1 span, .fb h1 em { display: block; white-space: nowrap; }
 .fb h1 em { font-size: 1.1em; line-height: .94; color: var(--fb-soft); }
-.fb-side p { font-size: 16.5px; line-height: 1.4; color: #cfcec8; }
-.fb .fb-side .fb-mono { font-size: 10.5px; margin-bottom: 6px; color: #a3a29d; }
+.fb-side p { font-size: 16.5px; line-height: 1.4; color: #b9d6d3; }
+.fb .fb-side .fb-mono { font-size: 10.5px; margin-bottom: 6px; color: #95b8b6; }
 .fb-act { margin-top: 12px; }
 .fb :is(.fb-btn, .fb-link):focus-visible { outline: 2px solid var(--fb-ink); outline-offset: 4px; }
 .fb-swap { animation: fb-up 520ms cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes fb-up { from { opacity: 0; transform: translateY(22px); } }
 
 /* inside the ball */
-.fb-ball { position: relative; height: var(--fb-h); min-height: 440px; background: var(--fb-blue); outline: none; }
+.fb-ball { position: relative; height: var(--fb-h); min-height: 440px; background: var(--fb-in, var(--fb-night)); outline: none; }
 .fb.is-zoom .fb-ball { position: absolute; inset: 0; height: auto; min-height: 0; transform-origin: 0 0; visibility: hidden; }
-.fb.is-zoom .fb-ball::before { content: ""; position: absolute; left: 50%; top: 50%; width: calc(2 * var(--fb-r, 0px)); height: calc(2 * var(--fb-r, 0px)); margin: calc(-1 * var(--fb-r, 0px)); border-radius: 50%; background: var(--fb-blue); }
+.fb.is-zoom .fb-ball::before { content: ""; position: absolute; left: 50%; top: 50%; width: calc(2 * var(--fb-r, 0px)); height: calc(2 * var(--fb-r, 0px)); margin: calc(-1 * var(--fb-r, 0px)); border-radius: 50%; background: var(--fb-in, var(--fb-night)); }
 .fb-shop { position: absolute; inset: 0; padding: 20px var(--fb-g) 16px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
 .fb-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; }
 .fb h2 { font-family: Archivo, Arial, sans-serif; font-weight: 500; font-size: min(10.4vw, 7.6vh); letter-spacing: -.05em; line-height: .95; white-space: nowrap; color: var(--fb-ink); }
-.fb h2 em { display: block; font-size: 1.1em; color: #c3d0ff; }
+.fb h2 em { display: block; font-size: 1.1em; color: #1ff0c8; }
 .fb-head p { white-space: nowrap; }
 .fb-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-height: 0; }
 .fb-shop .fb-row { grid-auto-rows: minmax(0, 1fr); }
 /* the prizes after the ball */
-.fb-rest { background: var(--fb-blue); padding: 0 var(--fb-g) 56px; }
+.fb-rest { background: var(--fb-night); padding: 0 var(--fb-g) 56px; }
 .fb-rest .fb-row { grid-auto-rows: 250px; }
 .fb-rest .fb-btn { margin-top: 32px; }
 

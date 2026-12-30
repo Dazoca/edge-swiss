@@ -3,12 +3,12 @@ import { Masthead } from "@/components/raster/Masthead";
 import { Footer } from "@/components/raster/Footer";
 import { OpensSoon } from "@/components/raster/OpensSoon";
 import { FindBall } from "@/components/home/FindBall";
-import { homePrizes, shortName } from "@/lib/home-prizes";
+import { homePrizes } from "@/lib/home-prizes";
 import { PrizeTile } from "@/components/prizes/PrizeTile";
 import { PressTitle } from "@/components/motion/PressTitle";
 import { worldOf } from "@/lib/worlds";
-import { playRows, discountTiers } from "@/lib/data/rows";
-import { QuickAddHost } from "@/components/prizes/QuickAdd";
+import { playRows, type PlayRow } from "@/lib/data/rows";
+import { HowCards } from "@/components/how/HowCards";
 import { catalogue } from "@/lib/data";
 import { rand } from "@/lib/utils";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [rows, tiers] = await Promise.all([playRows(), discountTiers()]);
+  const rows = await playRows();
   const { source, period: live } = await catalogue();
   if (!live || rows.length === 0) {
     return (
@@ -38,9 +38,9 @@ export default async function Home() {
     );
   }
   const liveCount = rows.filter((r) => r.live).length;
-  const shown = homePrizes(rows);
-  const list = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)];
+  const shown = homePrizes(rows), all = rows.length;
   const from = rand(Math.min(...rows.map((r) => r.priceCents))).replace(".00", "");
+  const tile = (r: PlayRow, size: string, eager?: boolean) => <PrizeTile key={r.slug} row={r} world={worldOf(rows, r.slug)} size={size} eager={eager} />;
   return (
     <div className="min-h-screen" data-catalogue={source}>
       <JsonLd data={graph(organizationLd(), websiteLd())} />
@@ -52,26 +52,25 @@ export default async function Home() {
             <h2>Choose your prize. <em>Closest pick wins it.</em></h2>
             <p className="fb-mono">{`${liveCount} prizes · from ${from}`}</p>
           </div>
-          <div className="fb-row">{shown.slice(0, 4).map((r) => <PrizeTile key={r.slug} row={r} world={worldOf(list, r.slug)} name={shortName(r)} eager />)}</div>
+          <div className="kd-grid kd-shop">{shown.slice(0, 4).map((r, i) => tile(r, ["big", "tall", "std", "std"][i], true))}</div>
         </div>
       </FindBall>
 
-      {/* {02} Four more, then the full list on its own page. */}
+      {/* {02} More prizes, and the ball that opens the full list. On a phone the fourth prize moves down here. */}
       <section className="fb fb-rest" aria-label="More prizes">
-        {shown.length > 4 ? <div className="fb-row">{shown.slice(4).map((r) => <PrizeTile key={r.slug} row={r} world={worldOf(list, r.slug)} name={shortName(r)} />)}</div> : null}
-        <Link href="/prizes" className="fb-btn fb-btn--bone">{`See all ${rows.length} prizes →`}</Link>
+        <div className="kd-grid">
+          {shown[4] ? tile(shown[4], shown[5] ? "wide" : "wide kd-9") : null}
+          {shown[3] ? <div className="kd-phone">{tile(shown[3], "tall pl")}</div> : null}
+          {shown[5] ? tile(shown[5], "std pr") : null}
+          <Link href="/prizes" className="kd-all" data-ball="night" aria-label={`See all ${all} prizes`}><span><b className="tabular">{all}</b>See all prizes</span></Link>
+        </div>
       </section>
-      <QuickAddHost tiers={tiers} />
 
       {/* {03} The rule, as something you can play with: the letters widen near the ball. */}
       <section className="hs" aria-label="How it works">
         <PressTitle as="h2" ball lines={[{ text: "Closest" }, { text: "pick" }, { text: "wins", accent: true }]} />
-        <ol>
-          <li><h3>Choose a prize</h3><p>Every ticket is one pick, for one prize.</p></li>
-          <li><h3>Place your pick</h3><p>The ball is gone from a match photo. Mark where it was.</p></li>
-          <li><h3>Five judges decide</h3><p>They mark the ball. The closest pick wins the prize.</p></li>
-        </ol>
-        <p className="hs-more"><Link href="/how-it-works" className="fb-btn fb-btn--bone">How it works →</Link><Link href="/free-play" className="fb-link">Free play</Link></p>
+        <HowCards />
+        <p className="hs-more"><Link href="/how-it-works" className="fb-btn">How it works</Link><Link href="/free-play" className="fb-link">Free play</Link></p>
       </section>
 
       <Footer />

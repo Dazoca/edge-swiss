@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "../../styles/game.css";
 import "../../styles/site.css";
+import "../../styles/cards.css";
 import { ScrollFX } from "@/components/motion/ScrollFX";
 import { MobileTabBar } from "@/components/raster/MobileTabBar";
 import { Cursor } from "@/components/motion/Cursor";
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0d0d0e",
+  themeColor: "#071a1f",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

@@ -1,12 +1,12 @@
 import CUTOUTS from "./cutouts.json";
 
 /**
- * Every prize has a colour of its own: blue, deep blue or light blue, taken from its place
+ * Every prize has a colour of its own: turquoise, blue, lime or teal, taken from its place
  * in the list so neighbours never match. `ink` is the text colour that reads on it.
  */
-export type World = "blue" | "deep" | "sky";
-const ORDER: World[] = ["blue", "deep", "sky"];
-export const worldAt = (i: number): World => ORDER[((i % 3) + 3) % 3];
+export type World = "aqua" | "blue" | "lime" | "teal";
+const ORDER: World[] = ["aqua", "blue", "lime", "teal"];
+export const worldAt = (i: number): World => ORDER[((i % 4) + 4) % 4];
 export const worldOf = (rows: { slug: string }[], slug: string): World => worldAt(Math.max(0, rows.findIndex((r) => r.slug === slug)));
 
 /** The prize without its background, when we have one for this photo (public/cut, made from public/prizes). */

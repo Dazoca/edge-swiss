@@ -37,7 +37,7 @@ export default async function DarkHomePreview() {
           <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(18,18,19,.94) 0%, rgba(18,18,19,.8) 38%, rgba(18,18,19,.35) 62%, rgba(18,18,19,.1) 100%)" }} />
         </div>
         <div className="relative mt-auto px-5 pt-24" style={{ paddingBottom: "calc(88px + env(safe-area-inset-bottom))" }}>
-          <p className="label" style={{ color: "rgba(242,241,237,.8)" }}>
+          <p className="label" style={{ color: "rgba(234,255,249,.8)" }}>
             Issue {live.number.replace(/^N°/, "")} · <span className="edge-live-dot" aria-hidden="true" /> <span className="edge-live-word">Live</span>
           </p>
           <h1 className="display-xl mt-4" style={{ color: "var(--ink)" }}>
@@ -127,15 +127,15 @@ export default async function DarkHomePreview() {
       <section className="page" style={{ background: "var(--cobalt)" }}>
         <div className="grid-12 items-end gap-y-8 px-5 py-24 md:px-12 lg:py-40">
           <div className="col-span-4 md:col-span-6 lg:col-span-8">
-            <p className="label" style={{ color: "rgba(242,241,237,.75)" }}>{`${liveCount} prizes live now`}</p>
+            <p className="label" style={{ color: "rgba(234,255,249,.75)" }}>{`${liveCount} prizes live now`}</p>
             <h2 className="display-l mt-4" style={{ color: "var(--ink)" }}>
               One ticket.
               <br />
-              <span style={{ color: "rgba(242,241,237,.7)" }}>One pick.</span>
+              <span style={{ color: "rgba(234,255,249,.7)" }}>One pick.</span>
             </h2>
           </div>
           <div className="col-span-4 md:col-span-6 lg:col-span-4">
-            <p className="text-[16px] leading-[1.55]" style={{ color: "rgba(242,241,237,.8)" }}>
+            <p className="text-[16px] leading-[1.55]" style={{ color: "rgba(234,255,249,.8)" }}>
               {HOME.closeLead}
             </p>
             <div className="mt-8">

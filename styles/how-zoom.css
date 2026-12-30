@@ -10,13 +10,15 @@
 .hz-pg { position: absolute; inset: 0; padding: 76px var(--hz-g) 62px; }
 
 /* zooming */
-.hz.is-zoom .hz-stage { position: sticky; top: 0; height: calc(100vh - 64px); height: calc(100svh - 64px - env(safe-area-inset-bottom, 0px)); overflow: hidden; }
+.hz.is-zoom .hz-stage { position: sticky; top: 0; height: calc(100vh - 80px); height: calc(100svh - 80px - env(safe-area-inset-bottom, 0px)); overflow: hidden; }
 .hz.is-zoom .hz-sc { position: absolute; inset: 0; height: auto; min-height: 0; overflow: visible; transform-origin: 0 0; }
 .hz.is-zoom .hz-sc::before { content: ""; position: absolute; left: 50%; top: 50%; width: calc(2 * var(--R, 0px)); height: calc(2 * var(--R, 0px)); margin: calc(-1 * var(--R, 0px)); border-radius: 50%; background: var(--b); }
 
 /* colours of each scene */
 .hz-night { --b: var(--hz-night); --i: var(--hz-paper); }
 .hz-cobalt { --b: var(--hz-cobalt); --i: var(--hz-paper); }
+.hz-aqua { --b: var(--hz-soft); --i: var(--hz-night); }
+.hz-lime { --b: #d4ff4a; --i: var(--hz-night); }
 .hz-paper { --b: var(--hz-paper); --i: var(--hz-night); }
 
 /* opening */
@@ -25,8 +27,8 @@
 .hz-hero h1 > span, .hz-hero h1 em { display: block; white-space: nowrap; }
 .hz-hero h1 em { font: inherit; color: var(--hz-soft); }
 .hz-i { position: relative; display: inline-block; font-weight: inherit; line-height: 1; }
-.hz-i i { position: absolute; left: .1442em; top: .165em; width: .172em; height: .172em; margin: -.086em; border-radius: 50%; background: var(--hz-cobalt); }
-.hz-lead { position: absolute; left: var(--hz-g); right: var(--hz-g); bottom: 66px; font-size: 16.5px; line-height: 1.5; color: #b9b8b2; }
+.hz-i i { position: absolute; left: .1442em; top: .165em; width: .172em; height: .172em; margin: -.086em; border-radius: 50%; background: var(--hz-soft); }
+.hz-lead { position: absolute; left: var(--hz-g); right: var(--hz-g); bottom: 66px; font-size: 16.5px; line-height: 1.5; color: #b9d6d3; }
 .hz-go { position: absolute; left: var(--hz-g); right: var(--hz-g); bottom: 10px; display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
 .hz-go { white-space: nowrap; font-size: 14px; }
 .hz-go span { opacity: .75; }
@@ -52,11 +54,11 @@
 /* the rules */
 .hz-rules { display: grid; align-content: start; gap: 18px; }
 .hz-rules .k { opacity: .7; margin-bottom: 12px; }
-.hz-rules dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; border-top: 1px solid #393a39; padding: min(1.15vh, 11px) 0; }
-.hz-rules dl > div:last-child { border-bottom: 1px solid #393a39; }
+.hz-rules dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; border-top: 1px solid #24525f; padding: min(1.15vh, 11px) 0; }
+.hz-rules dl > div:last-child { border-bottom: 1px solid #24525f; }
 .hz-rules dt { opacity: .7; white-space: nowrap; font-size: 14px; }
 .hz-rules dd { text-align: right; font-size: 14.5px; line-height: 1.3; }
-.hz-over { border-top: 2px solid var(--hz-paper); padding-top: 24px; color: #c2c1bb; font-size: 16px; line-height: 1.5; }
+.hz-over { border-top: 2px solid var(--hz-paper); padding-top: 24px; color: #b9d6d3; font-size: 16px; line-height: 1.5; }
 .hz-over > div { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .hz-in { display: none; }
 .hz-after { background: var(--hz-night); padding: 24px var(--hz-g) 72px; }

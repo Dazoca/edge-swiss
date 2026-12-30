@@ -157,7 +157,7 @@ export function PlayerCard({ r, first, last, since, className = "", extra }: { r
           <Ring value={acc} />
         </div>
 
-        <dl className={`relative mt-7 grid border-t pt-4 ${stats.length >= 4 ? "grid-cols-2 gap-y-4 sm:grid-cols-4" : "grid-cols-3"}`} style={{ borderColor: "rgba(242,241,237,.16)" }}>
+        <dl className={`relative mt-7 grid border-t pt-4 ${stats.length >= 4 ? "grid-cols-2 gap-y-4 sm:grid-cols-4" : "grid-cols-3"}`} style={{ borderColor: "rgba(234,255,249,.16)" }}>
           {stats.map((s) => (
             <div key={s.k} className="flex flex-col gap-1">
               <dt className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted"><Icon name={s.icon} className="h-3.5 w-3.5" />{s.k}</dt>

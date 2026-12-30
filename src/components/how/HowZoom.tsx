@@ -6,11 +6,11 @@ type Step = { n: string; title: string; body: string; tag: string };
 type Rule = { label: string; value: string };
 
 /** Colour of the ink on each scene, in order. */
-const BONE = "#f2f1ed";
-const NIGHT = "#0d0d0e";
-const COBALT = "#2f4bff";
-const INK = [BONE, BONE, NIGHT, BONE, BONE, BONE, NIGHT, BONE];
-const TONE = ["hz-cobalt", "hz-paper", "hz-night", "hz-cobalt", "hz-night", "hz-paper"];
+const BONE = "#eafff9";
+const NIGHT = "#071a1f";
+const LIME = "#d4ff4a";
+const INK = [BONE, NIGHT, NIGHT, BONE, NIGHT, BONE, NIGHT, BONE];
+const TONE = ["hz-aqua", "hz-paper", "hz-night", "hz-lime", "hz-night", "hz-paper"];
 
 const cross = (x: number, y: number, r: number) => `M${x - r} ${y}h${2 * r}M${x} ${y - r}v${2 * r}`;
 
@@ -37,7 +37,7 @@ const ART: ReactNode[] = [
     <svg viewBox="0 0 480 338" aria-hidden="true" style={{ ["--ln" as string]: "var(--hz-soft)" }}>
       <path className="l" d="M214 0v48M214 132v206M0 90h172M256 90h224" />
       <circle className="l" cx="214" cy="90" r="42" style={{ strokeWidth: 4 }} />
-      <circle data-open cx="214" cy="90" r="17" fill={COBALT} />
+      <circle data-open cx="214" cy="90" r="17" fill={LIME} />
     </svg>
   </div>,
   <svg key="4" className="hz-art" viewBox="0 0 480 400" aria-hidden="true">
@@ -56,11 +56,11 @@ const ART: ReactNode[] = [
   </svg>,
   <svg key="6" className="hz-art" viewBox="0 0 480 400" aria-hidden="true">
     <path className="l" d="M14 350h452" />
-    <path className="l" style={{ stroke: COBALT, strokeWidth: 4 }} strokeDasharray="11 10" d="M130 160L368 256" />
+    <path className="l" style={{ strokeWidth: 4 }} strokeDasharray="11 10" d="M130 160L368 256" />
     <path className="l" d="M168 98v-16h206v16" />
     <text className="t" x="271" y="66" textAnchor="middle">3.2 px</text>
-    <circle cx="368" cy="256" r="19" fill={COBALT} />
-    <path d={cross(368, 256, 12)} stroke={BONE} strokeWidth="2.6" />
+    <circle cx="368" cy="256" r="19" fill={LIME} stroke={NIGHT} strokeWidth="2.6" />
+    <path d={cross(368, 256, 12)} stroke={NIGHT} strokeWidth="2.6" />
     <circle className="l" cx="130" cy="160" r="62" />
     <circle data-open cx="130" cy="160" r="44" fill={NIGHT} />
   </svg>,
@@ -224,7 +224,7 @@ export function HowZoom({ lead, steps, rules, children }: { lead: string; steps:
                 <em aria-hidden="true">A straight<br /> line</em>
               </h1>
               <p className="hz-lead">{lead}</p>
-              <p className="hz-go hz-mono"><span>Scroll into the blue dot ↓</span><a href="#rules" data-rules>Skip to the rules</a></p>
+              <p className="hz-go hz-mono"><span>Scroll into the bright dot ↓</span><a href="#rules" data-rules>Skip to the rules</a></p>
             </div>
           </div>
           {steps.map((s, i) => (

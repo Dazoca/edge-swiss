@@ -120,7 +120,7 @@ export function WinnerStory({ r }: { r: PublicResult }) {
                 preload="metadata"
               />
               {r.video.caption ? (
-                <figcaption className="mt-3 text-[13px] leading-[18px] text-[rgba(243,240,232,.6)]">
+                <figcaption className="mt-3 text-[13px] leading-[18px] text-[rgba(234,255,249,.6)]">
                   {r.video.caption}
                 </figcaption>
               ) : null}

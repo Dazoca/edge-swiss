@@ -2,6 +2,7 @@ import { catalogue } from "./index";
 import type { DiscountTier } from "@/lib/discount";
 import { prizeField, uploadedImages } from "@/lib/brand";
 import { isStudioPrize } from "@/lib/studio";
+import { leadFirst } from "@/lib/home-prizes";
 import type { FieldTone } from "@/components/motion/PrizeField";
 
 /**
@@ -39,7 +40,7 @@ export type PlayRow = {
 
 export async function playRows(): Promise<PlayRow[]> {
   const { prizes, offers } = await catalogue();
-  return offers.flatMap((c) => {
+  return leadFirst(offers.flatMap((c) => {
     const p = prizes.find((x) => x.slug === c.prizeSlug);
     if (!p) return [];
     // Studio-hero rule: only prizes shot on seamless are shown on the live site.
@@ -67,7 +68,7 @@ export async function playRows(): Promise<PlayRow[]> {
       photo: uploadedImages(p.images)[0],
       photo2: uploadedImages(p.images)[1],
     }];
-  });
+  }));
 }
 
 /** Ticket price in cents for every prize in the active period, keyed by prize slug. */

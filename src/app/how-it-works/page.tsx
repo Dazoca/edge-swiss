@@ -98,14 +98,14 @@ export default function HowItWorksPage() {
           <div className="grid-12 py-16 md:py-24">
             <p className="label col-span-4 md:col-span-6 lg:col-span-12" style={{ color: "var(--sage)" }}>The panel decides</p>
 
-            <h2 className="display-l col-span-4 mt-4 md:col-span-6 lg:col-span-8" style={{ color: "#f2f1ed" }}>
+            <h2 className="display-l col-span-4 mt-4 md:col-span-6 lg:col-span-8" style={{ color: "#eafff9" }}>
               Five experts.
               <br />
               <span className="accent" style={{ color: "var(--sage)" }}>One mark.</span>
             </h2>
 
             <div className="col-span-4 mt-5 md:col-span-6 lg:col-span-4 lg:flex lg:items-end">
-              <p className="max-w-[42ch] text-[16px] leading-[1.55]" style={{ color: "rgba(243,240,232,.78)" }}>
+              <p className="max-w-[42ch] text-[16px] leading-[1.55]" style={{ color: "rgba(234,255,249,.78)" }}>
                 When the window closes, five independent football experts each mark the ball&rsquo;s
                 centre on the original photograph. They never see each other&rsquo;s marks or any
                 player data. An attorney signs off the result.
@@ -114,11 +114,11 @@ export default function HowItWorksPage() {
 
             <ol className="col-span-4 mt-12 flex flex-col md:col-span-6 lg:col-span-12">
               {JUDGE_STAGES.map((s2) => (
-                <li key={s2.n} className="grid grid-cols-[64px_1fr] gap-4 border-t py-6 md:grid-cols-[96px_1fr] lg:grid-cols-[140px_1fr]" style={{ borderColor: "rgba(243,240,232,.18)" }}>
+                <li key={s2.n} className="grid grid-cols-[64px_1fr] gap-4 border-t py-6 md:grid-cols-[96px_1fr] lg:grid-cols-[140px_1fr]" style={{ borderColor: "rgba(234,255,249,.18)" }}>
                   <span className="tabular font-display text-[36px] font-normal leading-none md:text-[48px]" style={{ color: "var(--sage)" }}>{s2.n}</span>
                   <div>
-                    <h3 className="font-display text-[22px] font-medium leading-tight md:text-[26px]" style={{ color: "#f2f1ed" }}>{s2.title}</h3>
-                    <p className="mt-2 max-w-[62ch] text-[15px] leading-[1.55]" style={{ color: "rgba(243,240,232,.7)" }}>{s2.body}</p>
+                    <h3 className="font-display text-[22px] font-medium leading-tight md:text-[26px]" style={{ color: "#eafff9" }}>{s2.title}</h3>
+                    <p className="mt-2 max-w-[62ch] text-[15px] leading-[1.55]" style={{ color: "rgba(234,255,249,.7)" }}>{s2.body}</p>
                   </div>
                 </li>
               ))}
@@ -127,8 +127,8 @@ export default function HowItWorksPage() {
             <div className="col-span-4 mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3 md:col-span-6 lg:col-span-12">
               {[["Judges per panel", "5"], ["Target turnaround", "48h"], ["Oversight", "Attorney"]].map(([label, value]) => (
                 <div key={label}>
-                  <p className="tabular font-display text-[34px] font-medium leading-none md:text-[44px]" style={{ color: "#f2f1ed" }}>{value}</p>
-                  <p className="label mt-2" style={{ color: "rgba(243,240,232,.6)" }}>{label}</p>
+                  <p className="tabular font-display text-[34px] font-medium leading-none md:text-[44px]" style={{ color: "#eafff9" }}>{value}</p>
+                  <p className="label mt-2" style={{ color: "rgba(234,255,249,.6)" }}>{label}</p>
                 </div>
               ))}
             </div>

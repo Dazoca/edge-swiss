@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
-const COLOUR: Record<string, string> = { blue: "#2f4bff", deep: "#1b2a93", sky: "#8fd3ff", night: "#0d0d0e" };
+const COLOUR: Record<string, string> = { aqua: "#1ff0c8", blue: "#1547ff", lime: "#d4ff4a", teal: "#123d49", night: "#071a1f" };
 
 /**
  * Page change for links marked data-ball="colour": a ball of that colour opens from where you
@@ -35,7 +35,7 @@ export function Wipe() {
       router.prefetch(href);
       const r = a.getBoundingClientRect(), x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
       const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 4;
-      o.style.background = COLOUR[a.dataset.ball ?? ""] ?? COLOUR.blue;
+      o.style.background = COLOUR[a.dataset.ball ?? ""] ?? COLOUR.aqua;
       o.style.display = "block";
       o.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${R}px at ${x}px ${y}px)` }], { duration: 520, easing: "cubic-bezier(.6,0,.2,1)", fill: "forwards" }).onfinish = () => router.push(href);
       timer.current = window.setTimeout(() => lift(200), 6000);

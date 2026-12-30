@@ -84,7 +84,7 @@ export function TicketPanel({ world, children }: { world: World; children?: Reac
         <div className="pt-opts" role="group" aria-label="Number of tickets" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
           {steps.map((n) => {
             const t = priceOrder(tiers, n, n * priceCents).tier;
-            return <button key={n} type="button" aria-pressed={qty === n} onClick={() => set(n)}><b className="tabular">{n}</b>{t ? `${pct(t.percent)} off` : money(n * priceCents)}</button>;
+            return <button key={n} type="button" aria-pressed={qty === n} onClick={() => set(n)}>{n <= 10 ? <i className="pt-dots" aria-hidden="true" style={{ ["--n" as string]: Math.min(5, n) }}>{Array.from({ length: n }, (_, i) => <u key={i} />)}</i> : null}<b className="tabular">{n}</b>{t ? `${pct(t.percent)} off` : money(n * priceCents)}</button>;
           })}
         </div>
         <TicketButton />

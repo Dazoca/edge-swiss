@@ -3,6 +3,7 @@
 import { pct, priceOrder } from "@/lib/discount";
 import { nameLines, type World } from "@/lib/worlds";
 import { PrizeArt } from "./PrizeArt";
+import { Dots } from "@/components/graphics/Dots";
 import { money } from "@/lib/utils";
 import { InBasket, TicketButton, TicketStep, useOrder } from "./PrizeOrder";
 
@@ -15,7 +16,8 @@ export function PrizeWorld({ brand, model, photo, photos, about, world, valueCen
   const lines = nameLines(model), chars = Math.max(...lines.map((l) => l.length), 4);
   const see = photos > 1 ? `See ${photos} photos` : photos === 1 ? "See the photo" : "";
   return (
-    <section id="play" className="wd" data-world={world} data-lines={lines.length}>
+    <section id="play" className="wd" data-world={world} data-dots="" data-lines={lines.length}>
+      <Dots y={0.5} />
       <h1 className="wd-name" aria-label={`${brand} ${model}`} style={{ ["--c" as string]: chars }}>
         <small aria-hidden="true">{brand}</small>
         {lines.map((l) => <span key={l} aria-hidden="true">{l}</span>)}

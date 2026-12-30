@@ -80,7 +80,7 @@ export function OrderStatus({ id, prizes }: { id: string; prizes: Record<string,
       {paid ? (
         <div className="os-prizes">
           {groups.map((g) => (
-            <article key={g.slug} className="co-prize" data-world={g.info?.world ?? "deep"}>
+            <article key={g.slug} className="co-prize" data-world={g.info?.world ?? "teal"}>
               <div>
                 <h2 style={{ ["--l" as string]: longestWord(g.name) }}>{g.name}</h2>
                 <p>{`${g.picks.length} ${g.picks.length === 1 ? "pick" : "picks"} locked`}</p>

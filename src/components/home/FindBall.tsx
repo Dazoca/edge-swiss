@@ -25,7 +25,7 @@ void main(){
   gl_Position=vec4(p.x/size.x*2.-1.,1.-p.y/size.y*2.,0.,1.);gl_PointSize=r<.45?0.:min(big,r*2.*ratio+1.);
 }`;
 const FRAGMENT = `precision mediump float;varying float black;
-void main(){float d=length(gl_PointCoord-.5),a=1.-smoothstep(black>.5?.4:.34,.5,d);gl_FragColor=vec4(mix(vec3(.949,.945,.929),vec3(.051,.051,.055),black)*a,a);}`;
+void main(){float d=length(gl_PointCoord-.5),a=1.-smoothstep(black>.5?.4:.34,.5,d);gl_FragColor=vec4(mix(vec3(.918,1.,.976),vec3(.027,.102,.122),black)*a,a);}`;
 const UNIFORMS = ["size", "turn", "ball", "at", "view", "mouse", "ratio", "backing", "zoom", "big"] as const;
 
 type Pt = [number, number];
@@ -160,7 +160,7 @@ export function FindBall({ children }: { children: ReactNode }) {
       total = all.length / 4;
       if (gl) { gl.viewport(0, 0, canvas.width, canvas.height); gl.bufferData(gl.ARRAY_BUFFER, all, gl.STATIC_DRAW); return; }
       if (!flat) return;
-      flat.setTransform(D, 0, 0, D, 0, 0); flat.clearRect(0, 0, W, H); flat.fillStyle = "#f2f1ed"; flat.beginPath();
+      flat.setTransform(D, 0, 0, D, 0, 0); flat.clearRect(0, 0, W, H); flat.fillStyle = "#eafff9"; flat.beginPath();
       for (let i = 0; i < all.length; i += 4) if (all[i + 2] > 0.3) { flat.moveTo(all[i] + all[i + 2], all[i + 1]); flat.arc(all[i], all[i + 1], all[i + 2], 0, 6.2832); }
       flat.fill();
     };
@@ -178,6 +178,8 @@ export function FindBall({ children }: { children: ReactNode }) {
       pic.style.visibility = rest ? "hidden" : "";
       if (!calm) {
         const n = zoom / K;
+        /* the ball is lime from outside; the light goes down as you go in */
+        inner.style.setProperty("--fb-in", rest ? "#071a1f" : `color-mix(in srgb, #d4ff4a ${Math.round(100 * (1 - smooth((t - 0.3) / 0.13)))}%, #071a1f)`);
         inner.style.visibility = t > 0 ? "visible" : "hidden";
         inner.style.transform = rest ? "none" : `translate(${at[0] - (W / 2) * n}px,${at[1] - (H / 2) * n}px) scale(${n})`;
         inner.style.clipPath = rest ? "none" : `circle(${R}px at 50% 50%)`;

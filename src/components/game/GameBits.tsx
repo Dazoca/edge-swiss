@@ -20,7 +20,7 @@ export function LevelMeter({ g }: { g: MyGame | null }) {
   if (!g) return null;
   const { level } = g;
   return (
-    <div className="relative mt-5 border-t pt-4" style={{ borderColor: "rgba(242,241,237,.16)" }} data-level={level.name}>
+    <div className="relative mt-5 border-t pt-4" style={{ borderColor: "rgba(234,255,249,.16)" }} data-level={level.name}>
       <div className="flex items-baseline justify-between gap-3">
         <p className="flex items-center gap-2">
           <span className={`eg-level-chip ${level.index >= 2 ? "eg-level-chip--trim" : ""}`}>{level.name}</span>
@@ -30,9 +30,9 @@ export function LevelMeter({ g }: { g: MyGame | null }) {
           {level.next ? `${level.toNext} XP to ${level.next.name}` : "Top level"}
         </p>
       </div>
-      <div className="mt-2 h-2 w-full overflow-hidden" style={{ background: "rgba(242,241,237,.14)" }}
+      <div className="mt-2 h-2 w-full overflow-hidden" style={{ background: "rgba(234,255,249,.14)" }}
         role="progressbar" aria-label={`Level progress to ${level.next?.name ?? "top"}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(level.progress * 100)}>
-        <div className="eg-level-fill h-full bg-[#8fd3ff]" style={{ width: `${Math.round(level.progress * 100)}%` }} />
+        <div className="eg-level-fill h-full bg-[#1ff0c8]" style={{ width: `${Math.round(level.progress * 100)}%` }} />
       </div>
       <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.06em] text-ink-muted">Levels come from skill and taking part, never from spend</p>
     </div>

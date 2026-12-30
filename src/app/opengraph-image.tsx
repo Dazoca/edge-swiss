@@ -15,7 +15,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <div style={{ fontSize: 104, fontWeight: 700, lineHeight: 0.92, letterSpacing: -4 }}>Spot the ball.</div>
-          <div style={{ fontSize: 104, fontWeight: 700, lineHeight: 0.92, letterSpacing: -4, color: "#2f4bff" }}>Win the prize.</div>
+          <div style={{ fontSize: 104, fontWeight: 700, lineHeight: 0.92, letterSpacing: -4, color: "#1ff0c8" }}>Win the prize.</div>
           <div style={{ fontSize: 30, marginTop: 22, color: "#5c5b57" }}>Cars, watches, gold and cash. Tickets from R10.</div>
         </div>
         <div style={{ display: "flex", borderTop: "2px solid #0a0a0a", paddingTop: 18, fontSize: 22, letterSpacing: 3, textTransform: "uppercase" }}>

@@ -16,7 +16,7 @@ export default function HeroRevealProto() {
         poster="/video/hero-desktop-poster.jpg"
         caption={<>Volkswagen Polo GTI · Worth R300,000</>}
       >
-        <p className="label" style={{ color: "rgba(243,240,232,.8)" }}>
+        <p className="label" style={{ color: "rgba(234,255,249,.8)" }}>
           N°042 · <span className="edge-live-dot" aria-hidden="true" /> Live
         </p>
         <h2 className="display-xl mt-3" style={{ color: "var(--bone)" }}>

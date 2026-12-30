@@ -15,20 +15,6 @@ const NAV: { label: string; href: string }[] = [
 ];
 
 export async function Masthead({ current }: { current?: string }) {
-  const link = (item: { label: string; href: string }) => {
-    const active = current === item.href;
-    return (
-      <li key={item.href}>
-        <Link
-          href={item.href}
-          aria-current={active ? "page" : undefined}
-          className={`inline-flex min-h-[44px] items-center py-[14px] text-[15px] transition-colors duration-200 ${active ? "text-ink" : "text-taupe hover:text-ink"}`}
-        >
-          {item.label}
-        </Link>
-      </li>
-    );
-  };
   return (
     <header
       data-masthead
@@ -37,12 +23,15 @@ export async function Masthead({ current }: { current?: string }) {
     >
       <HeaderHeight />
       <MastheadScroll />
-      {/* Phone: wordmark left, basket right. */}
+      {/* Phone: logo left, basket and menu right. */}
       <div className="page flex h-[56px] items-center justify-between gap-x-2 md:hidden">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Edge Swiss home">
           <Logo className="edge-logo h-6 w-6 shrink-0" />
         </Link>
-        <BasketLink prices={await priceMap()} tiers={await discountTiers()} />
+        <div className="flex items-center gap-2">
+          <BasketLink prices={await priceMap()} tiers={await discountTiers()} />
+          <MobileMenu items={NAV} />
+        </div>
       </div>
 
       {/* Desktop: one pill, left aligned under the logo, a few px off the top. */}
@@ -67,6 +56,7 @@ export async function Masthead({ current }: { current?: string }) {
           <AccountLink active={current === "/join" || current === "/account"} />
           <BasketLink prices={await priceMap()} tiers={await discountTiers()} />
         </div>
+        <div className="ml-auto lg:hidden"><MobileMenu items={NAV} /></div>
       </div>
     </header>
   );

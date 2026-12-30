@@ -96,7 +96,7 @@ export default async function PrizePage({
   const photos = uploadedImages(prize.images);
   const name = `${prize.brand} ${prize.model}`;
   const [tiers, rows] = await Promise.all([discountTiers(), playRows()]);
-  const list = [...rows.filter((r) => r.live), ...rows.filter((r) => !r.live)], place = Math.max(0, list.findIndex((r) => r.slug === competition.slug));
+  const list = rows, place = Math.max(0, list.findIndex((r) => r.slug === competition.slug));
   const world = worldAt(place);
   const open = list.filter((r) => r.live), after = list.length > 1 ? list.slice(place + 1).find((r) => r.live) ?? open[0] : undefined;
   const next = after && after.slug !== competition.slug ? after : undefined, nextWorld = next ? worldAt(list.indexOf(next)) : world;
