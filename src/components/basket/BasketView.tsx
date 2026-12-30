@@ -5,16 +5,15 @@ import Link from "next/link";
 import { TextLink } from "@/components/raster/Button";
 import { basket, useBasket, useHydrated } from "@/lib/basket";
 import { useMember } from "@/lib/member";
-import { rand, randShort } from "@/lib/utils";
+import { money } from "@/lib/utils";
 import { PlayResponsibly } from "@/components/trust/PlayResponsibly";
 import { PaymentTrust } from "@/components/trust/PaymentTrust";
 import { CART } from "@/lib/copy";
 import type { PlayRow } from "@/lib/data/rows";
 import { priceOrder, type DiscountTier } from "@/lib/discount";
 import { PressTitle } from "@/components/motion/PressTitle";
-import { PrizeArt } from "@/components/prizes/PrizeArt";
 import { worldOf } from "@/lib/worlds";
-import { DiscountRows } from "./Discount";
+import { BasketTicket, DiscountBalls, SumRows } from "./BasketTicket";
 import { PointsRow, usePointsRedemption } from "./PointsToggle";
 
 /** The basket as real tickets: one per prize, in the prize's colour, with a dot for every pick still to place. */
@@ -39,6 +38,9 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
 
   const placed = lines.reduce((a, r) => a + Math.min(b.picks[r.slug]?.length ?? 0, b.items[r.slug]), 0);
 
+  const left = tickets - placed, href = needsAccount ? "/join?next=/play" : left ? "/play" : "/checkout";
+  const go = !left ? "Check and pay" : placed ? `Place ${left} more ${left === 1 ? "pick" : "picks"}` : "Place your picks";
+
   return (
     <main className="bk">
       <PressTitle lines={[{ text: "Your basket" }]} />
@@ -51,43 +53,24 @@ export function BasketView({ rows, tiers = [] }: { rows: PlayRow[]; tiers?: Disc
         <div className="bk-grid">
           <div>
             <ul className="bk-list">
-              {lines.map((r) => {
-                const qty = b.items[r.slug], done = Math.min(b.picks[r.slug]?.length ?? 0, qty), dots = Math.min(qty, 20);
-                return (
-                  <li key={r.slug} className="tk" data-world={worldOf(rows, r.slug)}>
-                    <Link href={`/prizes/${r.prizeSlug}`} className="tk-art" aria-label={r.prizeName}><PrizeArt photo={r.photo} alt="" word={r.word} sizes="220px" /></Link>
-                    <div className="tk-main">
-                      <Link href={`/prizes/${r.prizeSlug}`} className="tk-name">{r.prizeName}</Link>
-                      <p>Worth {randShort(r.valueCents)}</p>
-                      <div className="tk-dots" role="img" aria-label={`${done} of ${qty} picks placed`}>{Array.from({ length: dots }, (_, i) => <i key={i} data-on={i < done ? "" : undefined} />)}{qty > dots ? <span className="tabular">+{qty - dots}</span> : null}</div>
-                      <button type="button" className="tk-remove" onClick={() => basket.remove(r.slug)} aria-label={`Remove ${r.prizeName}`}>Remove</button>
-                    </div>
-                    <div className="tk-stub">
-                      <b className="tabular">{rand(qty * r.priceCents).replace(".00", "")}</b>
-                      <div className="tk-qty">
-                        <button type="button" aria-label={`Remove one ${r.prizeName} ticket`} onClick={() => basket.setQty(r.slug, qty - 1)}>−</button>
-                        <span className="tabular" aria-live="polite">{qty}</span>
-                        <button type="button" aria-label={`Add one ${r.prizeName} ticket`} onClick={() => basket.add(r.slug, 1)}>+</button>
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
+              {lines.map((r) => <BasketTicket key={r.slug} slug={r.slug} prizeSlug={r.prizeSlug} name={r.prizeName} photo={r.photo} word={r.word} priceCents={r.priceCents} world={worldOf(rows, r.slug)} />)}
             </ul>
+            <DiscountBalls tiers={tiers} priced={priced} />
             <div className="mt-6"><TextLink href="/prizes">Add another prize →</TextLink></div>
           </div>
 
           <aside className="bk-sum">
-            <p>{tickets} {tickets === 1 ? "ticket" : "tickets"}, {lines.length} {lines.length === 1 ? "prize" : "prizes"}</p>
-            <b className="bk-total tabular">{rand(payable).replace(".00", "")}</b>
-            <DiscountRows priced={priced} className="mt-2" />
-            {member ? <PointsRow afterBulkCents={total} className="mt-2 border-t border-rule pt-2" showToPay /> : null}
-            <p className="mt-4">{placed ? `${placed} of ${tickets} picks placed. You pay after your last pick.` : "Next, place one pick for each ticket. You pay after your last pick."}</p>
-            <Link href={needsAccount ? "/join?next=/play" : "/play"} className="fb-btn bk-go">Place your picks →</Link>
+            <p>To pay</p>
+            <b className="bk-total tabular">{money(payable)}</b>
+            <SumRows priced={priced} />
+            {member ? <PointsRow afterBulkCents={total} className="mt-2 border-t border-rule pt-2" /> : null}
+            <Link href={href} className="fb-btn bk-go">{go}</Link>
+            <p className="mt-4">Place one pick for each ticket first. You pay after your last pick.</p>
             {needsAccount ? <p className="mt-3 text-[14px] text-taupe" data-gate-note>{CART.needAccount}</p> : null}
             <PaymentTrust className="mt-8" />
             <PlayResponsibly className="mt-3" />
           </aside>
+          <div className="stick"><b className="tabular">{money(payable)}</b><Link href={href} className="fb-btn">{go}</Link></div>
         </div>
       )}
     </main>

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 type Piece = { x: number; y: number; vx: number; vy: number; rot: number; vr: number; w: number; h: number; color: string; round: boolean };
 
-const COLORS = ["#b44dff", "#2f4bff", "#b44dff", "#f2f1ed", "#2f4bff", "#8fd3ff"];
+const COLORS = ["#8fd3ff", "#2f4bff", "#8fd3ff", "#f2f1ed", "#2f4bff", "#f2f1ed"];
 
 /**
  * A short confetti burst on a canvas — the celebration the results reveal never had.

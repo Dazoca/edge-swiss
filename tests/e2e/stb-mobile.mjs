@@ -1,4 +1,5 @@
 // E2E on production: node tests/e2e/stb-mobile.mjs  (needs SB_SERVICE env)
+// NOTE (2026-12-30): written for the old phone game. The game now opens straight from /play with no "Play" card, so update the steps before running.
 import { chromium, webkit, devices } from "playwright";
 import fs from "node:fs";
 

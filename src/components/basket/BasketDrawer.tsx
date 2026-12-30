@@ -3,18 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
+import Link from "next/link";
 import { basket, useBasket, useHydrated, ticketCount } from "@/lib/basket";
 import { useMember } from "@/lib/member";
-import { MetaLabel } from "@/components/raster/MetaLabel";
-import { Button, TextLink } from "@/components/raster/Button";
-import { DiscountRows } from "./Discount";
+import { BasketTicket, DiscountBalls } from "./BasketTicket";
 import { PointsRow, usePointsRedemption } from "./PointsToggle";
-import { priceOrder, type DiscountTier } from "@/lib/discount";
-import { rand, randShort } from "@/lib/utils";
+import { pct, priceOrder, type DiscountTier } from "@/lib/discount";
+import { money } from "@/lib/utils";
+import type { World } from "@/lib/worlds";
 import { CART } from "@/lib/copy";
 
-export type DrawerRow = { slug: string; prizeSlug: string; prizeName: string; number: string; priceCents: number; valueCents: number; photo?: string };
+export type DrawerRow = { slug: string; prizeSlug: string; prizeName: string; number: string; priceCents: number; valueCents: number; photo?: string; world: World };
 
 const OPEN_EVENT = "edge:basket-open";
 
@@ -92,72 +91,36 @@ export function BasketDrawer({ rows, tiers = [] }: { rows: DrawerRow[]; tiers?: 
   const points = usePointsRedemption(priced.totalCents);
   const payable = member ? points.r.totalCents : priced.totalCents;
   const needsAccount = memberReady && !member;
+  const left = tickets - lines.reduce((a, l) => a + Math.min(b.picks[l.slug]?.length ?? 0, l.qty), 0);
   const empty = ready && lines.length === 0;
 
   if (!mounted) return null;
 
   const close = () => setOpen(false);
-  const goPlay = () => { close(); router.push(needsAccount ? "/join?next=/play" : "/play"); };
+  const goPlay = () => { close(); router.push(needsAccount ? "/join?next=/play" : left ? "/play" : "/checkout"); };
 
   return createPortal(
     <div className="edge-drawer" data-open={shown} role="dialog" aria-modal="true" aria-label="Your basket">
       <button type="button" className="edge-drawer__scrim" aria-label="Close basket" onClick={close} tabIndex={-1} />
-      <div ref={panel} tabIndex={-1} className="edge-drawer__panel edge-lift">
-        <header className="edge-drawer__head">
-          <MetaLabel className="text-ink">Your basket</MetaLabel>
-          <button type="button" className="edge-drawer__close" onClick={close} aria-label="Close basket">Close</button>
-        </header>
-
+      <div ref={panel} tabIndex={-1} className="edge-drawer__panel dw">
+        <header className="dw-head"><h2>Your basket</h2><button type="button" onClick={close}>Close</button></header>
         {!ready ? null : empty ? (
-          <div className="edge-drawer__empty">
-            <p className="edge-drawer__emptytitle">Your basket is empty</p>
-            <p className="mt-3 max-w-[34ch] text-[14px] leading-[1.5] text-taupe">{CART.emptyLead}</p>
-            <div className="mt-6"><Button href="/prizes" variant="ink" size="md">See the prizes →</Button></div>
-            <TextLink href="/account/entries" className="mt-4">View your entries →</TextLink>
+          <div className="dw-list">
+            <p className="dw-empty">It is empty. Choose a prize and add a ticket. One ticket is one pick.</p>
+            <Link href="/prizes" className="fb-btn" onClick={close}>See the prizes</Link>
           </div>
         ) : (
           <>
-            <ul className="edge-drawer__lines">
-              {lines.map(({ slug, qty, row }) => (
-                <li key={slug} className="edge-dl">
-                  <span className="edge-dl__img">
-                    {row.photo ? <Image src={row.photo} alt="" fill sizes="84px" className="object-cover" /> : null}
-                  </span>
-                  <span className="edge-dl__body">
-                    <span className="edge-dl__top">
-                      <MetaLabel>{row.number}</MetaLabel>
-                      <button type="button" className="edge-dl__remove" onClick={() => basket.remove(slug)} aria-label={`Remove ${row.prizeName}`}>Remove</button>
-                    </span>
-                    <span className="edge-dl__name">{row.prizeName}</span>
-                    <span className="edge-dl__meta">Worth {randShort(row.valueCents)} · {rand(row.priceCents)} a ticket</span>
-                    <span className="edge-dl__foot">
-                      <span className="edge-drawer__qty">
-                        <button type="button" aria-label={`Remove one ${row.prizeName} ticket`} onClick={() => basket.setQty(slug, qty - 1)}>−</button>
-                        <span key={qty} className="edge-tick tabular">{qty}</span>
-                        <button type="button" aria-label={`Add one ${row.prizeName} ticket`} onClick={() => basket.add(slug, 1)}>+</button>
-                      </span>
-                      <span className="edge-dl__price tabular">{rand(qty * row.priceCents)}</span>
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="edge-drawer__foot">
-              <DiscountRows priced={priced} className="mb-1" />
-              {member ? <PointsRow afterBulkCents={priced.totalCents} className="mb-1 border-t border-rule pt-2" showToPay /> : null}
-              <div className="edge-drawer__total">
-                <span className="text-[15px] font-medium">Total</span>
-                <span key={payable} className="edge-tick tabular edge-drawer__figure">{rand(payable)}</span>
-              </div>
-              <div className="mt-4">
-                <Button onClick={goPlay} variant="signal" block>{tickets > 0 ? "Proceed to play →" : "See the prizes →"}</Button>
-              </div>
-              {needsAccount ? <p className="mt-3 text-[13px] leading-[18px] text-ink">{CART.needAccount}</p> : null}
-              <p className="mt-2 text-[13px] leading-[18px] text-taupe">{CART.next}</p>
-              <div className="mt-4 border-t border-rule pt-3">
-                <TextLink href="/cart" className="text-[14px]">View full basket →</TextLink>
-              </div>
+            <div className="dw-list">
+              <ul className="bk-list">{lines.map(({ slug, row }) => <BasketTicket key={slug} small slug={slug} prizeSlug={row.prizeSlug} name={row.prizeName} photo={row.photo} priceCents={row.priceCents} world={row.world} onLeave={close} />)}</ul>
+              <DiscountBalls tiers={tiers} priced={priced} />
+            </div>
+            <div className="dw-end">
+              {member ? <PointsRow afterBulkCents={priced.totalCents} /> : null}
+              <div className="dw-sum"><span>{`${tickets} ${tickets === 1 ? "ticket" : "tickets"}`}{priced.tier ? `, ${pct(priced.tier.percent)} off` : ""}</span><b className="tabular">{money(payable)}</b></div>
+              <button type="button" className="fb-btn" onClick={goPlay}>{!left ? "Check and pay" : left < tickets ? `Place ${left} more ${left === 1 ? "pick" : "picks"}` : "Place your picks"}</button>
+              {needsAccount ? <p>{CART.needAccount}</p> : null}
+              <Link href="/cart" className="fb-link" onClick={close}>See the full basket</Link>
             </div>
           </>
         )}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { ASK_KEY, ENGAGED_EVENT, ENGAGED_KEY, enablePush, needsHomeScreen, pushSupported } from "@/lib/push/client";
 
 const REASK_MS = 30 * 86_400_000;
@@ -20,6 +21,7 @@ function canAsk(): boolean {
  * Notification.requestPermission is only called when the player taps "Yes".
  */
 export function PushAsk({ quiet }: { quiet: boolean }) {
+  const path = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<"ask" | "busy" | "denied" | "on">("ask");
   const ios = typeof window !== "undefined" && needsHomeScreen();
@@ -34,7 +36,9 @@ export function PushAsk({ quiet }: { quiet: boolean }) {
     return () => window.removeEventListener(ENGAGED_EVENT, on);
   }, [quiet]);
 
-  if (!open) return null;
+  // Never on top of a ticket or pay button: it waits until the order is done or a calmer page.
+  const buying = /^\/(play|cart|checkout(\/test-pay.*)?$|prizes\/.)/.test(path);
+  if (!open || buying) return null;
   const dismiss = () => { try { localStorage.setItem(ASK_KEY, "dismissed:" + new Date().toISOString()); } catch { /* ignore */ } setOpen(false); };
   const yes = async () => {
     setState("busy");

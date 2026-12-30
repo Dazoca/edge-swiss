@@ -93,7 +93,7 @@ export function DailyGame() {
         <ol className="mt-4 divide-y divide-rule" data-leaderboard>
           {(board?.top ?? []).map((r) => (
             <li key={`${r.rank}-${r.name}`} className={`flex items-baseline justify-between gap-3 py-2 ${r.me ? "font-semibold" : ""}`}>
-              <span className="flex items-baseline gap-3"><span className="w-6 font-mono text-[12px] tabular text-ink-muted">{r.rank}</span>{r.name}{r.me && <span className="bg-[#b44dff] px-1.5 font-mono text-[10px] uppercase text-[#0a0a0a]">You</span>}</span>
+              <span className="flex items-baseline gap-3"><span className="w-6 font-mono text-[12px] tabular text-ink-muted">{r.rank}</span>{r.name}{r.me && <span className="bg-[#8fd3ff] px-1.5 font-mono text-[10px] uppercase text-[#0a0a0a]">You</span>}</span>
               <span className="font-mono text-[13px] tabular">{Number(r.distance).toFixed(1)} px</span>
             </li>
           ))}

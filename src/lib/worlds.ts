@@ -1,11 +1,11 @@
 import CUTOUTS from "./cutouts.json";
 
 /**
- * Every prize has a colour of its own: blue, neon purple or light blue, taken from its place
+ * Every prize has a colour of its own: blue, deep blue or light blue, taken from its place
  * in the list so neighbours never match. `ink` is the text colour that reads on it.
  */
-export type World = "blue" | "purple" | "sky";
-const ORDER: World[] = ["blue", "purple", "sky"];
+export type World = "blue" | "deep" | "sky";
+const ORDER: World[] = ["blue", "deep", "sky"];
 export const worldAt = (i: number): World => ORDER[((i % 3) + 3) % 3];
 export const worldOf = (rows: { slug: string }[], slug: string): World => worldAt(Math.max(0, rows.findIndex((r) => r.slug === slug)));
 
@@ -26,6 +26,9 @@ export function wrapTitle(title: string, max = 15): string[] {
   }
   return out;
 }
+
+/** Letters in the longest word, so a title can be sized to never run out of its box. */
+export const longestWord = (name: string) => Math.max(6, ...name.split(/\s+/).map((w) => w.length));
 
 /** Splits a long name over two lines of about the same length. */
 export function nameLines(name: string, max = 13): string[] {
