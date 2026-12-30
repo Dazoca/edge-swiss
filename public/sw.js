@@ -1,9 +1,12 @@
 /* Edge Swiss service worker: web push + an offline app shell + cached prize imagery. */
-const VERSION = "edge-swiss-v2";
+const VERSION = "edge-swiss-v3";
 const SHELL_URLS = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 /* Prize photos are cached at runtime (they are heavy, so we never precache them). */
-const IMAGE_CACHE = "edge-swiss-images";
+const IMAGE_CACHE = "edge-swiss-images-v2";
+/* Only real image files. /prizes/<slug> is a PAGE: saving one leaves returning visitors with an old
+   copy whose scripts are gone after the next deploy (that happened on 2026-12-30). */
+const isPrizeImage = (path) => /^\/(prizes|cut)\/[^/]+\.(jpe?g|png|webp|avif)$/i.test(path);
 const IMAGE_MAX = 60;
 
 /* iOS standalone splash screens (see app/splash/route.ts). */
@@ -22,12 +25,19 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
+    const hadOldPages = keys.includes("edge-swiss-images");
     await Promise.all(
       keys
         .filter((k) => k !== VERSION && k !== IMAGE_CACHE)
         .map((k) => caches.delete(k)),
     );
     await self.clients.claim();
+    // Anyone looking at an old saved prize page right now gets the current one.
+    if (hadOldPages) {
+      const open = await self.clients.matchAll({ type: "window" });
+      // Not awaited: the reload waits for this worker to finish starting, so waiting for it here would hang both.
+      open.filter((c) => /^\/prizes\/[^/.]+\/?$/.test(new URL(c.url).pathname)).forEach((c) => { c.navigate(c.url).catch(() => {}); });
+    }
   })());
 });
 
@@ -66,8 +76,8 @@ self.addEventListener("fetch", (e) => {
 
   // Prize photos + the Next image optimiser output for them.
   if (
-    url.pathname.startsWith("/prizes/") ||
-    (url.pathname === "/_next/image" && url.searchParams.get("url")?.startsWith("/prizes/"))
+    isPrizeImage(url.pathname) ||
+    (url.pathname === "/_next/image" && isPrizeImage(url.searchParams.get("url") ?? ""))
   ) {
     e.respondWith(cachedImage(req));
     return;
@@ -76,7 +86,7 @@ self.addEventListener("fetch", (e) => {
   e.respondWith((async () => {
     try {
       const res = await fetch(req);
-      if (res && res.ok && req.mode === "navigate") {
+      if (res && res.ok && req.mode === "navigate" && url.pathname === "/") {
         const cache = await caches.open(VERSION);
         cache.put("/", res.clone()).catch(() => {});
       }
