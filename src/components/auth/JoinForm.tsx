@@ -2,12 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
-import { Field, TextInput } from "@/components/raster/Field";
-import { Button } from "@/components/raster/Button";
 import { supabase } from "@/lib/supabase";
 import { isBannedError, useMember } from "@/lib/member";
 import { nextFromUrl, rememberNext } from "@/lib/next";
-import { AUTH, CTA } from "@/lib/copy";
+import { AUTH } from "@/lib/copy";
 
 type State = "idle" | "sending" | "sent";
 
@@ -55,81 +53,33 @@ export function JoinForm({ google }: { google: boolean }) {
 
   if (ready && member) {
     return (
-      <div className="mt-10 border-t border-ink pt-6" data-auth="in">
-        <p className="meta text-ink-muted">{AUTH.signedInAs}</p>
-        <p className="mt-2 break-all font-display text-[28px] font-medium leading-[1.1] tracking-[-0.03em]">{member.email}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          {next ? <Button href={next} variant="signal">{AUTH.toPlay}</Button> : null}
-          <Button href="/account" variant={next ? "ghost" : "signal"}>{AUTH.toAccount}</Button>
-          {next ? null : <Button href="/prizes" variant="ghost">{AUTH.toPrizes}</Button>}
-        </div>
+      <div className="ax-join" data-auth="in">
+        <p>{AUTH.signedInAs} <b className="ax-em">{member.email}</b></p>
+        <div className="ax-rw"><Link href={next ?? "/account"} className="ax-btn ax-lm">{next ? "Continue" : "Open your account"}</Link>{next ? null : <Link href="/prizes" className="ax-lk">See the prizes</Link>}</div>
       </div>
     );
   }
 
   if (state === "sent") {
     return (
-      <div className="mt-10 border-t border-ink pt-6" role="status" data-auth="sent">
-        <p className="meta text-ink-muted">{AUTH.sentLabel}</p>
-        <p className="mt-2 font-display text-[28px] font-medium leading-[1.1] tracking-[-0.03em]">{AUTH.sentTitle}</p>
-        <p className="mt-4 max-w-[52ch] text-[15px] leading-6 text-ink-muted">
-          {AUTH.sentBody.replace("{email}", email.trim())}
-        </p>
-        <button type="button" className="edge-link meta mt-6 text-ink" onClick={() => setState("idle")}>
-          {AUTH.otherEmail}
-        </button>
+      <div className="ax-join" role="status" data-auth="sent">
+        <h2>{AUTH.sentTitle}</h2>
+        <p>{AUTH.sentBody.replace("{email}", email.trim())}</p>
+        <button type="button" className="ax-lk" onClick={() => setState("idle")}>{AUTH.otherEmail}</button>
       </div>
     );
   }
 
   return (
-    <form className="mt-10 space-y-6" onSubmit={sendLink} noValidate>
-      {suspended ? (
-        <p className="border border-signal px-4 py-3 text-[15px] font-medium leading-[22px] text-signal-ink" role="alert" data-auth-suspended>{AUTH.suspended}</p>
-      ) : null}
-      {next ? (
-        <p className="border border-ink px-4 py-3 text-[15px] font-medium leading-[22px]" data-gate-note>{AUTH.forPlay}</p>
-      ) : null}
-      <Field label="Email address" id="join-email" hint={AUTH.emailHint}>
-        <TextInput
-          id="join-email"
-          type="email"
-          name="email"
-          autoComplete="email"
-          inputMode="email"
-          placeholder="you@example.co.za"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-      </Field>
-
-      <label htmlFor="join-terms" className="flex items-start gap-3 text-[15px] leading-[20px]">
-        <input
-          id="join-terms"
-          type="checkbox"
-          checked={agreed}
-          onChange={(e) => setAgreed(e.target.checked)}
-          className="mt-0.5 h-5 w-5 shrink-0 accent-ink"
-        />
-        <span>{AUTH.agree}</span>
-      </label>
-
-      {error ? (
-        <p className="text-[13px] font-medium leading-[18px] text-signal-ink" role="alert">{error}</p>
-      ) : null}
-
-      <div className="flex flex-wrap items-center gap-3">
-        <Button variant="signal" type="submit" disabled={state === "sending"}>
-          {state === "sending" ? AUTH.sending : CTA.join}
-        </Button>
-        {google ? (
-          <Button variant="ghost" onClick={withGoogle}>{AUTH.google}</Button>
-        ) : null}
-      </div>
-
-      <p className="text-[13px] leading-[18px] text-ink-muted">
-        {AUTH.already} <Link href="/how-it-works" className="edge-link text-ink">{AUTH.howLink}</Link>
-      </p>
+    <form className="ax-join" onSubmit={sendLink} noValidate>
+      {suspended ? <p className="ax-warn" role="alert" data-auth-suspended>{AUTH.suspended}</p> : null}
+      {next?.startsWith("/play") ? <p className="ax-warn" data-gate-note>{AUTH.forPlay}</p> : null}
+      <label className="ax-fd" htmlFor="join-email">Your email<input id="join-email" type="email" name="email" autoComplete="email" inputMode="email" placeholder="you@example.co.za" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+      <label className="ax-ck" htmlFor="join-terms"><input id="join-terms" type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} /><span>I am 18 or older, I live in South Africa and I accept the <Link href="/terms">rules</Link> and <Link href="/legal/privacy">privacy notice</Link>.</span></label>
+      {error ? <p className="ax-warn" role="alert">{error}</p> : null}
+      <button type="submit" className="ax-btn ax-lm" disabled={state === "sending"}>{state === "sending" ? AUTH.sending : "Email me a sign-in link"}</button>
+      {google ? <button type="button" className="ax-btn ax-gh" onClick={withGoogle}>Continue with Google</button> : null}
+      <p className="ax-small">New here? The same link opens your free account.</p>
     </form>
   );
 }

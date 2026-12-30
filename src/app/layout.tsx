@@ -3,6 +3,7 @@ import "./globals.css";
 import "../../styles/game.css";
 import "../../styles/site.css";
 import "../../styles/cards.css";
+import "../../styles/account.css";
 import { ScrollFX } from "@/components/motion/ScrollFX";
 import { MobileTabBar } from "@/components/raster/MobileTabBar";
 import { Cursor } from "@/components/motion/Cursor";

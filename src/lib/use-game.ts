@@ -13,7 +13,7 @@ type MyGameRaw = {
   today: string;
 };
 
-export type MyGame = { xp: XpBreakdown; level: Level; dailyStreak: number; dailyPlayed: number; playedToday: boolean; practiceToday: number; practiceCap: number };
+export type MyGame = { xp: XpBreakdown; level: Level; dailyStreak: number; dailyPlayed: number; playedToday: boolean; practiceToday: number; practiceCap: number; days: string[]; today: string };
 
 export function buildGame(raw: MyGameRaw, rewards: MyRewards | null): MyGame {
   const xp = computeXp({
@@ -32,6 +32,8 @@ export function buildGame(raw: MyGameRaw, rewards: MyRewards | null): MyGame {
     playedToday: days.includes(raw.today),
     practiceToday: (raw.practice_days ?? []).find((d) => d.day === raw.today)?.n ?? 0,
     practiceCap: raw.practice_cap,
+    days,
+    today: raw.today,
   };
 }
 
