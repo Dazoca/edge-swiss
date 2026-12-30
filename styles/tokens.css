@@ -1,12 +1,12 @@
 /* Edge Swiss — design.md v2 (mobile first, 2026-12-24). Eight colours; token names kept from Raster. */
 :root, [data-theme="paper"] {
-  --bone: #071a1f;   /* Page ground (near black), text on dark fields. */
-  --stone: #10303a;  /* Bands, image placeholders, prize photo set. */
+  --bone: #0d0d0e;   /* Page ground (near black), text on dark fields. */
+  --stone: #1a1a1c;  /* Bands, image placeholders, prize photo set. */
   --green: #1547ff;  /* The feature field (final call to action) — cobalt. */
   --sage: #1ff0c8;   /* Second headline line and labels on cobalt. */
-  --taupe: #95b8b6;  /* Secondary text, labels, prices. */
+  --taupe: #a3a29d;  /* Secondary text, labels, prices. */
   --persimmon: #1ff0c8; /* The accent — cobalt. Large text and marks only. */
-  --rule: #1b4450;
+  --rule: #2b2b2e;
   --scrim: rgba(23,22,20,0.55);
   --frame: var(--ink);
   --on-frame: var(--bone);
@@ -16,7 +16,7 @@
   --paper-sunk: var(--stone);
   --ink: #eafff9;
   --ink-muted: var(--taupe);
-  --ink-faint: #6f9391;
+  --ink-faint: #75746f;
   --action: var(--ink);
   --action-ink: var(--ink);
   --on-action: var(--bone);
@@ -31,7 +31,7 @@
   --on-heat: var(--ink);
   --lime: var(--sage);
   --win: var(--sage);
-  --rule-faint: #0e2a32;
+  --rule-faint: #1e1e20;
   /* v2 type, mobile first */
   --fs-display-xl: clamp(56px, 15vw, 176px);
   --fs-display-l: clamp(44px, 11.5vw, 128px);
@@ -74,13 +74,13 @@
   }
 }
 [data-theme="graphite"] {
-  --paper: #071a1f;
-  --paper-raised: #10303a;
-  --paper-sunk: #17404c;
+  --paper: #0d0d0e;
+  --paper-raised: #1a1a1c;
+  --paper-sunk: #2a2a2c;
   --frame: #000000;
   --on-frame: #eafff9;
   --ink: #eafff9;
-  --ink-muted: #95b8b6;
+  --ink-muted: #a3a29d;
   --ink-faint: #706f6b;
   --rule: #333333;
   --scrim: rgba(0,0,0,0.6);
@@ -92,11 +92,11 @@
   --lime: #1ff0c8;
   --cobalt: #1547ff;
   --on-cobalt: #eafff9;
-  --rule-faint: #0e2a32;
+  --rule-faint: #1e1e20;
   --green: #1547ff;
   --sage: #1ff0c8;
   --persimmon: #1ff0c8;
-  --taupe: #95b8b6;
+  --taupe: #a3a29d;
 }
 :root {
   --space-1: 4px; /* Icon to label, tight stacks of metadata. */

@@ -71,14 +71,14 @@ export function Game({ prizeName, photo, world, image, master, focus, picks, cap
       const D = Math.min(2, window.devicePixelRatio || 1), s = cv.clientWidth, ms = Math.max(scale * 2.4, s / (master.width * 0.16)), m = s / 2;
       if (cv.width !== Math.round(s * D)) cv.width = cv.height = Math.round(s * D);
       k.setTransform(D, 0, 0, D, 0, 0);
-      k.fillStyle = "#071a1f"; k.fillRect(0, 0, s, s);
+      k.fillStyle = "#0d0d0e"; k.fillRect(0, 0, s, s);
       k.drawImage(im, m - (c.x + 0.5) * ms, m - (c.y + 0.5) * ms, master.width * ms, master.height * ms);
       for (const p of picks) {
         if (p.id === sel) continue;
         k.beginPath(); k.arc(m + (p.x - c.x) * ms, m + (p.y - c.y) * ms, 5, 0, 7);
         k.fillStyle = "#1547ff"; k.fill(); k.lineWidth = 2; k.strokeStyle = "#eafff9"; k.stroke();
       }
-      for (const [col, w] of [["#071a1f", 4.5], ["#1ff0c8", 2]] as const) {
+      for (const [col, w] of [["#0d0d0e", 4.5], ["#1ff0c8", 2]] as const) {
         k.strokeStyle = col; k.lineWidth = w; k.beginPath();
         k.moveTo(0, m); k.lineTo(m - 7, m); k.moveTo(m + 7, m); k.lineTo(s, m); k.moveTo(m, 0); k.lineTo(m, m - 7); k.moveTo(m, m + 7); k.lineTo(m, s); k.stroke();
       }
@@ -259,10 +259,10 @@ export function Game({ prizeName, photo, world, image, master, focus, picks, cap
         {aiming && ready ? (
           <>
             <svg className="gm-cross" width="68" height="68" viewBox="-34 -34 68 68" aria-hidden="true">
-              <g fill="none" stroke="#071a1f" strokeWidth="9"><circle r="17" /><path d="M-34 0H-7M7 0H34M0-34V-7M0 7V34" /></g>
+              <g fill="none" stroke="#0d0d0e" strokeWidth="9"><circle r="17" /><path d="M-34 0H-7M7 0H34M0-34V-7M0 7V34" /></g>
               <g fill="none" stroke="#eafff9" strokeWidth="6"><circle r="17" /><path d="M-33 0H-8M8 0H33M0-33V-8M0 8V33" /></g>
               <g fill="none" stroke="#1547ff" strokeWidth="3"><circle r="17" /><path d="M-32 0H-9M9 0H32M0-32V-9M0 9V32" /></g>
-              <circle r="2.6" fill="#071a1f" /><circle r="1.6" fill="#eafff9" />
+              <circle r="2.6" fill="#0d0d0e" /><circle r="1.6" fill="#eafff9" />
             </svg>
             <button type="button" className="gm-lens" data-right={right ? "" : undefined} onClick={() => setRight(!right)} aria-label="Close-up of your aim. Press to move it to the other side." data-magnifier><canvas ref={lens} /></button>
           </>

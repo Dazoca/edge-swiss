@@ -7,8 +7,8 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
-  "background_color": "#071a1f",
-  "theme_color": "#071a1f",
+  "background_color": "#0d0d0e",
+  "theme_color": "#0d0d0e",
   "handle_links": "preferred",
   "launch_handler": { "client_mode": "navigate-existing" },
   "icons": [

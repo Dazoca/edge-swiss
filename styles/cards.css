@@ -79,7 +79,7 @@
 .pw-words i { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, 6px); gap: 3px; } .pw-words u { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .75; }
 .pw-words button[aria-pressed="true"] { background: var(--act); color: var(--night); }
 .pw-sort { gap: 0 20px; margin: 8px 0 20px; } .pw-sort button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--taupe); font: 500 16px/1 Archivo, Arial, sans-serif; cursor: pointer; } .pw-sort button[aria-pressed="true"] { color: var(--bone-ink); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; text-decoration-color: var(--spark); }
-@media (hover: hover) { .pw-sort button:hover { color: var(--bone-ink); } .pw-words button:not([aria-pressed="true"]):hover { background: #1b4450; } }
+@media (hover: hover) { .pw-sort button:hover { color: var(--bone-ink); } .pw-words button:not([aria-pressed="true"]):hover { background: #2b2b2e; } }
 @media (max-width: 759.98px) { .pw-page { padding-inline: 14px; } .pw-page .press { --page-x: 14px; } .pw-words { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 0 14px; } }
 @media (min-width: 900px) { .pw-page { padding-top: 34px; } }
 
@@ -103,7 +103,7 @@ html body .mn a:not(#_) { border: 0; box-shadow: none; text-decoration: none; ba
 .mn :focus-visible { outline: 3px solid var(--night); outline-offset: 3px; }
 
 /* ── phone tab bar ── */
-.tb { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(rgb(7 26 31 / 0), var(--night) 45%); pointer-events: none; }
+.tb { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(rgb(13 13 14 / 0), var(--night) 45%); pointer-events: none; }
 html body nav.tb:not(#_) { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
 .tb ul { list-style: none; margin: 0; padding: 0 6px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 66px; border-radius: 33px; background: var(--stone); pointer-events: auto; box-shadow: 0 8px 26px rgb(0 0 0 / .4); }
 .tb a { position: relative; height: 100%; display: grid; place-content: center; justify-items: center; gap: 5px; color: var(--bone-ink); text-decoration: none; font: 600 11.5px/1 Archivo, Arial, sans-serif; white-space: nowrap; } .tb a[aria-current] { color: var(--sky); }

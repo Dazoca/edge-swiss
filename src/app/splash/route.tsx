@@ -14,7 +14,7 @@ export async function GET() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#071a1f",
+          background: "#0d0d0e",
           color: "#eafff9",
           fontFamily: "Helvetica, Arial, sans-serif",
         }}
@@ -27,7 +27,7 @@ export async function GET() {
           <rect x="38" y="38" width="20" height="20" fill="#1ff0c8" />
         </svg>
         <div style={{ marginTop: 28, fontSize: 40, fontWeight: 700, letterSpacing: -1.5 }}>Edge Swiss</div>
-        <div style={{ marginTop: 12, fontSize: 22, letterSpacing: 3, textTransform: "uppercase", color: "#95b8b6" }}>
+        <div style={{ marginTop: 12, fontSize: 22, letterSpacing: 3, textTransform: "uppercase", color: "#a3a29d" }}>
           Spot the ball
         </div>
       </div>

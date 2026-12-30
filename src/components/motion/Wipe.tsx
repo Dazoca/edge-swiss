@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
-const COLOUR: Record<string, string> = { aqua: "#1ff0c8", blue: "#1547ff", lime: "#d4ff4a", teal: "#123d49", night: "#071a1f" };
+const COLOUR: Record<string, string> = { aqua: "#1ff0c8", blue: "#1547ff", lime: "#d4ff4a", teal: "#123d49", night: "#0d0d0e" };
 
 /**
  * Page change for links marked data-ball="colour": a ball of that colour opens from where you

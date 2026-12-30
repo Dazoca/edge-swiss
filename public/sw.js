@@ -10,7 +10,7 @@ const isPrizeImage = (path) => /^\/(prizes|cut)\/[^/]+\.(jpe?g|png|webp|avif)$/i
 const IMAGE_MAX = 60;
 
 /* iOS standalone splash screens (see app/splash/route.ts). */
-const SPLASH_CHROME = "#071a1f";
+const SPLASH_CHROME = "#0d0d0e";
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {

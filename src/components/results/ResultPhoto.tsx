@@ -62,7 +62,7 @@ export function ResultPhoto({
           {show && mine ? <span className={key}><span aria-hidden="true" className="h-2 w-2 border border-[#eafff9]" />Sample pick · {mineDistance}</span> : null}
         </div>
         <div className="flex gap-2">
-        <button type="button" onClick={replay} className="meta edge-press min-h-[44px] border border-[#3a6671] px-6 text-[#95b8b6] transition-colors hover:border-[#eafff9] hover:text-[#eafff9]">
+        <button type="button" onClick={replay} className="meta edge-press min-h-[44px] border border-[#55544f] px-6 text-[#a3a29d] transition-colors hover:border-[#eafff9] hover:text-[#eafff9]">
           Replay ↺
         </button>
         {mine ? <button
@@ -91,7 +91,7 @@ export function ResultPhoto({
             pathLength={1}
           />
         </svg>
-        <span className="meta absolute left-4 top-4 text-[#95b8b6]">{real ? "Game image · ball removed" : "Match photo · ball restored"}</span>
+        <span className="meta absolute left-4 top-4 text-[#a3a29d]">{real ? "Game image · ball removed" : "Match photo · ball restored"}</span>
 
         <div aria-hidden="true" className="absolute h-0 w-0" style={pos(judges)}>
           <span data-rv="x" className="absolute -left-6 top-0 h-px w-[49px] bg-lime" />
@@ -122,9 +122,9 @@ export function ResultPhoto({
           style={{ ["--d" as string]: "1900ms" }}
           className="absolute right-4 top-4 hidden aspect-square w-[min(280px,42%)] border border-[#eafff9] bg-black sm:block"
         >
-          <span className="meta absolute left-3 top-3 text-[#95b8b6]">Detail · 8×</span>
+          <span className="meta absolute left-3 top-3 text-[#a3a29d]">Detail · 8×</span>
           <svg data-rv="measure" className="absolute inset-0 h-full w-full" aria-hidden="true">
-            <line x1="34%" y1="38%" x2="68%" y2="66%" stroke="#95b8b6" strokeWidth="1" strokeDasharray="4 4" />
+            <line x1="34%" y1="38%" x2="68%" y2="66%" stroke="#a3a29d" strokeWidth="1" strokeDasharray="4 4" />
           </svg>
           <span className="absolute h-[11px] w-[11px] bg-lime" style={{ left: "calc(34% - 5px)", top: "calc(38% - 5px)" }} />
           <span className="absolute h-[9px] w-[9px] bg-[#eafff9]" style={{ left: "calc(68% - 4px)", top: "calc(66% - 4px)" }} />
@@ -134,7 +134,7 @@ export function ResultPhoto({
         </div>
       </div>
 
-      <div className="meta flex flex-wrap justify-between gap-x-6 gap-y-2 text-[#95b8b6]">
+      <div className="meta flex flex-wrap justify-between gap-x-6 gap-y-2 text-[#a3a29d]">
         <span>{caption}</span>
         <span className="break-all">Image SHA-256 {hash} · recorded before opening</span>
       </div>

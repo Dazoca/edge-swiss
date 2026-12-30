@@ -238,7 +238,7 @@ a:hover .edge-img img {
 
 /* Colour fields. Each one re-maps the ink/paper/rule tokens, so every Raster
    component placed inside reads correctly without its own dark or colour variant. */
-.field-ink    { --paper:#0a0a0a; --paper-raised:#161616; --paper-sunk:#1f1f1f; --ink:#eafff9; --ink-muted:#95b8b6; --ink-faint:#6f6e6a; --rule:#333333; --rule-faint:#1e1e1e; --signal: #1547ff; --signal-ink:#7a8cff; --mark:#eafff9; }
+.field-ink    { --paper:#0a0a0a; --paper-raised:#161616; --paper-sunk:#1f1f1f; --ink:#eafff9; --ink-muted:#a3a29d; --ink-faint:#6f6e6a; --rule:#333333; --rule-faint:#1e1e1e; --signal: #1547ff; --signal-ink:#7a8cff; --mark:#eafff9; }
 /* Decorative fields retired: every prize/section field is ink. Blue = action only. */
 .field-cobalt { --paper:#1547ff; --paper-raised:#3d57ff; --paper-sunk:#2540e6; --ink:#eafff9; --ink-muted:#e4e7ff; --ink-faint:rgba(234,255,249,.7); --rule:rgba(234,255,249,.35); --rule-faint:rgba(234,255,249,.14); --signal:#eafff9; --on-signal:#0a0a0a; --signal-ink:#eafff9; --action:#eafff9; --on-action:#0a0a0a; --action-ink:#eafff9; --cobalt:#eafff9; --mark:#eafff9; }
 /* Lilac: big calm blocks + every photo-less prize tile. Blue buttons stay blue on it. Lime/signal tones fold into lilac. */
@@ -415,7 +415,7 @@ html { scroll-padding-top: 120px; }
 .edge-pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; }
 .edge-pcard { border: 1px solid var(--paper); transition: background-color 150ms, color 150ms, border-color 150ms; }
 @media (hover: hover) {
-.edge-pcard:hover { --paper: #0a0a0a; --ink: #ffffff; --ink-muted: #95b8b6; --mark: #eafff9; border-color: #0a0a0a; }
+.edge-pcard:hover { --paper: #0a0a0a; --ink: #ffffff; --ink-muted: #a3a29d; --mark: #eafff9; border-color: #0a0a0a; }
 .edge-pcard.field-ink:hover { --paper: var(--action); --mark: #eafff9; border-color: var(--action); }
 }
 .edge-pcard__ph {
@@ -469,7 +469,7 @@ html.js .edge-hero-fig[data-sr][data-in="true"] .edge-hero-fig__word { transform
 /* ================= Ticket to basket ================= */
 .edge-fly {
   position: fixed; left: 0; top: 0; z-index: 90; width: 40px; height: 40px; border-radius: 50%; pointer-events: none;
-  display: grid; place-items: center; background: #d4ff4a; color: #071a1f; font: 800 15px/1 Archivo, Arial, sans-serif;
+  display: grid; place-items: center; background: #d4ff4a; color: #0d0d0e; font: 800 15px/1 Archivo, Arial, sans-serif;
   will-change: transform, opacity;
 }
 [data-basket-target][data-bump="true"] { animation: edge-bump 460ms var(--ease); }
@@ -898,11 +898,11 @@ html body .edge-pgrid > * { min-width: 0 !important; grid-column: auto !importan
 /* bigger home prize cards on phone */
 @media (max-width: 767.98px) { html body .edge-prail { grid-auto-columns: calc(100% - var(--page-x) * 2 - 16px); gap: 10px; } html body .edge-prail .edge-pc__img { aspect-ratio: 4 / 5; } html body .edge-prail .edge-pc__name { font-size: 24px; line-height: 1.15; } }
 /* audit 2026-12-24: retire lilac/lime/signal fields -> raised cream; quiet winner row */
-html body .field-lilac, html body .field-lime, html body .field-signal, html body .edge-pc--feature .field-lilac { --paper:#0b242b; --paper-raised:#10303a; --paper-sunk:#071a1f; --ink:#eafff9; --ink-muted:#95b8b6; --ink-faint:rgba(234,255,249,.5); --rule:#1b4450; --mark:#eafff9; background-color:#0b242b; color:#eafff9; }
-html body .bg-heat, html body .bg-signal { background-color: #0b242b !important; color: #eafff9 !important; }
+html body .field-lilac, html body .field-lime, html body .field-signal, html body .edge-pc--feature .field-lilac { --paper:#141416; --paper-raised:#1a1a1c; --paper-sunk:#0d0d0e; --ink:#eafff9; --ink-muted:#a3a29d; --ink-faint:rgba(234,255,249,.5); --rule:#2b2b2e; --mark:#eafff9; background-color:#141416; color:#eafff9; }
+html body .bg-heat, html body .bg-signal { background-color: #141416 !important; color: #eafff9 !important; }
 /* premium prize card (2026-12-24) */
 html body .edge-pc { border: 0 !important; background: transparent !important; box-shadow: none !important; }
-html body .edge-pc__img, html body .edge-pgrid > * .edge-pc__img, html body .edge-prail .edge-pc__img { aspect-ratio: 4 / 5 !important; background: #10303a; }
+html body .edge-pc__img, html body .edge-pgrid > * .edge-pc__img, html body .edge-prail .edge-pc__img { aspect-ratio: 4 / 5 !important; background: #1a1a1c; }
 html body .edge-pc__img img { transition: transform 1400ms cubic-bezier(.2,.7,.2,1); }
 html body .edge-pc:hover .edge-pc__img img { transform: scale(1.03); }
 html body .edge-pc__tag { display: none !important; }
@@ -1543,7 +1543,7 @@ html body .edge-pc__kind { letter-spacing: .06em; text-transform: uppercase; fon
 .edge-basket__lines { list-style: none; margin: 0; padding: 0; }
 .edge-bline { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
 @media (min-width: 768px) { .edge-bline { grid-template-columns: 132px minmax(0, 1fr); gap: 24px; padding: 26px 0; } }
-.edge-bline__img { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #10303a; }
+.edge-bline__img { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #1a1a1c; }
 .edge-bline__body { display: flex; flex-direction: column; min-width: 0; }
 .edge-bline__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .edge-bline__remove { font-family: var(--font-text, inherit); font-size: 13px; color: var(--taupe); background: none; border: 0; padding: 0; cursor: pointer; transition: color 150ms; }
@@ -3542,9 +3542,9 @@ html body [data-theme="charcoal-test"] {
   --bone: #1c1c1d;        /* the charcoal ground (was: page bone) */
   --stone: #262628;       /* raised surfaces */
   --ink: #eafff9;         /* primary text: white */
-  --ink-muted: #95b8b6;   /* light grey secondary */
-  --ink-faint: #6f9391;
-  --taupe: #95b8b6;
+  --ink-muted: #a3a29d;   /* light grey secondary */
+  --ink-faint: #75746f;
+  --taupe: #a3a29d;
   --rule: #343436;
   --rule-faint: #262628;
   --rule-strong: var(--ink);
@@ -3558,8 +3558,8 @@ html body [data-theme="charcoal-test"] {
   --on-signal: #0b0b0c;
   --paper: var(--bone);
   --paper-raised: var(--stone);
-  --paper-sunk: #17404c;
-  --frame: #071a1f;
+  --paper-sunk: #2a2a2c;
+  --frame: #0d0d0e;
   --on-frame: var(--ink);
   --scrim: rgba(0, 0, 0, .6);
   --ok: #6fbf8f;
@@ -3583,7 +3583,7 @@ html body [data-theme="charcoal-test"] .edge-pc__name,
 html body [data-theme="charcoal-test"] .edge-pc__worth { color: var(--ink) !important; }
 html body [data-theme="charcoal-test"] .edge-pc__kind,
 html body [data-theme="charcoal-test"] .edge-pc__meta { color: var(--ink-muted) !important; }
-html body [data-theme="charcoal-test"] .edge-pc__img { background: #17404c !important; }
+html body [data-theme="charcoal-test"] .edge-pc__img { background: #2a2a2c !important; }
 /* the "+" add button and the flag stay frosted white chips on the photo */
 html body [data-theme="charcoal-test"] .edge-pc__plus,
 html body [data-theme="charcoal-test"] .edge-pc__flag { background: rgba(234,255,249,.92); color: #141414; }
@@ -3677,13 +3677,13 @@ html body header[data-masthead][data-hero] .edge-basket-pill { border-color: var
 /* ───────── Masthead: one solid black bar on every page (2026-12-29) ─────────
    It never changes with the scroll or with what is behind it. The :not(#_) lifts this
    above the older adaptive rules, so this block is the only place that sets its colours. */
-html body header[data-masthead]:not(#_) { background: #071a1f !important; border-bottom: 1px solid #1b4450 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html body header[data-masthead]:not(#_) { background: #0d0d0e !important; border-bottom: 1px solid #2b2b2e !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 html body header[data-masthead]:not(#_) :is(a, .edge-account-pill, [data-account-link]) { color: #eafff9 !important; opacity: 1 !important; }
 html body header[data-masthead]:not(#_) .edge-logo rect:not(:nth-child(5)) { fill: #eafff9 !important; }
 html body header[data-masthead]:not(#_) .edge-logo rect:nth-child(5) { fill: #1ff0c8 !important; }
 html body header[data-masthead]:not(#_) .edge-navpill { background: transparent !important; border-color: rgba(234, 255, 249, .24) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 html body header[data-masthead]:not(#_) .edge-account-pill { background: transparent !important; border-color: rgba(234, 255, 249, .45) !important; }
-html body header[data-masthead]:not(#_) .edge-basket-pill { background: #1ff0c8 !important; border-color: #1ff0c8 !important; color: #071a1f !important; font-weight: 700; }
+html body header[data-masthead]:not(#_) .edge-basket-pill { background: #1ff0c8 !important; border-color: #1ff0c8 !important; color: #0d0d0e !important; font-weight: 700; }
 
 /* Prize cards on hover: a step lighter than the page, so every word stays readable */
 html body .edge-pc:hover .edge-pc__no { color: var(--ink); }

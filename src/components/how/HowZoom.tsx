@@ -7,7 +7,7 @@ type Rule = { label: string; value: string };
 
 /** Colour of the ink on each scene, in order. */
 const BONE = "#eafff9";
-const NIGHT = "#071a1f";
+const NIGHT = "#0d0d0e";
 const LIME = "#d4ff4a";
 const INK = [BONE, NIGHT, NIGHT, BONE, NIGHT, BONE, NIGHT, BONE];
 const TONE = ["hz-aqua", "hz-paper", "hz-night", "hz-lime", "hz-night", "hz-paper"];
